@@ -1,0 +1,171 @@
+# Chapter 14 라이팅과 그림자
+
+## 학습 목표
+
+- Directional, Point, Spot 빛의 차이를 알고 장면에 맞게 놓을 수 있다.
+- 빛의 Mode(Realtime, Mixed, Baked)가 무엇을 바꾸는지 설명하고, 움직이지 않는 물체를 Static으로 표시해 빛을 구울 수 있다.
+- Lighting 창에서 하늘과 주변광을 정하고 라이트맵을 만들 수 있다.
+- Light Probe와 Reflection Probe로 움직이는 캐릭터와 반짝이는 물체가 주변 빛을 받게 할 수 있다.
+
+## 본문
+
+### 14-1 빛이 하는 일
+
+2D 과정에서는 그림에 이미 밝고 어두운 곳이 칠해져 있어서 빛을 거의 신경 쓰지 않았습니다. 3D에서는 같은 모델이라도 빛이 어느 쪽에서 오느냐에 따라 전혀 다르게 보입니다. 빛은 세 가지를 정합니다.
+
+| 정하는 것 | 예 |
+|---|---|
+| 시간 | 낮게 깔린 주황 햇빛이면 해 질 녘, 푸르스름하고 약하면 밤 |
+| 분위기 | 어두운 숲 속 등불 하나는 긴장감을, 밝은 마당은 안도감을 준다 |
+| 길 안내 | 사람의 눈은 밝은 곳으로 간다. 가야 할 사원 입구를 밝게 비추면 길을 알려 줄 수 있다 |
+
+이 게임 Lantern은 **해가 진 직후 안개 낀 숲**입니다. 하늘빛은 약하고, 등불이 길을 안내합니다.
+
+### 14-2 빛의 종류
+
+Hierarchy의 **+ > Light**에서 만듭니다.
+
+| 종류 | 빛이 나오는 모양 | 쓰는 곳 |
+|---|---|---|
+| Directional Light | 아주 먼 곳에서 한 방향으로 오는 빛. 위치는 상관없고 **회전만** 중요하다 | 해, 달 |
+| Point Light | 한 점에서 사방으로 퍼지는 빛. **Range** 밖은 비추지 않는다 | 등불, 횃불, 마법 구슬 |
+| Spot Light | 한 점에서 원뿔 모양으로 나가는 빛. **Spot Angle**로 원뿔 너비를 정한다 | 손전등, 창문으로 드는 빛 |
+| Area Light | 사각형 면에서 나오는 빛. 구워진 빛(14-4)에서만 쓴다 | 천장 조명판 |
+
+씬에 처음부터 있는 `Directional Light`를 선택하고 Rotate 도구로 x축을 돌려 보세요. 해가 높이 뜨면 그림자가 짧고 빛이 하얗고, 지평선 가까이 내려가면 그림자가 길어집니다. Rotation x를 10쯤으로 낮추고 **Color**를 주황빛으로, **Intensity**를 0.6쯤으로 내려 해 질 녘을 만듭니다.
+
+![해 질 녘 Directional Light: 1 Rotation x 10, 2 주황색 Color, 3 Intensity 0.6, 4 Scene 뷰에서 길게 늘어진 나무 그림자](./img/14-sunset-light.png)
+
+### 14-3 등불 놓기
+
+사원 가는 길가에 등불을 놓습니다.
+
+1. Chapter 03의 `Lantern_Post` 모델을 길가에 여러 개 놓는다.
+2. 하나를 골라 자식으로 **+ > Light > Point Light**를 만들고, 등불 불씨 높이에 둔다.
+3. **Color**는 따뜻한 주황, **Intensity**는 3, **Range**는 6으로 둔다.
+4. 등불과 빛을 묶어 `LanternPost` 프리팹으로 만들고 길가의 다른 등불을 이 프리팹으로 바꾼다.
+
+Range를 너무 크게 하면 빛이 멀리 있는 언덕까지 닿아 비현실적이고 느려집니다. 빛이 꼭 필요한 곳까지만 닿게 합니다.
+
+### 14-4 실시간 빛과 구운 빛
+
+빛을 매 프레임 계산하면 정확하지만 무겁습니다. 특히 빛이 벽에 맞고 튕겨 주변을 은은하게 밝히는 **간접광**은 계산이 아주 많습니다. 그래서 움직이지 않는 물체에 떨어지는 빛은 게임을 만들 때 미리 계산해 그림으로 저장해 둘 수 있습니다. 이 그림을 **라이트맵**(Lightmap)이라 하고, 미리 계산하는 일을 **굽는다**(Bake)고 합니다.
+
+빛의 **Mode**로 어떻게 계산할지 정합니다.
+
+| Mode | 계산 시점 | 움직이는 물체 | 간접광 | 이 게임 |
+|---|---|---|---|---|
+| Realtime | 매 프레임 | 빛과 그림자를 받는다 | 없다 | 플레이어가 들고 다니는 등불(Chapter 15) |
+| Baked | 미리 한 번 | 받지 않는다 | 있다 | 길가 등불 |
+| Mixed | 간접광은 미리, 직접광은 매 프레임 | 받는다 | 있다 | 해 |
+
+1. `Directional Light`의 **Mode**를 `Mixed`로 둔다.
+2. `LanternPost` 프리팹의 Point Light **Mode**를 `Baked`로 둔다.
+
+### 14-5 Static 표시
+
+빛을 구우려면 Unity가 "이 물체는 절대 움직이지 않는다"는 것을 알아야 합니다. 움직일 물체에 빛을 구워 두면 물체가 옮겨진 뒤에도 원래 자리에 밝기가 남아 이상해지기 때문입니다.
+
+1. 사원 기둥, 바위, 계단, 등불 모델처럼 움직이지 않는 물체를 모두 선택한다.
+2. Inspector 오른쪽 위 **Static** 체크 상자 옆 화살표를 누르고 **Contribute GI**를 켠다. 간단히 **Static** 체크 상자를 켜면 모든 항목이 한꺼번에 켜진다.
+3. 플레이어, 적, 굴러갈 통처럼 움직일 것은 켜지 않는다.
+
+Terrain은 처음부터 Contribute GI가 켜져 있습니다.
+
+![Inspector의 Static 목록: 1 Static 체크 상자, 2 펼친 목록의 Contribute GI, Occluder Static, Batching Static 항목](./img/14-static-flags.png)
+
+### 14-6 Lighting 창
+
+**Window > Rendering > Lighting**을 엽니다. 탭이 여러 개 있는데 자주 쓰는 것은 두 개입니다.
+
+**Environment 탭**은 하늘과 주변광을 정합니다.
+
+| 칸 | 뜻 |
+|---|---|
+| Skybox Material | 하늘에 그릴 머티리얼. 기본은 낮 하늘 |
+| Sun Source | 하늘의 해 위치를 따라갈 Directional Light |
+| Environment Lighting > Source | 그림자 속에서도 완전히 까맣지 않게 깔리는 **주변광**의 색을 어디서 가져올지. Skybox, Gradient(하늘, 지평선, 땅 세 색), Color 중 고른다 |
+| Intensity Multiplier | 주변광 세기 |
+
+해 질 녘 숲에 맞게 바꿉니다.
+
+1. `LanternAssets`의 `Sky_Dusk` 머티리얼을 **Skybox Material**에 넣는다.
+2. **Sun Source**에 `Directional Light`를 넣는다.
+3. **Environment Lighting > Intensity Multiplier**를 0.5쯤으로 낮춘다.
+
+**Scene 탭**은 빛 굽기 설정입니다.
+
+1. **Lighting Settings Asset** 칸 옆의 **New**를 눌러 설정 파일을 만들고 `Stage01_Lighting`으로 이름을 지어 `_Lantern/Scenes`로 옮긴다.
+2. **Mixed Lighting**의 **Baked Global Illumination**이 켜져 있는지, **Lighting Mode**가 `Shadowmask`인지 본다.
+3. **Lightmapping Settings**의 **Lightmapper**를 `Progressive GPU`로 둔다. 그래픽 카드로 계산해 빠르다. 오류가 나면 `Progressive CPU`로 바꾼다.
+4. 창 아래 **Generate Lighting**을 누른다. 오른쪽 아래에 진행 막대가 나오고, 끝나면 `Scenes/Stage01` 폴더에 라이트맵 그림이 생긴다.
+
+![Lighting 창: 1 Environment 탭의 Skybox Material과 Sun Source, 2 Scene 탭의 Lighting Settings Asset, 3 Lighting Mode Shadowmask, 4 Lightmapper Progressive GPU, 5 Generate Lighting 버튼](./img/14-lighting-window.png)
+
+굽기가 끝나면 등불 주변 바닥과 기둥이 따뜻하게 물들고, 기둥 사이 그늘이 은은하게 밝아집니다. 물체를 옮기거나 빛을 바꾸면 다시 굽기 전까지는 예전 결과가 남아 있다는 점에 주의합니다.
+
+### 14-7 Light Probe
+
+플레이어는 움직이므로 라이트맵을 받지 못합니다. 그래서 구운 등불 옆을 지나가도 모험가만 어둡게 보입니다. 이 문제를 **Light Probe**(빛 탐침)로 풉니다. 공중 여러 곳에 작은 공을 띄워 두고, 굽기 할 때 각 공 자리에 들어오는 빛을 함께 저장합니다. 실행 중에는 캐릭터가 가까운 공들의 빛을 섞어 받습니다.
+
+1. Hierarchy의 **+ > Light > Light Probe Group**을 만든다.
+2. Inspector의 **Edit Light Probe Positions**를 누르면 Scene 뷰에서 노란 공을 고르고 옮길 수 있다. **Duplicate Selected**로 공을 늘린다.
+3. 길을 따라, 특히 등불 근처와 그늘 경계에 바닥에서 1미터, 2.5미터 높이로 공을 두 줄씩 놓는다. 빛이 바뀌는 곳에 촘촘히, 고른 곳에는 듬성듬성 둔다.
+4. **Generate Lighting**을 다시 누른다.
+
+![Scene 뷰의 Light Probe Group: 1 길을 따라 두 줄로 놓인 노란 공, 2 등불 근처에 촘촘히 놓인 공, 3 공들을 잇는 선](./img/14-light-probes.png)
+
+이제 모험가가 등불 옆을 지나가면 몸이 주황빛으로 물듭니다.
+
+### 14-8 Reflection Probe
+
+Chapter 02의 금속 공은 주변을 비췄습니다. 그런데 기본으로는 **하늘만** 비춥니다. 사원 안에 있는 쇠 문이 바깥 하늘을 비추면 어색합니다. **Reflection Probe**는 놓인 자리에서 사방을 한 번 찍어 두고, 그 주변 물체의 반사에 그 사진을 씁니다.
+
+1. **+ > Light > Reflection Probe**를 사원 앞마당 가운데에 만든다.
+2. **Box Size**를 마당을 덮을 만큼 키운다. 이 상자 안의 물체가 이 사진을 쓴다.
+3. **Type**은 `Baked`로 두고 **Generate Lighting**을 누른다.
+
+### 14-9 그림자
+
+그림자는 무겁기 때문에 어디까지 그릴지 정해 둡니다.
+
+| 위치 | 칸 | 뜻 |
+|---|---|---|
+| 빛의 Inspector | Shadow Type | No Shadows, Hard Shadows(가장자리가 또렷), Soft Shadows(부드러움) |
+| URP 설정 에셋 | Shadows > Max Distance | 카메라에서 이보다 먼 곳은 실시간 그림자를 그리지 않는다 |
+| URP 설정 에셋 | Shadows > Cascade Count | 가까운 그림자를 더 또렷하게 그리려고 거리를 몇 구간으로 나눌지 |
+
+**URP 설정 에셋**은 **Edit > Project Settings > Quality**에서 지금 품질 단계의 **Render Pipeline Asset** 칸을 누르면 Project 창에서 찾아 줍니다. 3인칭 게임은 카메라 둘레 수십 미터만 또렷하면 되므로 Max Distance를 50쯤으로 둡니다. 멀리 있는 나무 그림자는 이미 구워 둔 그림자가 대신합니다.
+
+### 14-10 따라하기 — 해 질 녘 숲
+
+1. Directional Light를 Rotation x 10, 주황색, Intensity 0.6, Mode Mixed로 둔다.
+2. Point Light가 든 `LanternPost` 프리팹을 만들어 길가에 놓고 Mode를 Baked로 둔다. 사원 입구 양쪽에는 조금 더 밝은 등불을 둔다.
+3. 움직이지 않는 물체를 모두 Static으로 표시한다.
+4. Lighting 창에서 하늘 머티리얼, Sun Source, 주변광 세기를 정하고 Lighting Settings 에셋을 만든다.
+5. Light Probe Group을 길을 따라 놓는다.
+6. 사원 앞마당에 Reflection Probe를 둔다.
+7. URP 설정 에셋의 Shadows Max Distance를 50으로 둔다.
+8. Generate Lighting을 누르고 실행해 모험가가 등불 옆에서 물드는지 확인한다.
+
+![굽기를 마친 해 질 녘 숲길: 1 길게 깔린 햇빛과 그림자, 2 길가 등불이 비춘 따뜻한 바닥, 3 밝게 비춘 사원 입구, 4 등불 옆에서 주황빛을 받은 모험가](./img/14-dusk-forest.png)
+
+빛으로 시간은 정했지만 아직 공기가 맑고 색이 밋밋합니다. 다음 장에서 화면 전체에 안개와 색감을 입힙니다.
+
+### 연습문제
+
+1. 문제: 아래 빛의 종류와 Mode를 고르세요.
+   - 입력: 달빛, 벽에 고정된 횃불, 플레이어가 들고 다니는 등불
+   - 출력: 빛마다 종류와 Mode
+2. 문제: 빛을 구운 뒤 기둥을 옆으로 옮겼더니 원래 자리 바닥에 기둥 그림자가 남아 있습니다. 왜 그런지와 고치는 방법을 쓰세요.
+3. 문제: Light Probe를 길 가운데 한 줄로만 놓았더니, 등불 옆을 지날 때 모험가가 갑자기 밝아졌다 어두워집니다. 어떻게 고칠지 쓰세요.
+
+### 정답 포인트
+
+- 달빛은 Directional, Mixed. 횃불은 Point, Baked(흔들리는 불빛을 내고 싶으면 Realtime). 들고 다니는 등불은 Point, Realtime. 그림자는 굽기 할 때 라이트맵에 저장되었으므로, 물체를 옮긴 뒤 Generate Lighting을 다시 눌러야 한다. 빛이 바뀌는 등불 둘레와 그늘 경계에 공을 더 촘촘히 두고, 높이도 두 줄로 놓아 캐릭터가 지나는 공간을 감싸게 한다.
+
+---
+
+[다음 문서: Chapter 15 포스트 프로세싱과 분위기](./15-post-processing.md)
+
+[상위 문서로 돌아가기](./README.md)
