@@ -1,0 +1,131 @@
+# Chapter 03 3D 모델 가져오기
+
+## 학습 목표
+
+- 3D 모델 파일(FBX)을 가져와 Model 탭의 Scale Factor로 크기를 맞출 수 있다.
+- 모델의 피벗과 앞 방향을 확인하고, 루트와 Visual 자식으로 나눠 바로잡을 수 있다.
+- Materials 탭에서 모델의 머티리얼을 꺼내 고칠 수 있다.
+- 분홍색으로 보이는 머티리얼의 원인을 알고 고칠 수 있다.
+
+## 본문
+
+### 03-1 에셋 묶음 받기
+
+캐릭터나 나무 같은 복잡한 모양은 기본 도형으로 만들 수 없습니다. 이런 모양은 Blender 같은 3D 모델링 프로그램에서 만들어 파일로 내보내고, Unity가 그 파일을 가져옵니다. 이 과정에서는 강사가 나눠 주는 `LanternAssets` 묶음을 씁니다. 묶음 안의 에셋은 모두 **CC0**라서 출처 표기 없이 고치고 나눠 줄 수 있습니다. 2D 과정 Chapter 05에서 본 라이선스 표의 첫 줄입니다.
+
+| 폴더 | 들어 있는 것 |
+|---|---|
+| `Characters` | 모험가, 해골 전사, 해골 궁수, 돌 골렘 모델 |
+| `Animations` | 걷기, 달리기, 점프, 구르기, 공격 같은 동작 파일 |
+| `Environment` | 바위, 나무, 사원 기둥, 등불, 상자 같은 소품 모델 |
+| `Textures` | 바닥, 지형용 그림 |
+| `Audio` | 발소리, 타격음, 배경음 |
+
+1. 압축을 풀어 나온 `LanternAssets` 폴더를 Project 창의 `Assets/ThirdParty` 위로 끌어다 놓는다.
+2. 임포트가 끝나면 `ThirdParty/LanternAssets/Environment` 폴더를 열어 본다.
+
+3D 모델 파일은 대부분 확장자가 `.fbx`입니다. **FBX**는 여러 3D 프로그램과 게임 엔진이 함께 읽을 수 있는 모델 파일 형식입니다. 메시뿐 아니라 뼈대, 동작, 머티리얼 정보까지 한 파일에 담을 수 있습니다. 왼쪽 화살표를 눌러 펼치면 그 안에 든 메시와 머티리얼이 보입니다.
+
+![Project 창에서 펼친 Rock_01.fbx: 1 모델 파일, 2 안에 든 메시, 3 안에 든 머티리얼, 4 Inspector 위쪽의 Model, Rig, Animation, Materials 탭](./img/03-fbx-contents.png)
+
+### 03-2 크기 맞추기
+
+`Environment/Barrel.fbx`를 Scene 뷰로 끌어다 놓고, Chapter 02에서 세워 둔 `HeightRef` 캡슐 옆에 둡니다. 술통이 캡슐보다 훨씬 크거나, 반대로 개미만큼 작게 보일 수 있습니다. 3D 프로그램마다 기본 단위가 센티미터, 미터, 인치로 다르기 때문입니다.
+
+크기는 씬에 놓인 오브젝트의 Scale로 고치지 않고 **모델 파일의 임포트 설정**에서 고칩니다. 씬에서 Scale로 고치면 그 모델을 놓을 때마다 다시 고쳐야 하기 때문입니다.
+
+1. Project 창에서 `Barrel.fbx`를 선택한다.
+2. Inspector의 **Model** 탭에서 **Scale Factor**를 바꾼다. 술통이 100배 크면 0.01, 100배 작으면 100을 넣는다.
+3. 아래쪽의 **Apply**를 누른다.
+4. 씬의 술통이 캡슐 허리쯤(높이 약 1미터) 오는지 확인한다.
+
+| 칸 | 뜻 |
+|---|---|
+| Scale Factor | 모델 전체에 곱할 크기 |
+| Convert Units | 파일에 적힌 단위를 미터로 바꿔 읽는다. 켜 두는 것이 기본 |
+
+`LanternAssets`의 모델은 모두 미터 단위로 맞춰 두었으므로 Scale Factor 1이면 됩니다. 다른 곳에서 받은 모델을 쓸 때 이 확인이 필요합니다.
+
+![Barrel.fbx의 Model 탭: 1 Scale Factor 칸, 2 Convert Units 체크, 3 Apply 버튼, 오른쪽 Scene 뷰에 HeightRef 캡슐과 나란히 선 술통](./img/03-scale-factor.png)
+
+### 03-3 피벗과 앞 방향
+
+모델을 다룰 때 크기 다음으로 확인할 것이 두 가지 있습니다.
+
+**피벗**(Pivot)은 오브젝트의 Position이 가리키는 점입니다. 2D 과정에서 스프라이트의 피벗을 발밑(Bottom)으로 맞췄던 것과 같은 이야기입니다. 3D 모델의 피벗은 모델링 프로그램에서 정해져 들어오므로 Unity에서 직접 바꿀 수 없습니다. 툴바 왼쪽의 **Pivot / Center** 버튼이 `Pivot`일 때 Move 도구 화살표가 나오는 곳이 피벗입니다.
+
+**앞 방향**은 모델의 얼굴이 바라보는 쪽입니다. Unity에서는 **+z(파랑 화살표)** 가 앞입니다. 툴바의 **Global / Local** 버튼을 `Local`로 두면 화살표가 오브젝트 자신의 방향을 따라 돌아가므로, 파랑 화살표가 얼굴 쪽을 가리키는지 볼 수 있습니다.
+
+`Characters/Adventurer.fbx`를 씬에 끌어다 놓고 두 가지를 확인해 봅니다. 이 모델은 피벗이 발밑이고 앞이 +z라서 바로 쓸 수 있습니다. 하지만 다른 곳에서 받은 모델은 피벗이 배꼽에 있거나 얼굴이 -z를 보는 일이 흔합니다.
+
+이럴 때 모델을 직접 고치지 않고 **부모 오브젝트를 하나 더 두는** 방법을 씁니다. 2D 과정에서 `Player` 아래 `Visual` 자식을 두고 그림 위치만 맞췄던 것과 같습니다.
+
+1. 빈 오브젝트(**+ > Create Empty**)를 만들어 이름을 `Adventurer`로 짓고 Position을 (0, 0, 0)에 둔다.
+2. 씬에 놓은 모델을 그 자식으로 넣고 이름을 `Visual`로 바꾼다.
+3. 피벗이 배꼽이면 `Visual`의 Position y를 올려 발이 부모의 위치에 오게 한다. 얼굴이 뒤를 보면 `Visual`의 Rotation y를 180으로 둔다.
+
+이제 부모 `Adventurer`의 위치는 늘 발밑이고 파랑 화살표는 늘 얼굴 쪽입니다. 스크립트와 콜라이더는 부모에 붙이고, `Visual`은 그림 맞추기만 맡습니다.
+
+![Local 모드로 본 Adventurer: 1 툴바의 Pivot과 Local 버튼, 2 발밑의 Move 도구 화살표, 3 얼굴 쪽을 가리키는 파랑 z 화살표, 4 Hierarchy의 Adventurer와 자식 Visual](./img/03-pivot-forward.png)
+
+### 03-4 모델의 머티리얼 꺼내기
+
+모델 안에 든 머티리얼은 FBX 파일의 일부라서 Inspector가 회색으로 잠겨 고칠 수 없습니다. 고치려면 파일 밖으로 꺼냅니다.
+
+1. `Adventurer.fbx`를 선택하고 Inspector의 **Materials** 탭을 연다.
+2. **Location**이 `Use Embedded Materials`인 상태에서 **Extract Materials...** 를 누른다.
+3. 저장할 폴더로 `Assets/_Lantern/Materials/Characters`를 만들어 고른다.
+
+꺼낸 머티리얼은 보통 머티리얼 파일이 되어 고칠 수 있고, 모델은 자동으로 꺼낸 파일을 가리킵니다. 원본 FBX는 그대로라서 2D 과정의 "원본은 고치지 않는다" 규칙도 지킵니다.
+
+| Materials 탭 칸 | 뜻 |
+|---|---|
+| Material Creation Mode | 모델에 머티리얼을 만들어 넣을지. `None`이면 회색 기본 머티리얼만 쓴다 |
+| Location | 모델 안에 둘지(Embedded), 밖으로 꺼낼지 |
+| Remapped Materials | 모델 안의 머티리얼 자리마다 내 머티리얼을 대신 끼울 수 있다 |
+
+이미 만든 머티리얼이 있으면 꺼내지 않고 **Remapped Materials** 목록의 칸에 내 머티리얼을 끌어 넣어 바꿔 끼울 수도 있습니다. 소품 여러 개가 같은 돌 머티리얼을 쓰게 할 때 편합니다.
+
+### 03-5 분홍색 머티리얼
+
+다른 곳에서 받은 에셋을 넣었는데 물체가 **새빨간 분홍색**으로 보일 때가 있습니다. Unity가 "이 셰이더는 지금 그리기 방식에서 쓸 수 없다"고 알리는 색입니다. 주로 URP가 아닌 예전 그리기 방식(Built-in)용 셰이더로 만든 머티리얼이 원인입니다.
+
+1. 분홍색 물체의 머티리얼을 선택해 **Shader** 칸을 본다. `Standard`처럼 URP가 아닌 이름이면 이 경우다.
+2. 머티리얼이 몇 개 안 되면 Shader를 `Universal Render Pipeline/Lit`으로 바꾸고 Base Map에 원래 그림을 다시 넣는다.
+3. 많으면 **Window > Rendering > Render Pipeline Converter**를 열고, 위쪽 목록에서 **Built-in to URP**를 고른 뒤 **Material Upgrade**에 체크하고 **Initialize And Convert**를 누른다.
+
+`LanternAssets`는 처음부터 URP로 만들었으므로 분홍색이 나오지 않습니다. 앞으로 직접 에셋을 고를 때를 위해 알아 두세요.
+
+![분홍색으로 보이는 상자와 그 머티리얼의 Inspector: 1 Shader 칸의 Standard, 2 Render Pipeline Converter 창의 Built-in to URP와 Material Upgrade 체크](./img/03-pink-material.png)
+
+### 03-6 따라하기 — 사원 앞마당 꾸미기
+
+1. `LanternAssets`를 `ThirdParty`에 넣는다.
+2. `Sandbox` 씬에 `Environment` 폴더의 기둥(`Pillar`), 바위(`Rock_01`, `Rock_02`), 술통(`Barrel`), 등불(`Lantern_Post`)을 끌어다 놓는다.
+3. `HeightRef` 옆에 하나씩 두고 크기가 어색한 것이 있으면 모델의 Scale Factor로 고친다.
+4. `Adventurer.fbx`로 03-3의 `Adventurer` 부모와 `Visual` 자식 구조를 만들고, Local 모드에서 파랑 화살표가 얼굴 쪽인지 확인한다.
+5. `Adventurer.fbx`의 머티리얼을 `_Lantern/Materials/Characters`로 꺼내고, 옷 머티리얼의 Base Map 색을 조금 바꿔 본다.
+6. 바위 여러 개를 `Ctrl` + `D`로 복제하고 Rotation y와 Scale을 조금씩 바꿔 같은 바위처럼 보이지 않게 흩어 놓는다.
+7. 씬을 저장한다.
+
+![꾸민 사원 앞마당: 1 기둥 두 개, 2 흩어 놓은 바위, 3 술통과 등불, 4 가운데 서 있는 모험가](./img/03-courtyard.png)
+
+다음 장에서는 이 모험가를 코드로 돌려 봅니다. 3D 회전은 2D의 좌우 뒤집기보다 훨씬 자유롭기 때문에 따로 한 장을 씁니다.
+
+### 연습문제
+
+1. 문제: 받은 나무 모델이 씬에 놓으니 100배 크게 보입니다. 어디서 무엇을 얼마로 바꿔야 하는지 쓰세요.
+   - 조건: 씬 오브젝트의 Scale은 건드리지 않는다
+2. 문제: 받은 고블린 모델의 얼굴이 -z 방향을 보고, 피벗은 배꼽(바닥에서 0.6미터)에 있습니다. 03-3의 방법으로 바로잡으려면 `Visual`의 Position과 Rotation을 어떻게 두어야 하는지 쓰세요.
+   - 출력: `Visual`의 Position y, Rotation y 값
+3. 문제: 머티리얼이 분홍색으로 보일 때 확인할 곳과 고치는 방법 두 가지를 쓰세요.
+
+### 정답 포인트
+
+- 모델 파일을 선택해 Model 탭의 Scale Factor를 0.01로 바꾸고 Apply를 누른다. 고블린은 `Visual`의 Position y를 0.6, Rotation y를 180으로 둔다. 머티리얼의 Shader 칸이 URP가 아닌지 보고, 몇 개면 Shader를 `Universal Render Pipeline/Lit`으로 직접 바꾸고, 많으면 Render Pipeline Converter의 Built-in to URP로 한꺼번에 바꾼다.
+
+---
+
+[다음 문서: Chapter 04 3D 회전과 방향](./04-rotation-direction.md)
+
+[상위 문서로 돌아가기](./README.md)
