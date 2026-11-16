@@ -26,7 +26,7 @@ Chapter 01에서 만든 Cube를 선택해 Inspector를 보면 컴포넌트가 �
 
 ![Cube의 Inspector: 1 Mesh Filter의 Mesh 칸(Cube), 2 Mesh Renderer의 Materials 목록, 3 그 안의 기본 머티리얼 Lit](./img/02-cube-inspector.png)
 
-Scene 뷰 왼쪽 위의 **Shading Mode** 목록을 열어 **Wireframe**을 고르면 메시를 이루는 삼각형 선만 보입니다. 확인했으면 다시 **Shaded**로 돌려 둡니다.
+Scene 뷰 오른쪽 위 툴바에 공 모양 버튼이 나란히 있습니다. 그리는 방식(Shading Mode)을 고르는 버튼입니다. 그중 **Wireframe**을 누르면 메시를 이루는 삼각형 선만 보입니다. 확인했으면 다시 **Shaded**로 돌려 둡니다.
 
 ![Wireframe으로 본 큐브와 구: 큐브는 삼각형 12개, 구는 수백 개의 삼각형으로 이루어진 모습](./img/02-wireframe.png)
 
@@ -82,7 +82,7 @@ Capsule의 높이가 2미터라는 점을 기억해 두세요. 이 과정에서 
 
 색 하나로는 돌의 얼룩이나 나뭇결을 표현할 수 없습니다. 이럴 때 겉면에 그림을 붙입니다. 3D 물체 겉에 붙이는 그림을 **텍스처**(Texture)라고 합니다. 2D 과정의 스프라이트도 텍스처의 한 종류입니다.
 
-강사가 나눠 준 에셋 묶음의 `Textures` 폴더에 `T_StoneFloor_Color.png`와 `T_StoneFloor_Normal.png`가 있습니다. 두 파일을 `Assets/_Lantern/Materials/Textures` 폴더를 만들어 넣습니다.
+Chapter 03에서 넣을 에셋 묶음 가운데 ambientCG의 `Rock064` 재질에는 색 그림 `Rock064_1K-JPG_Color.jpg`와 노멀 맵 `Rock064_1K-JPG_NormalGL.jpg`가 들어 있습니다. 두 파일을 `Assets/_Lantern/Materials/Textures` 폴더를 만들어 복사하고, 이름을 `T_StoneFloor_Color`와 `T_StoneFloor_Normal`로 바꿉니다. 노멀 맵은 이름 끝이 `NormalGL`인 것을 고릅니다. `NormalDX`는 다른 엔진용이라 Unity에서는 굴곡이 반대로 보입니다.
 
 1. `M_StoneFloor` 머티리얼을 새로 만든다.
 2. `T_StoneFloor_Color`를 **Base Map** 왼쪽의 작은 사각형 칸에 끌어다 놓는다. 색 칸은 흰색으로 둔다. 색 칸의 색은 그림에 곱해지므로 흰색이면 그림 그대로 보인다.

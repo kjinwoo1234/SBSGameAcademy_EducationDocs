@@ -40,7 +40,7 @@ Hierarchy의 **+ > Light**에서 만듭니다.
 
 사원 가는 길가에 등불을 놓습니다.
 
-1. Chapter 03의 `Lantern_Post` 모델을 길가에 여러 개 놓는다.
+1. Chapter 03에서 만든 `Lantern_Post` 프리팹을 길가에 여러 개 놓는다.
 2. 하나를 골라 자식으로 **+ > Light > Point Light**를 만들고, 등불 불씨 높이에 둔다.
 3. **Color**는 따뜻한 주황, **Intensity**는 3, **Range**는 6으로 둔다.
 4. 등불과 빛을 묶어 `LanternPost` 프리팹으로 만들고 길가의 다른 등불을 이 프리팹으로 바꾼다.
