@@ -16,7 +16,7 @@
 | 폴더 | 만든 곳 | 들어 있는 것 |
 |---|---|---|
 | `KayKit_Adventurers` | KayKit | 모험가 캐릭터(Knight, Rogue 등)와 칼, 활 같은 무기 |
-| `KayKit_Skeletons` | KayKit | 해골 전사, 해골 궁수 등 해골 캐릭터와 무기 |
+| `KayKit_Skeletons` | KayKit | 해골 캐릭터 4종(Warrior, Rogue, Mage, Minion)과 칼, 석궁 같은 무기. 해골 궁수는 `Skeleton_Rogue`에 석궁을 들려 만든다 |
 | `KayKit_CharacterAnimations` | KayKit | 걷기, 달리기, 구르기, 공격, 피격, 사망 같은 동작 파일 |
 | `KayKit_Dungeon` | KayKit | 사원 벽, 기둥, 계단, 술통, 횃불 같은 소품 |
 | `Quaternius_StylizedNatureMegaKit` | Quaternius | 나무, 풀, 꽃, 바위 |
@@ -24,7 +24,9 @@
 | `Kenney_ImpactSounds`, `Kenney_RPGAudio` | Kenney | 발소리, 타격음, 무기 소리 |
 
 1. 압축을 풀어 나온 `LanternAssets` 폴더를 Project 창의 `Assets/ThirdParty` 위로 끌어다 놓는다.
-2. 임포트가 끝나면 `ThirdParty/LanternAssets/Quaternius_StylizedNatureMegaKit` 폴더를 열어 본다.
+2. 임포트가 끝나면 `ThirdParty/LanternAssets/Quaternius_StylizedNatureMegaKit/FBX (Unity)` 폴더를 열어 본다.
+
+팩마다 압축을 푼 모양이 달라서 모델 파일은 한두 단계 더 안쪽에 있습니다. 예를 들어 `KayKit_Dungeon`은 `KayKit_Dungeon_Pack_1.1_FREE/Assets/fbx(unity)`, `KayKit_Adventurers`는 `KayKit_Adventurers_2.0_FREE/Characters/fbx`에 있습니다. 이름으로 찾을 때는 Project 창 위쪽 검색 칸에 `barrel`처럼 이름 일부를 치면 빠릅니다.
 
 3D 모델 파일은 대부분 확장자가 `.fbx`입니다. **FBX**는 여러 3D 프로그램과 게임 엔진이 함께 읽을 수 있는 모델 파일 형식입니다. 메시뿐 아니라 뼈대, 동작, 머티리얼 정보까지 한 파일에 담을 수 있습니다. 왼쪽 화살표를 눌러 펼치면 그 안에 든 메시와 머티리얼이 보입니다.
 
@@ -104,7 +106,7 @@
 
 `LanternAssets`는 처음부터 URP로 만들었으므로 분홍색이 나오지 않습니다. 앞으로 직접 에셋을 고를 때를 위해 알아 두세요.
 
-![분홍색으로 보이는 상자와 그 머티리얼의 Inspector: 1 Shader 칸의 Standard, 2 Render Pipeline Converter 창의 Source Pipeline과 Target Pipeline, Material Shader Converter 체크](./img/03-pink-material.png)
+![분홍색으로 보이는 상자와 그 머티리얼의 Inspector: 1 Shader 칸의 Standard, 2 Render Pipeline Converter 창의 Material Shader Converter 체크](./img/03-pink-material.png)
 
 ### 03-6 따라하기 — 사원 앞마당 꾸미기
 
