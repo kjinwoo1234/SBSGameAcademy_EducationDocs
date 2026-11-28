@@ -11,6 +11,7 @@
 ## 완주 후 역량
 - C#의 객체지향 문법(클래스, 상속, 다형성)을 활용할 수 있다.
 - 델리게이트/이벤트/비동기를 포함한 실전형 기초 코드를 작성할 수 있다.
+- Unity 스크립트에 바로 나오는 `enum`, `Vector3` 같은 값 형식, `[SerializeField]` 같은 어트리뷰트, 코루틴(`IEnumerator`/`yield`)을 읽고 쓸 수 있다.
 
 ## 읽기 전에
 - 본문의 `![…](./img/….png)`는 아직 파일이 없는 화면 자리표시입니다. 캡처를 `docs/csharp/img/`에 같은 파일명으로 넣으면 됩니다.
@@ -57,6 +58,13 @@
 - [Chapter 25 Null 안전성](./25-null-safety.md)
 - [Chapter 26 테스트/디버깅 기초](./26-test-debug-basics.md)
 - [Chapter 27 비동기 심화](./27-advanced-async.md)
+
+### Part 08. 유니티로 넘어가기 전에
+- [Chapter 28 enum](./28-enum.md)
+- [Chapter 29 struct와 값 형식](./29-struct-value-type.md)
+- [Chapter 30 어트리뷰트](./30-attribute.md)
+- [Chapter 31 IEnumerator와 yield](./31-ienumerator-yield.md)
+- [Chapter 32 유니티의 코루틴과 async 미리 보기](./32-unity-coroutine-async.md)
 
 ---
 

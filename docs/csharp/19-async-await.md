@@ -108,6 +108,8 @@ class Program
 
 이 장에서는 `async`/`await` 기본과 `Task.Delay`·예외 경로까지입니다. 취소·동시 실행 같은 심화는 뒤 장으로 미룹니다.
 
+> Unity에서는 `Task` 대신 `Awaitable`을 쓰는 경우가 많고, `await` 뒤에 어느 스레드에서 이어지는지가 중요해집니다. Chapter 32에서 이어서 다룹니다.
+
 ### 연습문제
 
 **문제 1**

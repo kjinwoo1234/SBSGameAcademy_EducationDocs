@@ -189,6 +189,10 @@ namespace Bastion.Hazards
 
 #### 코드 해석
 
+**상태 종류 (enum)**
+
+- `public enum Phase { Idle, Warning, Active, Recover }`: 함정이 가질 수 있는 네 가지 상태에 이름을 붙인 타입입니다. 클래스 안에 선언했으므로 바깥에서는 `Trap.Phase.Active`처럼 씁니다. `KnockbackMode`처럼 `[SerializeField]` 필드의 타입으로 쓰면 Inspector에 드롭다운으로 나옵니다. `enum` 문법은 C# 과정 Chapter 28에 있습니다.
+
 **시간 계산 (Update)**
 
 - `time`: 함정이 켜진 뒤 흐른 시간에서 시작 지연을 뺀 값입니다. `Time.time`을 그대로 쓰지 않고 **켜진 시각**(`enabledTime`)을 빼는 이유는, 씬을 다시 불러오거나 함정을 새로 만들었을 때 주기 한가운데에서 시작해 갑자기 불이 솟는 일을 막기 위해서입니다.
