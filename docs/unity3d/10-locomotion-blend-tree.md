@@ -82,13 +82,13 @@ Vector3 horizontal = transform.forward * currentSpeed;
 ### 10-4 이동 블렌드 트리
 
 1. Animator 창의 빈 곳을 우클릭하고 **Create State > From New Blend Tree**를 누른다. 이름을 `Locomotion`으로 바꾼다.
-2. `Locomotion`을 우클릭하고 **Set as Layer Default State**를 누른다. Chapter 09의 `Idle` 상태는 지운다.
+2. `Locomotion`을 우클릭하고 **Set as Layer Default State**를 누른다. Chapter 09의 `Idle_A` 상태는 지운다.
 3. `Locomotion`을 더블클릭해 안으로 들어가고, `Blend Tree`를 선택한다.
 4. Inspector에서 **Blend Type**을 `1D`, **Parameter**를 `Speed`로 둔다.
-5. **Motion** 목록의 **+ > Add Motion Field**를 세 번 눌러 칸 세 개를 만들고, 차례로 `Idle`, `Walk`, `Run` 클립을 넣는다.
+5. **Motion** 목록의 **+ > Add Motion Field**를 세 번 눌러 칸 세 개를 만들고, 차례로 `Idle_A`, `Walking_A`, `Running_A` 클립을 넣는다.
 6. **Automate Thresholds**의 체크를 끄고 Threshold를 0, 2, 5.5로 적는다.
 
-![Locomotion 블렌드 트리의 Inspector: 1 Blend Type 1D와 Parameter Speed, 2 Idle, Walk, Run 세 모션, 3 Threshold 0, 2, 5.5, 4 꺼진 Automate Thresholds, 5 아래 미리보기 창의 걷기와 달리기 사이 자세](./img/10-blend-tree.png)
+![Locomotion 블렌드 트리의 Inspector: 1 Blend Type 1D와 Parameter Speed, 2 Idle_A, Walking_A, Running_A 세 모션, 3 Threshold 0, 2, 5.5, 4 꺼진 Automate Thresholds, 5 아래 미리보기 창의 걷기와 달리기 사이 자세](./img/10-blend-tree.png)
 
 Threshold를 **실제 속도(초당 미터)** 로 적은 것이 핵심입니다. `Speed`에 실제 속도를 넣으면 2일 때 정확히 걷기, 5.5일 때 정확히 달리기, 3.75일 때 둘의 중간이 나와 발과 몸의 빠르기가 맞습니다. Automate Thresholds를 켜 두면 0, 0.5, 1처럼 자동으로 나눠 버려 이 약속이 깨집니다.
 

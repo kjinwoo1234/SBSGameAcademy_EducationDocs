@@ -25,10 +25,10 @@
 ### 19-2 패키지 설치와 적 준비
 
 1. **Window > Package Manager**의 Unity Registry에서 **AI Navigation**을 설치한다.
-2. `Characters/SkeletonWarrior.fbx`를 Chapter 09처럼 Humanoid로 바꾼다. 아바타는 `Create From This Model`로 만든다.
+2. `KayKit_Skeletons/KayKit_Skeletons_1.1_FREE/characters/fbx/Skeleton_Warrior.fbx`를 Chapter 09처럼 Humanoid로 바꾼다. 아바타는 `Create From This Model`로 만든다.
 3. 빈 오브젝트 `SkeletonWarrior`를 만들고 모델을 자식 `Visual`로 넣는다. 루트 Layer를 `Enemy`로 둔다.
 4. 루트에 `Capsule Collider`를 붙이고 Center (0, 0.9, 0), Radius 0.35, Height 1.8로 둔다. 플레이어의 칼에 맞을 몸이다.
-5. `_Lantern/Animations`에 `EnemyAnimator`를 만들고, Chapter 10처럼 `Speed` 파라미터로 `Idle`, `Walk`, `Run`을 섞는 `Locomotion` 블렌드 트리를 기본 상태로 둔다. `Visual`의 Animator Controller에 넣고 Apply Root Motion은 끈다.
+5. `_Lantern/Animations`에 `EnemyAnimator`를 만들고, Chapter 10처럼 `Speed` 파라미터로 `Idle_A`, `Walking_A`, `Running_A`를 섞는 `Locomotion` 블렌드 트리를 기본 상태로 둔다. `Visual`의 Animator Controller에 넣고 Apply Root Motion은 끈다.
 
 해골도 Humanoid라서 모험가용으로 가져온 걷기, 달리기 동작을 그대로 씁니다. Chapter 09의 리타기팅 덕분입니다.
 
@@ -40,9 +40,9 @@
 4. **Include Layers**에서 `Ground`와 `Default`만 남기고 나머지는 끈다.
 5. **Bake**를 누른다.
 
-![NavMesh Surface와 굽기 결과: 1 Agent Type Humanoid, 2 Use Geometry Physics Colliders, 3 Include Layers의 Ground와 Default, 4 Bake 버튼, 5 Scene 뷰에서 땅을 덮은 파란 NavMesh와 바위, 나무 둘레의 빈 구멍](./img/19-navmesh-bake.png)
+![NavMesh Surface와 굽기 결과: 1 Agent Type Humanoid, 2 Use Geometry Physics Colliders, 3 Include Layers의 Ground와 Default, 4 Bake 버튼, 5 Scene 뷰에서 땅을 덮은 파란 NavMesh와 바위, 기둥 둘레의 빈 구멍](./img/19-navmesh-bake.png)
 
-굽기가 끝나면 Scene 뷰의 땅이 파랗게 덮입니다. 바위, 기둥, 나무 둘레와 가파른 언덕은 비어 있습니다. 파란 곳이 적이 걸을 수 있는 땅입니다. 보이지 않으면 Scene 뷰 오른쪽 아래 **AI Navigation** 창에서 **Show NavMesh**를 켭니다.
+굽기가 끝나면 Scene 뷰의 땅이 파랗게 덮입니다. 바위, 기둥 둘레와 가파른 언덕은 비어 있습니다. Use Geometry를 `Physics Colliders`로 두었으므로 **콜라이더가 없는 모델은 구멍을 내지 못합니다.** `LanternAssets`의 바위와 기둥 모델에는 콜라이더가 없으니, 굽기 전에 씬의 바위와 기둥에 `Mesh Collider`를 붙여 둡니다. 지형에 심은 나무도 나무 모델에 콜라이더를 붙인 프리팹을 써야 구멍이 납니다. 파란 곳이 적이 걸을 수 있는 땅입니다. 보이지 않으면 Scene 뷰 오른쪽 아래 **AI Navigation** 창에서 **Show NavMesh**를 켭니다.
 
 | 칸 | 뜻 |
 |---|---|
