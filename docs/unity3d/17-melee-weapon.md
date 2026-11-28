@@ -121,10 +121,10 @@ namespace Lantern.Combat
 
 Chapter 15에서 등불을 엉덩이 뼈의 자식으로 달았던 것처럼, 칼은 오른손 뼈에 답니다. 뼈의 자식으로 둔 물체를 **소켓**(Socket)에 끼운다고도 합니다.
 
-1. `Player/Visual`을 펼쳐 오른손 뼈를 찾는다. 이름은 모델마다 다르지만 `RightHand`, `hand_r`처럼 손을 뜻하는 이름이다. 찾기 어려우면 Hierarchy 검색창에 `Hand`를 적는다.
-2. 오른손 뼈 아래에 빈 오브젝트 `WeaponSocket`을 만든다.
-3. `LanternAssets/Environment/Sword` 모델을 `WeaponSocket`의 자식으로 넣는다.
-4. Animator 창에서 `Idle`을 재생해 둔 채로, Scene 뷰에서 `WeaponSocket`의 Position과 Rotation을 조금씩 바꿔 손잡이가 손바닥 안에 오게 맞춘다.
+1. `Player/Visual`을 펼쳐 오른손 뼈를 찾는다. 이름은 모델마다 다르지만 `RightHand`, `hand_r`처럼 손을 뜻하는 이름이다. KayKit 모험가에는 무기를 쥐는 자리로 만들어 둔 `handslot.r` 뼈가 `wrist.r > hand.r` 아래에 있다. 찾기 어려우면 Hierarchy 검색창에 `hand`를 적는다.
+2. `handslot.r` 아래에 빈 오브젝트 `WeaponSocket`을 만든다.
+3. `KayKit_Adventurers/KayKit_Adventurers_2.0_FREE/Assets/fbx(unity)/sword_1handed.fbx`를 `WeaponSocket`의 자식으로 넣고 이름을 `Sword`로 바꾼다.
+4. Animator 창에서 `Idle_A`를 재생해 둔 채로, Scene 뷰에서 `WeaponSocket`의 Position과 Rotation을 조금씩 바꿔 손잡이가 손바닥 안에 오게 맞춘다.
 
 ![손에 쥔 칼: 1 Hierarchy의 오른손 뼈 아래 WeaponSocket과 Sword, 2 Scene 뷰에서 손바닥에 맞춘 손잡이, 3 칼날을 따라 놓인 Base와 Tip 점](./img/17-weapon-socket.png)
 
@@ -253,7 +253,7 @@ namespace Lantern.Player
 
 ### 17-6 판정 이벤트 달기
 
-`Animations` 폴더의 `Attack1.fbx`, `Attack2.fbx`, `Attack3.fbx`를 Chapter 11의 구르기처럼 설정합니다. Loop Time은 끄고, Root Transform Rotation과 Position (Y)는 Bake하고, Position (XZ)는 Bake하지 않아 루트 모션으로 앞으로 내딛게 합니다.
+`Rig_Medium_CombatMelee.fbx` 안의 한 손 공격 클립 셋 `Melee_1H_Attack_Chop`(1타), `Melee_1H_Attack_Slice_Diagonal`(2타), `Melee_1H_Attack_Stab`(3타)을 Chapter 11의 구르기처럼 설정합니다. 이 장에서는 셋을 차례로 `Attack1`, `Attack2`, `Attack3`이라고 부릅니다. Loop Time은 끄고, Root Transform Rotation과 Position (Y)는 Bake하고, Position (XZ)는 Bake하지 않아 루트 모션으로 앞으로 내딛게 합니다.
 
 그다음 각 클립에 Chapter 11-6의 방법으로 이벤트 셋을 답니다. Function은 모두 `AnimEvent`이고 String만 다릅니다.
 
@@ -263,7 +263,7 @@ namespace Lantern.Player
 | `HitEnd` | 칼이 다 지나간 프레임 |
 | `ComboOpen` | `HitEnd` 바로 뒤. 이때부터 다음 공격으로 넘어갈 수 있다 |
 
-![Attack1.fbx의 Events: 1 칼을 들어 올린 HitStart, 2 칼이 다 지나간 HitEnd, 3 바로 뒤의 ComboOpen, 4 미리보기 창에서 칼이 몸 앞을 지나는 모습](./img/17-attack-events.png)
+![Attack1(Melee_1H_Attack_Chop)의 Events: 1 칼을 들어 올린 HitStart, 2 칼이 다 지나간 HitEnd, 3 바로 뒤의 ComboOpen, 4 공격 동작을 재생해 볼 수 있는 미리보기 창](./img/17-attack-events.png)
 
 `Attack3`는 마지막 단계라서 `ComboOpen`이 없어도 됩니다.
 
@@ -483,7 +483,7 @@ public sealed class DamageLogger : MonoBehaviour
 1. `IDamageable`, `DamageInfo`, `Health`를 `Scripts/Combat`에 만든다.
 2. 오른손 뼈에 `WeaponSocket`과 `Sword`를 달고, 칼날에 `Base`, `Tip`을 둔 뒤 `WeaponHitbox`를 붙인다. Target Layers는 `Enemy`.
 3. `PlayerCombatData` 스크립트와 에셋을 만든다.
-4. `Attack1~3.fbx`를 루트 모션용으로 설정하고 `HitStart`, `HitEnd`, `ComboOpen` 이벤트를 단다.
+4. `Attack1~3` 클립을 루트 모션용으로 설정하고 `HitStart`, `HitEnd`, `ComboOpen` 이벤트를 단다.
 5. `Attack` 액션, `PlayerAttackState`, 지상 상태의 공격 갈래, Animator 상태와 전이, `PlayerAnimation`의 단계 처리를 더한다.
 6. `Player`에 `Health`를 붙이고 구르기 무적을 넣는다. `PlayerController`의 Combat Data와 Weapon 칸을 채운다.
 7. 허수아비로 콤보와 피해를 확인한다. 박자를 놓치면 콤보가 끊기는지도 확인한다.
