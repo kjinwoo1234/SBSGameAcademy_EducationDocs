@@ -51,9 +51,9 @@
 | 1개월 | 3주 | C# OOP | 객체지향 기초 | 클래스와 객체, 프로퍼티, static, 상속 | 클래스 설계 미니 과제 |
 | 1개월 | 4주 | C# OOP | 다형성·인터페이스 | 다형성과 인터페이스, 예외 처리 | OOP 종합 연습 |
 | 2개월 | 1주 | C# 심화 | 파일·제네릭 | 파일 입출력, 제네릭, 람다, LINQ | LINQ 데이터 처리 과제 |
-| 2개월 | 2주 | C# 심화 | 비동기·메모리 | async/await, 메모리 관리, delegate, event | 이벤트 기반 미니 프로그램 |
-| 2개월 | 3주 | C# 실무 | 컬렉션·안전성 | 컬렉션 심화, Null 안전성, 테스트/디버깅 기초, 비동기 심화 | 디버깅·테스트 연습 |
-| 2개월 | 4주 | C# 실전 | 콘솔 게임 | 콘솔 제어로 뱀/테트리스 만들기 | 콘솔 게임 1종 완성 |
+| 2개월 | 2주 | C# 심화 | 비동기·메모리·이벤트 | async/await, 메모리 관리, delegate, event, 테스트/디버깅 기초 | 이벤트 기반 미니 프로그램, 디버깅·테스트 연습 |
+| 2개월 | 3주 | C# 실무 | 컬렉션·안전성·유니티 문법 | 컬렉션 심화, Null 안전성, enum, struct와 값 형식, 어트리뷰트 | enum 상태 변수, 값 형식 복사 실수 고치기 |
+| 2개월 | 4주 | C# 실전 | 코루틴 준비·콘솔 게임 | 비동기 심화, IEnumerator와 yield, 유니티의 코루틴과 async 미리 보기, 콘솔 제어로 뱀/테트리스 만들기 | 콘솔 코루틴 실행기, 콘솔 게임 1종 완성 |
 | 3개월 | 1주 | 유니티 입문 | 에디터·스크립트·에셋 | Unity Hub와 에디터 설치, Universal 2D 템플릿 프로젝트, 씬과 게임 오브젝트, Transform 좌표, 컴포넌트, MonoBehaviour와 Start·Update, Debug.Log, transform 이동과 Time.deltaTime, 스프라이트 임포트(PPU·필터·압축), Sprite Editor 슬라이스와 피벗, 에셋 라이선스 | 첫 스크립트로 로그 찍기, 일정한 속도로 움직이는 사각형, 기사 스프라이트 배치 |
 | 3개월 | 2주 | 플레이어 | 입력·물리·점프 | Input System 액션과 바인딩, Rigidbody 2D와 Collider 2D, linearVelocity, Update와 FixedUpdate, LayerMask와 Collider Cast 바닥 판정, 점프 공식, 가변 점프, 코요테 타임, 점프 버퍼, 더블점프 | 좌우 이동하는 기사, 손맛 있는 점프 완성 |
 | 3개월 | 3주 | 레벨 | 데이터·타일맵·충돌 | ScriptableObject 데이터 에셋, Grid와 Tilemap, 타일 팔레트, 여러 타일맵 레이어, Sorting Layer와 Order in Layer, Tilemap Collider 2D와 Composite Collider 2D, 경사로 폴리곤 콜라이더, 마찰 0 재질 | 수치 에셋 분리, 장식과 충돌이 있는 레벨 |
@@ -75,7 +75,7 @@
 
 | 기간 | 자료 |
 |:---|:---|
-| 1~2개월 | [C#](./docs/csharp/README.md) Chapter 01~27 |
+| 1~2개월 | [C#](./docs/csharp/README.md) Chapter 01~32 (2개월 2주에 26, 3주에 24·25·28~30, 4주에 27·31·32·23) |
 | 3개월 | 유니티 2D Chapter 01~05, 06~09, 10~13, 14~17 |
 | 4개월 | 유니티 2D Chapter 18~21, 22~25, 26~31, 32~35 |
 | 5개월 | 유니티 3D Chapter 01~03, 04~06, 07~09, 10~12 |
