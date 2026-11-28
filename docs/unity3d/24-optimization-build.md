@@ -123,7 +123,7 @@ Terrain에 심은 나무는 LOD Group 대신 Chapter 13의 **Billboard Start**�
 3. **Window > Rendering > Occlusion Culling**을 열고 **Bake** 탭에서 **Bake**를 누른다.
 4. **Visualization** 탭을 열고 Scene 뷰에서 카메라를 골라 움직이면, 가려져 빠진 물체가 사라져 보인다.
 
-![Occlusion Culling 창: 1 Object, Bake, Visualization 탭, 2 Smallest Occluder 5와 Bake 버튼, 3 Scene 뷰에서 사원 벽 뒤 물체가 사라진 모습, 4 카메라의 Occlusion Culling 체크](./img/24-occlusion-culling.png)
+![Occlusion Culling 창과 굽기 결과: 1 Object, Bake, Visualization 탭, 2 Bake 버튼과 굽기 결과(Occlusion data size), 3 Scene 뷰에 그려진 가림 계산 칸과 카메라 시야, 4 Scene 뷰 오버레이의 Occlusion culling 체크](./img/24-occlusion-culling.png)
 
 | Bake 칸 | 뜻 | 이 게임 |
 |---|---|---|
