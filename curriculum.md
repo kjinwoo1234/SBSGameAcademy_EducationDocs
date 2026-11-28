@@ -54,29 +54,29 @@
 | 2개월 | 2주 | C# 심화 | 비동기·메모리 | async/await, 메모리 관리, delegate, event | 이벤트 기반 미니 프로그램 |
 | 2개월 | 3주 | C# 실무 | 컬렉션·안전성 | 컬렉션 심화, Null 안전성, 테스트/디버깅 기초, 비동기 심화 | 디버깅·테스트 연습 |
 | 2개월 | 4주 | C# 실전 | 콘솔 게임 | 콘솔 제어로 뱀/테트리스 만들기 | 콘솔 게임 1종 완성 |
-| 3개월 | 1주 | 유니티 입문 | 에디터·씬·컴포넌트 | Unity Hub와 에디터 설치, Universal 2D 템플릿 프로젝트, 에디터 창 구성, 씬 저장, 게임 오브젝트와 Transform 좌표, 컴포넌트, C# 스크립트와 MonoBehaviour, Start·Update, Debug.Log와 Console | 사각형 오브젝트 만들기, 첫 스크립트로 로그 찍기 |
-| 3개월 | 2주 | 유니티 입문 | 스크립트 이동·에셋 | transform 이동, 프레임과 Time.deltaTime, 에셋 폴더 구성, 스프라이트 임포트 설정(PPU·필터·압축), Sprite Editor 슬라이스와 피벗, 에셋 라이선스 | 일정한 속도로 움직이는 사각형, 기사 스프라이트 배치 |
-| 3개월 | 3주 | 플레이어 | 입력·물리 | Input System 액션과 바인딩, InputActionReference, Rigidbody 2D와 중력, Collider 2D, linearVelocity, Update와 FixedUpdate, 회전 고정·보간으로 떨림 잡기 | 키보드로 좌우 이동하는 기사 |
-| 3개월 | 4주 | 플레이어 | 점프·손맛 | 레이어와 LayerMask, Collider Cast 바닥 판정, 점프 속도, 중력 직접 계산과 점프 공식, 가변 점프, 코요테 타임, 점프 버퍼, 더블점프 | 손맛 있는 점프 완성 |
-| 4개월 | 1주 | 플레이어·레벨 | 데이터·타일맵 1 | ScriptableObject 데이터 에셋, Grid와 Tilemap, 타일 팔레트, 브러시·사각형 채우기·지우개·스포이트 | 수치 에셋 분리, 첫 구간 칠하기 |
-| 4개월 | 2주 | 레벨 | 타일맵 2·충돌 | 여러 타일맵 레이어, Sorting Layer와 Order in Layer, 배경·장식, Tilemap Collider 2D와 Composite Collider 2D, 그림용·충돌용 타일맵 분리, 경사로 폴리곤 콜라이더, 마찰 0 재질 | 장식이 있는 레벨과 충돌 |
-| 4개월 | 3주 | 카메라·애니메이션 | 카메라·스프라이트 애니메이션 | Cinemachine 카메라와 Position Composer, Confiner 2D 카메라 범위, Orthographic과 Perspective, Pixel Perfect Camera, Animation 창과 클립, 프레임 속도와 반복 | 캐릭터를 따라가는 카메라, 기사 애니메이션 클립 |
-| 4개월 | 4주 | 애니메이션·구조 | 애니메이터·상태 머신 | Animator Controller 상태와 전이, 파라미터, Has Exit Time, Animator.Play, 블렌드 트리, 상태 패턴(IState·StateMachine), 구르기와 무적 시간 | 이동·점프·구르기 애니메이션 연결 |
-| 5개월 | 1주 | 전투 | 공격·체력 | 공격 시간표 데이터, OverlapBox 판정과 Gizmos, 3타 콤보와 입력 버퍼, IDamageable 인터페이스, Health와 이벤트, 무적 시간, 넉백과 피격 상태 | 콤보 공격과 피격 |
-| 5개월 | 2주 | 전투·적 | 타격감·프리팹 | 코루틴, 히트스톱(timeScale), Cinemachine Impulse 화면 흔들림, 피격 깜빡임, 로직과 연출 분리, 프리팹 만들기와 오버라이드, 순찰과 낭떠러지 감지 | 타격감 있는 전투, 순찰하는 해골 병사 |
-| 5개월 | 3주 | 적 AI | 적 상태·투사체 | 추상 클래스로 적 공통 기능, 시야 레이캐스트 감지, 추적·공격·방어 상태, Instantiate와 Destroy, 트리거, 레이어 충돌 매트릭스 | 추적·공격하는 해골 병사, 화염구를 쏘는 마법사 |
-| 5개월 | 4주 | 적·보스 | 파티클·보스 | Particle System 모듈(Shape·Emission·Velocity·Color), 공격 예고 연출, 보스 패턴 선택, 예비 동작, 페이즈 전환과 소환, 트리거로 보스방 닫기 | 공격 예고 입자, 보스전 완성 |
-| 6개월 | 1주 | 레벨 오브젝트·UI | 함정·아이템·체력바 | 프레임 기반 주기 함정, static으로 체크포인트 기억, Light 2D, 회복 아이템과 OnTriggerStay, Canvas와 Rect Transform, 앵커, Canvas Scaler, Image Filled 체력바와 잔상 | 함정·체크포인트·물약, 체력바 UI |
-| 6개월 | 2주 | UI | 폰트·대화·씬 전환 | TextMeshPro와 한글 폰트 에셋, 사망·재시작·클리어 흐름, CanvasGroup 페이드, NPC 감지와 대화 상자, 타자기 효과, 타이틀 씬, Button과 EventSystem, 키보드 내비게이션, Build Profiles 씬 목록과 LoadScene | NPC 대화 시스템, 타이틀 화면 |
-| 6개월 | 3주 | 오디오·설정 | 사운드·일시정지 | AudioClip·AudioSource·AudioListener, 임포트 설정, 배경음 반복과 교체, 일회성 효과음, 이벤트로 소리 붙이기, 3D 공간화와 거리 감쇠, Time.timeScale 일시정지, PlayerPrefs 설정 저장과 슬라이더 | 소리가 있는 게임, 음량 설정 저장 |
-| 6개월 | 4주 | 마무리 | 테스트·빌드·포트폴리오 | PlayMode 테스트와 입력 재현, Player Settings, Build Profiles와 Windows 빌드, 실행 확인, 전체 통합·폴리싱, README와 플레이 영상 정리 | 2D 액션 게임 포트폴리오 완성 |
+| 3개월 | 1주 | 유니티 입문 | 에디터·스크립트·에셋 | Unity Hub와 에디터 설치, Universal 2D 템플릿 프로젝트, 씬과 게임 오브젝트, Transform 좌표, 컴포넌트, MonoBehaviour와 Start·Update, Debug.Log, transform 이동과 Time.deltaTime, 스프라이트 임포트(PPU·필터·압축), Sprite Editor 슬라이스와 피벗, 에셋 라이선스 | 첫 스크립트로 로그 찍기, 일정한 속도로 움직이는 사각형, 기사 스프라이트 배치 |
+| 3개월 | 2주 | 플레이어 | 입력·물리·점프 | Input System 액션과 바인딩, Rigidbody 2D와 Collider 2D, linearVelocity, Update와 FixedUpdate, LayerMask와 Collider Cast 바닥 판정, 점프 공식, 가변 점프, 코요테 타임, 점프 버퍼, 더블점프 | 좌우 이동하는 기사, 손맛 있는 점프 완성 |
+| 3개월 | 3주 | 레벨 | 데이터·타일맵·충돌 | ScriptableObject 데이터 에셋, Grid와 Tilemap, 타일 팔레트, 여러 타일맵 레이어, Sorting Layer와 Order in Layer, Tilemap Collider 2D와 Composite Collider 2D, 경사로 폴리곤 콜라이더, 마찰 0 재질 | 수치 에셋 분리, 장식과 충돌이 있는 레벨 |
+| 3개월 | 4주 | 카메라·애니메이션 | 카메라·애니메이터·상태 머신 | Cinemachine 카메라와 Confiner 2D, Pixel Perfect Camera, Animation 창과 클립, Animator Controller 상태와 전이, 파라미터, 블렌드 트리, 상태 패턴(IState·StateMachine), 구르기와 무적 시간 | 따라가는 카메라, 이동·점프·구르기 애니메이션 연결 |
+| 4개월 | 1주 | 전투 | 공격·체력·타격감 | 공격 시간표 데이터, OverlapBox 판정과 Gizmos, 3타 콤보와 입력 버퍼, IDamageable과 Health 이벤트, 넉백과 피격 상태, 코루틴, 히트스톱, Cinemachine Impulse, 피격 깜빡임, 프리팹과 오버라이드, 순찰과 낭떠러지 감지 | 타격감 있는 콤보 전투, 순찰하는 해골 병사 |
+| 4개월 | 2주 | 적 AI·보스 | 적 상태·투사체·보스 | 추상 클래스로 적 공통 기능, 시야 레이캐스트, 추적·공격·방어 상태, Instantiate와 Destroy, 트리거, 레이어 충돌 매트릭스, Particle System 모듈, 공격 예고 연출, 보스 패턴 선택, 페이즈 전환과 소환 | 화염구를 쏘는 마법사, 보스전 완성 |
+| 4개월 | 3주 | 레벨 오브젝트·UI | 함정·아이템·UI·씬 전환 | 주기 함정, 체크포인트, Light 2D, 회복 아이템, Canvas와 Rect Transform, 앵커, Canvas Scaler, Image Filled 체력바, TextMeshPro 한글 폰트, 사망·재시작·클리어 흐름, NPC 대화와 타자기 효과, 타이틀 씬, Button과 EventSystem, LoadScene | 체력바 UI, NPC 대화 시스템, 타이틀 화면 |
+| 4개월 | 4주 | 2D 마무리 | 사운드·설정·테스트·빌드 | AudioSource와 AudioListener, 배경음과 효과음, 이벤트로 소리 붙이기, Time.timeScale 일시정지, PlayerPrefs 설정 저장, PlayMode 테스트, Player Settings, Build Profiles와 Windows 빌드, README와 플레이 영상 정리 | 2D 액션 게임 포트폴리오 완성 |
+| 5개월 | 1주 | 3D 입문 | 3D 씬·메시·모델 | 2D와 3D의 차이, Universal 3D 템플릿, 3D Scene 뷰 조작과 좌표축, Mesh Filter와 Mesh Renderer, URP Lit 머티리얼(Base Map·Metallic·Smoothness), 노멀 맵과 Tiling, FBX 임포트와 Scale Factor, 피벗과 앞 방향 바로잡기, 분홍 머티리얼 고치기 | 그레이박스 연습장, 모델로 꾸민 안뜰 |
+| 5개월 | 2주 | 3인칭 플레이어 | 회전·이동·카메라 | Rotation 축, transform.Rotate와 forward, Quaternion.LookRotation·RotateTowards, Character Controller와 Move, Vector2 입력, 직접 더하는 중력, Cinemachine FreeLook(Orbital Follow·Rotation Composer), Look 액션과 커서 잠금, Deoccluder | 걷는 캐릭터와 주위를 도는 3인칭 카메라 |
+| 5개월 | 3주 | 3인칭 플레이어 | 카메라 기준 이동·점프·아바타 | 카메라 기준 이동 방향, 이동 방향으로 몸 돌리기, 점프 높이와 시간으로 중력 계산, SphereCast 바닥 법선, 경사면 이동과 미끄러짐, Humanoid 리그와 아바타, Loop Time과 Root Transform, 리타기팅 | 경사로를 오르내리며 점프하는 휴머노이드 캐릭터 |
+| 5개월 | 4주 | 애니메이션 | 블렌드 트리·루트 모션·상태 머신 | 걷기·달리기 가감속, 1D 블렌드 트리, SetFloat 감쇠, 점프 시작·공중·착지 상태, 루트 모션과 OnAnimatorMove, 애니메이션 이벤트, IState·StateMachine을 3D로 옮기기, 루트 모션 구르기와 쿨다운 | 이동·점프·구르기 애니메이션 완성 |
+| 6개월 | 1주 | 월드 | 지형·라이팅·포스트 프로세싱 | Terrain 높이 붓과 Terrain Layer, 나무와 풀 심기, Directional·Point·Spot 라이트, Realtime·Mixed·Baked와 라이트맵, Light Probe와 Reflection Probe, Volume과 Volume Profile, Bloom·Tonemapping·Vignette, 안개, Local Volume | 안개 낀 숲과 옛 사원 레벨 |
+| 6개월 | 2주 | 전투 | 3D 물리·근접·조준 | Rigidbody와 3D 콜라이더, OnControllerColliderHit, 트리거, Physics.Raycast와 OverlapSphereNonAlloc, 무기를 손 뼈에 달기, 캡슐 겹침 판정, 애니메이션 이벤트 3타 콤보, IDamageable·Health 3D 이식, 화면 중앙 광선 조준, Rigidbody 투사체 | 근접 콤보와 조준 사격 |
+| 6개월 | 3주 | 적·보스 | NavMesh·적 AI·보스 | NavMesh Surface 굽기, NavMesh Agent와 SetDestination, NavMesh Obstacle과 Link, 거리·시야각·가림 검사 감지, 순찰·추격·공격·피격·사망 상태, 근접·원거리 적 데이터 분리, 에이전트 종류 추가, 보스 패턴과 페이즈, Decal Projector 공격 예고 | 해골 전사와 해골 궁수, 돌 골렘 보스전 |
+| 6개월 | 4주 | 3D 마무리 | UI·사운드·최적화·빌드 | World Space Canvas 적 체력바, 피해 숫자, 3D 소리 거리 감쇠, 애니메이션 이벤트 발소리, Audio Mixer와 데시벨 음량, Reverb Zone, Stats와 Profiler, SRP Batcher·Static 배칭·LOD Group·Occlusion Culling, 그림자·카메라 거리, Windows 빌드 | 3D 액션 게임 포트폴리오 완성 |
 
-주차별 학습 자료는 다음과 같습니다. 3~6개월은 [유니티 자료](./docs/unity/README.md)의 장 순서를 그대로 따릅니다.
+주차별 학습 자료는 다음과 같습니다. 3~4개월은 [유니티 2D 자료](./docs/unity/README.md), 5~6개월은 [유니티 3D 자료](./docs/unity3d/README.md)의 장 순서를 그대로 따릅니다.
 
 | 기간 | 자료 |
 |:---|:---|
 | 1~2개월 | [C#](./docs/csharp/README.md) Chapter 01~27 |
-| 3개월 | 유니티 Chapter 01~03, 04~05, 06~07, 08~09 |
-| 4개월 | 유니티 Chapter 10~11, 12~13, 14~15, 16~17 |
-| 5개월 | 유니티 Chapter 18~19, 20~21, 22~23, 24~25 |
-| 6개월 | 유니티 Chapter 26~28, 29~31, 32~33, 34~35 |
+| 3개월 | 유니티 2D Chapter 01~05, 06~09, 10~13, 14~17 |
+| 4개월 | 유니티 2D Chapter 18~21, 22~25, 26~31, 32~35 |
+| 5개월 | 유니티 3D Chapter 01~03, 04~06, 07~09, 10~12 |
+| 6개월 | 유니티 3D Chapter 13~15, 16~18, 19~21, 22~24 |
