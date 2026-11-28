@@ -79,7 +79,7 @@ URP에는 **SRP Batcher**가 기본으로 켜져 있습니다. 같은 셰이더�
 
 **Window > Analysis > Frame Debugger**를 열고 **Enable**을 누르면 한 프레임을 그리는 순서가 목록으로 나옵니다. `SRP Batch`라고 적힌 묶음 안에 물체가 여러 개 들어 있으면 잘 묶인 것입니다.
 
-![Frame Debugger: 1 Enable 버튼, 2 왼쪽 그리기 순서 목록의 SRP Batch 항목, 3 오른쪽에 보이는 묶음 안 물체 수, 4 묶이지 않은 이유 문구](./img/24-frame-debugger.png)
+![Frame Debugger: 1 Enable 버튼(켜면 Disable로 바뀜), 2 왼쪽 그리기 순서 목록의 SRP Batch 항목, 3 오른쪽에 보이는 묶음 안 물체 수, 4 묶이지 않은 이유 문구](./img/24-frame-debugger.png)
 
 ### 24-5 움직이지 않는 물체 묶기: Static 배칭
 
