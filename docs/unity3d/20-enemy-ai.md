@@ -588,13 +588,13 @@ namespace Lantern.Enemies
 
 `EnemyAnimator`에 `Attack`, `Hit`, `Die` 트리거와 `Attack`, `Hit`, `Die` 상태를 만듭니다. `Locomotion → Attack`은 `Attack` 트리거, **Any State → Hit**은 `Hit` 트리거, **Any State → Die**는 `Die` 트리거로 잇고, `Attack`과 `Hit`은 Has Exit Time으로 `Locomotion`에 돌아가게 합니다. **Any State**는 "지금 어느 상태든"이라는 뜻의 특별한 상자입니다. Any State → Die 전이에서는 **Can Transition To Self**를 꺼서, 쓰러진 뒤 같은 전이가 또 일어나지 않게 합니다.
 
-![EnemyAnimator: 1 Locomotion과 Attack, 2 Any State에서 Hit과 Die로 가는 전이, 3 Die 전이의 Can Transition To Self 해제](./img/20-enemy-animator.png)
+![EnemyAnimator: 1 Locomotion과 Attack, 2 Any State에서 Hit과 Die로 가는 전이, 3 Can Transition To Self를 끌 Any State → Die 전이](./img/20-enemy-animator.png)
 
 ### 20-7 해골 전사 완성
 
 1. `SkeletonWarrior`의 Chapter 19 `ChaseTester`를 떼고 `Health`(Max 40)와 `EnemyController`를 붙인다.
 2. `Visual`에 `EnemyAnimationEvents`를 붙인다.
-3. 오른손 뼈에 Chapter 17처럼 `WeaponSocket`과 녹슨 칼 모델, `Base`, `Tip`, `WeaponHitbox`를 단다. WeaponHitbox의 Target Layers는 `Player`.
+3. 오른손 뼈(`handslot.r`)에 Chapter 17처럼 `WeaponSocket`과 해골용 칼 `KayKit_Skeletons/KayKit_Skeletons_1.1_FREE/assets/fbx(unity)/Skeleton_Blade.fbx`, `Base`, `Tip`, `WeaponHitbox`를 단다. WeaponHitbox의 Target Layers는 `Player`.
 4. `EnemyController`의 칸을 채운다. Data에 `SkeletonWarriorData`, Animator와 Animation Events에 `Visual`, Weapon에 칼의 `WeaponHitbox`. Muzzle은 비운다.
 5. 빈 오브젝트 셋을 순찰 지점으로 땅 위에 놓고 Waypoints에 넣는다.
 6. NavMesh Agent의 Stopping Distance를 1.5로 둔다. AttackRange(1.8)보다 작아야 공격 거리 안까지 다가온다.
@@ -604,11 +604,11 @@ namespace Lantern.Enemies
 
 같은 코드로 화살을 쏘는 궁수를 만듭니다.
 
-1. `SkeletonArcher.fbx`로 20-7의 1, 2번까지 똑같이 만든다. 칼은 달지 않는다.
+1. `KayKit_Skeletons`의 `Skeleton_Rogue.fbx`로 20-7의 1, 2번까지 똑같이 만들고 이름을 `SkeletonArcher`로 짓는다. 칼 대신 같은 폴더 `assets/fbx(unity)`의 `Skeleton_Crossbow.fbx`를 `handslot.r`에 단다.
 2. `SkeletonArcherData` 에셋을 만든다. **AttackRange** 10, **AttackDuration** 1.4, **AttackCooldown** 2로 두고, **Projectile Prefab**에 화살 프리팹을 넣는다.
-3. 화살 프리팹은 Chapter 18의 `Fireball`을 복제해 화살 모델로 바꾸고, Point Light를 지우고, Layer를 `EnemyAttack`으로 둔다.
+3. 화살 프리팹은 Chapter 18의 `Fireball`을 복제해 화살 모델(`Skeleton_Arrow.fbx`)로 바꾸고, Point Light를 지우고, Layer를 `EnemyAttack`으로 둔다.
 4. 활을 쥔 손 앞에 `Muzzle`을 두고 `EnemyController`의 Muzzle 칸에 넣는다. Weapon은 비운다.
-5. `Shoot.fbx`를 공격 동작으로 쓰고, 시위를 놓는 프레임에 Function `AnimEvent`, String `Shoot` 이벤트를 단다. `EnemyAnimator`를 복제한 `ArcherAnimator`의 `Attack` 상태에 이 클립을 넣는다.
+5. `Rig_Medium_CombatRanged.fbx`의 `Ranged_1H_Shoot` 클립을 공격 동작으로 쓰고, 시위를 놓는 프레임에 Function `AnimEvent`, String `Shoot` 이벤트를 단다. `EnemyAnimator`를 복제한 `ArcherAnimator`의 `Attack` 상태에 이 클립을 넣는다.
 6. NavMesh Agent의 Stopping Distance를 8로 둔다. 10미터 안에 들어오면 쏘고, 8미터보다 가까이 다가오지 않는다.
 
 `Projectile`은 `IDamageable`을 찾아 피해를 주므로 화살도 그대로 모험가의 `Health`에 피해를 줍니다. Chapter 16의 레이어 충돌 표에서 `EnemyAttack`과 `Enemy`를 꺼 두었으므로 궁수가 쏜 화살이 앞에 선 해골 전사를 맞히지 않습니다.

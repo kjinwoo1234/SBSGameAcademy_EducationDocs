@@ -28,7 +28,7 @@
 
 ### 21-2 큰 에이전트
 
-1. `StoneGolem.fbx`로 `StoneGolem` 루트와 `Visual`을 만든다. Chapter 09에서 Humanoid로 바꿔 두었다. Layer는 `Enemy`.
+1. Chapter 09에서 Humanoid로 바꿔 둔 `Mannequin_Large.fbx`로 `StoneGolem` 루트와 `Visual`을 만든다. `Visual`의 Scale을 키가 3.5미터쯤 되게 키우고, `_Lantern/Materials`에 `ambientCG/Rock064_1K`의 Color와 NormalGL 그림을 넣은 머티리얼 `M_GolemStone`을 만들어 몸의 모든 머티리얼 칸에 넣는다. 돌로 깎은 골렘처럼 보인다. Layer는 `Enemy`.
 2. 루트에 Capsule Collider를 붙이고 Center (0, 1.75, 0), Radius 1.2, Height 3.5로 둔다.
 3. **Window > AI > Navigation**의 **Agents** 탭에서 **+** 를 눌러 에이전트 종류 `Large`를 만들고 Radius 1.2, Height 3.5, Step Height 0.5, Max Slope 30으로 둔다.
 4. `NavMesh` 오브젝트에 NavMesh Surface를 **하나 더** 붙이고 Agent Type을 `Large`로 둔다. 나머지 설정은 첫 번째와 같게 하고 **Bake**를 누른다.
@@ -49,7 +49,7 @@
 예고 그림을 만듭니다.
 
 1. `_Lantern/Materials`에 머티리얼 `M_Telegraph`를 만들고 **Shader**를 `Shader Graphs/Decal`로 바꾼다.
-2. **Base Map**에 `LanternAssets/Textures/T_TelegraphCircle`을 넣는다. 가운데가 비고 가장자리가 빨간 원 그림이다.
+2. **Base Map**에 가운데가 비고 가장자리가 빨간 원 그림을 넣는다. `LanternAssets`에는 이 그림이 없으므로, 그림판 같은 도구로 투명 배경 PNG를 만들어 `_Lantern/Textures/T_TelegraphCircle.png`로 넣고 Texture Import 설정의 **Alpha Is Transparency**를 켠다.
 3. 골렘의 자식으로 **+ > Rendering > URP Decal Projector**를 만들고 이름을 `Telegraph`로 짓는다. **Material**에 `M_Telegraph`를 넣는다.
 4. `Telegraph`의 Rotation을 (90, 0, 0)으로 두어 아래를 비추게 한다. **Projection Depth**를 4로 둔다.
 5. `Telegraph` 오브젝트를 끈다. 공격할 때만 켠다.
@@ -419,7 +419,7 @@ namespace Lantern.Enemies
 - `onGround`: 플레이어 발(`Player`의 위치)이 충격파가 시작된 높이에서 0.4미터 아래면 땅에 있는 것으로 봅니다. 점프해서 그보다 높이 떠 있으면 고리가 발밑으로 지나갑니다.
 - `GetComponent<IDamageable>()`: 인터페이스로도 컴포넌트를 찾을 수 있습니다. 플레이어의 `Health`가 찾아집니다.
 
-빈 오브젝트 `Shockwave`를 만들어 이 스크립트를 붙이고, 자식에 `LanternAssets/Environment/Ring` 모델을 넣어 **Ring Visual**에 연결합니다. 고리 머티리얼은 Emission을 켠 주황색으로 둡니다. 프리팹으로 저장해 `GolemData`의 Shockwave Prefab에 넣습니다. Rock Prefab에는 Chapter 20의 화살처럼 `Fireball`을 복제해 바위 모델로 바꾸고 `EnemyAttack` 레이어로 둔 것을 넣습니다.
+빈 오브젝트 `Shockwave`를 만들어 이 스크립트를 붙이고, 자식에 고리 모양 모델을 넣어 **Ring Visual**에 연결합니다. `LanternAssets`에는 고리 모델이 없으므로 Blender 같은 도구로 반지름 1미터의 납작한 도넛(Torus)을 만들어 FBX로 가져오거나, 강사가 나눠 주는 완성본의 `Ring` 모델을 씁니다. 고리 머티리얼은 Emission을 켠 주황색으로 둡니다. 프리팹으로 저장해 `GolemData`의 Shockwave Prefab에 넣습니다. Rock Prefab에는 Chapter 20의 화살처럼 `Fireball`을 복제해 바위 모델(`Quaternius_StylizedNatureMegaKit`의 `Rock_Medium_3`)로 바꾸고 `EnemyAttack` 레이어로 둔 것을 넣습니다.
 
 ### 21-7 골렘의 상태
 
