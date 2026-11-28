@@ -23,17 +23,17 @@
 
 ### 24-2 Stats 창으로 대강 보기
 
-Game 뷰 오른쪽 위의 **Stats** 버튼을 누르면 지금 프레임의 숫자가 나옵니다.
+Game 뷰 오른쪽 위의 **Stats** 버튼을 누르면 지금 프레임의 숫자가 나옵니다. Unity 6의 Stats 창은 **Hardware**와 **Scene** 두 묶음으로 나뉩니다. Hardware의 시간 값은 실행(Play) 중에만 숫자가 나오고, 멈춰 있을 때는 `Playmode Off`로 표시됩니다.
 
-| 칸 | 뜻 |
-|---|---|
-| FPS / CPU main | 1초에 그린 장수와, 한 장에 든 CPU 시간 |
-| Batches | GPU에게 "이것을 그려라"라고 보낸 명령 묶음 수 |
-| Saved by batching | 묶어서 줄인 명령 수 |
-| Tris / Verts | 그린 삼각형과 꼭짓점 수 |
-| SetPass calls | 셰이더나 머티리얼 설정을 바꾼 횟수. Batches보다 이쪽이 더 비싸다 |
+| 묶음 | 칸 | 뜻 |
+|---|---|---|
+| Hardware | FPS / Global Frametime | 1초에 그린 장수와, 한 장에 든 시간 |
+| Hardware | CPU Main Thread vs Render Thread | CPU의 주 작업과 그리기 준비에 든 시간 |
+| Scene | Triangles / Vertices | 그린 삼각형과 꼭짓점 수 |
+| Scene | Set Pass Calls | 셰이더나 머티리얼 설정을 바꾼 횟수. Draw Calls보다 이쪽이 더 비싸다 |
+| Scene | Draw Calls | GPU에게 "이것을 그려라"라고 보낸 명령 수. 괄호 안은 인스턴싱으로 한 번에 그린 수 |
 
-![Game 뷰 Stats 창: 1 Stats 버튼, 2 FPS와 CPU main 시간, 3 Batches와 Saved by batching, 4 Tris와 Verts, 5 SetPass calls](./img/24-stats.png)
+![Game 뷰 Stats 창: 1 Stats 버튼, 2 Hardware의 FPS와 프레임 시간, 3 Draw Calls와 인스턴스 수, 4 Triangles와 Vertices, 5 Set Pass Calls](./img/24-stats.png)
 
 에디터의 FPS는 Scene 뷰, Inspector 같은 에디터 창을 그리는 시간까지 섞여 실제보다 낮게 나옵니다. "대략 이 정도"로만 보고, 정확한 값은 24-12처럼 빌드에서 확인합니다.
 
@@ -132,7 +132,7 @@ Terrain에 심은 나무는 LOD Group 대신 Chapter 13의 **Billboard Start**�
 
 카메라 Inspector의 **Occlusion Culling** 체크가 켜져 있어야 동작합니다(기본값). 굽기는 Static 물체만 다룹니다. 움직이는 해골은 Occludee Static을 켤 수 없지만, 대신 Mesh Renderer의 **Dynamic Occlusion**이 켜져 있으면 구워 둔 벽 뒤에서 함께 빠집니다.
 
-사방이 트인 숲에서는 가릴 것이 적어 효과가 작고, 벽으로 막힌 사원 안에서 효과가 큽니다. Stats의 Tris를 사원 안에서 굽기 전과 비교해 봅니다.
+사방이 트인 숲에서는 가릴 것이 적어 효과가 작고, 벽으로 막힌 사원 안에서 효과가 큽니다. Stats의 Triangles를 사원 안에서 굽기 전과 비교해 봅니다.
 
 ### 24-8 거리 줄이기: 카메라, 그림자, Terrain
 
@@ -151,7 +151,7 @@ Cinemachine을 쓰므로 Far 값은 `Main Camera`가 아니라 `FreeLookCamera`�
 
 **Pixel Error**는 Terrain을 얼마나 거칠게 그려도 되는지입니다. 값이 클수록 멀리 있는 땅을 삼각형을 덜 써서 그립니다. 너무 크면 가까운 언덕의 모서리가 출렁거리므로 10을 넘기지 않습니다.
 
-Terrain Settings에서 **Draw Instanced**가 켜져 있는지도 확인합니다. 같은 나무와 풀을 한 번의 명령으로 여러 개 그리게 해서 Batches가 크게 줄어듭니다.
+Terrain Settings에서 **Draw Instanced**가 켜져 있는지도 확인합니다. 같은 나무와 풀을 한 번의 명령으로 여러 개 그리게 해서 Draw Calls가 크게 줄어듭니다.
 
 ### 24-9 품질 단계
 
@@ -261,7 +261,7 @@ README에 들어갈 항목은 2D 과정 Chapter 35-7과 같습니다. 3D 게임�
 
 ### 24-13 따라하기 — 가볍게 만들어 내보내기
 
-1. 숲 한가운데, 사원 안, 보스방에서 Stats의 FPS, Batches, SetPass calls, Tris를 적는다.
+1. 숲 한가운데, 사원 안, 보스방에서 Stats의 FPS, Draw Calls, Set Pass Calls, Triangles를 적는다.
 2. Profiler로 가장 오래 걸린 항목을 찾고, CPU와 GPU 가운데 어느 쪽이 느린지 적는다. GC Alloc이 매 프레임 생기는 스크립트가 있으면 고친다.
 3. URP 설정 에셋에서 SRP Batcher가 켜져 있는지, Player Settings에서 Static Batching이 켜져 있는지 확인한다.
 4. `Rock_01`, `Rock_02`, `Pillar` 프리팹에 LOD Group을 붙인다.
