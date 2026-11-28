@@ -22,13 +22,13 @@ Chapter 10까지는 **코드가 캐릭터를 옮기고, 동작은 거기에 맞�
 
 ### 11-2 구르기 클립 준비
 
-1. `Animations/Roll.fbx`를 선택하고 **Animation** 탭을 연다.
+1. `Rig_Medium_MovementAdvanced.fbx`를 선택하고 **Animation** 탭의 Clips 목록에서 앞구르기 `Dodge_Forward`를 고른다.
 2. **Loop Time**을 끈다.
 3. **Root Transform Rotation**과 **Root Transform Position (Y)** 의 Bake Into Pose는 켠다. 구르는 동안 방향이 돌거나 몸이 떠오르면 안 되기 때문이다.
 4. **Root Transform Position (XZ)** 의 Bake Into Pose는 **끈다**. 앞으로 나아가는 이동을 루트에 남겨 루트 모션으로 쓰기 위해서다.
 5. **Apply**를 누른다.
 
-미리보기 창에서 재생해 보면 `Walk`와 달리 캐릭터가 앞으로 굴러 나갔다가 원래 자리로 순간 이동해 돌아옵니다. 루트에 이동이 남아 있다는 표시입니다.
+미리보기 창에서 재생해 보면 `Walking_A`와 달리 캐릭터가 앞으로 굴러 나갔다가 원래 자리로 순간 이동해 돌아옵니다. 루트에 이동이 남아 있다는 표시입니다.
 
 `PlayerAnimator`에 `Roll` 트리거 파라미터와 `Roll` 상태를 만들고, `Locomotion → Roll`(조건 `Roll`, Has Exit Time 끔, Duration 0.05)과 `Roll → Locomotion`(조건 없음, Has Exit Time 켬, Exit Time 0.85, Duration 0.15) 전이를 만듭니다.
 
@@ -173,7 +173,7 @@ namespace Lantern.Player
 }
 ```
 
-Animator 칸에 `Visual`을 넣고 실행해 `Left Ctrl`을 눌러 봅니다. 모험가가 바라보는 쪽으로 굴러 나가고, 벽에 막히고, 끝나면 다시 조작할 수 있습니다. Roll.fbx의 Bake Into Pose (XZ)를 잠시 켜고 다시 해 보면 제자리에서 구릅니다. 확인했으면 되돌립니다.
+Animator 칸에 `Visual`을 넣고 실행해 `Left Ctrl`을 눌러 봅니다. 모험가가 바라보는 쪽으로 굴러 나가고, 벽에 막히고, 끝나면 다시 조작할 수 있습니다. `Dodge_Forward`의 Bake Into Pose (XZ)를 잠시 켜고 다시 해 보면 제자리에서 구릅니다. 확인했으면 되돌립니다.
 
 ### 11-6 애니메이션 이벤트
 
@@ -181,15 +181,15 @@ Animator 칸에 `Visual`을 넣고 실행해 `Left Ctrl`을 눌러 봅니다. �
 
 FBX 안의 클립은 고칠 수 없으므로 이벤트도 **임포트 설정**에서 답니다.
 
-1. `Walk.fbx`를 선택하고 **Animation** 탭을 연다.
+1. `Rig_Medium_MovementBasic.fbx`를 선택하고 **Animation** 탭의 Clips 목록에서 `Walking_A`를 고른다.
 2. 아래로 내려 **Events**를 펼친다.
 3. 미리보기 창 위의 시간 막대를 끌어 왼발이 땅에 닿는 순간에 맞춘다.
 4. Events 막대 왼쪽의 **Add Event** 버튼을 누른다. 막대 위에 작은 표시가 생긴다.
 5. 표시를 선택하고 **Function**에 `AnimEvent`, **String**에 `Footstep`을 적는다.
 6. 오른발이 닿는 순간에도 같은 이벤트를 하나 더 단다.
-7. **Apply**를 누른다. `Run.fbx`에도 같은 방법으로 단다.
+7. **Apply**를 누른다. `Running_A`에도 같은 방법으로 단다.
 
-![Walk.fbx의 Events: 1 시간 막대를 왼발이 닿는 순간에 맞춘 모습, 2 Add Event 버튼, 3 막대 위의 이벤트 표시 두 개, 4 Function AnimEvent와 String Footstep, 5 Apply 버튼](./img/11-animation-events.png)
+![Walking_A 클립의 Events: 1 시간 막대를 왼발이 닿는 순간에 맞춘 모습, 2 Add Event 버튼, 3 막대 위의 이벤트 표시 두 개, 4 Function AnimEvent와 String Footstep, 5 Apply 버튼](./img/11-animation-events.png)
 
 **Function**에 적은 이름은 Animator와 같은 오브젝트의 스크립트에서 찾습니다. 11-4의 `PlayerAnimatorRelay.AnimEvent`가 받습니다. 함수가 `AnimationEvent`를 받으면 이벤트에 적은 String, Float, Int 값을 모두 꺼낼 수 있습니다.
 
@@ -212,7 +212,7 @@ void OnAnimationEvent(string eventName)
 
 ### 11-7 블렌드 트리의 이벤트 두 번 문제
 
-걷기와 달리기 사이 속도로 움직여 보면 "발소리"가 너무 자주 찍힙니다. 블렌드 트리가 `Walk`와 `Run`을 **함께** 재생하며 섞기 때문에, 두 클립의 이벤트가 모두 불립니다. 섞는 비율이 아주 작은 클립의 이벤트도 불립니다.
+걷기와 달리기 사이 속도로 움직여 보면 "발소리"가 너무 자주 찍힙니다. 블렌드 트리가 `Walking_A`와 `Running_A`를 **함께** 재생하며 섞기 때문에, 두 클립의 이벤트가 모두 불립니다. 섞는 비율이 아주 작은 클립의 이벤트도 불립니다.
 
 `AnimationEvent`에는 그 이벤트를 낸 클립이 지금 얼마나 섞여 있는지가 들어 있습니다. 비율이 절반보다 작은 클립의 이벤트는 버리도록 `PlayerAnimatorRelay.AnimEvent`를 고칩니다.
 
@@ -232,11 +232,11 @@ public void AnimEvent(AnimationEvent animationEvent)
 
 ### 11-8 따라하기 — 루트 모션 구르기와 발소리 이벤트
 
-1. `Roll.fbx`를 Loop Time 끔, Rotation과 Y는 Bake, XZ는 Bake 끔으로 설정한다.
+1. `Dodge_Forward`를 Loop Time 끔, Rotation과 Y는 Bake, XZ는 Bake 끔으로 설정한다.
 2. `PlayerAnimator`에 `Roll` 트리거와 상태, 전이 두 개를 만든다.
 3. `PlayerAnimatorRelay`를 `Visual`에 붙이고, `PlayerController`에 `UseRootMotion`과 루트 이동 처리를 더한다.
 4. `Roll` 액션과 `RollPressed`를 만들고 `RootMotionTester`로 구르기를 시험한다. 벽을 향해 굴러 막히는지 확인한다.
-5. `Walk.fbx`와 `Run.fbx`에 `Footstep` 이벤트를 발마다 단다.
+5. `Walking_A`와 `Running_A`에 `Footstep` 이벤트를 발마다 단다.
 6. `PlayerAnimation`에서 이벤트를 구독해 Console에 찍히는지 보고, 11-7의 가중치 검사를 넣어 두 번 찍히는 것을 막는다.
 7. 확인이 끝나면 `RootMotionTester`를 떼고 스크립트 파일도 지운다. 구르기는 다음 장에서 다시 만든다.
 

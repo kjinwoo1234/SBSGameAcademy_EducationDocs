@@ -99,7 +99,7 @@ namespace Lantern.Core
 [Min(0f)] public float RollCooldown = 0.3f;
 ```
 
-`RollDuration`은 `Roll` 클립 길이에 맞춥니다. Project 창에서 `Roll.fbx` 안의 클립을 선택하면 Inspector 아래 미리보기 창에 길이가 초로 나옵니다.
+`RollDuration`은 `Roll` 클립 길이에 맞춥니다. Project 창에서 `Rig_Medium_MovementAdvanced.fbx` 안의 `Dodge_Forward` 클립을 선택하면 Inspector 아래 미리보기 창에 길이가 초로 나옵니다.
 
 ### 12-4 PlayerController를 몸으로 정리하기
 
