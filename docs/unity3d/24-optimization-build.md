@@ -47,7 +47,9 @@ Game 뷰 오른쪽 위의 **Stats** 버튼을 누르면 지금 프레임의 숫�
 2. 튀어 오른 막대(느렸던 프레임) 하나를 누르면 그 프레임에서 멈춘다.
 3. 아래쪽 보기를 **Timeline**에서 **Hierarchy**로 바꾸고 **Time ms** 칸을 눌러 오래 걸린 순서로 정렬한다.
 
-![Profiler 창: 1 CPU Usage 그래프와 16ms 기준선, 2 고른 프레임, 3 Hierarchy 보기, 4 Time ms와 GC Alloc 칸, 5 PlayerLoop 아래 펼친 항목](./img/24-profiler.png)
+![Profiler 창: 1 CPU Usage 그래프, 2 고른 프레임, 3 Hierarchy 보기, 4 Time ms와 GC Alloc 칸, 5 맨 위 항목(에디터에서 Play 없이 재면 EditorLoop, Play 중에는 PlayerLoop)](./img/24-profiler.png)
+
+툴바의 **Edit Mode**를 **Play Mode**로 두고 Play 중에 재야 게임 코드가 `PlayerLoop` 아래에 나옵니다. Play 없이 재면 위 그림처럼 에디터 자체의 `EditorLoop`만 보입니다.
 
 | 자주 보이는 항목 | 무엇에 쓴 시간인가 |
 |---|---|
