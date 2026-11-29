@@ -56,7 +56,7 @@ Unity는 뼈 이름과 위치를 보고 약속의 이름표를 스스로 연결�
 3. **Body**, **Head**, **Left Hand**, **Right Hand** 탭을 눌러 부위별로 본다. 점선 동그라미는 없어도 되는 뼈다.
 4. 오른쪽 아래 **Done**을 눌러 돌아온다.
 
-![아바타 Configure 화면: 1 Body 탭의 사람 모양 그림과 초록 동그라미들, 2 Hips, Spine, Chest 칸에 연결된 모델의 뼈 이름, 3 Scene 뷰에 초록으로 표시된 뼈대, 4 Done 버튼](./img/09-avatar-configure.png)
+![아바타 Configure 화면: 1 Body 탭의 사람 모양 그림과 초록 동그라미들, 2 Hips, Spine 칸에 연결된 모델의 뼈 이름(점선인 Chest 칸은 비어 있음), 3 Scene 뷰에 초록으로 표시된 뼈대, 4 Done 버튼](./img/09-avatar-configure.png)
 
 빨간 동그라미가 있으면 그 칸 오른쪽 작은 동그라미를 눌러 맞는 뼈를 직접 고르거나, 아래 **Mapping > Automap**을 다시 눌러 봅니다. Configure 화면에서 캐릭터가 팔을 벌린 **T자 자세**가 아니면 **Pose > Enforce T-Pose**를 누릅니다. 아바타는 T자 자세를 기준으로 뼈 방향을 기록하기 때문입니다.
 
