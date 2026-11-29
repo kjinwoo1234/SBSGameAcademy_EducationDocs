@@ -1,2 +1,5 @@
 .result
 .cursor/rules/agent-local.mdc
+__pycache__/
+.cursor/skills/student-brain-workspace/
+.agents/skills/student-brain-workspace/
