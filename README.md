@@ -16,6 +16,9 @@
 - [C++](./docs/cpp/README.md)
 - [C#](./docs/csharp/README.md)
 
+알고리즘
+- [게임 알고리즘과 문제 해결](./docs/algorithm/README.md)
+
 버전관리툴
 - [Git](./docs/git/README.md)
 
@@ -26,6 +29,10 @@ Windows 프로그래밍
 - [유니티](./docs/unity/README.md)
 - [유니티 3D](./docs/unity3d/README.md)
 - [언리얼 엔진](./docs/unrealEngine/README.md)
+
+게임 서버 · 데이터
+- [게임 데이터베이스](./docs/database/README.md)
+- [게임 네트워크](./docs/network/README.md)
 
 커리큘럼 · 포트폴리오
 - [언리얼 엔진 + C/C++ 커리큘럼 (6개월)](./curriculum.md)
