@@ -1,7 +1,7 @@
 # Unreal Engine 자습 자료
 
 언리얼 엔진 수업의 강의 순서를 따라가는 학습 자료입니다.  
-블루프린트와 에디터로 레벨을 꾸미는 것에서 시작해, **언리얼 C++**로 전투·AI·UI를 만들고 **멀티플레이**까지 이어갑니다.  
+블루프린트와 에디터로 레벨을 꾸미는 것에서 시작해, **언리얼 C++**로 전투·AI·UI를 만들어 FPS 미니 게임을 완성합니다. 멀티플레이는 [언리얼 멀티플레이](../unrealMultiplayer/README.md) 과정에서 따로 다룹니다.  
 장 번호는 학습 순서입니다. 앞 장에서 만든 프로젝트와 코드를 뒤 장에서 이어서 쓰므로 순서대로 진행합니다.
 
 ## 권장 대상
@@ -62,16 +62,7 @@
 - [Chapter 28 게임 기획과 구현](./28-game-design-impl.md)
 - [Chapter 29 FPS 시스템 통합](./29-fps-system-integration.md)
 
-### Part 04. 네트워킹
-
-- [Chapter 30 멀티플레이 기초](./30-multiplayer-basics.md)
-- [Chapter 31 온라인 서브시스템과 세션](./31-online-subsystem-session.md)
-- [Chapter 32 체력 리플리케이션](./32-health-replication.md)
-- [Chapter 33 전투 리플리케이션](./33-combat-replication.md)
-- [Chapter 34 네트워크 역할·권한](./34-network-roles.md)
-- [Chapter 35 캐릭터·이동 리플리케이션](./35-character-movement-replication.md)
-- [Chapter 36 네트워크 UI·점수](./36-network-ui-score.md)
-- [Chapter 37 서버 모델·게임 플로우](./37-server-model-gameflow.md)
+멀티플레이는 이 과정을 마친 뒤 [언리얼 멀티플레이](../unrealMultiplayer/README.md) 과정에서 이 프로젝트를 이어서 고칩니다.
 
 ---
 

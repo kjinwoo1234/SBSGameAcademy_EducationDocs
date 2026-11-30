@@ -1,4 +1,4 @@
-# Chapter 08 NetworkManager로 호스트와 클라이언트 접속
+# Chapter 02 NetworkManager로 호스트와 클라이언트 접속
 
 ## 학습 목표
 
@@ -9,9 +9,9 @@
 
 ## 본문
 
-### 08-1 직접 만든 서버와 Netcode
+### 02-1 직접 만든 서버와 Netcode
 
-Part 01에서 채팅 서버를 직접 만들었습니다. 접속을 받고, 접속한 사람 목록을 `lock`으로 지키고, `명령|인자` 규칙으로 메시지를 나누고, 받은 줄을 모두에게 보냈습니다. 채팅은 글 한 줄을 가끔 보내면 끝이었습니다.
+C# 소켓 과정에서 채팅 서버를 직접 만들었습니다. 접속을 받고, 접속한 사람 목록을 `lock`으로 지키고, `명령|인자` 규칙으로 메시지를 나누고, 받은 줄을 모두에게 보냈습니다. 채팅은 글 한 줄을 가끔 보내면 끝이었습니다.
 
 게임은 훨씬 바쁩니다. 캐릭터 네 명의 위치와 방향을 1초에 수십 번 모두에게 보내야 하고, 누가 어느 캐릭터를 움직일 수 있는지 정해야 하고, 중간에 들어온 사람에게는 지금까지의 상황을 한꺼번에 알려 줘야 합니다. 이것을 소켓과 문자열로 전부 만들면 게임보다 통신 코드가 더 길어집니다.
 
@@ -21,17 +21,17 @@ Part 01에서 채팅 서버를 직접 만들었습니다. 접속을 받고, 접�
 |---|---|
 | `TcpListener`로 접속 받기, `TcpClient`로 접속하기 | `NetworkManager`의 시작 함수 한 줄 |
 | 접속한 사람 목록과 `lock` | NetworkManager가 접속한 사람마다 번호를 붙여 관리 |
-| `명령\|인자` 문자열 규칙 | 함수 호출 모양 그대로 보내는 RPC (Chapter 10) |
-| 모두에게 보내기 | 위치는 NetworkTransform (Chapter 09), 값은 NetworkVariable (Chapter 11) |
+| `명령\|인자` 문자열 규칙 | 함수 호출 모양 그대로 보내는 RPC (Chapter 04) |
+| 모두에게 보내기 | 위치는 NetworkTransform (Chapter 03), 값은 NetworkVariable (Chapter 05) |
 | 수신 스레드에서 메인 스레드로 넘기기 | 받은 메시지를 처음부터 메인 스레드에서 처리 |
 
-실제로 데이터를 실어 나르는 일은 NGO 아래의 **Unity Transport**가 맡습니다. Chapter 01에서 본 UDP 위에, 순서와 도착을 보장하는 길과 보장하지 않는 빠른 길을 함께 만들어 둔 전송 부품입니다. 위치처럼 금방 낡는 값은 빠른 길로, 체력처럼 꼭 도착해야 하는 값은 보장하는 길로 보냅니다.
+실제로 데이터를 실어 나르는 일은 NGO 아래의 **Unity Transport**가 맡습니다. C# 소켓 과정 Chapter 01에서 본 UDP 위에, 순서와 도착을 보장하는 길과 보장하지 않는 빠른 길을 함께 만들어 둔 전송 부품입니다. 위치처럼 금방 낡는 값은 빠른 길로, 체력처럼 꼭 도착해야 하는 값은 보장하는 길로 보냅니다.
 
-NGO는 Chapter 07에서 비교한 구조 중 **서버 권한**과 **호스트**를 기본으로 씁니다. 서버가 정답을 정하고, 플레이어 한 명이 서버를 겸할 수 있습니다.
+NGO는 Chapter 01에서 비교한 구조 중 **서버 권한**과 **호스트**를 기본으로 씁니다. 서버가 정답을 정하고, 플레이어 한 명이 서버를 겸할 수 있습니다.
 
-### 08-2 NetArena 프로젝트와 패키지 설치
+### 02-2 NetArena 프로젝트와 패키지 설치
 
-Part 02 전체에서 한 프로젝트를 키웁니다. 바닥 위에서 캡슐 캐릭터들이 서로 공격하는 작은 대전 게임 **NetArena**입니다.
+이 과정 전체에서 한 프로젝트를 키웁니다. 바닥 위에서 캡슐 캐릭터들이 서로 공격하는 작은 대전 게임 **NetArena**입니다.
 
 1. Unity Hub에서 **Universal 3D** 템플릿으로 `NetArena` 프로젝트를 만든다. 3D 과정 Chapter 01과 같다.
 2. `Assets`에 `_NetArena` 폴더를 만들고, 그 안에 `Scenes`, `Scripts`, `Prefabs`, `Input` 폴더를 만든다.
@@ -47,11 +47,11 @@ Part 02 전체에서 한 프로젝트를 키웁니다. 바닥 위에서 캡슐 �
 2. 왼쪽에서 **Unity Registry**를 고르고 검색창에 `Netcode for GameObjects`를 적는다.
 3. 패키지를 고르고 **Install**을 누른다.
 
-![Package Manager: 1 Unity Registry, 2 검색창의 Netcode for GameObjects, 3 버전 2.13.3, 4 Install 버튼](./img/08-install-ngo.png)
+![Package Manager: 1 Unity Registry, 2 검색창의 Netcode for GameObjects, 3 버전 2.13.3, 4 Install 버튼](./img/02-install-ngo.png)
 
 이 자료는 Netcode for GameObjects **2.13.3**을 기준으로 씁니다. 설치하면 Unity Transport 패키지도 함께 들어옵니다. NGO가 Unity Transport 없이는 동작하지 않도록 정해 두었기 때문입니다. 설치가 끝나면 `Assets` 바로 아래에 `DefaultNetworkPrefabs`라는 파일이 생깁니다. 무엇인지는 08-4에서 봅니다.
 
-### 08-3 NetworkManager와 Unity Transport
+### 02-3 NetworkManager와 Unity Transport
 
 **NetworkManager**는 이 게임의 네트워크 전체를 맡는 컴포넌트입니다. 씬에 딱 하나 둡니다.
 
@@ -59,21 +59,21 @@ Part 02 전체에서 한 프로젝트를 키웁니다. 바닥 위에서 캡슐 �
 2. **Add Component > Netcode > Network Manager**를 붙인다.
 3. Inspector의 **Network Transport** 칸 아래에 "전송 부품이 없다"는 경고와 고르기 칸이 보인다. 고르기 칸에서 `UnityTransport`를 고른다. 같은 오브젝트에 **Unity Transport** 컴포넌트가 붙고 칸이 채워진다.
 
-![NetworkManager의 Inspector: 1 Network Manager 컴포넌트의 Network Transport 칸에 들어간 UnityTransport, 2 Default Player Prefab 칸, 3 Network Prefabs Lists의 DefaultNetworkPrefabs, 4 Unity Transport 컴포넌트의 Address, Port, Server Listen Address](./img/08-network-manager.png)
+![NetworkManager의 Inspector: 1 Network Manager 컴포넌트의 Network Transport 칸에 들어간 UnityTransport, 2 Default Player Prefab 칸, 3 Network Prefabs Lists의 DefaultNetworkPrefabs, 4 Unity Transport 컴포넌트의 Address, Port, Server Listen Address](./img/02-network-manager.png)
 
 Unity Transport의 **Connection Data**에 접속 주소를 적습니다. 처음 값 그대로 둡니다.
 
 | 칸 | 처음 값 | 뜻 |
 |---|---|---|
-| Address | 127.0.0.1 | 클라이언트가 접속할 서버 주소. Chapter 01에서 본 루프백 주소, 곧 이 컴퓨터 자신 |
+| Address | 127.0.0.1 | 클라이언트가 접속할 서버 주소. C# 소켓 과정 Chapter 01에서 본 루프백 주소, 곧 이 컴퓨터 자신 |
 | Port | 7777 | 서버가 기다리는 포트 번호 |
 | Server Listen Address | 비어 있음 | 서버가 어느 주소로 오는 접속을 받을지. 비어 있으면 이 컴퓨터 안에서 오는 접속만 받는다 |
 
-같은 PC에서 시험할 때는 이대로 충분합니다. 같은 공유기에 연결된 다른 PC에서 접속하려면, 호스트 PC의 Server Listen Address를 `0.0.0.0`으로 두어 어디서 오는 접속이든 받게 하고, 클라이언트 PC의 Address에 호스트 PC의 사설 IP를 적습니다. 사설 IP는 Chapter 01처럼 `ipconfig`로 확인합니다. 집 밖의 친구와 접속하는 방법은 Chapter 13에서 다룹니다.
+같은 PC에서 시험할 때는 이대로 충분합니다. 같은 공유기에 연결된 다른 PC에서 접속하려면, 호스트 PC의 Server Listen Address를 `0.0.0.0`으로 두어 어디서 오는 접속이든 받게 하고, 클라이언트 PC의 Address에 호스트 PC의 사설 IP를 적습니다. 사설 IP는 C# 소켓 과정 Chapter 01처럼 `ipconfig`로 확인합니다. 집 밖의 친구와 접속하는 방법은 Chapter 07에서 다룹니다.
 
 Network Manager 컴포넌트의 **Run In Background**는 켜 둡니다. 켜져 있으면 창이 뒤로 가도 게임이 멈추지 않습니다. 창 두 개를 번갈아 누르며 시험하므로 꼭 필요합니다.
 
-### 08-4 플레이어 프리팹
+### 02-4 플레이어 프리팹
 
 접속한 사람마다 캐릭터가 하나씩 생겨야 합니다. 그 캐릭터의 원본 프리팹을 NetworkManager에 알려 줍니다.
 
@@ -91,15 +91,15 @@ Network Manager 컴포넌트의 **Run In Background**는 켜 둡니다. 켜져 �
 
 마지막으로 **File > Build Profiles**의 **Scene List**에 `Arena`를 넣습니다. 2D 과정 Chapter 35에서 한 것처럼 씬을 연 채 **Add Open Scenes**를 누릅니다. NGO는 서버와 클라이언트가 같은 씬을 열도록 맞춰 주는데, 그러려면 씬이 목록에 있어야 합니다.
 
-### 08-5 시작 버튼 만들기
+### 02-5 시작 버튼 만들기
 
 NetworkManager는 시작하는 방법이 세 가지입니다.
 
 | 시작 함수 | 하는 일 | 이 컴퓨터에 캐릭터가 생기나 |
 |---|---|---|
-| `StartHost()` | 서버를 열고, 자신도 플레이어로 들어간다. Chapter 07의 호스트(리슨 서버) | 생긴다 |
+| `StartHost()` | 서버를 열고, 자신도 플레이어로 들어간다. Chapter 01의 호스트(리슨 서버) | 생긴다 |
 | `StartClient()` | Address와 Port의 서버에 접속한다 | 생긴다 |
-| `StartServer()` | 서버만 연다. 자신은 플레이어가 아니다. Chapter 07의 전용 서버 | 생기지 않는다 |
+| `StartServer()` | 서버만 연다. 자신은 플레이어가 아니다. Chapter 01의 전용 서버 | 생기지 않는다 |
 
 버튼 세 개로 고르게 만듭니다. 2D 과정 Chapter 31처럼 Canvas를 만들고 아래처럼 둡니다. 버튼은 **+ > UI > Button - TextMeshPro**로 만듭니다.
 
@@ -216,11 +216,11 @@ ClientConnected: Client 0
 
 호스트도 플레이어이므로 자기 자신이 0번 클라이언트로 접속한 것으로 칩니다. 이번에는 Leave를 누르고 **Client**를 눌러 봅니다. 서버가 없으므로 잠시 뒤 시작 화면으로 돌아옵니다.
 
-![호스트로 시작한 Game 뷰: 1 왼쪽 위 Host 글자, 2 오른쪽 위 Leave 버튼, 3 바닥 가운데의 캡슐, 4 Console의 ClientConnected: Client 0](./img/08-host-started.png)
+![호스트로 시작한 Game 뷰: 1 왼쪽 위 Host 글자, 2 오른쪽 위 Leave 버튼, 3 바닥 가운데의 캡슐, 4 Console의 ClientConnected: Client 0](./img/02-host-started.png)
 
 **Server**를 누르면 캡슐이 생기지 않습니다. 서버 자신은 플레이어가 아니기 때문입니다. 이 과정의 NetArena는 호스트 방식으로 시험하고, Server 버튼은 차이를 보기 위해서만 둡니다.
 
-### 08-6 빌드와 에디터로 두 개 실행
+### 02-6 빌드와 에디터로 두 개 실행
 
 접속을 시험하려면 게임이 두 개 떠 있어야 합니다. 가장 확실한 방법은 하나를 빌드해 실행 파일로 띄우고, 하나는 에디터에서 실행하는 것입니다.
 
@@ -240,13 +240,13 @@ ClientConnected: Client 0
 4. 에디터의 Console에 `ClientConnected: Client 1`이 찍히고 왼쪽 위에 `Client 1`이 보인다.
 5. 빌드 창에서 Leave를 누르면 에디터가 끊기고 시작 화면으로 돌아온다.
 
-![빌드 창과 에디터를 나란히 띄운 화면: 1 빌드 창의 Host 글자, 2 에디터 Game 뷰의 Client 1 글자, 3 에디터 Hierarchy의 Player(Clone) 두 개](./img/08-build-and-editor.png)
+![빌드 창과 에디터를 나란히 띄운 화면: 1 빌드 창의 Host 글자, 2 에디터 Game 뷰의 Client 1 글자, 3 에디터 Hierarchy의 Player(Clone) 두 개](./img/02-build-and-editor.png)
 
 에디터를 호스트로 하고 빌드를 클라이언트로 해도 됩니다. 서버 쪽 로그를 Console에서 바로 보고 싶을 때는 에디터를 호스트로 둡니다. 빌드한 게임의 로그는 2D 과정 Chapter 35에서 본 `Player.log` 파일에 남습니다.
 
 이 방법의 단점은 코드를 고칠 때마다 다시 빌드해야 한다는 것입니다. 빌드한 게임은 빌드한 순간의 코드로 돌기 때문에, 고친 뒤 빌드하지 않으면 두 창의 코드가 서로 달라 이상한 오류가 납니다.
 
-### 08-7 Multiplayer Play Mode로 두 개 실행
+### 02-7 Multiplayer Play Mode로 두 개 실행
 
 빌드를 기다리지 않고 에디터 안에서 플레이어를 여럿 띄우는 패키지가 **Multiplayer Play Mode**입니다. Play를 누르면 에디터가 지금 프로젝트로 **추가 에디터 창**을 몇 개 더 띄워 함께 실행합니다. Unity 6.3 이후 버전용인 3.0을 씁니다.
 
@@ -256,7 +256,7 @@ ClientConnected: Client 0
 4. **Main Editor** 아래 **Editor** 체크가 켜져 있는지 보고, **Additional Editor Instances**의 **+**를 한 번 눌러 추가 에디터 하나를 만든다. 이름은 `Player 2`로 둔다.
 5. 툴바의 Play 버튼 옆 시나리오 고르기 칸에서 `TwoPlayers`를 고르고 Play를 누른다.
 
-![Play Mode Scenarios 창과 툴바: 1 시나리오 목록의 TwoPlayers, 2 Initial Scene Arena, 3 Main Editor, 4 Additional Editor Instances의 Player 2와 + 버튼, 5 Play 버튼 옆 시나리오 고르기 칸](./img/08-play-mode-scenario.png)
+![Play Mode Scenarios 창과 툴바: 1 시나리오 목록의 TwoPlayers, 2 Initial Scene Arena, 3 Main Editor, 4 Additional Editor Instances의 Player 2와 + 버튼, 5 Play 버튼 옆 시나리오 고르기 칸](./img/02-play-mode-scenario.png)
 
 처음에는 추가 에디터가 뜨는 데 시간이 조금 걸립니다. 창이 뜨면 본래 에디터에서 **Host**, `Player 2` 창에서 **Client**를 누릅니다. 창끼리 앞으로 꺼낼 때는 `Ctrl` + `F9`부터 `Ctrl` + `F12`까지가 1번부터 4번 플레이어 창입니다.
 
@@ -267,7 +267,7 @@ ClientConnected: Client 0
 
 평소에는 Multiplayer Play Mode로 시험하고, 장이 끝날 때 빌드로 한 번 더 확인합니다. 추가 에디터가 잘 뜨지 않는 PC라면 빌드 + 에디터 방법만으로도 이 과정을 끝까지 할 수 있습니다.
 
-### 08-8 따라하기 — 처음 접속
+### 02-8 따라하기 — 처음 접속
 
 1. Universal 3D로 `NetArena`를 만들고 `Arena` 씬에 바닥과 카메라를 둔다.
 2. Netcode for GameObjects 2.13.3을 설치한다.
@@ -302,6 +302,6 @@ ClientConnected: Client 0
 
 ---
 
-[다음 문서: Chapter 09 NetworkObject와 NetworkTransform](./09-network-object-transform.md)
+[다음 문서: Chapter 03 NetworkObject와 NetworkTransform](./03-network-object-transform.md)
 
 [상위 문서로 돌아가기](./README.md)

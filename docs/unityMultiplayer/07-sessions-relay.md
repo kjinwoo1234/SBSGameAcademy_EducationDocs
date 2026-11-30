@@ -1,4 +1,4 @@
-# Chapter 13 Relay와 세션으로 원격 접속
+# Chapter 07 Relay와 세션으로 원격 접속
 
 ## 학습 목표
 
@@ -9,9 +9,9 @@
 
 ## 본문
 
-### 13-1 공유기 너머의 친구
+### 07-1 공유기 너머의 친구
 
-지금까지는 같은 PC나 같은 공유기 안에서만 접속했습니다. Chapter 01에서 본 것처럼, 공유기 안쪽 컴퓨터는 사설 IP를 받고 바깥 인터넷에는 공유기의 공인 IP 하나만 보입니다. 친구 집에서 내 사설 IP `192.168.0.12`로 찾아오면, 그 주소는 친구네 공유기 안에서 찾는 주소라서 내 컴퓨터에 닿지 않습니다.
+지금까지는 같은 PC나 같은 공유기 안에서만 접속했습니다. C# 소켓 과정 Chapter 01에서 본 것처럼, 공유기 안쪽 컴퓨터는 사설 IP를 받고 바깥 인터넷에는 공유기의 공인 IP 하나만 보입니다. 친구 집에서 내 사설 IP `192.168.0.12`로 찾아오면, 그 주소는 친구네 공유기 안에서 찾는 주소라서 내 컴퓨터에 닿지 않습니다.
 
 그럼 공인 IP로 찾아오면 될까요? 이것도 막힙니다. 공유기는 안쪽 컴퓨터가 **먼저 바깥에 말을 건** 경우에만 그 대답을 안쪽으로 들여보냅니다. 바깥에서 먼저 찾아온 접속은 안쪽의 어느 컴퓨터에 줄지 몰라 버립니다. 공유기가 사설 IP와 공인 IP를 바꿔 주는 이 동작을 **NAT**라고 합니다. 공유기 설정에서 "7777번으로 오는 것은 이 컴퓨터로 보내라"는 규칙을 직접 만들 수도 있지만, 함께 할 친구에게 매번 공유기 설정을 시킬 수는 없습니다.
 
@@ -23,9 +23,9 @@
                          ◀── 데이터를 넘겨 줌 ──▶
 ```
 
-Unity가 운영하는 이런 중계 서버가 **Relay**입니다. 게임의 판정은 여전히 호스트가 합니다. Relay는 편지를 받아 그대로 다른 사람에게 전해 주는 우체국일 뿐입니다. Chapter 07의 호스트 구조는 그대로이고, 통로만 바뀝니다.
+Unity가 운영하는 이런 중계 서버가 **Relay**입니다. 게임의 판정은 여전히 호스트가 합니다. Relay는 편지를 받아 그대로 다른 사람에게 전해 주는 우체국일 뿐입니다. Chapter 01의 호스트 구조는 그대로이고, 통로만 바뀝니다.
 
-### 13-2 세션과 참가 코드
+### 07-2 세션과 참가 코드
 
 Relay를 쓰려면 "누가 같은 판에 있는가"를 정해야 합니다. 호스트가 Relay 서버에 자리를 잡으면, 클라이언트는 **어느 자리**로 가야 할지 알아야 합니다. 이 정보를 담아 두는 것이 **세션**입니다. 세션은 Unity 서버에 기록되는 "한 판의 방"으로, 방에 들어온 사람 목록, 최대 인원, 그리고 Relay 자리 정보를 가집니다.
 
@@ -40,7 +40,7 @@ Relay를 쓰려면 "누가 같은 판에 있는가"를 정해야 합니다. 호�
 
 세션, Relay, 그리고 13-8의 방 목록 기능은 **Multiplayer Services**라는 패키지 하나에 들어 있습니다.
 
-### 13-3 Unity Gaming Services 연결
+### 07-3 Unity Gaming Services 연결
 
 Relay와 세션은 Unity의 인터넷 서비스 묶음인 **Unity Gaming Services**의 일부입니다. 내 게임이 이 서비스를 쓰려면, Unity 웹 사이트에 내 프로젝트 자리를 만들고 에디터 프로젝트와 연결해야 합니다. 이미 Unity Hub에 로그인한 계정을 그대로 씁니다.
 
@@ -48,13 +48,13 @@ Relay와 세션은 Unity의 인터넷 서비스 묶음인 **Unity Gaming Service
 2. Organization을 고르고, 프로젝트 자리가 아직 없으면 새로 만드는 쪽을, 있으면 **Use an existing Unity project ID**를 골라 목록에서 고른다.
 3. **Link project ID**를 누른다.
 
-![Project Settings의 Services: 1 Organization 고르기, 2 Use an existing Unity project ID, 3 프로젝트 고르기, 4 Link project ID 버튼, 5 연결 후 보이는 Project ID](./img/13-link-project.png)
+![Project Settings의 Services: 1 Organization 고르기, 2 Use an existing Unity project ID, 3 프로젝트 고르기, 4 Link project ID 버튼, 5 연결 후 보이는 Project ID](./img/07-link-project.png)
 
 연결된 프로젝트는 Unity Cloud 대시보드 `https://cloud.unity.com`에서 볼 수 있습니다. 대시보드에서 NetArena 프로젝트를 열고 **Products** 목록에서 **Relay**와 **Lobby**가 사용 중인지 확인합니다. 시작하지 않은 상태라면 시작 버튼을 눌러 켭니다. Unity Gaming Services에는 정해진 무료 사용량이 있고, 이 과정의 실습은 그 안에서 충분합니다. 처음 들어갈 때 요금 안내를 한 번 읽어 둡니다.
 
 다음으로 패키지를 설치합니다. **Window > Package Manager > Unity Registry**에서 `Multiplayer Services`를 찾아 **Install**을 누릅니다. 이 자료는 Multiplayer Services **2.5.0**을 기준으로 씁니다. 로그인 기능인 Authentication 패키지 같은 필요한 패키지가 함께 들어옵니다.
 
-### 13-4 서비스 초기화와 익명 로그인
+### 07-4 서비스 초기화와 익명 로그인
 
 서비스를 쓰기 전에 두 가지를 먼저 합니다.
 
@@ -162,7 +162,7 @@ namespace NetArena.Network
 - `try`, `catch (Exception e)`: C# 과정 Chapter 14의 예외 처리입니다. 인터넷이 끊겼거나 13-3의 연결을 하지 않았으면 예외가 납니다. 잡아서 화면에 실패를 알리고, `Debug.LogException`으로 자세한 이유를 Console에 남깁니다.
 - `SetMenuInteractable(false)`: 로그인이 끝나기 전에 Create를 누르면 실패하므로, 끝날 때까지 버튼을 눌리지 않게 둡니다.
 
-### 13-5 세션 만들기
+### 07-5 세션 만들기
 
 호스트가 될 사람은 Create를 눌러 세션을 만듭니다. `SessionMenu`에 아래 함수를 더하고, `Start`의 맨 위에 버튼 연결 한 줄을 넣습니다.
 
@@ -203,7 +203,7 @@ namespace NetArena.Network
 
 세션 번호와 코드는 만들 때마다 다릅니다.
 
-![세션을 만든 호스트 화면: 1 왼쪽 위 Host Code K7QZ2M, 2 오른쪽 위 Leave 버튼, 3 바닥의 내 캡슐](./img/13-session-created.png)
+![세션을 만든 호스트 화면: 1 왼쪽 위 Host Code K7QZ2M, 2 오른쪽 위 Leave 버튼, 3 바닥의 내 캡슐](./img/07-session-created.png)
 
 #### 코드 해석
 
@@ -213,7 +213,7 @@ namespace NetArena.Network
 - `ISession session`: 만든 세션입니다. `session.Code`가 친구에게 알려 줄 참가 코드, `session.Id`는 서비스가 쓰는 긴 번호입니다. 둘은 다른 값입니다.
 - 실패하면 버튼을 다시 눌리게 되돌립니다. 13-3의 Relay나 Lobby가 켜져 있지 않으면 여기서 실패합니다.
 
-### 13-6 참가 코드로 들어가기
+### 07-6 참가 코드로 들어가기
 
 친구는 코드를 입력하고 Join을 누릅니다. 함수 두 개와 끊김 처리를 더하고, `Start` 맨 위에 연결을 넣습니다.
 
@@ -290,7 +290,7 @@ namespace NetArena.Network
 - `LeaveSession` 앞부분에서 `session`을 먼저 `null`로 바꿉니다. 나가는 도중에 끊김 알림이 와서 `LeaveSession`이 또 불리는 일을 막습니다.
 - `OnConnectionEvent`: 호스트가 나가 클라이언트의 연결이 끊기면, 클라이언트도 세션을 정리하고 메뉴로 돌아갑니다. 08-5의 `NetworkStartUI`와 같은 검사입니다.
 
-### 13-7 같은 PC에서 먼저 시험하기
+### 07-7 같은 PC에서 먼저 시험하기
 
 친구에게 보내기 전에 같은 PC에서 시험합니다. Relay를 거치므로 같은 PC라도 데이터는 인터넷을 한 바퀴 돌아옵니다.
 
@@ -310,7 +310,7 @@ Multiplayer Play Mode의 추가 에디터는 각자 다른 익명 플레이어�
 | 같은 PC에서 빌드 두 개로 시험하면 Join이 실패 | 두 빌드가 같은 로그인 정보를 써서 같은 플레이어가 된다. 빌드 + 에디터나 Multiplayer Play Mode로 시험한다 |
 | 접속은 되는데 캐릭터가 안 생김 | 08장처럼 NetworkManager의 Default Player Prefab과 Scene List |
 
-### 13-8 방 목록: 로비
+### 07-8 방 목록: 로비
 
 참가 코드는 친구끼리 놀 때 편합니다. 모르는 사람과 놀 때는 "지금 열린 방 목록"을 보고 골라 들어가는 화면이 필요합니다. 이것을 보통 **로비**라고 부릅니다. Multiplayer Services는 열려 있는 세션을 찾아 주는 기능을 이미 가지고 있습니다. 아래는 그 흐름을 보여 주는 읽기용 코드입니다.
 
@@ -337,7 +337,7 @@ ISession joined = await MultiplayerService.Instance.JoinSessionByIdAsync(results
 
 이 과정의 NetArena는 참가 코드 방식만 씁니다. 목록 화면은 버튼을 세션 수만큼 만드는 UI 작업이 대부분이라, 연습문제로 남깁니다.
 
-### 13-9 따라하기 — 다른 집 친구와 접속
+### 07-9 따라하기 — 다른 집 친구와 접속
 
 1. Project Settings > Services에서 프로젝트를 연결하고, 대시보드에서 Relay와 Lobby를 확인한다.
 2. Multiplayer Services 2.5.0을 설치한다.
@@ -371,6 +371,6 @@ ISession joined = await MultiplayerService.Instance.JoinSessionByIdAsync(results
 
 ---
 
-[다음 문서: Chapter 14 멀티플레이 미니게임 완성](./14-multiplayer-minigame.md)
+[다음 문서: Chapter 08 멀티플레이 미니게임 완성](./08-multiplayer-minigame.md)
 
 [상위 문서로 돌아가기](./README.md)

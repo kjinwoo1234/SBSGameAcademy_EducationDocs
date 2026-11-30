@@ -1,4 +1,4 @@
-# Chapter 09 NetworkObject와 NetworkTransform
+# Chapter 03 NetworkObject와 NetworkTransform
 
 ## 학습 목표
 
@@ -9,7 +9,7 @@
 
 ## 본문
 
-### 09-1 같은 물체, 여러 개의 사본
+### 03-1 같은 물체, 여러 개의 사본
 
 지난 장에서 호스트와 클라이언트를 띄우면 두 창 모두에 캡슐이 둘 생겼습니다. 캡슐은 모두 네 개입니다. 호스트 컴퓨터에 둘, 클라이언트 컴퓨터에 둘. 그런데 이 넷은 사실 두 캐릭터입니다. 호스트 창의 "0번 플레이어 캡슐"과 클라이언트 창의 "0번 플레이어 캡슐"은 같은 캐릭터의 사본입니다.
 
@@ -25,11 +25,11 @@
 | IsOwner | 이 컴퓨터가 주인인지 |
 | IsLocalPlayer | 이 컴퓨터 사람의 플레이어 캐릭터인지 |
 
-![실행 중 Player(Clone)의 Network Object 컴포넌트: 1 NetworkObjectId, 2 OwnerClientId 1, 3 IsSpawned 켜짐, 4 IsOwner와 IsLocalPlayer. 호스트 창과 클라이언트 창에서 같은 캐릭터를 골라 번호가 같은지 비교](./img/09-network-object-info.png)
+![실행 중 Player(Clone)의 Network Object 컴포넌트: 1 NetworkObjectId, 2 OwnerClientId 1, 3 IsSpawned 켜짐, 4 IsOwner와 IsLocalPlayer. 호스트 창과 클라이언트 창에서 같은 캐릭터를 골라 번호가 같은지 비교](./img/03-network-object-info.png)
 
 호스트 창과 클라이언트 창에서 같은 캐릭터를 골라 보면 NetworkObjectId와 OwnerClientId는 같고, IsOwner는 한쪽에서만 켜져 있습니다.
 
-### 09-2 Spawn으로 모두에게 만들기
+### 03-2 Spawn으로 모두에게 만들기
 
 플레이어 캐릭터는 NGO가 알아서 만들어 주었습니다. 다른 물체는 직접 만들어야 합니다. 경기장에 나무 상자 세 개를 놓아 봅니다.
 
@@ -96,7 +96,7 @@ namespace NetArena.Game
 
 물체를 네트워크에서 없앨 때는 서버에서 `Despawn()`을 부릅니다. 모든 컴퓨터에서 함께 사라집니다. `Destroy`만 부르면 서버의 사본만 없어지므로 쓰지 않습니다.
 
-### 09-3 NetworkBehaviour와 OnNetworkSpawn
+### 03-3 NetworkBehaviour와 OnNetworkSpawn
 
 캐릭터 스크립트는 "나는 서버인가, 이 캐릭터는 내 것인가"를 알아야 합니다. NGO의 정보를 읽을 수 있는 스크립트는 `MonoBehaviour` 대신 **NetworkBehaviour**를 물려받습니다. NetworkBehaviour는 MonoBehaviour를 물려받은 클래스라서 `Update` 같은 이벤트 함수도 그대로 씁니다.
 
@@ -155,7 +155,7 @@ Player 1: IsServer=False, IsClient=True, IsOwner=True, IsLocalPlayer=True
 
 확인이 끝나면 `WhoAmI`는 프리팹에서 떼어도 됩니다.
 
-### 09-4 내 캐릭터만 움직이기
+### 03-4 내 캐릭터만 움직이기
 
 이제 캡슐을 움직입니다. 3D 과정 Chapter 05처럼 입력 액션 에셋부터 만듭니다.
 
@@ -260,27 +260,27 @@ namespace NetArena.Player
 - `if (!IsOwner) return;`: 이 캐릭터의 주인이 아니면 이번 프레임에 아무것도 하지 않습니다. 다른 사람 캐릭터의 사본은 입력을 읽지 않습니다.
 - `transform.position += move * (moveSpeed * Time.deltaTime)`: Character Controller 없이 위치에 바로 더합니다. 벽에 막히지 않는 대신 코드가 가장 짧습니다. 이 경기장은 넓은 바닥 하나라서 충분합니다.
 - `Quaternion.LookRotation(move)`: 3D 과정 Chapter 04처럼 가는 쪽을 바라보게 돌립니다. 입력이 거의 없을 때는 돌리지 않습니다.
-- `SpawnPosition(clientId)`: 번호를 4로 나눈 나머지 0~3에 따라 x를 -3, -1, 1, 3으로 나눕니다. `static`이라 나중에 다른 스크립트에서도 부를 수 있습니다. 부활 자리를 정하는 Chapter 12에서 다시 씁니다.
+- `SpawnPosition(clientId)`: 번호를 4로 나눈 나머지 0~3에 따라 x를 -3, -1, 1, 3으로 나눕니다. `static`이라 나중에 다른 스크립트에서도 부를 수 있습니다. 부활 자리를 정하는 Chapter 06에서 다시 씁니다.
 - `OnNetworkSpawn`에서 위치를 정하는 것도 주인만 합니다. 다음 소절에서 정하는 방식으로는 주인의 위치가 정답이 되기 때문입니다.
 
-### 09-5 NetworkTransform: 서버 권한
+### 03-5 NetworkTransform: 서버 권한
 
 위치를 모두에게 알리는 컴포넌트가 **NetworkTransform**입니다. 한 컴퓨터를 **권한**을 가진 쪽으로 정해, 그 컴퓨터의 위치, 회전, 크기가 바뀌면 다른 모두에게 보냅니다. 받은 쪽은 갑자기 순간이동하지 않도록 사이를 부드럽게 채워 그립니다.
 
 `Player` 프리팹에 **Add Component > Netcode > Network Transform**을 붙입니다. **Authority Mode**의 처음 값은 `Server`입니다.
 
-![Player 프리팹의 Network Transform: 1 Authority Mode Server, 2 Position, Rotation, Scale의 Sync 체크, 3 Interpolate 켜짐](./img/09-network-transform.png)
+![Player 프리팹의 Network Transform: 1 Authority Mode Server, 2 Position, Rotation, Scale의 Sync 체크, 3 Interpolate 켜짐](./img/03-network-transform.png)
 
 이 상태로 접속해 봅니다.
 
 - 호스트 창에서 W를 누르면 0번 캐릭터가 움직이고, 클라이언트 창에서도 그 움직임이 보인다.
 - 클라이언트 창에서 W를 누르면 1번 캐릭터가 제자리에서 떨기만 하고 나아가지 못한다. 호스트 창에서는 꼼짝하지 않는다.
 
-Authority Mode가 `Server`이면 **서버의 위치만 정답**입니다. 호스트는 서버이므로 자기 캐릭터를 움직이면 그대로 퍼집니다. 클라이언트가 자기 사본을 옮겨도 서버는 그 사실을 모르고, 클라이언트의 NetworkTransform은 매 프레임 서버에서 온 위치로 되돌려 놓습니다. Chapter 07의 서버 권한 그대로입니다.
+Authority Mode가 `Server`이면 **서버의 위치만 정답**입니다. 호스트는 서버이므로 자기 캐릭터를 움직이면 그대로 퍼집니다. 클라이언트가 자기 사본을 옮겨도 서버는 그 사실을 모르고, 클라이언트의 NetworkTransform은 매 프레임 서버에서 온 위치로 되돌려 놓습니다. Chapter 01의 서버 권한 그대로입니다.
 
-서버 권한에서 클라이언트가 움직이려면 "앞으로 가고 싶다"는 입력을 서버에 보내고, 서버가 캐릭터를 옮겨야 합니다. 서버에 요청을 보내는 방법은 다음 장의 RPC입니다. 그렇게 만들면 키를 누른 뒤 서버를 한 바퀴 돌아온 다음에야 내 캐릭터가 움직여 조작이 굼떠집니다. Chapter 07에서 본 지연입니다.
+서버 권한에서 클라이언트가 움직이려면 "앞으로 가고 싶다"는 입력을 서버에 보내고, 서버가 캐릭터를 옮겨야 합니다. 서버에 요청을 보내는 방법은 다음 장의 RPC입니다. 그렇게 만들면 키를 누른 뒤 서버를 한 바퀴 돌아온 다음에야 내 캐릭터가 움직여 조작이 굼떠집니다. Chapter 01에서 본 지연입니다.
 
-### 09-6 NetworkTransform: 소유자 권한
+### 03-6 NetworkTransform: 소유자 권한
 
 다른 방법은 캐릭터의 **주인**에게 권한을 주는 것입니다. Authority Mode를 `Owner`로 바꿉니다.
 
@@ -296,9 +296,9 @@ Authority Mode가 `Server`이면 **서버의 위치만 정답**입니다. 호스
 
 NetArena는 플레이어 이동에 `Owner`를 씁니다. 움직임이 바로 반응해야 손맛이 나기 때문입니다. 대신 **체력과 공격 판정은 서버가 정합니다**. 위치는 주인이 보내더라도 "누가 맞았는지"는 서버가 자기가 아는 위치로 판단합니다. 위치를 순간이동시키는 치트는 서버가 이동 거리를 검사하는 방식으로 막을 수 있는데, 이 과정에서는 다루지 않습니다.
 
-`Owner` 방식에서 다른 컴퓨터가 위치를 바꾸려 하면 어떻게 될까요? 예를 들어 서버가 죽은 캐릭터를 부활 자리로 옮기고 싶어도, 정답은 주인의 위치이므로 서버의 변경은 덮어써집니다. 이럴 때는 서버가 주인에게 "여기로 옮겨라"라고 부탁해야 합니다. Chapter 12에서 이 부탁을 RPC로 만듭니다.
+`Owner` 방식에서 다른 컴퓨터가 위치를 바꾸려 하면 어떻게 될까요? 예를 들어 서버가 죽은 캐릭터를 부활 자리로 옮기고 싶어도, 정답은 주인의 위치이므로 서버의 변경은 덮어써집니다. 이럴 때는 서버가 주인에게 "여기로 옮겨라"라고 부탁해야 합니다. Chapter 06에서 이 부탁을 RPC로 만듭니다.
 
-### 09-7 따라하기 — 둘이 함께 걷기
+### 03-7 따라하기 — 둘이 함께 걷기
 
 1. `Crate` 네트워크 프리팹과 `CrateSpawner`를 만들고, `Spawn()`이 있을 때와 없을 때 클라이언트 창에 상자가 보이는지 비교한다.
 2. `WhoAmI`를 붙여 호스트와 클라이언트에서 찍히는 값을 비교한 뒤 뗀다.
@@ -332,6 +332,6 @@ NetArena는 플레이어 이동에 `Owner`를 씁니다. 움직임이 바로 반
 
 ---
 
-[다음 문서: Chapter 10 RPC로 요청 보내기](./10-rpc.md)
+[다음 문서: Chapter 04 RPC로 요청 보내기](./04-rpc.md)
 
 [상위 문서로 돌아가기](./README.md)

@@ -25,7 +25,7 @@ C# Chapter 19에서 이 방식을 **비동기**라고 배웠습니다. `await`�
 
 ### 03-2 await만 붙여서는 아직 한 명
 
-먼저 Chapter 02-5 서버의 기다리는 곳에 `await`만 붙여 봅니다. `Main`이 `await`를 쓰려면 Chapter 19처럼 `static async Task Main()`으로 바꾸고, 파일 위에 `using System.Threading.Tasks;`를 더합니다.
+먼저 Chapter 02-5 서버의 기다리는 곳에 `await`만 붙여 봅니다. `Main`이 `await`를 쓰려면 C# Chapter 19처럼 `static async Task Main()`으로 바꾸고, 파일 위에 `using System.Threading.Tasks;`를 더합니다.
 
 `EchoServer`의 `Program.cs`를 아래처럼 바꾸고, Chapter 02-6처럼 클라이언트 A와 B를 띄워 보세요. 클라이언트는 Chapter 02-5의 `EchoClient`를 그대로 씁니다.
 

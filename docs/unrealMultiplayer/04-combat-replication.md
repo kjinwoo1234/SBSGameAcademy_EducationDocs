@@ -1,4 +1,4 @@
-# Chapter 33 전투 리플리케이션
+# Chapter 04 전투 리플리케이션
 
 ## 학습 목표
 
@@ -9,9 +9,9 @@
 
 ## 본문
 
-### 33-1 지금 무엇이 어긋나는가
+### 04-1 지금 무엇이 어긋나는가
 
-Chapter 32까지 고친 게임을 플레이어 수 2, 리슨 서버로 실행하고 **클라이언트 창**에서 공격해 봅니다. 세 가지가 어긋납니다.
+Chapter 03까지 고친 게임을 플레이어 수 2, 리슨 서버로 실행하고 **클라이언트 창**에서 공격해 봅니다. 세 가지가 어긋납니다.
 
 | 행동 | 클라이언트 창 | 호스트 창 |
 |---|---|---|
@@ -19,15 +19,15 @@ Chapter 32까지 고친 게임을 플레이어 수 2, 리슨 서버로 실행하
 | 발사체 발사 | 구체가 날아간다 | 구체가 보이지 않는다 |
 | 근접 공격 | 내 캐릭터가 검을 휘두른다 | 그 캐릭터가 가만히 서 있다 |
 
-원인은 모두 같습니다. `Fire`와 `Attack`이 입력을 받은 컴퓨터에서만 실행되기 때문입니다. 클라이언트가 `ApplyDamage`를 호출해도 Chapter 32의 가드가 막으므로 체력은 줄지 않습니다. 가드는 제 역할을 한 것이고, 빠진 것은 "서버에게 대신 해 달라고 요청하는 길"입니다.
+원인은 모두 같습니다. `Fire`와 `Attack`이 입력을 받은 컴퓨터에서만 실행되기 때문입니다. 클라이언트가 `ApplyDamage`를 호출해도 Chapter 03의 가드가 막으므로 체력은 줄지 않습니다. 가드는 제 역할을 한 것이고, 빠진 것은 "서버에게 대신 해 달라고 요청하는 길"입니다.
 
 호스트 창에서 공격하면 데미지가 들어갑니다. 호스트는 서버이기도 하기 때문입니다. 한쪽 창에서만 되는 기능은 대부분 이 차이에서 나옵니다. 멀티플레이 기능은 항상 **클라이언트 창에서** 확인합니다.
 
-### 33-2 발사 요청을 Server RPC로 보내기
+### 04-2 발사 요청을 Server RPC로 보내기
 
-Chapter 30에서 선언만 해 본 `Server_RequestFire`를 실제로 구현합니다. 클라이언트는 "쏘고 싶다"는 요청만 보내고, 쏠 수 있는지 판단하고 쏘는 일은 서버가 합니다.
+Chapter 01에서 선언만 해 본 `Server_RequestFire`를 실제로 구현합니다. 클라이언트는 "쏘고 싶다"는 요청만 보내고, 쏠 수 있는지 판단하고 쏘는 일은 서버가 합니다.
 
-먼저 Chapter 27의 `Fire` 안에 있던 내용을 함수 두 개로 옮깁니다. 27-7의 6번을 이미 했다면 그 함수를 그대로 씁니다.
+먼저 언리얼 엔진 과정 Chapter 27의 `Fire` 안에 있던 내용을 함수 두 개로 옮깁니다. 27-7의 6번을 이미 했다면 그 함수를 그대로 씁니다.
 
 ```cpp
 // MyCharacter.h
@@ -85,7 +85,7 @@ void AMyCharacter::Server_RequestFire_Implementation()
 **코드 해석**
 
 - `Fire`는 입력을 받은 컴퓨터에서 실행됩니다. 이제 직접 쏘지 않고 `Server_RequestFire()`를 호출하기만 합니다.
-- `Server_RequestFire_Implementation`은 서버에서 실행됩니다. Chapter 30에서 설명한 대로 호출하는 이름과 내용을 적는 함수의 이름이 다릅니다. 헤더에는 `Server_RequestFire`만 선언하고, `_Implementation`은 선언하지 않습니다.
+- `Server_RequestFire_Implementation`은 서버에서 실행됩니다. Chapter 01에서 설명한 대로 호출하는 이름과 내용을 적는 함수의 이름이 다릅니다. 헤더에는 `Server_RequestFire`만 선언하고, `_Implementation`은 선언하지 않습니다.
 - `CanFire`는 마지막 발사 뒤 `FireInterval`초가 지났는지 확인합니다. `GetWorld()->GetTimeSeconds()`는 레벨이 시작된 뒤 흐른 시간입니다.
 - `LastFireTime`은 서버에서만 바뀝니다. 클라이언트가 조작된 프로그램으로 요청을 초당 수백 번 보내도 서버가 간격을 지킵니다.
 - 호스트가 `Server_RequestFire()`를 호출하면 네트워크를 거치지 않고 그 자리에서 `_Implementation`이 실행됩니다. 호스트와 클라이언트가 같은 코드 경로를 쓰게 됩니다.
@@ -94,9 +94,9 @@ void AMyCharacter::Server_RequestFire_Implementation()
 
 빌드하고 클라이언트 창에서 히트스캔으로 쏩니다. 이번에는 상대의 체력이 두 창에서 함께 줄어듭니다. 디버그 선은 서버에서 그려지므로 호스트 창에만 보입니다.
 
-### 33-3 발사체 복제하기
+### 04-3 발사체 복제하기
 
-`bUseProjectile`을 켜고 클라이언트 창에서 쏘면 이번에는 **호스트 창에만** 구체가 보입니다. 서버에서 스폰했지만 발사체가 복제되지 않는 액터이기 때문입니다. Chapter 30에서 배운 대로 복제를 켭니다.
+`bUseProjectile`을 켜고 클라이언트 창에서 쏘면 이번에는 **호스트 창에만** 구체가 보입니다. 서버에서 스폰했지만 발사체가 복제되지 않는 액터이기 때문입니다. Chapter 01에서 배운 대로 복제를 켭니다.
 
 ```cpp
 // MyProjectile.cpp 생성자 안에 추가
@@ -132,9 +132,9 @@ void AMyProjectile::OnHit(UPrimitiveComponent* HitComponent, AActor* OtherActor,
 
 스폰하는 쪽은 고칠 것이 없습니다. `FireProjectile`은 이미 서버에서만 호출되기 때문입니다. 클라이언트가 직접 스폰하면 그 구체는 그 창에만 있는 가짜가 되어, 맞아도 데미지가 없고 다른 사람에게 보이지도 않습니다.
 
-### 33-4 소리와 이펙트는 Multicast로
+### 04-4 소리와 이펙트는 Multicast로
 
-Chapter 29에서 `Fire` 안에 넣었던 총성과 명중 이펙트는 이제 서버에서만 재생됩니다. 호스트 창에서만 소리가 나고 클라이언트는 아무것도 듣지 못합니다. 모든 컴퓨터에서 재생되게 Multicast RPC로 옮깁니다.
+언리얼 엔진 과정 Chapter 29에서 `Fire` 안에 넣었던 총성과 명중 이펙트는 이제 서버에서만 재생됩니다. 호스트 창에서만 소리가 나고 클라이언트는 아무것도 듣지 못합니다. 모든 컴퓨터에서 재생되게 Multicast RPC로 옮깁니다.
 
 ```cpp
 // MyCharacter.h
@@ -186,9 +186,9 @@ Multicast_PlayFireFX(bHit, Hit.ImpactPoint, Hit.ImpactNormal);
 
 결과에 영향을 주는 것은 서버 한 곳에서, 보이고 들리기만 하는 것은 각자의 컴퓨터에서 처리합니다.
 
-### 33-5 근접 공격에 적용하기
+### 04-5 근접 공격에 적용하기
 
-Chapter 20의 콤보 공격도 같은 원칙으로 나눕니다. 공격 동작은 모든 컴퓨터에서 보여야 하고, 판정과 데미지는 서버에서만 일어나야 합니다.
+언리얼 엔진 과정 Chapter 20의 콤보 공격도 같은 원칙으로 나눕니다. 공격 동작은 모든 컴퓨터에서 보여야 하고, 판정과 데미지는 서버에서만 일어나야 합니다.
 
 ```cpp
 // MyCharacter.h
@@ -220,7 +220,7 @@ void AMyCharacter::Multicast_Attack_Implementation()
 }
 ```
 
-`DoAttack`에는 Chapter 20에서 `Attack`에 있던 콤보 로직을 그대로 옮깁니다.
+`DoAttack`에는 언리얼 엔진 과정 Chapter 20에서 `Attack`에 있던 콤보 로직을 그대로 옮깁니다.
 
 **코드 해석**
 
@@ -238,15 +238,15 @@ void AMyCharacter::AttackCheck()
 		return;
 	}
 
-	// Chapter 21의 스윕과 Chapter 22의 ApplyDamage는 그대로 둔다
+	// 언리얼 엔진 과정 Chapter 21의 스윕과 언리얼 엔진 과정 Chapter 22의 ApplyDamage는 그대로 둔다
 }
 ```
 
-몽타주는 모든 컴퓨터에서 재생되므로 `AttackHitCheck` 노티파이도 모든 컴퓨터에서 발생합니다. 가드가 없으면 컴퓨터마다 따로 스윕해 결과가 어긋납니다. 서버에서만 스윕하고 데미지를 주면, 줄어든 체력은 Chapter 32의 RepNotify로 모두에게 전달됩니다.
+몽타주는 모든 컴퓨터에서 재생되므로 `AttackHitCheck` 노티파이도 모든 컴퓨터에서 발생합니다. 가드가 없으면 컴퓨터마다 따로 스윕해 결과가 어긋납니다. 서버에서만 스윕하고 데미지를 주면, 줄어든 체력은 Chapter 03의 RepNotify로 모두에게 전달됩니다.
 
 호스트 창에서 공격하는 캐릭터가 화면 밖에 있을 때 판정이 일어나지 않는다면, 캐릭터 블루프린트에서 메시 컴포넌트의 **비저빌리티 기반 애님 틱 옵션**을 **Always Tick Pose and Refresh Bones**로 바꿉니다. 화면에 보이지 않는 캐릭터는 엔진이 애니메이션 갱신을 줄여 노티파이가 늦어질 수 있기 때문입니다.
 
-### 33-6 따라하기 — 발사·데미지 동기화
+### 04-6 따라하기 — 발사·데미지 동기화
 
 1. 플레이어 수 2, 리슨 서버로 실행해 33-1의 표와 같은 증상을 먼저 확인한다.
 2. `Fire`를 `Server_RequestFire`를 거치도록 고치고 `FireHitscan`과 `FireProjectile`로 나눈다.
@@ -257,7 +257,7 @@ void AMyCharacter::AttackCheck()
 7. 근접 공격을 33-5처럼 고치고, 클라이언트 창에서 공격했을 때 호스트 창에서도 동작이 보이는지 확인한다.
 8. `FireInterval`을 `1.0`으로 바꾸고 연타해도 1초에 한 발만 나가는지 확인한 뒤 되돌린다.
 
-![PIE 두 창에서 같은 발사체 궤적·체력 감소가 보이는 전투 동기화 확인 화면](./img/33-combat-replication-pie.png)
+![PIE 두 창에서 같은 발사체 궤적·체력 감소가 보이는 전투 동기화 확인 화면](./img/04-combat-replication-pie.png)
 
 한쪽 창에만 보이는 것이 있으면 아래 순서로 찾습니다.
 
@@ -266,14 +266,14 @@ void AMyCharacter::AttackCheck()
 | 클라이언트가 쏴도 서버 로그가 없다 | `Fire`가 `Server_RequestFire()`를 호출하는가. 호출한 캐릭터가 내 소유인가 |
 | 발사체가 호스트 창에만 보인다 | 발사체 생성자의 `bReplicates` |
 | 소리와 이펙트가 호스트 창에만 있다 | 재생 코드가 Multicast 안에 있는가 |
-| 체력이 한쪽만 줄어든다 | Chapter 32의 `DOREPLIFETIME`과 `OnRep_CurrentHealth` |
+| 체력이 한쪽만 줄어든다 | Chapter 03의 `DOREPLIFETIME`과 `OnRep_CurrentHealth` |
 
 ### 연습문제
 
 1. 문제: 발사체를 클라이언트에서 직접 스폰할 때 생기는 문제 두 가지를 쓰세요.
 2. 문제: 발사 간격 검사를 클라이언트의 `Fire`가 아니라 서버의 `_Implementation`에 두는 이유를 한 문장으로 쓰세요.
 3. 문제: 명중 이펙트를 리플리케이션이 아니라 Multicast RPC로 보내는 이유를 한 문장으로 쓰세요.  
-   - 조건: Chapter 30의 상태와 사건 구분을 쓸 것
+   - 조건: Chapter 01의 상태와 사건 구분을 쓸 것
 4. 문제: `AttackCheck`에서 `HasAuthority` 가드를 빼면 생기는 문제를 한 문장으로 쓰세요.
 
 ### 정답 포인트

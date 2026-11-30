@@ -1,4 +1,4 @@
-# Chapter 11 NetworkVariable로 체력 동기화
+# Chapter 05 NetworkVariable로 체력 동기화
 
 ## 학습 목표
 
@@ -9,7 +9,7 @@
 
 ## 본문
 
-### 11-1 체력을 RPC로 보내면
+### 05-1 체력을 RPC로 보내면
 
 캐릭터가 맞을 때마다 서버가 `[Rpc(SendTo.ClientsAndHost)] SetHealthRpc(80)`으로 모두에게 알린다고 해 봅시다. 접속해 있는 사람끼리는 잘 맞습니다. 그런데 몇 가지가 어긋납니다.
 
@@ -25,7 +25,7 @@ RPC는 "지금 일어난 일"을 알리는 데 맞습니다. 체력처럼 **계�
 | 늦게 들어온 사람 | 받지 못한다 | 지금 값을 받는다 |
 | 쓰는 곳 | 인사, 공격 연출, 효과음 | 체력, 점수, 남은 시간 |
 
-### 11-2 NetworkVariable 만들기
+### 05-2 NetworkVariable 만들기
 
 `Player` 폴더에 `PlayerHealth`를 만들어 `Player` 프리팹 루트에 붙입니다. 맞는 기능은 다음 장에서 만들고, 지금은 호스트에서 K를 누르면 모두가 10씩 깎이는 시험 키로 확인합니다.
 
@@ -90,7 +90,7 @@ Player 1 체력 80
 - `TakeDamage` 첫 줄의 `if (!IsServer) return;`: 체력을 깎는 일은 서버에서만 합니다. 다음 소절에서 이유를 봅니다.
 - 값이 바뀌지 않았으면 보내지 않습니다. `health.Value = 80`을 이미 80일 때 다시 적어도 네트워크로는 아무것도 가지 않습니다.
 
-### 11-3 쓰기 권한
+### 05-3 쓰기 권한
 
 클라이언트가 자기 체력을 직접 고치면 어떻게 될까요? `Update`에 시험 줄을 하나 더 넣습니다.
 
@@ -127,11 +127,11 @@ NetworkVariable에는 **쓰기 권한**이 있고, 처음 값은 `Server`입니�
 | 셋째, 쓰기 권한 | `Server` | 서버만 바꾼다. 처음 값 |
 | | `Owner` | 주인만 바꾼다 |
 
-이렇게 바꾸고 클라이언트에서 H를 누르면 체력이 999가 되고 모두에게 퍼집니다. 이것이 Chapter 07에서 본 치트입니다. 체력은 **서버가 판정하는 값**이므로 쓰기 권한을 `Server`로 둡니다. 확인했으면 선언을 `new NetworkVariable<int>()`로 되돌리고 H 시험 줄도 지웁니다.
+이렇게 바꾸고 클라이언트에서 H를 누르면 체력이 999가 되고 모두에게 퍼집니다. 이것이 Chapter 01에서 본 치트입니다. 체력은 **서버가 판정하는 값**이므로 쓰기 권한을 `Server`로 둡니다. 확인했으면 선언을 `new NetworkVariable<int>()`로 되돌리고 H 시험 줄도 지웁니다.
 
 주인 쓰기 권한은 "내 캐릭터 모자 색"처럼 치트가 되어도 게임에 문제가 없는 값에 씁니다.
 
-### 11-4 OnValueChanged
+### 05-4 OnValueChanged
 
 L을 눌러 물어보는 방식은 불편합니다. 체력바를 매 프레임 `health.Value`로 다시 그릴 수도 있지만, 값이 바뀔 때만 알려 주면 더 좋습니다. NetworkVariable의 **OnValueChanged**는 값이 바뀔 때마다 불리는 자리입니다. 바뀌기 전 값과 바뀐 뒤 값을 함께 넘겨줍니다.
 
@@ -211,7 +211,7 @@ Player 1 체력 100 -> 90
 - `event Action<int, int> Changed`: `PlayerHealth`가 자기 바깥에 알리는 이벤트입니다. 체력바는 NetworkVariable을 직접 보지 않고 이것만 구독합니다. 2D 과정 Chapter 19의 `Health.Changed`와 같은 모양입니다.
 - `Current`, `Max`: 바깥에서 지금 체력을 읽을 때 씁니다. `health` 상자 자체는 바깥에 내놓지 않아, 다른 스크립트가 실수로 `Value`를 쓰지 못하게 합니다.
 
-### 11-5 머리 위 체력바
+### 05-5 머리 위 체력바
 
 3D 과정 Chapter 22의 World Space Canvas로 캐릭터 머리 위에 체력바를 띄웁니다.
 
@@ -247,7 +247,7 @@ namespace NetArena.UI
 
 호스트에서 K를 누를 때마다 두 창의 체력바가 함께 줄어듭니다.
 
-![두 창의 머리 위 체력바: 1 호스트 창의 두 캐릭터 체력바가 70%, 2 클라이언트 창도 같은 길이, 3 체력바 위의 인사 말풍선 자리](./img/11-health-bars.png)
+![두 창의 머리 위 체력바: 1 호스트 창의 두 캐릭터 체력바가 70%, 2 클라이언트 창도 같은 길이, 3 체력바 위의 인사 말풍선 자리](./img/05-health-bars.png)
 
 #### 코드 해석
 
@@ -255,7 +255,7 @@ namespace NetArena.UI
 - `OnEnable`에서 구독합니다. 캐릭터가 만들어지는 순간 켜지므로, `PlayerHealth`의 `OnNetworkSpawn`보다 먼저 구독이 끝나 있습니다. 다음 소절에서 이 순서가 중요해집니다.
 - `(float)current / max`: 3D 과정 Chapter 22와 같이 정수 나눗셈을 피합니다.
 
-### 11-6 늦게 들어온 플레이어
+### 05-6 늦게 들어온 플레이어
 
 Multiplayer Play Mode에서 추가 에디터를 둘로 늘립니다. 08-7의 Play Mode Scenarios 창에서 **Additional Editor Instances**의 **+**를 한 번 더 누르면 됩니다.
 
@@ -289,7 +289,7 @@ NetworkVariable로 화면을 그릴 때는 이 두 가지를 늘 함께 둡니�
 | `OnNetworkSpawn` | 지금 값으로 화면을 한 번 그린다 |
 | `OnValueChanged` | 바뀔 때마다 다시 그린다 |
 
-### 11-7 따라하기 — 모두에게 보이는 체력
+### 05-7 따라하기 — 모두에게 보이는 체력
 
 1. `PlayerHealth`를 만들어 K로 깎고 L로 두 창의 값이 같은지 확인한다.
 2. H 시험 줄로 클라이언트에서 쓰기 오류가 나는지 보고, 쓰기 권한을 `Owner`로 바꿔 치트가 되는 것을 본 뒤 되돌린다.
@@ -318,10 +318,10 @@ NetworkVariable로 화면을 그릴 때는 이 두 가지를 늘 함께 둡니�
 
 1. 클라이언트는 쓰기 권한이 없어 `health.Value`를 바꾸지 못한다. 체력은 그대로이고 `Write permissions (Server) ... is not allowed!` 오류가 찍힌다. 서버 검사는 오류를 막아 주는 첫 번째 문이다.
 2. `OnChanged` 안에서 `if (health.IsOwner) fill.color = Color.green; else fill.color = Color.red;`를 둔다. `OnChanged`는 `OnNetworkSpawn`에서 처음 불리므로 그때는 `IsOwner`가 이미 정해져 있다. `Awake`나 `OnEnable`에서 정하면 아직 주인이 정해지지 않아 모두 빨갛게 된다.
-3. NetworkVariable을 쓰고 쓰기 권한은 `Server`로 둔다. 늦게 들어온 사람도 지금 남은 시간을 받아야 하고, 시간은 서버가 정하는 값이다. Chapter 14에서 실제로 만든다.
+3. NetworkVariable을 쓰고 쓰기 권한은 `Server`로 둔다. 늦게 들어온 사람도 지금 남은 시간을 받아야 하고, 시간은 서버가 정하는 값이다. Chapter 08에서 실제로 만든다.
 
 ---
 
-[다음 문서: Chapter 12 서버가 판정하는 공격](./12-server-authoritative-attack.md)
+[다음 문서: Chapter 06 서버가 판정하는 공격](./06-server-authoritative-attack.md)
 
 [상위 문서로 돌아가기](./README.md)
