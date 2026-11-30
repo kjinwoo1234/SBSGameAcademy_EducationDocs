@@ -25,7 +25,7 @@
 Windows 프로그래밍
 - [Win32 API](./docs/windowsApi/README.md)
 
-네트워크 프로그래밍 (엔진 없이 소켓으로)
+네트워크 프로그래밍
 - [C# 소켓 프로그래밍](./docs/csharpSocket/README.md)
 - [C/C++ 소켓 프로그래밍 (Winsock)](./docs/cppSocket/README.md)
 
