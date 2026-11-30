@@ -29,7 +29,7 @@
 
 ![Floor의 Inspector 위쪽: 1 Layer가 Ground](./img/08-floor-layer.png)
 
-레이어 번호 0~5는 Unity가 미리 쓰는 자리라 6번부터 씁니다. 완성본과 번호를 맞춰 두면 나중에 비교하기 쉽습니다. 이후 장에서 `Enemy`(8), `Projectile`(9)도 추가합니다.
+레이어 번호 0~5는 대부분 Unity가 미리 쓰는 자리라(3번만 비어 있습니다) 6번부터 씁니다. 완성본과 번호를 맞춰 두면 나중에 비교하기 쉽습니다. 이후 장에서 `Enemy`(8), `Projectile`(9)도 추가합니다.
 
 ### 08-3 레이캐스트와 콜라이더 캐스트
 
@@ -203,7 +203,7 @@ namespace Bastion.Player
 
 - `LayerMask groundLayer`: 검사할 레이어를 고르는 칸입니다. Inspector에 레이어 목록이 체크 상자로 나옵니다.
 - `[Header("Ground Check")]`: Inspector에 굵은 소제목을 넣어 칸을 묶어 보여 줍니다. 동작에는 영향이 없습니다.
-- `ContactFilter2D`: 검사 조건 묶음입니다. 여기서는 "groundLayer에 속하고, 트리거(Chapter 21)가 아닌 콜라이더만"입니다.
+- `ContactFilter2D`: 검사 조건 묶음입니다. 여기서는 "groundLayer에 속하고, 트리거(Chapter 23)가 아닌 콜라이더만"입니다.
 - `bodyCollider.Cast(방향, 조건, 결과배열, 거리)`: 내 콜라이더를 아래로 0.1만큼 밀어 보고, 부딪힌 것들을 `groundHits` 배열에 채운 뒤 개수를 돌려줍니다. 결과를 담을 배열을 미리 만들어 두고 재사용하면 매 프레임 새 배열을 만들지 않아도 됩니다.
 - `groundHits[i].normal.y > 0.7f`: 부딪힌 면의 법선이 충분히 위를 향하면 바닥입니다.
 - 마지막 `if`: 점프 직후 올라가는 동안 발판 모서리를 스치면 바닥으로 잘못 판단해 공중에서 또 점프할 수 있습니다. 위로 움직이는 중에는 바닥이 아니라고 봅니다.

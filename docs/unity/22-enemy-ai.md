@@ -112,7 +112,11 @@ namespace Bastion.Enemy
             bool walking;
             public ChaseState(MeleeEnemy enemy) : base(enemy) => owner = enemy;
 
-            public override void Enter() => walking = false;
+            public override void Enter()
+            {
+                walking = false;
+                Enemy.PlayAnimation("Idle");
+            }
 
             public override void FixedTick()
             {
@@ -197,8 +201,8 @@ namespace Bastion.Enemy
 #### 코드 해석
 
 - **추적 포기 거리가 감지 거리보다 깁니다**(감지 7, 포기 11). 같으면 경계선에서 기사가 한 발짝씩 움직일 때마다 추적과 순찰이 번갈아 바뀌어 적이 덜덜 떱니다. 들어올 때와 나갈 때의 기준을 다르게 두는 방법은 게임에서 자주 씁니다.
-- `ChaseState`의 `walking`: 걷기와 서기 애니메이션을 매 프레임 다시 틀지 않도록, 바뀔 때만 `PlayAnimation`을 부릅니다.
-- 공격 사거리 안이면 멈추고, 쿨다운(1.4초)이 지났으면 공격합니다. 낭떠러지 앞에서는 따라가지 않고 멈춥니다.
+- `ChaseState`의 `walking`: 걷기와 서기 애니메이션을 매 프레임 다시 틀지 않도록, 바뀔 때만 `PlayAnimation`을 부릅니다. `Enter`에서는 `walking`을 `false`로 두면서 `Idle`을 한 번 틉니다. 공격이나 피격을 마치고 돌아왔을 때 기사가 사거리 안에 있으면 `SetWalking(false)`가 "이미 서 있다"며 넘어가, 앞 상태의 애니메이션이 남기 때문입니다.
+- 공격 사거리 안이면 멈추고, 쿨다운(`Attack Cooldown`, 코드 기본값 1.2초, 완성본은 1.4초)이 지났으면 공격합니다. 낭떠러지 앞에서는 따라가지 않고 멈춥니다.
 - `AttackState`: 플레이어의 공격과 같은 `AttackStep`과 `HitboxQuery`를 씁니다. 판정이 처음 시작되는 순간 `RaiseAttackReleased()`로 "지금 휘둘렀다"고 알립니다. Chapter 32에서 이 순간에 칼 소리를 냅니다.
 
 `EnemyController`에는 이 알림을 위한 이벤트를 추가합니다.
@@ -292,7 +296,7 @@ protected virtual void OnDrawGizmosSelected()
 
 1. `EnemyController`에 시야 감지, `AttackReleased` 이벤트, 방어, Gizmos를 추가한다.
 2. `MeleeEnemy`에 추적, 공격 상태를 추가한다.
-3. `SkeletonData`의 수치를 완성본 화면(Chapter 21)대로 맞춘다. Attack은 Active Start 0.58, Damage 15 정도로 둔다.
+3. `SkeletonData`의 수치를 완성본 화면(Chapter 21)대로 맞춘다. Attack은 Active Start 0.58, Damage 15 정도로 둔다. Active Start를 올릴 때는 Active End도 그보다 큰 값(예: 0.7)으로 함께 올린다. 코드 기본값 0.55를 그대로 두면 Active End가 Active Start보다 작아 공격 판정이 한 번도 켜지지 않는다.
 4. 벽 뒤에 숨으면 해골이 쫓아오지 않는지, 멀리 달아나면 순찰로 돌아가는지 확인한다.
 5. 정면에서 때리면 가끔 방패로 막고, 뒤에서 때리면 항상 맞는지 확인한다.
 

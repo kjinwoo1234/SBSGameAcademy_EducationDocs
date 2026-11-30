@@ -159,7 +159,7 @@ async Awaitable Start()
 }
 ```
 
-- `Start`도 `async Awaitable Start()`로 쓸 수 있습니다. Unity가 알아서 기다려 줍니다.
+- `Start`도 `async Awaitable Start()`로 쓸 수 있습니다. 다만 Unity는 이 `Start`가 끝나기를 기다리지 않습니다. `await`에서 멈춰 있는 동안에도 `Update`는 매 프레임 불립니다.
 - `HeavyCalculation()`은 순수 C# 계산이라고 가정합니다. 이 구간에서 `transform` 등을 건드리면 32-1의 오류가 납니다.
 
 ### 32-4 무엇을 쓸까

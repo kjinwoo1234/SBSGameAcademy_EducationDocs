@@ -67,7 +67,7 @@ Quality 단계 "Mobile" ─쓴다─▶  Mobile_RPAsset ────────
 | Shadows | 그림자를 그릴 거리(Max Distance)와 구간 수(Cascade Count) | Chapter 14, 24 |
 | Post-processing | 화면 효과의 색 계산 방식(Grading Mode) | Chapter 15, 24 |
 
-URP Asset은 "얼마나 곱게 그릴까"를 정하는 **품질 손잡이** 모음이라고 생각하면 됩니다. 같은 Renderer를 쓰더라도 `PC_RPAsset`은 그림자를 멀리까지 곱게, `Mobile_RPAsset`은 가깝게만 거칠게 그리도록 값이 다릅니다. 두 파일을 번갈아 선택해 **Shadows > Max Distance** 값이 서로 다른 것만 확인해 봅니다.
+URP Asset은 "얼마나 곱게 그릴까"를 정하는 **품질 손잡이** 모음이라고 생각하면 됩니다. 같은 Renderer를 쓰더라도 `PC_RPAsset`은 그림자를 여러 구간으로 나눠 곱게, `Mobile_RPAsset`은 한 구간으로 거칠게 그리도록 값이 다릅니다. 두 파일을 번갈아 선택해 **Shadows > Cascade Count** 값(4와 1)이 서로 다른 것만 확인해 봅니다.
 
 ### 25-4 Renderer 둘러보기
 
@@ -190,7 +190,7 @@ Project 창에서 `PC_Renderer`를 선택합니다. URP Asset이 "얼마나 곱�
 ### 25-9 따라하기 — 한 프레임 해부하기
 
 1. Quality 창에서 `PC` 단계의 Render Pipeline Asset을 눌러 `PC_RPAsset`을 찾고, Renderer List에서 `PC_Renderer`를 찾는다. `Main Camera`의 Renderer 칸과 같은지 확인한다.
-2. `PC_RPAsset`과 `Mobile_RPAsset`의 Shadows Max Distance를 비교한다. 값은 바꾸지 않는다.
+2. `PC_RPAsset`과 `Mobile_RPAsset`의 Shadows Cascade Count를 비교한다. 값은 바꾸지 않는다.
 3. `M_Glass`로 `GlassBox`를 만들어 모험가 앞에 둔다.
 4. Play 중에 Frame Debugger를 켜고 `DrawOpaqueObjects`, `DrawSkybox`, `DrawTransparentObjects`를 차례로 골라 Game 뷰에 무엇이 생기는지 적는다.
 5. `M_Silhouette`를 만들고, `PC_Renderer`에서 `Player`를 Opaque Layer Mask에서 뺀 뒤 `PlayerSilhouette`와 `PlayerNormal` 두 Render Objects를 더한다.

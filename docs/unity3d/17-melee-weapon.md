@@ -124,7 +124,7 @@ Chapter 15에서 등불을 엉덩이 뼈의 자식으로 달았던 것처럼, �
 1. `Player/Visual`을 펼쳐 오른손 뼈를 찾는다. 이름은 모델마다 다르지만 `RightHand`, `hand_r`처럼 손을 뜻하는 이름이다. KayKit 모험가에는 무기를 쥐는 자리로 만들어 둔 `handslot.r` 뼈가 `wrist.r > hand.r` 아래에 있다. 찾기 어려우면 Hierarchy 검색창에 `hand`를 적는다.
 2. `handslot.r` 아래에 빈 오브젝트 `WeaponSocket`을 만든다.
 3. `KayKit_Adventurers/KayKit_Adventurers_2.0_FREE/Assets/fbx(unity)/sword_1handed.fbx`를 `WeaponSocket`의 자식으로 넣고 이름을 `Sword`로 바꾼다.
-4. Animator 창에서 `Idle_A`를 재생해 둔 채로, Scene 뷰에서 `WeaponSocket`의 Position과 Rotation을 조금씩 바꿔 손잡이가 손바닥 안에 오게 맞춘다.
+4. 실행해 모험가가 가만히 서 있는 동안, Scene 뷰에서 `WeaponSocket`의 Position과 Rotation을 조금씩 바꿔 손잡이가 손바닥 안에 오게 맞춘다. 실행 중에 바꾼 값은 멈추면 사라지므로, 멈추기 전에 `WeaponSocket`의 Transform 오른쪽 위 점 세 개 메뉴에서 **Copy > Component**를 누르고, 멈춘 뒤 같은 메뉴의 **Paste > Component Values**로 되살린다.
 
 ![손에 쥔 칼: 1 Hierarchy의 오른손 뼈 아래 WeaponSocket과 Sword, 2 Scene 뷰에서 손바닥에 맞춘 손잡이, 3 칼날을 따라 놓인 Base와 Tip 점](./img/17-weapon-socket.png)
 

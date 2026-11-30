@@ -103,8 +103,8 @@ ACES로 바꾸면 화면이 조금 어두워지고 대비가 커집니다. 이 �
 
 이 게임의 이름처럼 모험가는 등불을 들고 다닙니다. 어두운 숲에서 늘 캐릭터 둘레를 밝혀 줍니다.
 
-1. Hierarchy에서 `Player/Visual`을 펼쳐 엉덩이 뼈(`Hips`)를 찾는다.
-2. `LanternAssets/Environment/Lantern_Hand` 모델을 `Hips`의 자식으로 끌어다 놓고, 허리 옆에 매달린 위치로 옮긴다.
+1. Hierarchy에서 `Player/Visual`을 펼쳐 엉덩이 뼈(`hips`)를 찾는다.
+2. `KayKit_Dungeon`의 `torch_lit` 모델을 `hips`의 자식으로 끌어다 놓고 이름을 `Lantern_Hand`로 바꾼 뒤, 허리 옆에 매달린 위치로 옮긴다. 묶음에 등불 모델이 따로 없어 불붙은 횃불을 등불로 쓴다.
 3. 그 자식으로 Point Light를 만들고 **Mode** `Realtime`, **Range** 5, **Intensity** 2, 따뜻한 색으로 둔다.
 4. **Shadow Type**은 `No Shadows`로 둔다. 실시간 Point Light의 그림자는 여섯 방향을 모두 그려야 해서 특히 무겁다.
 

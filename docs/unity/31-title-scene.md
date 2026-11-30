@@ -177,7 +177,7 @@ namespace Bastion.UI
 - `EventSystem.current.SetSelectedGameObject`: 처음 선택될 버튼을 정합니다. 설정 창을 닫고 돌아왔을 때도 설정 버튼을 다시 골라, 키보드 사용자가 길을 잃지 않게 합니다.
 - `#if UNITY_EDITOR ... #else ... #endif`: **조건부 컴파일**입니다. 에디터에서 실행할 때와 빌드한 게임에서 다른 코드가 들어갑니다. `Application.Quit()`은 빌드한 게임을 끄지만 에디터에서는 아무 일도 하지 않으므로, 에디터에서는 플레이 모드를 끝냅니다.
 
-Chapter 32, 33을 하기 전이라면 `SoundManager` 두 줄, `settingsPanel`이 들어간 줄들, `confirmSound`, `using Bastion.Audio;`를 주석으로 막고 설정 버튼은 잠시 비워 둡니다.
+Chapter 32, 33을 하기 전이라면 `SoundManager` 두 줄, `settingsPanel`이 들어간 줄들, `confirmSound`, `using Bastion.Audio;`를 주석으로 막습니다. Settings Button 칸에는 버튼을 그대로 연결해 두고, 눌렀을 때 하는 일(`OpenSettings`의 내용)만 잠시 비워 둡니다. 칸 자체를 비우면 `Awake`에서 오류가 납니다.
 
 `Canvas`에 `TitleMenu`를 붙이고 칸을 채웁니다.
 

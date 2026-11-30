@@ -73,7 +73,7 @@ Sprite Renderer와 Tilemap Renderer에는 순서를 정하는 칸이 두 개 있
 
 창문처럼 바둑판에 맞는 그림은 타일로 칠하고, 촛대 기둥이나 석상처럼 칸에 맞지 않는 큰 그림은 **스프라이트 오브젝트**로 놓습니다. Project 창에서 스프라이트를 Scene 뷰로 끌어다 놓으면 Sprite Renderer가 붙은 오브젝트가 바로 만들어집니다.
 
-바닥 위에 서는 장식은 피벗을 **Bottom**으로 두면 Position Y를 바닥 높이에 맞추기만 하면 됩니다. Chapter 05의 기사와 같은 방법입니다. 피벗을 바꾸려면 그림의 Import Settings에서 Sprite Mode가 `Single`일 때는 **Pivot** 칸을, `Multiple`일 때는 Sprite Editor에서 칸마다 Pivot을 고칩니다.
+바닥 위에 서는 장식은 피벗을 **Bottom Center**로 두면 Position Y를 바닥 높이에 맞추기만 하면 됩니다. Chapter 05의 기사와 같은 방법입니다. 피벗을 바꾸려면 그림의 Import Settings에서 Sprite Mode가 `Single`일 때는 **Pivot** 칸을, `Multiple`일 때는 Sprite Editor에서 칸마다 Pivot을 고칩니다.
 
 장식 오브젝트도 위 순서 표에 맞춰 Order in Layer를 정합니다. 배경 장식은 -50쯤, 바닥 앞에 놓는 소품은 1~2로 둡니다.
 

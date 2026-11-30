@@ -89,7 +89,7 @@ Terrain은 처음부터 Contribute GI가 켜져 있습니다.
 
 해 질 녘 숲에 맞게 바꿉니다.
 
-1. `LanternAssets`의 `Sky_Dusk` 머티리얼을 **Skybox Material**에 넣는다.
+1. `_Lantern/Materials`에 머티리얼을 만들어 이름을 `Sky_Dusk`로 짓고, **Shader**를 `Skybox/Procedural`로 바꾼다. **Sun Size** 0.06, **Atmosphere Thickness** 1.6, **Exposure** 0.75로 두고 **Sky Tint**는 옅은 보라, **Ground**는 어두운 회보라로 고른다. 이 머티리얼을 **Skybox Material**에 넣는다.
 2. **Sun Source**에 `Directional Light`를 넣는다.
 3. **Environment Lighting > Intensity Multiplier**를 0.5쯤으로 낮춘다.
 

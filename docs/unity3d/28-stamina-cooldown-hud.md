@@ -408,7 +408,7 @@ namespace Lantern.UI
 
 - `skill == Skill.Roll ? … : …`: 고른 기술에 맞는 타이머를 꺼냅니다. 상태 객체는 `PlayerController.Awake`에서 만들어지므로 `Update`에서 꺼내면 늘 준비되어 있습니다.
 - 스태미나 바는 이벤트를 기다렸지만 이 아이콘은 매 프레임 `Update`에서 묻습니다. 쿨다운은 누가 값을 바꾸는 것이 아니라 시간이 흐르며 저절로 줄어드는 것이라, 알려 줄 "바뀐 순간"이 따로 없기 때문입니다. `CooldownTimer`도 시각 하나만 비교하므로 매 프레임 물어도 가볍습니다.
-- `SetText("{0:0.0}", 값)`: Chapter 24의 `FrameRateDisplay`처럼 숫자를 소수 첫째 자리까지 글자로 넣습니다. 0.4초가 남았으면 `0.4`가 보입니다.
+- `SetText("{0:0.0}", 값)`: 숫자를 소수 첫째 자리까지 글자로 넣습니다. Chapter 24의 `FrameRateDisplay`도 같은 함수를 씁니다. 0.4초가 남았으면 `0.4`가 보입니다.
 - 다 기다렸으면 글자를 비워 아이콘만 보이게 합니다.
 
 `FireballIcon`에 붙여 Player에 `Player`, Skill에 `Fireball`, Shade와 Seconds Text에 자식을 넣습니다. `RollIcon`도 같게 하고 Skill만 `Roll`로 고릅니다.

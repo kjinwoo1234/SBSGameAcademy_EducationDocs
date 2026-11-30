@@ -24,7 +24,7 @@
 
 ### 16-2 Animator 창
 
-`Player`를 선택하고 메뉴의 **Window > Animation > Animator**를 엽니다. Chapter 15에서 만든 클립이 상태(네모)로 놓여 있습니다.
+`Player`를 선택하고 메뉴의 **Window > Animation > Animator**를 엽니다. Chapter 15에서 만든 클립이 상태(네모)로 놓여 있습니다. 상태 이름은 클립 이름(`Player_Idle` 등)대로 붙어 있습니다. 상태를 하나씩 눌러 Inspector 맨 위의 이름 칸에서 `Idle`, `Run`, `Jump`, `Fall`, `Dash`로 바꿉니다. 클립 파일 이름은 그대로 둡니다. 코드가 `animator.Play("Jump", 0, 0f)`처럼 이 상태 이름으로 상태를 찾으므로, 이름이 다르면 재생되지 않습니다.
 
 ![완성본 Player 컨트롤러의 Animator 창: 1 Parameters 목록, 2 기본 상태 Idle(주황), 3 Idle과 Run 사이의 전이 화살표, 4 Any State에서 Dash로 가는 전이, 5 들어오는 전이 없이 코드에서 재생하는 Attack, Hurt, Death](./img/16-animator-controller.png)
 

@@ -15,7 +15,7 @@
 
 함정이 늘어나면 죽는 일도 늘어납니다. 죽을 때마다 레벨 처음부터 다시 하면 지칩니다. 그래서 중간중간 **체크포인트**를 두어, 죽으면 마지막으로 지난 체크포인트에서 다시 시작하게 합니다.
 
-이 장에서 만드는 것은 두 가지입니다.
+이 장에서 만드는 것은 세 가지입니다.
 
 | 오브젝트 | 하는 일 |
 |---|---|
@@ -210,16 +210,16 @@ namespace Bastion.Hazards
 
 **예고 (SetFrame)**
 
-- 예고 단계에 처음 들어서는 순간 Chapter 24의 `AttackTelegraph`를 재생합니다. 재생 시간 `(activeFrames.x - frame) / frameRate`는 **불기둥이 솟을 때까지 남은 시간**입니다. 불티가 다 모이는 순간 불이 솟습니다.
+- 예고 단계에 처음 들어서는 순간 Chapter 24의 `AttackTelegraph`를 재생합니다. 재생 시간 `(activeFrames.x - frame) / frameRate`는 **불기둥이 솟을 때까지 남은 시간**입니다. 새 불티가 더 나오지 않는 순간 불이 솟습니다.
 - `CurrentPhase != Phase.Warning` 조건은 "이전 프레임에는 예고가 아니었다"는 뜻입니다. 예고 동안 매 프레임 입자를 다시 켜지 않도록 들어오는 순간 한 번만 실행합니다.
 
 ### 26-4 불기둥 함정 프리팹
 
-1. Project 창에서 `Fire_Trap.png`를 고르고 Chapter 05의 픽셀 아트 설정(Pixels Per Unit 16, Filter Mode Point, Compression None)을 한다. Sprite Mode를 Multiple로 바꾸고 Sprite Editor의 **Slice > Grid By Cell Size**로 X는 32, Y는 그림 높이 그대로 두고 잘라 14장을 만든다. Pivot은 Bottom으로 둔다.
-2. 빈 오브젝트 `FireTrap`을 만들고 `Trap` 컴포넌트를 붙인다. 자식 `Visual`에 Sprite Renderer를 붙이고 Sorting Layer는 Chapter 12의 캐릭터와 같은 층에 둔다.
+1. Project 창에서 `Fire_Trap.png`를 고르고 Chapter 05의 픽셀 아트 설정(Pixels Per Unit 16, Filter Mode Point, Compression None)을 한다. Sprite Mode가 Multiple인지 확인하고 Sprite Editor의 **Slice > Grid By Cell Size**로 X는 32, Y는 그림 높이 그대로 두고 잘라 14장을 만든다. Pivot은 Bottom으로 둔다.
+2. 빈 오브젝트 `FireTrap`을 만들고 `Trap` 컴포넌트를 붙인다. 자식 `Visual`에 Sprite Renderer를 붙이고 Order in Layer를 Chapter 12의 순서 표대로 `2`(함정)로 둔다.
 3. `Trap`의 Sprite Renderer 칸에 `Visual`을 넣고, Frames 칸에 잘린 그림 14장을 순서대로 끌어 놓는다. Project 창에서 첫 장을 클릭하고 Shift+클릭으로 마지막 장까지 고른 뒤 Frames 이름 위로 끌면 한 번에 들어간다.
 4. 아래 표대로 값을 넣는다.
-5. 자식으로 Chapter 24의 `FireTelegraph` 프리팹을 넣고 Telegraph 칸에 연결한다.
+5. 자식으로 `FireTelegraph` 프리팹을 넣고 Telegraph 칸에 연결한다. Chapter 24 끝에서 말한 대로 완성본에서 가져오거나 `AttackTelegraph`를 복제해 불티가 위로 뿜어지게 고친 프리팹이다.
 6. `Prefabs/Traps` 폴더로 끌어 프리팹으로 만든다.
 
 | 칸 | 값 | 뜻 |
@@ -382,7 +382,7 @@ namespace Bastion.Core
 
 꺼진 그림과 켜진 그림을 따로 갈아 끼우는 대신, 이 촛대는 그림은 그대로 두고 **불꽃과 빛이 담긴 `Glow` 오브젝트를 켜는 방식**을 씁니다. 그래서 Inactive Sprite와 Active Sprite에 같은 그림이 들어 있습니다. 그림을 바꾸는 방식이 필요한 다른 체크포인트를 위해 두 칸을 남겨 두었습니다.
 
-**Light 2D**는 URP 2D에서 주변을 밝히는 빛 컴포넌트입니다. Hierarchy의 **+ > Light > Spot Light 2D**로 만들고 Color를 주황, Intensity를 1 정도, Radius를 3 정도로 둡니다. `CandleFlicker`는 불꽃 크기와 빛의 세기를 조금씩 흔드는 꾸밈 스크립트입니다. 완성본에서 가져와 붙이기만 하면 됩니다.
+**Light 2D**는 URP 2D에서 주변을 밝히는 빛 컴포넌트입니다. Hierarchy의 **+ > Light > Spot Light 2D**로 만들고 Color를 주황, Intensity를 1 정도, Radius를 3 정도로 둡니다. `CandleFlicker`는 불꽃 크기와 빛의 세기를 조금씩 흔드는 꾸밈 스크립트입니다. 완성본에서 가져와 붙이기만 하면 됩니다. 촛대 그림 `Candle_Unlit`과 불꽃 그림 `Candle_Flame`도 Chapter 05의 에셋 팩에 없는 그림이므로 완성본의 `Art` 폴더에서 가져옵니다.
 
 ### 26-9 따라하기 — 함정과 체크포인트
 

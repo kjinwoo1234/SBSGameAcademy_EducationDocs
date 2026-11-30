@@ -286,7 +286,7 @@ Canvas Group의 **Interactable**과 **Blocks Raycasts**는 끕니다. 켜 두면
 
 1. `Galmuri11.ttf`와 `LICENSE.txt`를 `Assets/ThirdParty/Galmuri`에 넣고 29-3대로 `Galmuri11 Pixel` 폰트 에셋을 만든다.
 2. 보스 이름 글자의 Font Asset을 `Galmuri11 Pixel`로 바꾸고 이름을 한글로 바꿔 네모가 아닌 글자로 보이는지 확인한 뒤 되돌린다.
-3. `GameFlow.cs`를 만들어 `Systems` 오브젝트에 붙이고 Player에 기사의 `Health`, Boss에 보스의 `Health`를 넣는다.
+3. Hierarchy에 빈 오브젝트 `Systems`를 만든다. `GameFlow.cs`를 만들어 `Systems`에 붙이고 Player에 기사의 `Health`, Boss에 보스의 `Health`를 넣는다.
 4. `ScreenMessage`를 29-7대로 만든다.
 5. 함정에 일부러 죽어 YOU DIED가 나타나고 2.5초 뒤 처음 자리에서 다시 시작하는지 확인한다.
 6. 체크포인트를 켠 뒤 죽어서 체크포인트에서 다시 시작하는지, 촛불이 켜진 채인지 확인한다.

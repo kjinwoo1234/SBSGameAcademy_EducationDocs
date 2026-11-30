@@ -170,9 +170,9 @@ if (input.JumpPressed && CanJump())
 
 ### 10-6 점프 동작 잇기
 
-점프는 세 동작으로 나뉩니다. 땅을 차고 오르는 `JumpStart`, 공중에서 반복되는 `JumpAir`, 땅에 내려서는 `JumpLand`입니다. 2D 과정 Chapter 16에서 배운 전이와 Has Exit Time으로 잇습니다.
+점프는 세 동작으로 나뉩니다. 땅을 차고 오르는 `Jump_Start`, 공중에서 반복되는 `Jump_Idle`, 땅에 내려서는 `Jump_Land`입니다(Chapter 09-5에서 고른 클립). 2D 과정 Chapter 16에서 배운 전이와 Has Exit Time으로 잇습니다.
 
-1. `JumpStart`, `JumpAir`, `JumpLand` 클립을 Animator 창에 끌어다 놓아 상태 셋을 만든다.
+1. `Jump_Start`, `Jump_Idle`, `Jump_Land` 클립을 Animator 창에 끌어다 놓아 상태 셋을 만들고, 상태 이름을 차례로 `JumpStart`, `JumpAir`, `JumpLand`로 바꾼다.
 2. 아래 표대로 전이를 만든다.
 
 | 전이 | 조건 | Has Exit Time | Transition Duration |

@@ -11,7 +11,7 @@
 
 ### 15-1 스프라이트 애니메이션의 원리
 
-Chapter 05에서 `_Run` 그림을 열면 달리는 기사가 열 번 그려져 있었습니다. 이 그림을 1초에 열 몇 장씩 차례로 바꿔 보여 주면 기사가 달리는 것처럼 보입니다. 플립북과 같은 원리입니다.
+Chapter 05에서 받은 `_Run` 그림에는 달리는 기사가 열 번 그려져 있습니다. 이 그림을 1초에 열 몇 장씩 차례로 바꿔 보여 주면 기사가 달리는 것처럼 보입니다. 플립북과 같은 원리입니다.
 
 Unity에서는 "어느 시간에 어떤 그림을 보여 줄지"를 기록한 파일을 **애니메이션 클립**(Animation Clip)이라고 하고, 오브젝트에 붙어서 클립을 재생하는 컴포넌트를 **Animator**라고 합니다.
 
@@ -73,7 +73,7 @@ Animation 창 위쪽의 ▶ 버튼을 누르면 Scene 뷰에서 미리 볼 수 �
 
 나머지 클립도 같은 방법으로 만듭니다. Animation 창 왼쪽 위의 클립 이름 칸을 누르면 **Create New Clip...**이 있어, 같은 오브젝트에 클립을 계속 추가할 수 있습니다.
 
-1. `Player_Run`, `Player_Jump`, `Player_Fall`, `Player_Dash`를 위 표대로 만든다. `Player_Dash`에는 `_Roll` 그림을 쓴다.
+1. `Player_Run`, `Player_Jump`, `Player_Fall`, `Player_Dash`를 위 표대로 만든다. `Player_Dash`에는 `_Roll` 그림을 쓴다. Chapter 05에서 자르지 않은 그림은 먼저 같은 방법(120×80, Bottom Center 피벗)으로 자른다.
 2. 각 클립의 Samples와 Loop Time을 표대로 맞춘다.
 3. 공격(`_AttackNoMovement` 등), 피격(`_Hit`), 사망(`_DeathNoMovement`) 클립은 해당 장(Chapter 18, 19)에서 같은 방법으로 만든다.
 
@@ -92,6 +92,7 @@ Animation 창 위쪽의 ▶ 버튼을 누르면 Scene 뷰에서 미리 볼 수 �
 ### 연습문제
 
 1. 문제: 프레임 10장짜리 클립의 샘플 속도가 12일 때 한 번 재생하는 데 걸리는 시간을 쓰세요.  
+   - 조건: 15-4처럼 마지막 그림을 한 번 더 넣어 모든 그림이 같은 시간만큼 보인다
    - 출력: 초 단위, 소수 둘째 자리까지
 2. 문제: Animation Clip, Animator, Animator Controller의 차이를 한 줄씩 쓰세요.
 3. 문제: `Visual` 오브젝트의 이름을 `Sprite`로 바꿨더니 애니메이션이 재생되지 않습니다. 이유를 쓰세요.

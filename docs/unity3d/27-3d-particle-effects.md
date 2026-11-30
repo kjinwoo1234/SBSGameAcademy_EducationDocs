@@ -63,7 +63,7 @@ Burst 한 줄은 "Time 초에 Count개를 뿜는다"는 뜻입니다. Rate over 
 
 ### 27-4 Cone 모양과 이펙트의 방향
 
-불꽃은 사방으로 튀지 않고 **맞은 방향으로** 튀어야 시원합니다. 칼이 오른쪽에서 왼쪽으로 지나갔다면 불똥도 왼쪽으로 날아가야 합니다.
+불꽃은 사방으로 튀지 않고 **맞은 방향으로** 튀어야 시원합니다. 모험가가 적의 앞에서 벴다면 불똥은 적의 뒤쪽으로, 곧 공격자에서 맞은 쪽으로 가는 방향으로 날아가야 합니다.
 
 **Shape** 모듈에서 Shape를 `Cone`, **Angle**을 `35`, **Radius**를 `0.05`로 둡니다. 원뿔은 Particle System 오브젝트의 앞쪽, 즉 **파랑 화살표인 +z 쪽**으로 열립니다.
 
@@ -82,7 +82,7 @@ Burst 한 줄은 "Time 초에 Count개를 뿜는다"는 뜻입니다. Rate over 
 
 ### 27-5 늘인 빌보드
 
-Scene 뷰에서 불꽃을 돌려 가며 보면, 불똥 하나하나는 동그란 점입니다. 카메라를 어느 쪽으로 돌려도 늘 동그랗게 보입니다. 입자가 납작한 판인데도 **늘 카메라를 정면으로 보도록** 돌아가기 때문입니다. Chapter 22에서 체력바를 카메라 쪽으로 돌렸던 **빌보드**와 같은 생각이고, Particle System은 이것을 저절로 해 줍니다.
+Scene 뷰에서 불꽃을 돌려 가며 보면, 불똥 하나하나는 동그란 점입니다. 카메라를 어느 쪽으로 돌려도 늘 동그랗게 보입니다. 입자가 납작한 판인데도 **늘 카메라를 정면으로 보도록** 돌아가기 때문입니다. Chapter 22에서 체력바를 카메라 쪽으로 돌리는 **빌보드**와 같은 생각이고, Particle System은 이것을 저절로 해 줍니다.
 
 **Renderer** 모듈의 **Render Mode**가 입자를 어떻게 그릴지 정합니다.
 
@@ -152,9 +152,9 @@ void SpawnHitEffect(Collider hit, Vector3 direction)
 - `hit.bounds`: 콜라이더를 꼭 맞게 감싸는 상자입니다. `ClosestPoint(칼끝)`은 그 상자 위에서 칼끝과 가장 가까운 점이라서, 몸 한가운데가 아니라 칼이 닿은 겉면 근처에서 불꽃이 터집니다.
 - `Quaternion.LookRotation(direction)`: 27-4대로 이펙트의 +z를 맞은 방향으로 돌립니다. 원뿔이 그쪽으로 열려 불똥이 적 뒤쪽으로 튑니다.
 
-`Sword`의 `WeaponHitbox`에서 **Hit Effect Prefab** 칸에 `FX_SwordSpark`를 넣고 허수아비를 베어 봅니다. 왼쪽에서 오른쪽으로 베면 불똥이 허수아비 뒤쪽 오른편으로 튀어야 합니다.
+`Sword`의 `WeaponHitbox`에서 **Hit Effect Prefab** 칸에 `FX_SwordSpark`를 넣고 허수아비를 베어 봅니다. 허수아비 둘레를 돌며 여러 방향에서 베어 봅니다. 어느 쪽에서 베든 불똥이 모험가 반대편, 곧 허수아비 뒤쪽으로 튀어야 합니다.
 
-![칼 타격 불꽃: 1 WeaponHitbox의 Hit Effect Prefab 칸에 FX_SwordSpark, 2 허수아비 겉면에서 칼이 지나간 방향으로 길게 튀는 노란 불똥](./img/27-sword-spark.png)
+![칼 타격 불꽃: 1 WeaponHitbox의 Hit Effect Prefab 칸에 FX_SwordSpark, 2 허수아비 겉면에서 모험가 반대편으로 길게 튀는 노란 불똥](./img/27-sword-spark.png)
 
 ### 27-8 화염구 폭발: 여러 Particle System 묶기
 
@@ -179,15 +179,15 @@ Gravity Modifier가 음수면 중력을 거꾸로 받아 천천히 떠오릅니�
 4. **Color over Lifetime**: 밝은 노랑, 주황, 어두운 빨강, 투명 순. **Size over Lifetime**: 점점 커지는 곡선.
 5. **Renderer**: Material `M_FX_Spark`, **Order in Layer** `1`.
 
-마지막으로 불똥은 27-3~27-6에서 만든 것을 다시 씁니다. `FX_SwordSpark` 프리팹을 `FX_FireballExplosion` 위로 끌어다 자식으로 넣고 이름을 `Sparks`로 바꿉니다. 2D 과정 Chapter 24의 **중첩 프리팹**입니다. Shape를 `Sphere`로, Burst Count를 `40`으로 바꿔 사방으로 튀게 합니다.
+마지막으로 불똥은 27-3~27-6에서 만든 것을 다시 씁니다. `FX_SwordSpark` 프리팹을 `FX_FireballExplosion` 위로 끌어다 자식으로 넣고 이름을 `Sparks`로 바꿉니다. 2D 과정 Chapter 24의 **중첩 프리팹**입니다. Shape를 `Sphere`로, Burst Count를 `40`으로 바꿔 사방으로 튀게 합니다. Stop Action은 `None`으로 바꿉니다. 지우는 일은 부모가 맡습니다.
 
 ![FX_FireballExplosion의 구성: 1 Hierarchy의 부모 FX_FireballExplosion과 자식 Fire, Sparks, 2 부모의 Stop Action Destroy, 3 Scene 뷰에서 주황 불덩이와 그 둘레의 회색 연기, 사방으로 튀는 불똥](./img/27-explosion-hierarchy.png)
 
 | 오브젝트 | 사는 시간 | Order in Layer | 역할 |
 |---|---|---|---|
-| `FX_FireballExplosion` (연기) | 최대 0.5 + 1.4초 | 0 | 가장 늦게 끝나므로 Stop Action Destroy를 맡는다 |
-| `Fire` | 최대 0.3 + 0.45초 | 1 | 처음 번쩍이는 불덩이. 연기 앞에 그려진다 |
-| `Sparks` | 최대 0.3 + 0.35초 | 0 | 사방으로 튀는 불똥 |
+| `FX_FireballExplosion` (연기) | 최대 1.4초 | 0 | 가장 늦게 끝나므로 Stop Action Destroy를 맡는다 |
+| `Fire` | 최대 0.45초 | 1 | 처음 번쩍이는 불덩이. 연기 앞에 그려진다 |
+| `Sparks` | 최대 0.35초 | 0 | 사방으로 튀는 불똥 |
 
 Stop Action Destroy는 **그 Particle System 하나**가 끝났는지만 봅니다. 부모가 지워지면 자식도 함께 지워지므로, 부모가 자식보다 먼저 끝나면 아직 살아 있는 자식 입자가 뚝 끊깁니다. 그래서 가장 오래 사는 연기를 부모로 두었습니다.
 
@@ -268,7 +268,7 @@ Chapter 20의 화살과 Chapter 21의 골렘 바위는 모두 `Fireball` 프리�
 ### 정답 포인트
 
 - 1번: 회전이 없으면 원뿔이 늘 월드의 +z쪽으로 열려, 어느 방향에서 베든 불똥이 같은 쪽으로만 튄다. 원뿔은 이펙트의 +z로 열리는데, 그 +z를 맞은 방향으로 돌려 주는 것이 `LookRotation(direction)`이었기 때문이다.
-- 2번: `Fire`는 최대 0.75초 만에 끝나 부모가 지워지고, 함께 자식 연기도 지워진다. 연기는 원래 1.9초까지 살아야 하는데 0.75초에 뚝 끊겨 사라진다. Stop Action은 자기 Particle System만 보기 때문이다.
+- 2번: `Fire`는 최대 0.45초 만에 끝나 부모가 지워지고, 함께 자식 연기도 지워진다. 연기는 원래 1.4초까지 살아야 하는데 0.45초에 뚝 끊겨 사라진다. Stop Action은 자기 Particle System만 보기 때문이다.
 - 3번: 연기가 뒤를 가리지 못하고 밝기를 더하기만 해서, 어둡게 덮어야 할 자리가 오히려 뿌옇게 밝아진다. 어두운 회색은 더하는 밝기가 작아 거의 보이지 않는다. 연기처럼 뒤를 가려야 하는 것은 덮는 방식인 Alpha가 맞다.
 
 ---

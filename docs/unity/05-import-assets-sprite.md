@@ -75,14 +75,14 @@ Unity는 폴더에 들어온 파일을 자기가 쓸 수 있는 형태로 바꿔
 1. `_Idle`을 선택하고 Inspector의 **Open Sprite Editor**를 누른다.
 2. Sprite Editor 창 왼쪽 위의 **Slice**를 누른다.
 3. **Type**을 `Grid By Cell Size`로 바꾸고 **Pixel Size**를 X `120`, Y `80`으로 적는다.
-4. **Pivot**을 `Bottom`으로 고르고 **Slice** 버튼을 누른다.
+4. **Pivot**을 `Bottom Center`로 고르고 **Slice** 버튼을 누른다.
 5. 창 오른쪽 위의 **Apply**를 눌러 저장한다.
 
 ![Sprite Editor: 1 Slice 메뉴, 2 잘린 첫 프레임, 3 Pivot이 Bottom Center, 4 Apply 버튼, 5 프레임 이름 _Idle_0](./img/05-sprite-editor.png)
 
 잘린 칸을 하나 누르면 오른쪽 아래에 그 프레임의 이름과 위치가 나옵니다. 이름은 `_Idle_0`, `_Idle_1`처럼 순서대로 붙습니다.
 
-**피벗**(Pivot)은 스프라이트의 기준점입니다. 오브젝트의 Position이 스프라이트의 어느 지점에 놓일지를 정합니다. Bottom(아래 가운데)으로 두면 기사의 발밑이 기준이 됩니다. Chapter 02에서 사각형을 0.5만큼 올려 `Player`의 위치를 발밑에 맞췄던 일을 피벗으로 한 번에 해결한 것입니다.
+**피벗**(Pivot)은 스프라이트의 기준점입니다. 오브젝트의 Position이 스프라이트의 어느 지점에 놓일지를 정합니다. Bottom Center(아래 가운데)로 두면 기사의 발밑이 기준이 됩니다. Chapter 02에서 사각형을 0.5만큼 올려 `Player`의 위치를 발밑에 맞췄던 일을 피벗으로 한 번에 해결한 것입니다.
 
 나머지 그림(`_Run`, `_Attack` 등)도 같은 방법으로 자릅니다. 그림마다 반복하기 번거롭다면 지금은 `_Idle`, `_Run`, `_Jump`, `_Fall`만 잘라 두고, 필요한 그림은 해당 장에서 잘라도 됩니다.
 
@@ -107,7 +107,7 @@ Unity는 폴더에 들어온 파일을 자기가 쓸 수 있는 형태로 바꿔
 
 1. `Assets/ThirdParty/FreeKnight_v1`에 기사 에셋을 넣는다.
 2. `120x80_PNGSheets` 폴더의 그림을 모두 골라 PPU 16, Point, 압축 None으로 설정한다.
-3. `_Idle`, `_Run`, `_Jump`, `_Fall`을 120×80 크기, Bottom 피벗으로 자른다.
+3. `_Idle`, `_Run`, `_Jump`, `_Fall`을 120×80 크기, Bottom Center 피벗으로 자른다.
 4. `Visual`의 스프라이트를 `_Idle_0`으로 바꾸고 기사가 바닥 위에 서게 위치를 맞춘다.
 5. Game 탭에서 기사가 또렷한 픽셀로 보이는지 확인하고 씬을 저장한다.
 
@@ -118,12 +118,12 @@ Unity는 폴더에 들어온 파일을 자기가 쓸 수 있는 형태로 바꿔
 1. 문제: 높이 80픽셀인 그림의 Pixels Per Unit이 16일 때와 100일 때, Unity에서의 높이를 각각 쓰세요.  
    - 출력: 유닛 단위 숫자 두 개
 2. 문제: 픽셀 아트가 흐릿하게 보일 때 바꿔야 하는 설정 이름과 값을 쓰세요.
-3. 문제: 피벗을 Bottom으로 둔 기사와 Center로 둔 기사를 똑같이 Position Y `-2.5`에 놓으면 화면에서 어떻게 다른지 설명하세요.  
+3. 문제: 피벗을 Bottom Center로 둔 기사와 Center로 둔 기사를 똑같이 Position Y `-2.5`에 놓으면 화면에서 어떻게 다른지 설명하세요.  
    - 조건: "발"이라는 말을 포함할 것
 
 ### 정답 포인트
 
-- 80 ÷ 16 = 5유닛, 80 ÷ 100 = 0.8유닛. Filter Mode를 Point (no filter)로. Bottom은 발이 -2.5 바닥에 닿고, Center는 그림 가운데가 -2.5에 오므로 발이 바닥 아래로 파묻힌다.
+- 80 ÷ 16 = 5유닛, 80 ÷ 100 = 0.8유닛. Filter Mode를 Point (no filter)로. Bottom Center는 발이 -2.5 바닥에 닿고, Center는 그림 가운데가 -2.5에 오므로 발이 바닥 아래로 파묻힌다.
 
 ---
 

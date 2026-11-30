@@ -235,7 +235,7 @@ namespace Bastion.Dialogue
 
 ### 30-5 상호작용 입력
 
-Chapter 06에서 만들어 둔 **Interact** 액션(키보드 ↓, 패드 Y)을 `PlayerInputReader`가 읽게 합니다. 점프, 공격과 같은 **입력 보관** 방식입니다(Chapter 09). 추가하는 부분만 보입니다.
+BastionControls 에셋에 `Interact` 액션(Button)을 만들고 `Down Arrow [Keyboard]`, `Button North [Gamepad]`를 연결한 뒤 **Save Asset**을 누릅니다. Chapter 06의 조작표에 있던 상호작용(키보드 ↓, 패드 Y)입니다. 이 액션을 `PlayerInputReader`가 읽게 합니다. 점프, 공격과 같은 **입력 보관** 방식입니다(Chapter 09). 추가하는 부분만 보입니다.
 
 ```csharp
 [SerializeField] InputActionReference interactAction;
@@ -254,6 +254,9 @@ if (interactAction != null)
 // OnDisable에 추가
 if (interactAction != null)
     interactAction.action.performed -= OnInteractPerformed;
+// 꺼지는 순간의 이동 값이 남지 않게 비운다.
+MoveX = 0f;
+JumpHeld = false;
 
 void OnInteractPerformed(InputAction.CallbackContext _) => LastInteractPressedTime = Time.unscaledTime;
 
@@ -270,6 +273,7 @@ public bool ConsumeInteract()
 - 점프와 달리 `Time.unscaledTime`을 씁니다. 히트 스톱으로 시간이 멈춘 순간에 누른 키도 실제 시간으로 기억해 둡니다.
 - `ConsumeInteract`는 "보관 시간 안에 눌렸는가"를 확인하고, 맞으면 바로 지워서 같은 입력으로 두 번 말을 걸지 않게 합니다. 확인과 지우기를 한 함수로 묶어 두면 쓰는 쪽이 지우기를 잊을 일이 없습니다.
 - `interactAction != null` 확인: 상호작용이 필요 없는 테스트 장면에서는 칸을 비워 둘 수 있게 했습니다.
+- `MoveX = 0f; JumpHeld = false;`: 컴포넌트가 꺼지면 `Update`가 돌지 않아 마지막 이동 값이 그대로 남습니다. 30-6에서 대화 중에 이 컴포넌트를 끄므로, 꺼질 때 값을 비워 둡니다.
 
 Player 프리팹의 `PlayerInputReader`에서 Interact Action 칸에 `BastionControls/Gameplay/Interact`를 넣습니다.
 
@@ -278,6 +282,7 @@ Player 프리팹의 `PlayerInputReader`에서 Interact Action 칸에 `BastionCon
 `Scripts/Dialogue/DialogueNpc.cs`입니다.
 
 ```csharp
+using Bastion.Combat;
 using Bastion.Player;
 using UnityEngine;
 
@@ -322,7 +327,7 @@ namespace Bastion.Dialogue
 
         void Update()
         {
-            if (playerInput == null || DialogueBox.IsOpen || !playerInput.enabled)
+            if (playerInput == null || DialogueBox.IsOpen || !playerInput.enabled || HitStop.IsStopped)
                 return;
 
             if (playerInput.ConsumeInteract())
@@ -355,7 +360,8 @@ namespace Bastion.Dialogue
 - `OnTriggerEnter2D`, `OnTriggerExit2D`: 기사가 범위에 들어오면 입력 컴포넌트를 기억하고 안내를 켜며, 나가면 잊고 끕니다. 범위 밖에서는 `playerInput`이 `null`이라 ↓ 키를 눌러도 아무 일도 없습니다.
 - `playerInput.enabled = false`: 대화 중에는 기사의 입력 컴포넌트를 꺼 둡니다. 대화를 넘기려고 누른 공격 키가 대화가 끝난 뒤 기사의 공격으로 남지 않게 합니다. `PlayerInputReader`의 `OnDisable`은 이동 값도 0으로 비워서, 걷던 중에 말을 걸어도 대화가 끝난 뒤 저절로 걸어가지 않습니다.
 - `dialogueBox.Open(dialogue, OnDialogueClosed)`: 대화가 끝나면 불러 달라고 함수를 넘깁니다. 이렇게 "끝나면 이것을 해 줘"라고 넘기는 함수를 **콜백**(Callback)이라고 합니다. 대화 상자는 누가 열었는지 몰라도 되고, NPC는 대화가 언제 끝나는지 매 프레임 확인하지 않아도 됩니다.
-- `!playerInput.enabled` 확인: 대화가 끝난 바로 그 프레임에 ↓ 키가 남아 있으면 같은 대화가 곧바로 다시 열릴 수 있습니다. 입력이 꺼져 있는 동안은 말을 걸지 않습니다.
+- `!playerInput.enabled` 확인: 일시정지(Chapter 33)처럼 다른 곳에서 입력을 꺼 둔 동안에는 말을 걸지 않습니다. 대화 중에 누른 ↓ 키로 같은 대화가 다시 열리지 않는 것은, 입력 컴포넌트가 꺼져 있는 동안 `LastInteractPressedTime`이 바뀌지 않기 때문입니다.
+- `HitStop.IsStopped` 확인: 히트 스톱(Chapter 20)으로 시간이 멈춘 순간에는 대화를 열지 않습니다. 그 순간에 열면 대화 상자가 "열기 전의 `Time.timeScale`"로 0을 기억했다가 닫을 때 0으로 되돌려, 게임이 멈춘 채 남습니다. 보관해 둔 입력은 히트 스톱이 풀린 다음 프레임에 처리됩니다.
 
 ### 30-7 NPC 프리팹
 

@@ -215,7 +215,7 @@ namespace Lantern.Player
 - `Tick`: 오른쪽 버튼을 떼거나 발밑 바닥이 사라지면 이동으로 돌아갑니다. 조준하는 동안에는 걷지 않고 카메라가 보는 쪽으로 몸만 돌립니다.
 - `Player.GetCameraForward()`: 카메라 앞 방향을 바닥에 눕힌 것입니다. 아래에서 `PlayerController`에 만듭니다.
 - `(Player.GetAimPoint() - origin).normalized`: 18-1의 "손에서 겨눈 지점으로"입니다.
-- `UnityEngine.Object.Instantiate`: 상태 클래스는 MonoBehaviour가 아니라서 `Instantiate`를 바로 쓸 수 없으므로 앞에 `UnityEngine.Object.`를 붙입니다. `using System;`이 있어 `Object`만 쓰면 C#의 `object`와 헷갈릴 수 있어서 이름 공간까지 적었습니다.
+- `UnityEngine.Object.Instantiate`: 상태 클래스는 MonoBehaviour가 아니라서 `Instantiate`를 바로 쓸 수 없으므로 앞에 `UnityEngine.Object.`를 붙입니다. 이 파일에는 `using System;`도 있어서 `Object`만 쓰면 `System.Object`인지 `UnityEngine.Object`인지 정할 수 없어 컴파일 오류가 납니다. 그래서 이름 공간까지 적었습니다.
 - `Instantiate(프리팹 컴포넌트, …)`: 프리팹의 `Projectile` 컴포넌트를 넘기면 복제본의 `Projectile`을 바로 돌려줘서 `GetComponent` 없이 `Launch`를 부를 수 있습니다.
 
 `PlayerController`에 카메라 앞 방향 함수와 조준 상태를 더합니다. `GetMoveDirection`의 앞부분과 같은 계산이므로 함수로 빼서 함께 씁니다.
@@ -282,9 +282,7 @@ namespace Lantern.Player
 
             orbitalFollow.Radius = Mathf.Lerp(normalRadius, aimRadius, blend);
 
-            LensSettings lens = cinemachineCamera.Lens;
-            lens.FieldOfView = Mathf.Lerp(normalFov, aimFov, blend);
-            cinemachineCamera.Lens = lens;
+            cinemachineCamera.Lens.FieldOfView = Mathf.Lerp(normalFov, aimFov, blend);
         }
     }
 }
@@ -295,7 +293,7 @@ namespace Lantern.Player
 - `using Unity.Cinemachine;`: Cinemachine 컴포넌트를 코드에서 쓰려면 이 이름 공간이 필요합니다.
 - `blend`: 0이면 평소, 1이면 조준입니다. `MoveTowards`로 1초에 8씩, 즉 약 0.13초에 걸쳐 바뀝니다.
 - `Mathf.Lerp(a, b, t)`: a와 b 사이에서 t 비율만큼 간 값입니다. t가 0이면 a, 1이면 b, 0.5면 가운데입니다. **선형 보간**이라고 부릅니다.
-- `LensSettings lens = cinemachineCamera.Lens; … cinemachineCamera.Lens = lens;`: `Lens`는 구조체라서 `cinemachineCamera.Lens.FieldOfView = …`처럼 바로 고칠 수 없습니다. 복사본을 꺼내 고친 뒤 통째로 다시 넣습니다.
+- `cinemachineCamera.Lens.FieldOfView = …`: `Lens`는 `LensSettings` 구조체이지만 `CinemachineCamera`의 프로퍼티가 아니라 **필드**라서 안쪽 값을 바로 고칠 수 있습니다. `transform.position`처럼 구조체를 돌려주는 프로퍼티였다면 복사본을 꺼내 고친 뒤 다시 넣어야 합니다.
 - `LateUpdate`: 모든 `Update`가 끝난 뒤에 불립니다. 이번 프레임에 상태가 바뀐 것까지 반영합니다.
 
 **Player** 칸에 `Player`를 넣습니다. 조준 중에는 Deoccluder가 있어도 카메라가 캐릭터에 가까우므로 시야가 가려질 수 있습니다. 그럴 때는 Orbital Follow의 Vertical Axis 값을 조금 올려 어깨 위에서 보게 하면 낫습니다.
@@ -305,7 +303,7 @@ namespace Lantern.Player
 화면 가운데에 조준점을 그립니다. 2D 과정 Chapter 28에서 배운 Canvas를 씁니다.
 
 1. Hierarchy의 **+ > UI > Canvas**를 만들고 이름을 `HUD`로 짓는다. Canvas Scaler를 2D 과정처럼 Scale With Screen Size, 1920 × 1080으로 둔다.
-2. `HUD` 아래에 **UI > Image**로 `Crosshair`를 만든다. 앵커를 가운데로 두고 크기를 24 × 24로, Source Image에 `LanternAssets/UI/Crosshair`를 넣는다.
+2. `HUD` 아래에 **UI > Image**로 `Crosshair`를 만든다. 앵커를 가운데로 두고 크기를 12 × 12로 둔다. `LanternAssets`에는 조준점 그림이 없으므로, Source Image 칸 오른쪽의 동그라미를 눌러 Unity에 들어 있는 기본 스프라이트 `Knob`(동그란 점)을 고른다.
 3. `Crosshair`에 `CanvasGroup`을 붙인다.
 4. 아래 `CrosshairView`를 `Crosshair`에 붙이고 Player 칸에 `Player`를 넣는다.
 
@@ -333,7 +331,27 @@ namespace Lantern.UI
 }
 ```
 
-`PlayerAnimator`에는 `Aim` Bool과 `Cast` Trigger 파라미터를 만들고, `AimIdle` 상태와 `Cast` 상태를 둡니다. `Locomotion → AimIdle`은 `Aim` true, `AimIdle → Locomotion`은 `Aim` false, `AimIdle → Cast`는 `Cast`, `Cast → AimIdle`은 Has Exit Time으로 잇습니다. `PlayerAnimation`의 `Update`에 `animator.SetBool(AimId, player.StateMachine.CurrentState == player.AimState);`를 더하고, `Start`에서 `player.AimState.Fired`를 구독해 `Cast` 트리거를 보냅니다.
+`PlayerAnimator`에는 `Aim` Bool과 `Cast` Trigger 파라미터를 만들고, `AimIdle` 상태와 `Cast` 상태를 둡니다. 동작은 `Rig_Medium_CombatRanged.fbx`에 있습니다. `AimIdle`에는 `Ranged_1H_Aiming`(Loop Time 켬), `Cast`에는 `Ranged_1H_Shoot`(Loop Time 끔) 클립을 넣습니다. `Locomotion → AimIdle`은 `Aim` true, `AimIdle → Locomotion`은 `Aim` false, `AimIdle → Cast`는 `Cast`, `Cast → AimIdle`은 Has Exit Time으로 잇습니다.
+
+`PlayerAnimation`에 파라미터를 보내는 코드를 더합니다.
+
+```csharp
+static readonly int AimId = Animator.StringToHash("Aim");
+static readonly int CastId = Animator.StringToHash("Cast");
+```
+
+```csharp
+void Start()
+{
+    player.StateMachine.StateChanged += OnStateChanged;
+    player.AttackState.StepStarted += OnAttackStep;
+    player.AimState.Fired += OnFired;
+}
+
+void OnFired() => animator.SetTrigger(CastId);
+```
+
+`Update`에는 `animator.SetBool(AimId, player.StateMachine.CurrentState == player.AimState);`를 더하고, `OnDestroy`에도 `player.AimState.Fired -= OnFired;`를 더합니다.
 
 ### 18-8 따라하기 — 등불 화염구
 

@@ -30,7 +30,7 @@
 4. 루트에 `Capsule Collider`를 붙이고 Center (0, 0.9, 0), Radius 0.35, Height 1.8로 둔다. 플레이어의 칼에 맞을 몸이다.
 5. `_Lantern/Animations`에 `EnemyAnimator`를 만들고, Chapter 10처럼 `Speed` 파라미터로 `Idle_A`, `Walking_A`, `Running_A`를 섞는 `Locomotion` 블렌드 트리를 기본 상태로 둔다. `Visual`의 Animator Controller에 넣고 Apply Root Motion은 끈다.
 
-해골도 Humanoid라서 모험가용으로 가져온 걷기, 달리기 동작을 그대로 씁니다. Chapter 09의 리타기팅 덕분입니다.
+해골도 Humanoid라서 모험가용으로 가져온 걷기, 달리기 동작을 그대로 씁니다. Chapter 09의 리타기팅 덕분입니다. 다만 `Walking_A`, `Running_A`에는 Chapter 11에서 `Footstep` 이벤트를 달아 두었는데, 해골에는 아직 이벤트를 받을 스크립트가 없습니다. 이 장에서 해골이 걸을 때 Console에 `AnimEvent`를 받을 곳이 없다는 메시지가 나오면 무시합니다. 받는 스크립트는 Chapter 20에서 붙입니다.
 
 ### 19-3 NavMesh 굽기
 
@@ -65,7 +65,7 @@ NavMesh는 **에이전트의 크기**를 생각해서 굽습니다. 벽에서 �
 | Step Height | 이보다 낮은 턱은 올라선다 | 0.3 |
 | Max Slope | 이보다 가파른 경사는 오르지 못한다 | 45 |
 
-Chapter 05의 Character Controller 값과 같게 맞췄습니다. 플레이어가 지나갈 수 있는 곳은 적도 지나가고, 플레이어가 못 오르는 언덕은 적도 못 오르게 하려는 것입니다. 값을 바꾼 뒤에는 NavMesh Surface의 **Bake**를 다시 누릅니다.
+Radius는 해골 몸에 붙인 Capsule Collider(0.35)에 맞추고, 나머지는 Chapter 05의 Character Controller 값과 같게 맞췄습니다. 플레이어가 지나갈 수 있는 곳은 적도 지나가고, 플레이어가 못 오르는 언덕은 적도 못 오르게 하려는 것입니다. 값을 바꾼 뒤에는 NavMesh Surface의 **Bake**를 다시 누릅니다.
 
 ### 19-5 NavMesh Agent로 걷기
 
