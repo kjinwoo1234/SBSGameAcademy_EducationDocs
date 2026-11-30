@@ -27,18 +27,18 @@ Windows 프로그래밍
 
 네트워크 프로그래밍
 - [C# 소켓 프로그래밍](./docs/csharpSocket/README.md)
-- [C/C++ 소켓 프로그래밍 (Winsock)](./docs/cppSocket/README.md)
+- [C/C++ 소켓 프로그래밍](./docs/cppSocket/README.md)
 
-게임 엔진: 유니티 (C#)
+게임 엔진: 유니티
 - [유니티](./docs/unity/README.md)
 - [유니티 3D](./docs/unity3d/README.md)
-- [유니티 데이터베이스 (세이브 · SQL · SQLite · 웹 API)](./docs/unityDatabase/README.md)
-- [유니티 멀티플레이 (Netcode for GameObjects)](./docs/unityMultiplayer/README.md)
+- [유니티 데이터베이스](./docs/unityDatabase/README.md)
+- [유니티 멀티플레이](./docs/unityMultiplayer/README.md)
 
-게임 엔진: 언리얼 (C++)
+게임 엔진: 언리얼
 - [언리얼 엔진](./docs/unrealEngine/README.md)
-- [언리얼 멀티플레이 (리플리케이션)](./docs/unrealMultiplayer/README.md)
+- [언리얼 멀티플레이](./docs/unrealMultiplayer/README.md)
 
 커리큘럼 · 포트폴리오
-- [언리얼 엔진 + C/C++ 커리큘럼 (6개월)](./curriculum.md)
+- [언리얼 엔진 + C/C++ 6개월 커리큘럼](./curriculum.md)
 - [포트폴리오](./docs/porfolio/README.md)
