@@ -82,7 +82,7 @@ Capsule의 높이가 2미터라는 점을 기억해 두세요. 이 과정에서 
 
 색 하나로는 돌의 얼룩이나 나뭇결을 표현할 수 없습니다. 이럴 때 겉면에 그림을 붙입니다. 3D 물체 겉에 붙이는 그림을 **텍스처**(Texture)라고 합니다. 2D 과정의 스프라이트도 텍스처의 한 종류입니다.
 
-Chapter 03에서 넣을 에셋 묶음 가운데 ambientCG의 `Rock064` 재질에는 색 그림 `Rock064_1K-JPG_Color.jpg`와 노멀 맵 `Rock064_1K-JPG_NormalGL.jpg`가 들어 있습니다. 두 파일을 `Assets/_Lantern/Materials/Textures` 폴더를 만들어 복사하고, 이름을 `T_StoneFloor_Color`와 `T_StoneFloor_Normal`로 바꿉니다. 노멀 맵은 이름 끝이 `NormalGL`인 것을 고릅니다. `NormalDX`는 다른 엔진용이라 Unity에서는 굴곡이 반대로 보입니다.
+Chapter 03에서 넣을 에셋 묶음 가운데 ambientCG의 `Rock064` 재질에는 색 그림 `Rock064_1K-JPG_Color.jpg`와 노멀 맵 `Rock064_1K-JPG_NormalGL.jpg`가 들어 있습니다. 두 파일을 `Assets/_Lantern/Materials/Textures` 폴더를 만들어 복사하고, 이름을 `T_StoneFloor_Color`와 `T_StoneFloor_Normal`로 바꿉니다. 노멀 맵은 이름 끝이 `NormalGL`인 것을 고릅니다. `NormalDX`는 다른 엔진용이라 Unity에서는 굴곡이 반대로 보입니다. 묶음을 아직 넣지 않았다면 Chapter 03-1의 1번(압축을 풀어 `Assets/ThirdParty`에 넣기)을 먼저 하고 돌아옵니다.
 
 1. `M_StoneFloor` 머티리얼을 새로 만든다.
 2. `T_StoneFloor_Color`를 **Base Map** 왼쪽의 작은 사각형 칸에 끌어다 놓는다. 색 칸은 흰색으로 둔다. 색 칸의 색은 그림에 곱해지므로 흰색이면 그림 그대로 보인다.

@@ -328,6 +328,8 @@ namespace Bastion.Player
 `PlayerController`에 아래를 추가합니다.
 
 ```csharp
+using Bastion.Combat;   // 파일 맨 위의 using 줄에 추가
+
 [SerializeField] PlayerCombatData combatData;
 
 public PlayerCombatData CombatData => combatData;
@@ -373,15 +375,17 @@ void OnDrawGizmosSelected()
 }
 ```
 
+- `using Bastion.Combat;`: `AttackStep`, `HitboxQuery`가 `Bastion.Combat` 이름 공간에 있어서 필요합니다. 빠뜨리면 형식을 찾을 수 없다는 컴파일 오류가 납니다.
+- `combatData`: 코드를 저장한 뒤 `Player`의 PlayerController에 생긴 **Combat Data** 칸에 18-5에서 만든 에셋을 끌어다 넣습니다. 비워 두면 실행할 때 NullReferenceException이 납니다.
 - Chapter 17의 `TryStartDash()`를 `TryStartDashOrAttack()`으로 바꾸고, `PlayerGroundedState`와 `PlayerAirborneState`의 `Tick`에서도 이 이름으로 부릅니다. 구르기가 공격보다 먼저입니다. 위험할 때 회피가 공격보다 우선해야 하기 때문입니다.
 - `internal`: 같은 프로젝트 안의 코드(공격 상태)만 부를 수 있게 합니다. 이벤트를 아무 데서나 발생시키지 못하게 막는 용도입니다.
 - `OnDrawGizmosSelected()`: 오브젝트를 선택했을 때만 Unity가 부르는 함수입니다. 세 동작의 판정 상자를 빨간 선으로 보여 줍니다.
 
 ![Player를 선택했을 때 Scene 뷰에 그려진 공격 판정 상자(빨간 선)](./img/18-hitbox-gizmo.png)
 
-**입력.** `Attack` 액션(Button, `Z [Keyboard]`, `Button West [Gamepad]`)을 만들고, `PlayerInputReader`에 구르기와 같은 방식으로 `attackAction`, `LastAttackPressedTime`, `OnAttackPerformed`, `ConsumeAttack`을 추가합니다.
+**입력.** `Attack` 액션(Button, `Z [Keyboard]`, `Button West [Gamepad]`)을 만들고, `PlayerInputReader`에 구르기와 같은 방식으로 `attackAction`, `LastAttackPressedTime`, `OnAttackPerformed`, `ConsumeAttack`을 추가합니다. `Player`의 PlayerInputReader에 생긴 **Attack Action** 칸에 `Gameplay/Attack`을 끌어다 넣습니다.
 
-**애니메이션.** `_AttackNoMovement`(4장), `_Attack2NoMovement`(6장), `_AttackComboNoMovement`(10장)로 `Player_Attack1~3` 클립을 만들고 반복은 끕니다. Animator에 같은 이름의 상태 `Attack1~3`을 두고, `InAction`(Bool) 파라미터와 각 공격 상태에서 Idle로 가는 전이(`InAction` = false)를 만듭니다. `PlayerAnimator`에 추가합니다.
+**애니메이션.** `_AttackNoMovement`(4장), `_Attack2NoMovement`(6장), `_AttackComboNoMovement`(10장)로 `Player_Attack1~3` 클립을 만들고 반복은 끕니다. 세 그림은 먼저 Chapter 05와 같은 방법으로 자릅니다. 클립의 Samples는 그림 장수 ÷ 동작 길이(Duration)에 가깝게 맞춥니다. 1타는 4 ÷ 0.27 ≈ 15입니다. Animator에서는 세 상태의 이름을 `Attack1`, `Attack2`, `Attack3`으로 바꿉니다. 18-5의 Animation State에 적은 이름과 같아야 코드가 상태를 찾습니다. 이어서 `InAction`(Bool) 파라미터와 각 공격 상태에서 Idle로 가는 전이(`InAction` = false)를 만듭니다. `PlayerAnimator`에 추가합니다.
 
 ```csharp
 static readonly int InAction = Animator.StringToHash("InAction");
@@ -433,7 +437,7 @@ namespace Bastion.Combat
 
 1. `Scripts/Combat`에 `AttackStep`, `IDamageable`, `DamageInfo`, `HitboxQuery`를 만든다.
 2. `PlayerCombatData` 에셋을 만들고 `Enemy` 레이어를 Target Layer로 고른다.
-3. `PlayerAttackState`를 만들고 `PlayerController`와 두 이동 상태를 18-7대로 고친다.
+3. `PlayerAttackState`를 만들고 `PlayerController`와 두 이동 상태를 18-7대로 고친다. `Player`의 **Combat Data** 칸에 2번의 에셋을 넣는다.
 4. 입력과 애니메이션을 연결하고, 허수아비로 콤보 피해가 10 → 12 → 22로 들어가는지 확인한다.
 5. 공격 도중 X를 눌러 캔슬 시점 이후에 구르기로 끊기는지 확인한다.
 

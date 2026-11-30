@@ -465,6 +465,8 @@ void OnDashPerformed(InputAction.CallbackContext context) => LastDashPressedTime
 public void ConsumeDash() => LastDashPressedTime = NotPressed;
 ```
 
+코드를 저장한 뒤 `Player`의 PlayerInputReader에 생긴 **Dash Action** 칸에 `Gameplay/Dash`를 Chapter 06처럼 끌어다 넣습니다. 칸이 비어 있으면 실행할 때 NullReferenceException이 납니다.
+
 **수치.** `PlayerMovementData`의 Ground Check 묶음 위에 구르기 묶음을 추가합니다. 무적 시간은 Chapter 19에서 체력을 만들면 씁니다.
 
 ```csharp

@@ -23,7 +23,7 @@
 
 ### 27-2 직접 그린 그림 가져오기
 
-물약 그림 `Art/Items/HealthPotion.png`는 무료 에셋이 아니라 이 게임을 위해 직접 그린 16×16 픽셀 그림입니다. 작은 그림이라도 Chapter 05에서 배운 **픽셀 아트 설정**을 똑같이 해야 합니다.
+물약 그림 `Art/Items/HealthPotion.png`는 무료 에셋이 아니라 이 게임을 위해 직접 그린 16×16 픽셀 그림입니다. 완성본의 같은 폴더에서 가져옵니다. 작은 그림이라도 Chapter 05에서 배운 **픽셀 아트 설정**을 똑같이 해야 합니다.
 
 | 칸 | 값 | 빠뜨리면 |
 |---|---|---|
@@ -39,7 +39,7 @@
 
 ### 27-3 Health에 회복 추가하기
 
-Chapter 19의 `Health`는 깎는 기능만 있습니다. 회복 함수와, 회복했다는 사실을 알리는 이벤트를 추가합니다. 이벤트 목록 아래에 한 줄, `TakeDamage` 아래에 함수 하나를 넣습니다.
+Chapter 19의 `Health`에는 깎는 기능과 한 번에 가득 채우는 `ResetHealth`만 있습니다. 일부만 회복하는 함수와, 회복했다는 사실을 알리는 이벤트를 추가합니다. 이벤트 목록 아래에 한 줄, `TakeDamage` 아래에 함수 하나를 넣습니다.
 
 ```csharp
 public event Action<int, int> Changed;
@@ -154,11 +154,11 @@ Chapter 23의 화염구와 Chapter 26의 체크포인트는 `Enter`를 썼습니
 |---|---|---|
 | `HealthPotion` | Circle Collider 2D (Is Trigger, Offset (0, 0.5), Radius 0.5), HealthPickup | 먹는 범위 |
 | └ `Visual` | Sprite Renderer (`HealthPotion`, Order in Layer 4) | 둥실거리는 그림 (Position Y 0.5) |
-| 　└ `Glow` | Light 2D (Point, 붉은색, Intensity 0.8, Outer Radius 1.6) | 주변을 붉게 비추는 빛 |
+| 　└ `Glow` | Light 2D (Spot, 붉은색, Intensity 0.8, Outer Radius 1.6) | 주변을 붉게 비추는 빛 |
 
 ![HealthPotion 프리팹: 1 Is Trigger가 켜진 Circle Collider 2D, 2 HealthPickup의 회복량, 둥실거릴 그림, 높이와 속도](./img/27-potion-prefab.png)
 
-부모의 위치가 바닥, 그림은 0.5칸 위에 있습니다. 레벨에 놓을 때 부모를 바닥에 맞추면 물약이 바닥 위에 떠 있는 모습이 됩니다. Light 2D는 Chapter 26의 촛대에서 쓴 것과 같고, 종류만 **Point Light 2D**(사방으로 퍼지는 동그란 빛)입니다.
+부모의 위치가 바닥, 그림은 0.5칸 위에 있습니다. 레벨에 놓을 때 부모를 바닥에 맞추면 물약이 바닥 위에 떠 있는 모습이 됩니다. Light 2D는 Chapter 26의 촛대에서 쓴 것과 같은 **Spot Light 2D**이고, 색과 세기, 반지름만 다릅니다.
 
 물약은 Rigidbody 2D가 없습니다. 트리거 알림은 둘 중 하나에만 Rigidbody 2D가 있으면 되는데(Chapter 23), 플레이어에게 이미 있습니다.
 

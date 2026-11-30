@@ -26,7 +26,7 @@
 ### 11-2 타일셋 자르기
 
 1. 강사가 나눠 준 `gothicvania church files` 폴더를 `Assets/ThirdParty`에 넣는다.
-2. `ENVIRONMENT/tileset.png`를 선택하고 Import Settings를 Chapter 05와 같이 PPU `16`, Filter Mode `Point`, Compression `None`, Sprite Mode `Multiple`로 두고 Apply를 누른다.
+2. `ENVIRONMENT/tileset.png`를 선택하고 Import Settings를 Chapter 05와 같이 PPU `16`, Filter Mode `Point`, Compression `None`으로 두고, Sprite Mode가 `Multiple`인지 확인한 뒤 Apply를 누른다.
 3. **Open Sprite Editor**를 누르고 **Slice**에서 Type `Grid By Cell Size`, Pixel Size `16 × 16`, Pivot `Center`로 자른 뒤 Apply를 누른다.
 
 ![tileset.png를 16×16으로 자른 Sprite Editor: 1 3×3 바닥 덩어리 조각, 2 어둠 타일, 3 한 칸의 크기 W 16, H 16](./img/11-tileset-slices.png)

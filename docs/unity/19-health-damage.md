@@ -221,7 +221,7 @@ void OnDied() => StateMachine.ChangeState(DeadState);
 Player.Health.InvincibleUntil = Mathf.Max(Player.Health.InvincibleUntil, Time.time + Player.Data.DashInvincibleTime);
 ```
 
-`Player`에 `Health`를 붙이고 Max Health를 100으로 둡니다. 적은 아직 없으므로, 플레이 중에 아래 코드를 잠깐 `PlayerController.Update`에 넣어 맞는 모습을 확인하고 지웁니다.
+`Player`에 `Health`를 붙이고 Max Health를 100으로 둡니다. 적은 아직 없으므로, 플레이 중에 아래 코드를 잠깐 `PlayerController.Update`에 넣어 맞는 모습을 확인하고 지웁니다. `Update`가 `=>` 한 줄이므로 중괄호 `{ }` 모양으로 바꾸고 `StateMachine.Tick();` 위에 넣습니다.
 
 ```csharp
 if (UnityEngine.InputSystem.Keyboard.current.hKey.wasPressedThisFrame)
@@ -232,11 +232,13 @@ if (UnityEngine.InputSystem.Keyboard.current.hKey.wasPressedThisFrame)
 
 ### 19-6 피격과 사망 애니메이션
 
-`_Hit`(1장)으로 `Player_Hurt`, `_DeathNoMovement`(10장)로 `Player_Death` 클립을 만들고 반복은 끕니다. Animator에 `Hurt`, `Death` 상태를 두고 `Hurt`에서 Idle로 가는 전이(`InAction` = false)를 만듭니다. `Death`에서는 나가는 전이를 만들지 않습니다.
+`_Hit`(1장)으로 `Player_Hurt`, `_DeathNoMovement`(10장)로 `Player_Death` 클립을 만들고 반복은 끕니다. 두 그림은 먼저 Chapter 05와 같은 방법으로 자릅니다. Animator에서 두 상태의 이름을 `Hurt`, `Death`로 바꾸고 `Hurt`에서 Idle로 가는 전이(`InAction` = false)를 만듭니다. `Death`에서는 나가는 전이를 만들지 않습니다.
 
 `PlayerAnimator`는 상태 머신의 `StateChanged` 이벤트를 구독해, 피격·사망 상태로 바뀌는 순간 해당 애니메이션을 처음부터 틉니다.
 
 ```csharp
+using Bastion.Core;   // 파일 맨 위의 using 줄에 추가 (IState)
+
 static readonly int HurtState = Animator.StringToHash("Hurt");
 static readonly int DeathState = Animator.StringToHash("Death");
 

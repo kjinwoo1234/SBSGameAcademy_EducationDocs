@@ -34,9 +34,9 @@
 
 1. Hierarchy의 **+ > Cinemachine > Targeted Cameras > FreeLook Camera**를 누르고 이름을 `CM PlayerCamera`로 짓는다. `Main Camera`에는 Cinemachine Brain이 자동으로 붙는다.
 2. `CM PlayerCamera`의 **Cinemachine Camera** 컴포넌트에서 **Tracking Target**에 `CameraTarget`을 끌어다 놓는다.
-3. **Lens**의 **Field Of View**를 50으로 둔다.
+3. **Lens**의 **Vertical FOV**를 50으로 둔다.
 
-만들어진 `CM PlayerCamera`의 Inspector에는 컴포넌트가 네 개 붙어 있습니다.
+만들어진 `CM PlayerCamera`의 Inspector에는 아래 컴포넌트 네 개가 붙어 있습니다. 꺼진 채로 함께 붙는 **Cinemachine Free Look Modifier**는 이 과정에서 쓰지 않으니 그대로 둡니다.
 
 | 컴포넌트 | 맡은 일 |
 |---|---|
@@ -45,9 +45,9 @@
 | Cinemachine Rotation Composer | **방향**. 대상이 화면의 정해진 자리에 오도록 카메라를 돌린다 |
 | Cinemachine Input Axis Controller | 입력을 받아 궤도 위의 자리를 옮긴다 |
 
-![CM PlayerCamera의 Inspector: 1 Cinemachine Camera의 Tracking Target(CameraTarget), 2 Lens의 Field Of View, 3 Orbital Follow, 4 Rotation Composer, 5 Input Axis Controller](./img/06-freelook-components.png)
+![CM PlayerCamera의 Inspector: 1 Cinemachine Camera의 Tracking Target(CameraTarget), 2 Lens의 Vertical FOV, 3 Orbital Follow, 4 Rotation Composer, 5 Input Axis Controller](./img/06-freelook-components.png)
 
-**Field Of View**(시야각)는 카메라가 위아래로 몇 도를 한 화면에 담는지입니다. 값이 크면 넓게 보이지만 멀리 있는 것이 작아지고, 작으면 망원경처럼 좁게 보입니다. 3인칭 액션 게임은 40~60 사이를 많이 씁니다.
+**Vertical FOV**(Field Of View, 시야각)는 카메라가 위아래로 몇 도를 한 화면에 담는지입니다. 값이 크면 넓게 보이지만 멀리 있는 것이 작아지고, 작으면 망원경처럼 좁게 보입니다. 3인칭 액션 게임은 40~60 사이를 많이 씁니다.
 
 ### 06-4 Orbital Follow로 궤도 정하기
 
@@ -148,22 +148,22 @@ namespace Lantern.Core
 1. Inspector 오른쪽 위 **Layer > Add Layer...** 에서 빈 칸에 `Player`를 만든다.
 2. `Player` 오브젝트의 Layer를 `Player`로 바꾼다. 자식에게도 바꿀지 물으면 **Yes, change children**을 누른다.
 3. `CM PlayerCamera`의 **Cinemachine Camera** 아래 **Add Extension** 목록에서 `CinemachineDeoccluder`를 고른다.
-4. **Collide Against**에서 `Player`의 체크를 끈다. 카메라는 이 목록의 레이어에 있는 콜라이더만 피한다.
+4. **Collide Against**에 `Default`만 체크되어 있고 `Player`는 빠져 있는지 확인한다. 카메라는 이 목록의 레이어에 있는 콜라이더만 피한다.
 5. **Minimum Distance From Target**을 0.5로 둔다. 대상에게 이보다 가까이 붙지는 않는다.
 6. **Avoid Obstacles** 아래 **Camera Radius**를 0.2로 둔다. 카메라를 반지름 0.2미터 공으로 보고 벽에 파고들지 않게 한다.
 
-![Deoccluder 설정과 결과: 1 Collide Against에서 Player 레이어 체크 해제, 2 Camera Radius 0.2, 3 벽 앞으로 당겨져 캐릭터를 비추는 카메라](./img/06-deoccluder.png)
+![Deoccluder 설정과 결과: 1 Player 레이어가 빠져 있는 Collide Against, 2 Camera Radius 0.2, 3 벽 앞으로 당겨져 캐릭터를 비추는 카메라](./img/06-deoccluder.png)
 
 다시 벽 쪽으로 돌려 보면 카메라가 벽 앞까지 다가와 캐릭터가 계속 보입니다.
 
 ### 06-9 따라하기 — 마우스로 도는 카메라
 
 1. Cinemachine을 설치하고 `Player` 아래에 `CameraTarget`을 (0, 1.5, 0)에 만든다.
-2. FreeLook Camera로 `CM PlayerCamera`를 만들고 Tracking Target에 `CameraTarget`, Field Of View 50을 넣는다.
+2. FreeLook Camera로 `CM PlayerCamera`를 만들고 Tracking Target에 `CameraTarget`, Vertical FOV 50을 넣는다.
 3. Orbital Follow를 Sphere, Radius 4, Vertical Range (-10, 60)으로 둔다.
 4. `Look` 액션을 만들어 Input Axis Controller의 Look Orbit X, Y에 연결하고 Gain을 취향대로 맞춘다.
 5. `CursorLock`을 `CM PlayerCamera`에 붙인다.
-6. `Player` 레이어를 만들어 플레이어에 지정하고, Deoccluder를 추가해 Collide Against에서 `Player`를 뺀다.
+6. `Player` 레이어를 만들어 플레이어에 지정하고, Deoccluder를 추가해 Collide Against에 `Player`가 빠져 있는지 확인한다.
 7. 실행해 마우스로 카메라를 한 바퀴 돌리고, 벽 쪽으로 돌려 카메라가 앞으로 당겨지는지 확인한다.
 
 지금은 카메라를 돌려도 `W`를 누르면 늘 월드의 +z로 걸어갑니다. 카메라가 뒤를 보고 있으면 `W`를 눌렀는데 화면 아래쪽으로 걸어오니 이상합니다. 다음 장에서 이 문제를 고칩니다.
@@ -174,11 +174,11 @@ namespace Lantern.Core
 2. 문제: 카메라를 캐릭터에서 더 멀리, 그리고 땅 쪽으로 더 낮게 내려가게 하려면 어느 칸을 어떻게 바꿔야 하는지 쓰세요.
    - 입력: Radius 4, Vertical Range (-10, 60)
    - 출력: 바꿀 칸과 값의 예
-3. 문제: Deoccluder의 Collide Against에서 `Player` 레이어를 빼지 않으면 어떤 일이 생길지 쓰세요.
+3. 문제: Deoccluder의 Collide Against에 `Player` 레이어까지 체크하면 어떤 일이 생길지 쓰세요.
 
 ### 정답 포인트
 
-- Orbital Follow는 대상 둘레의 궤도 위 위치를, Rotation Composer는 대상을 화면 자리에 맞추는 방향을 정한다. 더 멀리는 Radius를 6처럼 키우고, 더 낮게는 Vertical Range 최솟값을 -30처럼 내린다. `Player`를 빼지 않으면 플레이어의 캡슐을 장애물로 보고 카메라가 캐릭터 몸 안으로 당겨지거나 계속 떨린다.
+- Orbital Follow는 대상 둘레의 궤도 위 위치를, Rotation Composer는 대상을 화면 자리에 맞추는 방향을 정한다. 더 멀리는 Radius를 6처럼 키우고, 더 낮게는 Vertical Range 최솟값을 -30처럼 내린다. `Player`까지 체크하면 플레이어의 캡슐을 장애물로 보고 카메라가 캐릭터 몸 안으로 당겨지거나 계속 떨린다.
 
 ---
 

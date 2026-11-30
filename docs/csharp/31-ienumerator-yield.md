@@ -9,7 +9,7 @@
 
 ### 31-1 foreach의 속
 
-Chapter 06과 24에서 `foreach`로 배열과 `List`를 돌았습니다. `foreach`는 사실 **열거자**(Enumerator)라는 객체를 꺼내 쓰는 문법입니다. 열거자는 `IEnumerator` 인터페이스를 구현하고, 두 가지만 할 줄 압니다.
+Chapter 07과 23에서 `foreach`로 배열과 `List`를 돌았습니다. `foreach`는 사실 **열거자**(Enumerator)라는 객체를 꺼내 쓰는 문법입니다. 열거자는 `IEnumerator` 인터페이스를 구현하고, 두 가지만 할 줄 압니다.
 
 | 멤버 | 하는 일 |
 |---|---|

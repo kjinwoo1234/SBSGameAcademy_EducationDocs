@@ -209,8 +209,8 @@ namespace Bastion.Boss
 
 ### 25-9 따라하기 — 보스전
 
-1. 완성본에서 `BossData.cs`, `BossController.cs`, `SummonMinion.cs`, `BossArena.cs`를 가져와 `Scripts/Boss`에 넣고, 25-3~25-7의 설명을 따라가며 코드를 읽는다.
-2. Undead Executioner 그림으로 보스 애니메이션(Idle, Attack, Skill, Summon, Phase, Death)을 만들고, 보스 프리팹(Kinematic Rigidbody 2D, Capsule Collider 2D, Health 400, DamageFlash, BossController, 자식 `Telegraph`에 `AttackTelegraph_Boss`)을 만든다.
+1. 완성본에서 `BossData.cs`, `BossController.cs`, `SummonMinion.cs`, `BossArena.cs`를 가져와 `Scripts/Boss`에 넣고, 25-3~25-7의 설명을 따라가며 코드를 읽는다. `BossData` 에셋과 불꽃 정령 프리팹도 완성본에서 함께 가져온다.
+2. Undead Executioner 그림으로 보스 애니메이션(Idle, Attack, Skill, Summon, Phase, Death)을 만들고, 보스 프리팹(Kinematic Rigidbody 2D, Capsule Collider 2D, Health 400, DamageFlash, BossController, 자식 `Telegraph`에 Chapter 24 끝에서 말한 `AttackTelegraph_Boss`)을 만든다. `BossController`의 데이터 칸에 `BossData` 에셋을 넣고, 나머지 칸은 완성본 보스 프리팹과 같게 채운다.
 3. 레벨 끝에 보스방을 만들고 `BossArena`의 트리거와 입구(`Gate`, Layer `Ground`)를 놓는다. `BossController`의 Arena Floor Y와 Arena Range X를 방에 맞춘다.
 4. 보스방에 들어가 입구가 닫히고 보스가 깨어나는지, 공격 전에 입자가 모이는지 확인한다.
 5. 보스 체력을 절반까지 깎아 포효 뒤 빨라지고 정령을 소환하는지 확인한다.

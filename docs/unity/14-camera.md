@@ -44,7 +44,7 @@ Cinemachine은 실제 카메라(`Main Camera`)를 직접 움직이지 않습니�
 
 1. Hierarchy의 **+ > Cinemachine > Targeted Cameras > Follow Camera**를 누르고 이름을 `CM PlayerCamera`로 바꾼다. `Main Camera`에는 Cinemachine Brain이 자동으로 붙는다.
 2. `CM PlayerCamera`의 **Tracking Target**에 `Player`를 끌어다 넣는다.
-3. **Position Control**이 `Position Composer`인지 확인한다.
+3. **Position Control**을 `Position Composer`로, **Rotation Control**을 `None`으로 둔다. 이미 그렇게 되어 있으면 그대로 둔다.
 
 **Position Composer**는 대상을 화면의 정해진 자리에 두도록 카메라 위치를 맞추는 부품입니다. 완성본은 아래처럼 설정했습니다.
 

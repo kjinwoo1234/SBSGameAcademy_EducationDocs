@@ -233,8 +233,8 @@ class Program
 ### 정답 포인트
 
 - 문제 1: `static void Print(string s)`, `static void Print(int n)` — 시그니처로 구분
-- 문제 2: `void Scale(ref int n) { n *= 2; }` 후 `Scale(ref n);`
-- 문제 3: `void Divide(int n, out int q, out int r) { q = n / 2; r = n % 2; }` 후 `Divide(9, out q, out r);`
+- 문제 2: `static void Scale(ref int n) { n *= 2; }` 후 `Scale(ref n);`
+- 문제 3: `static void Divide(int n, out int q, out int r) { q = n / 2; r = n % 2; }` 후 `Divide(9, out q, out r);`
 - 공통: 원본 변경이 필요하면 `ref`/`out`, 아니면 값 전달
 
 ---

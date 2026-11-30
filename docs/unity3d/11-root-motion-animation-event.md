@@ -208,7 +208,7 @@ void OnAnimationEvent(string eventName)
 }
 ```
 
-실행해서 걸으면 발이 닿을 때마다 Console에 "발소리"가 찍힙니다. 실제 소리는 Chapter 23에서 붙입니다.
+`Player`의 `PlayerAnimation`에 생긴 **Animator Relay** 칸에도 `Visual`을 넣습니다. 비워 두면 `OnEnable`에서 오류가 납니다. 실행해서 걸으면 발이 닿을 때마다 Console에 "발소리"가 찍힙니다. 실제 소리는 Chapter 23에서 붙입니다.
 
 ### 11-7 블렌드 트리의 이벤트 두 번 문제
 
@@ -237,7 +237,7 @@ public void AnimEvent(AnimationEvent animationEvent)
 3. `PlayerAnimatorRelay`를 `Visual`에 붙이고, `PlayerController`에 `UseRootMotion`과 루트 이동 처리를 더한다.
 4. `Roll` 액션과 `RollPressed`를 만들고 `RootMotionTester`로 구르기를 시험한다. 벽을 향해 굴러 막히는지 확인한다.
 5. `Walking_A`와 `Running_A`에 `Footstep` 이벤트를 발마다 단다.
-6. `PlayerAnimation`에서 이벤트를 구독해 Console에 찍히는지 보고, 11-7의 가중치 검사를 넣어 두 번 찍히는 것을 막는다.
+6. `PlayerAnimation`에서 이벤트를 구독하고 Animator Relay 칸에 `Visual`을 넣어 Console에 찍히는지 보고, 11-7의 가중치 검사를 넣어 두 번 찍히는 것을 막는다.
 7. 확인이 끝나면 `RootMotionTester`를 떼고 스크립트 파일도 지운다. 구르기는 다음 장에서 다시 만든다.
 
 ### 연습문제

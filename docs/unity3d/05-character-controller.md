@@ -29,9 +29,9 @@
 
 Chapter 03에서 만든 `Adventurer`를 플레이어로 바꿉니다. 이 장부터는 플레이어를 실제 게임 씬에서 만듭니다.
 
-1. `Assets/_Lantern/Scenes`에 Standard (URP) 템플릿으로 `Stage01` 씬을 만든다.
+1. `Assets/_Lantern/Scenes`에 Standard (URP) 템플릿으로 `Stage01` 씬을 만든다. `Main Camera`에 붙은 `FreeCamera` 스크립트는 이름 왼쪽의 체크를 꺼 둔다. 켜 두면 실행 중에 WASD와 마우스가 카메라까지 함께 움직인다.
 2. `Sandbox` 씬의 그레이박스 바닥, 벽, 계단, 단을 모두 골라 복사(`Ctrl` + `C`)하고 `Stage01`에 붙여 넣는다(`Ctrl` + `V`). 걸어 볼 연습 공간으로 쓴다.
-3. `Adventurer.fbx`로 Chapter 03-3처럼 `Player` 부모와 `Visual` 자식을 만든다. 부모 이름은 이번에는 `Player`로 짓고 Position을 (0, 0, 0)에 둔다.
+3. `Knight.fbx`로 Chapter 03-3처럼 `Player` 부모와 `Visual` 자식을 만든다. 부모 이름은 이번에는 `Player`로 짓고 Position을 (0, 0, 0)에 둔다.
 4. `Player`에 **Add Component**로 `Character Controller`를 붙인다.
 5. **Center**를 (0, 0.9, 0), **Radius**를 0.3, **Height**를 1.8로 둔다.
 
@@ -215,7 +215,7 @@ Inspector의 Character Controller에는 크기 말고도 걷기에 관한 설정
 
 ### 05-8 따라하기 — 걷는 모험가
 
-1. `Stage01` 씬을 만들고 그레이박스를 옮겨 온다.
+1. `Stage01` 씬을 만들고 `Main Camera`의 `FreeCamera`를 끈 뒤 그레이박스를 옮겨 온다.
 2. `Player`와 `Visual`을 구성하고 Character Controller를 Center (0, 0.9, 0), Radius 0.3, Height 1.8, Skin Width 0.03으로 둔다.
 3. `LanternControls`에 Vector 2 형태의 `Move` 액션과 WASD, Left Stick 바인딩을 만든다.
 4. `PlayerInputReader`와 05-6의 `PlayerController`를 `Player`에 붙이고 Move Action을 연결한다.

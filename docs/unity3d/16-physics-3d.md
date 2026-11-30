@@ -26,7 +26,7 @@
 
 ### 16-2 굴러가는 통
 
-1. Chapter 03의 `Barrel` 모델을 비탈 위쪽에 놓는다.
+1. Chapter 03의 `barrel_large` 모델을 비탈 위쪽에 놓는다.
 2. **Add Component**로 `Capsule Collider`를 붙이고 **Direction**을 `X-Axis`로 바꿔 통이 누운 방향에 맞춘다. Radius와 Height를 통에 맞춘다.
 3. `Rigidbody`를 붙인다. **Mass**를 20으로 둔다.
 4. 실행하면 통이 비탈을 굴러 내려온다.
@@ -57,11 +57,11 @@ Rigidbody의 칸은 2D 과정과 거의 같고, 3D에서 자주 만지는 것은
 
 그래서 보통 이렇게 정합니다. **움직이지 않는 배경**은 Mesh Collider(Convex 끔)로 정확하게, **움직이는 물체**는 상자, 공, 캡슐 몇 개를 조합하거나 Convex를 켭니다. 모델에 따라 FBX 안에 콜라이더 전용으로 단순하게 만든 메시가 따로 들어 있기도 합니다. 그런 메시가 있으면 Mesh Collider의 **Mesh** 칸에 그것을 넣으면 가볍습니다.
 
-### 16-4 Physic Material
+### 16-4 Physics Material
 
-통이 너무 잘 미끄러지거나, 하나도 튀지 않는다면 **Physic Material**로 표면 성질을 정합니다. 2D 과정 Chapter 07에서 마찰 0 재질을 만든 것과 같습니다.
+통이 너무 잘 미끄러지거나, 하나도 튀지 않는다면 **Physics Material**로 표면 성질을 정합니다. 2D 과정 Chapter 07에서 마찰 0 재질을 만든 것과 같습니다.
 
-1. `_Lantern/Materials`에서 **Create > Physic Material**로 `PM_Wood`를 만든다.
+1. `_Lantern/Materials`에서 **Create > Physics Material**로 `PM_Wood`를 만든다.
 2. **Dynamic Friction**을 0.5, **Static Friction**을 0.6, **Bounciness**를 0.2로 둔다.
 3. 통의 Capsule Collider **Material** 칸에 넣는다.
 
@@ -110,7 +110,7 @@ namespace Lantern.Player
 
 - `ControllerColliderHit hit`: 부딪힌 정보입니다. `hit.rigidbody`는 부딪힌 물체의 Rigidbody(없으면 `null`), `hit.moveDirection`은 캐릭터가 움직이던 방향, `hit.point`는 닿은 점입니다.
 - `body.isKinematic`: **Is Kinematic**이 켜진 Rigidbody는 물리 힘을 받지 않고 코드로만 움직이는 물체입니다. 문이나 움직이는 발판이 그렇습니다. 밀지 않습니다.
-- `hit.moveDirection.y < -0.3f`: 아래로 움직이다 부딪힌 것, 즉 **밟고 선 것**은 밀지 않습니다. 이 줄이 없으면 상자 위에 올라서는 순간 상자를 바닥으로 짓누릅니다.
+- `hit.moveDirection.y < -0.3f`: 아래로 움직이다 부딪힌 것, 즉 **밟고 선 것**은 밀지 않습니다. 이 줄이 없으면 딛고 선 상자까지 걷는 방향으로 밀려 발밑에서 빠져나갑니다.
 - `AddForceAtPosition(힘, 위치, ForceMode.Impulse)`: 그 점에 순간적인 힘을 줍니다. 가운데가 아니라 닿은 점을 밀어서, 통의 끝을 밀면 통이 돌아갑니다. `ForceMode.Impulse`는 무게를 생각해 한 번에 주는 힘입니다. 무거운 통일수록 덜 밀립니다.
 
 ### 16-6 트리거
@@ -119,7 +119,7 @@ namespace Lantern.Player
 
 1. Cube로 얇은 발판을 만들고 이름을 `PressurePlate`로 짓는다. 자식으로 빈 오브젝트를 하나 두고 Box Collider를 붙여 **Is Trigger**를 켠 뒤 발판 위 1미터 높이를 덮게 키운다.
 2. 사원 입구를 막는 Cube를 `TempleGate`로 둔다.
-3. 트리거 오브젝트에 아래 `PressurePlate` 스크립트를 붙이고 **Gate** 칸에 `TempleGate`를 넣는다.
+3. `Scripts/Level` 폴더를 만들어 아래 `PressurePlate` 스크립트를 넣고, 트리거 오브젝트에 붙인 뒤 **Gate** 칸에 `TempleGate`를 넣는다.
 
 ```csharp
 using UnityEngine;
@@ -188,7 +188,7 @@ namespace Lantern.Level
         static readonly Collider[] Buffer = new Collider[32];
 
         [SerializeField] float radius = 5f;
-        [SerializeField] float force = 800f;
+        [SerializeField] float force = 150f;
         [SerializeField] LayerMask layers = ~0;
 
         void Update()
@@ -201,7 +201,7 @@ namespace Lantern.Level
             {
                 Rigidbody body = Buffer[i].attachedRigidbody;
                 if (body != null)
-                    body.AddExplosionForce(force, transform.position, radius, 1f);
+                    body.AddExplosionForce(force, transform.position, radius, 1f, ForceMode.Impulse);
             }
         }
 
@@ -218,7 +218,8 @@ namespace Lantern.Level
 
 - `Physics.OverlapSphereNonAlloc(중심, 반지름, 결과 배열, 레이어)`: 공 안에 걸친 콜라이더를 결과 배열에 채우고 개수를 돌려줍니다. 2D 과정에서처럼 배열을 미리 만들어 재사용합니다. 이름의 `NonAlloc`이 "새 배열을 만들지 않는다"는 뜻입니다.
 - `attachedRigidbody`: 그 콜라이더가 속한 Rigidbody입니다. 콜라이더가 자식에 있어도 부모의 Rigidbody를 찾아 줍니다.
-- `AddExplosionForce(힘, 중심, 반지름, 위로 띄움)`: 중심에서 멀어지는 방향으로 힘을 줍니다. 가까울수록 세고, 마지막 값만큼 위로도 띄워 날아가는 느낌을 냅니다.
+- `AddExplosionForce(힘, 중심, 반지름, 위로 띄움, 방식)`: 중심에서 멀어지는 방향으로 힘을 줍니다. 가까울수록 세고, 네 번째 값만큼 위로도 띄워 날아가는 느낌을 냅니다.
+- `ForceMode.Impulse`: 16-5의 밀기처럼 한 번에 주는 충격입니다. 생략하면 물리 한 스텝(0.02초) 동안만 미는 힘이 되어 무거운 통은 거의 움직이지 않습니다. 충격 150을 Mass 20인 통이 중심에서 받으면 속도가 150 ÷ 20 = 7.5 m/s 바뀝니다. Mass 1인 상자는 같은 충격에 훨씬 빠르게 날아가므로 `force`를 낮춰 가며 비교합니다.
 - `Keyboard.current.bKey.wasPressedThisFrame`: Input System으로 키보드의 B 키를 바로 묻습니다. 시험용이라 액션을 만들지 않았습니다.
 - `OnDrawGizmosSelected`: 2D 과정 Chapter 18처럼 Scene 뷰에 범위를 그려 보여 줍니다.
 
@@ -244,7 +245,7 @@ namespace Lantern.Level
 
 1. 비탈 위에 Rigidbody 통을 놓아 굴러 내려오게 하고, `PM_Wood`를 입힌다.
 2. 사원 앞마당에 Box Collider와 Rigidbody를 붙인 상자 세 개를 `Prop` 레이어로 둔다.
-3. `PlayerPusher`를 `Player`에 붙여 상자를 밀어 본다. 상자 위에 올라서도 상자가 짓눌리지 않는지 확인한다.
+3. `PlayerPusher`를 `Player`에 붙여 상자를 밀어 본다. 상자 위에 올라서서 걸어도 딛고 선 상자가 밀려 나가지 않는지 확인한다.
 4. `Player`의 Tag를 `Player`로 두고, 발판과 `PressurePlate`로 사원 문이 열리게 한다.
 5. `ExplosionTester`로 상자를 날려 본 뒤 지운다.
 6. `Enemy`, `PlayerAttack`, `EnemyAttack`, `Prop` 레이어를 만들고 Layer Collision Matrix를 표대로 맞춘다.
@@ -260,7 +261,7 @@ namespace Lantern.Level
 
 ### 정답 포인트
 
-- Rigidbody가 있는 움직이는 물체에 Convex를 끈 Mesh Collider는 쓸 수 없다. Mesh Collider의 Convex를 켜거나, 공이나 캡슐 콜라이더 몇 개로 바꾼다. 검사를 지우면 상자 위에 올라설 때도 아래로 미는 힘이 들어가 상자가 바닥에 짓눌리거나 튀어 오른다. Project Settings > Physics의 Layer Collision Matrix에서 `PlayerAttack`과 `Player`가 만나는 칸의 체크를 끈다.
+- Rigidbody가 있는 움직이는 물체에 Convex를 끈 Mesh Collider는 쓸 수 없다. Mesh Collider의 Convex를 켜거나, 공이나 캡슐 콜라이더 몇 개로 바꾼다. 검사를 지우면 상자 위에 올라서 있을 때도 미는 힘이 들어가, 딛고 선 상자가 걷는 방향으로 밀려 발밑에서 빠져나간다. Project Settings > Physics의 Layer Collision Matrix에서 `PlayerAttack`과 `Player`가 만나는 칸의 체크를 끈다.
 
 ---
 

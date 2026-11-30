@@ -185,7 +185,7 @@ namespace Bastion.UI
 
 ### 33-6 일시정지 입력
 
-Chapter 06에서 만들어 둔 **Pause** 액션(키보드 Esc, 패드 Start)을 씁니다. 대화 상자(Chapter 30)처럼 `InputActionReference`로 받아 메뉴가 직접 읽습니다.
+BastionControls 에셋에 `Pause` 액션(Button)을 만들고 `Escape [Keyboard]`, `Start [Gamepad]`를 연결한 뒤 **Save Asset**을 누릅니다. Chapter 06의 조작표에 있던 일시정지(키보드 Esc, 패드 Start)입니다. 대화 상자(Chapter 30)처럼 `InputActionReference`로 받아 메뉴가 직접 읽습니다.
 
 ### 33-7 PauseMenu
 

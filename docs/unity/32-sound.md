@@ -426,7 +426,7 @@ void OnActionStarted(string action)
 
 **Min Distance 11은 어디서 나왔을까요?** 2D 게임이지만 소리 거리는 3D로 잽니다. 카메라(귀)는 Z = -10에 있으므로 함정 바로 앞에 서도 거리가 **10**입니다. Min Distance를 기본값 1로 두면 화면 한가운데 함정도 거리 10이라 아주 작게 들립니다. Min Distance(이 거리까지는 최대 음량)를 10보다 조금 큰 11로 두면, 화면 가운데의 함정은 최대 음량으로 들립니다.
 
-화면 가로 반 폭은 약 14칸이라, 화면 끝의 함정까지는 √(14² + 10²) ≈ 17.2입니다. Linear Rolloff는 Min과 Max 사이에서 음량이 곧게 줄어들므로 화면 끝에서는 약 44%, Max Distance 22(가로로 약 19칸)보다 멀면 들리지 않습니다. 화면 밖 멀리 있는 함정 소리는 나지 않게 됩니다.
+화면 가로 반 폭은 12칸(Chapter 14의 384 ÷ 16 ÷ 2)이라, 화면 끝의 함정까지는 √(12² + 10²) ≈ 15.6입니다. Linear Rolloff는 Min과 Max 사이에서 음량이 곧게 줄어들므로 화면 끝에서는 약 58%, Max Distance 22(가로로 약 19칸)보다 멀면 들리지 않습니다. 화면 밖 멀리 있는 함정 소리는 나지 않게 됩니다.
 
 `Trap`에 소리 칸을 추가합니다.
 
@@ -461,6 +461,8 @@ if (phase == Phase.Active && CurrentPhase != Phase.Active && activeSound != null
 | `GameFlow` | 보스 처치 때 `ClearAfterDelay` 첫 줄에 `SoundManager.StopMusic(victoryDelay);` | (음악 끄기) |
 | `TitleMenu` | Chapter 31에서 막아 둔 `confirmSound` 줄 풀기 | `sfx_ui_confirm` |
 | `HealthSounds` (기사) | Heal Sound 칸 | `sfx_pickup` |
+
+`Checkpoint`, `DialogueBox`, `BossArena`, `GameFlow`는 `SoundManager`를 처음 쓰므로 네 파일 위쪽에 `using Bastion.Audio;`를 추가합니다.
 
 대화 상자는 글자가 나올 때마다 짧은 소리를 냅니다. 모든 글자마다 내면 너무 시끄러워서 `blipEvery`(2)글자마다 냅니다.
 

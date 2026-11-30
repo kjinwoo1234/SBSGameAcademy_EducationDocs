@@ -41,7 +41,7 @@
 2. `_Lantern` 안에 `Scenes`, `Scripts`, `Materials`, `Prefabs` 폴더를 만든다.
 3. **File > New Scene**에서 **Standard (URP)** 템플릿을 고르고 **Create**를 누른다. **File > Save As**로 `Assets/_Lantern/Scenes`에 `Sandbox`라는 이름으로 저장한다.
 
-**Standard (URP)** 템플릿에는 카메라, 태양 빛, 화면 효과 설정(Global Volume)과 함께 넓은 바닥과 소품 몇 개가 든 `Geometry` 그룹이 들어 있습니다. Hierarchy에서 `Geometry`를 선택해 지우고, 나머지는 그대로 둡니다. 카메라에 붙은 `FreeCamera` 스크립트도 그대로 둡니다. 목록의 **Basic (URP)** 는 화면 효과 설정이 빠진 씬이고, **Indoors**는 실내 예제 씬입니다. 저장하면 `Scenes` 폴더에 `Sandbox` 씬과 함께 같은 이름의 `Sandbox` 폴더가 생깁니다. 템플릿의 화면 효과 설정을 이 씬 전용으로 복사해 둔 것이므로 지우지 않습니다. `Assets`에 처음부터 있던 `Scenes`, `Settings`, `TutorialInfo` 폴더와 `Readme`도 템플릿이 넣어 둔 것입니다. 이 장과 다음 장의 연습은 이 `Sandbox` 씬에서 합니다.
+**Standard (URP)** 템플릿에는 카메라, 태양 빛, 화면 효과 설정(Global Volume)과 함께 넓은 바닥과 소품 몇 개가 든 `Geometry` 그룹이 들어 있습니다. Hierarchy에서 `Geometry`를 선택해 지우고, 나머지는 그대로 둡니다. 카메라에 붙은 `FreeCamera` 스크립트도 그대로 둡니다. 실행 중에 WASD와 마우스로 카메라를 움직여 주는 템플릿의 예제 스크립트이며, 플레이어를 만드는 Chapter 05에서 끕니다. 목록의 **Basic (URP)** 는 화면 효과 설정이 빠진 씬이고, **Indoors**는 실내 예제 씬입니다. 저장하면 `Scenes` 폴더에 `Sandbox` 씬과 함께 같은 이름의 `Sandbox` 폴더가 생깁니다. 템플릿의 화면 효과 설정을 이 씬 전용으로 복사해 둔 것이므로 지우지 않습니다. `Assets`에 처음부터 있던 `Scenes`, `Settings`, `TutorialInfo` 폴더와 `Readme`도 템플릿이 넣어 둔 것입니다. 이 장과 다음 장의 연습은 이 `Sandbox` 씬에서 합니다.
 
 ![Project 창: 1 _Lantern 폴더와 그 안의 Scenes, Scripts, Materials, Prefabs 폴더, 2 ThirdParty 폴더, 3 Scenes 폴더 안의 Sandbox 씬](./img/01-folders.png)
 

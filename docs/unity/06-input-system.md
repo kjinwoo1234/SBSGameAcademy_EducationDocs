@@ -41,12 +41,12 @@
 2. `Input` 폴더를 우클릭하고 **Create > Input Actions**를 눌러 이름을 `BastionControls`로 짓는다.
 3. 만들어진 파일을 더블클릭해 편집 창을 연다.
 
-편집 창은 세 칸으로 나뉩니다. 왼쪽 **Action Maps**는 액션 묶음, 가운데 **Actions**는 액션과 바인딩, 오른쪽 **Properties**는 고른 항목의 설정입니다. 액션 묶음은 "게임 플레이 중", "메뉴 화면" 처럼 상황별로 나눌 때 씁니다. 이 게임은 하나면 충분합니다.
+편집 창은 세 칸으로 나뉩니다. 왼쪽 **Action Maps**는 액션 묶음, 가운데 **Actions**는 액션과 바인딩, 오른쪽 **Action Properties**는 고른 항목의 설정입니다(바인딩을 고르면 제목이 Binding Properties로 바뀝니다). 액션 묶음은 "게임 플레이 중", "메뉴 화면" 처럼 상황별로 나눌 때 씁니다. 이 게임은 하나면 충분합니다.
 
 1. Action Maps의 **+**를 눌러 `Gameplay` 묶음을 만든다.
-2. 처음 생긴 액션 이름을 `Move`로 바꾸고, Properties에서 **Action Type**을 `Value`, **Control Type**을 `Axis`로 둔다.
+2. 처음 생긴 액션 이름을 `Move`로 바꾸고, Action Properties에서 **Action Type**을 `Value`, **Control Type**을 `Axis`로 둔다.
 3. `Move` 오른쪽의 **+**를 누르고 **Add Positive\Negative Binding**을 고른다. 생긴 묶음의 이름을 `Arrows`로 바꾸고, **Negative**에 `Left Arrow`, **Positive**에 `Right Arrow`를 지정한다.
-4. `Move`의 **+**에서 **Add Binding**을 눌러 `Left Stick/X [Gamepad]`를 지정한다.
+4. `Move`의 **+**에서 **Add Binding**을 눌러 `Left Stick/X [Gamepad]`를 지정한다. 같은 방법으로 바인딩을 하나 더 만들어 `D-Pad/X [Gamepad]`를 지정한다.
 5. Actions의 **+**로 `Jump` 액션을 만들고 Action Type을 `Button`으로 둔다. 바인딩에 `Up Arrow [Keyboard]`와 `Button South [Gamepad]`를 지정한다.
 6. 창 오른쪽 위의 **Save Asset**을 눌러 저장한다.
 

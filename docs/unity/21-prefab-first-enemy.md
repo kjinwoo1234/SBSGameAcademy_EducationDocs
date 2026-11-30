@@ -38,7 +38,7 @@
 
 1. `Skeleton` 폴더의 그림을 Chapter 05처럼 PPU 16, Point, 압축 None으로 설정한다.
 2. Sprite Editor에서 `Grid By Cell Size` 150×150, Pivot `Bottom`으로 자른다.
-3. `Assets/_Bastion/Animations/Skeleton` 폴더에 `Idle`, `Walk`, `Attack`, `Block`(Shield 그림), `Hurt`(Take Hit 그림), `Death` 클립을 만든다. 이름은 `Skeleton_Idle`처럼 짓고, Animator 상태 이름은 `Idle`, `Walk`처럼 짧게 둔다.
+3. `Assets/_Bastion/Animations/Skeleton` 폴더에 `Idle`, `Walk`, `Attack`, `Block`(Shield 그림), `Hurt`(Take Hit 그림), `Death` 클립을 만든다. 이름은 `Skeleton_Idle`처럼 짓고, Animator 상태 이름은 `Idle`, `Walk`처럼 짧게 둔다. `Attack`, `Block`, `Hurt`, `Death` 클립은 Loop Time을 끈다. 켜 두면 쓰러지는 동작이 시체가 사라질 때까지 되풀이된다.
 
 적의 Animator Controller에는 **전이를 하나도 만들지 않습니다.** 적의 애니메이션은 모두 코드에서 `Animator.Play`로 바로 틉니다(Chapter 16의 직접 재생). 적은 플레이어처럼 연속 입력이 아니라 "순찰 시작", "공격 시작"처럼 상태가 바뀌는 순간에만 애니메이션이 바뀌기 때문에 이 방법이 더 단순합니다.
 

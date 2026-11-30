@@ -41,7 +41,7 @@ Chapter 07에서 바닥 사각형에 Box Collider 2D를 붙였듯이, 타일맵�
 2. `Collision`에 Tilemap Collider 2D(Composite Operation `Merge`), Composite Collider 2D, Rigidbody 2D(`Static`)를 붙인다.
 3. `Collision`의 **Tilemap Renderer**는 체크를 꺼서 화면에 그리지 않는다. 완성본은 아예 컴포넌트를 지워서 위 그림에는 Tilemap Renderer가 보이지 않는다.
 4. 아무 네모 그림으로 타일 하나를 만들어(예: `Assets/_Bastion/Art/Tiles/Collision`) 팔레트에 넣고, Active Tilemap을 `Collision`으로 바꿔 바닥 기둥의 맨 윗칸 아래부터 칠한다.
-5. 13-1에서 `Level`에 붙였던 콜라이더 세 개는 떼어 낸다.
+5. 13-1과 13-2에서 `Level`에 붙였던 Tilemap Collider 2D, Composite Collider 2D, Rigidbody 2D는 떼어 낸다.
 
 > 완성본에는 `Level`이나 `LevelFront`를 칠할 때마다 위 규칙대로 `Collision`을 자동으로 다시 만드는 에디터 스크립트(`Scripts/Editor/LevelCollisionBuilder.cs`)가 있습니다. 손으로 칠해 원리를 익힌 뒤, 이 파일을 내 프로젝트의 같은 위치로 복사하면 충돌 칠하기를 생략할 수 있습니다. 에디터 스크립트는 게임이 아니라 **에디터 작업을 자동화하는 코드**로, `Editor` 폴더에 두면 완성된 게임에는 들어가지 않습니다.
 
@@ -106,7 +106,7 @@ void StickToGround()
 
 ### 13-6 따라하기 — 걸을 수 있는 레벨
 
-1. `Collision` 타일맵을 만들어 콜라이더 세 개를 붙이고, 그림 바닥의 윗칸을 뺀 자리에 충돌 타일을 칠한다.
+1. `Collision` 타일맵을 만들어 Tilemap Collider 2D, Composite Collider 2D, Rigidbody 2D를 붙이고, 그림 바닥의 윗칸을 뺀 자리에 충돌 타일을 칠한다.
 2. 실행해 기사가 바닥 윗면 그림 안쪽을 밟는지, 이음매에서 걸리지 않는지 확인한다.
 3. 계단 그림 위에 `Ramp`를 만들어 경사로를 그린다.
 4. `GroundStickSpeed`와 `StickToGround`를 추가하고, 경사에서 멈춰 서도 미끄러지지 않는지, 내려갈 때 튀지 않는지 확인한다.

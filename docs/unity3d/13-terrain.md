@@ -85,20 +85,20 @@ Terrain은 처음에 높이 0으로 납작합니다. 높이는 0 아래로 내�
 땅에 풀, 흙, 바위 그림을 칠하려면 **Terrain Layer**를 만듭니다. Terrain Layer는 땅에 칠할 그림 한 가지와 그 크기를 담은 파일입니다. Chapter 02의 머티리얼과 비슷한 역할입니다.
 
 1. 붓 종류 목록에서 **Paint Texture**를 고른다.
-2. **Edit Terrain Layers... > Create Layer...** 를 누르고 `LanternAssets/Textures`의 `T_Grass`를 고른다. 첫 번째 레이어는 땅 전체에 깔린다.
-3. 같은 방법으로 `T_Dirt`, `T_Rock`, `T_Moss` 레이어를 더 만든다.
-4. 만들어진 Terrain Layer 파일을 `_Lantern/Terrain` 폴더로 옮긴다.
+2. **Edit Terrain Layers... > Create Layer...** 를 누르고 `LanternAssets/ambientCG/Grass005_1K`의 `Grass005_1K-JPG_Color`를 고른다. 첫 번째 레이어는 땅 전체에 깔린다.
+3. 같은 방법으로 `Ground111_1K`(흙), `Rock064_1K`(바위), `Moss002_1K`(이끼) 폴더의 `..._Color` 그림으로 레이어를 더 만든다.
+4. 만들어진 Terrain Layer 파일 네 개를 `_Lantern/Terrain` 폴더로 옮기고, 이름을 차례로 `T_Grass`, `T_Dirt`, `T_Rock`, `T_Moss`로 바꾼다.
 5. 각 레이어를 Project 창에서 선택해 **Tile Size**를 5~10쯤으로 둔다. 그림 한 장이 몇 미터마다 반복될지다. Chapter 02의 Tiling과 같은 일을 한다.
 6. 레이어 목록에서 `T_Dirt`를 고르고 골짜기 길을 따라 칠한다. `T_Rock`은 가파른 언덕 면에, `T_Moss`는 사원 둘레에 칠한다.
 
 ![땅 칠하기: 1 Paint Texture 붓, 2 Layers 목록의 Grass, Dirt, Rock, Moss, 3 고른 Dirt 레이어, 4 Scene 뷰에서 흙으로 칠한 길](./img/13-paint-texture.png)
 
-Terrain Layer에도 Normal Map 칸이 있습니다. `T_Rock_Normal`이 있으면 넣어 바위 면을 울퉁불퉁하게 보이게 합니다.
+Terrain Layer에도 Normal Map 칸이 있습니다. `T_Rock`의 Normal Map 칸에 같은 폴더의 `Rock064_1K-JPG_NormalGL`을 넣어 바위 면을 울퉁불퉁하게 보이게 합니다. Chapter 02처럼 이름 끝이 `NormalGL`인 것을 고릅니다.
 
 ### 13-7 나무 심기
 
 1. **Paint Trees** 버튼을 누른다.
-2. **Edit Trees... > Add Tree**를 누르고 **Tree Prefab** 칸에 `LanternAssets/Environment/Tree_Pine`을 넣어 **Add**를 누른다. `Tree_Oak`도 같은 방법으로 더한다.
+2. **Edit Trees... > Add Tree**를 누르고 **Tree Prefab** 칸에 `LanternAssets/Quaternius_StylizedNatureMegaKit/FBX (Unity)`의 `Pine_1`을 넣어 **Add**를 누른다. 활엽수 `CommonTree_1`도 같은 방법으로 더한다.
 3. 나무를 고르고 **Brush Size**, **Tree Density**를 정한 뒤 땅을 문지른다. `Shift` + 문지르기는 나무를 지운다.
 4. **Tree Height**의 **Random?** 를 켜고 범위를 0.8~1.2로 두면 나무마다 키가 조금씩 다르게 심긴다.
 
@@ -109,7 +109,7 @@ Terrain Layer에도 Normal Map 칸이 있습니다. `T_Rock_Normal`이 있으면
 나무보다 작은 풀은 **Paint Details**로 심습니다. 풀은 수만 개를 심기 때문에 나무와 다르게, 멀어지면 아예 그리지 않는 방식으로 가볍게 처리합니다.
 
 1. **Paint Details** 버튼을 누른다.
-2. **Edit Details... > Add Grass Texture**를 누르고 **Detail Texture**에 `T_GrassBlade`를 넣는다. **Min Width**, **Max Width**, **Min Height**, **Max Height**로 풀 크기 범위를 정하고 **Add**를 누른다.
+2. **Edit Details... > Add Detail Mesh**를 누르고 **Detail Prefab**에 `Quaternius_StylizedNatureMegaKit/FBX (Unity)`의 풀 모델 `Grass_Common_Short`를 넣는다. 이 묶음의 풀은 그림 한 장이 아니라 모델이라서 Add Grass Texture 대신 이 메뉴를 쓴다. **Min Width**, **Max Width**, **Min Height**, **Max Height**로 풀 크기 범위를 정하고 **Add**를 누른다.
 3. 풀을 고르고 **Target Strength**를 낮게 두고 길 바깥쪽 풀밭을 문지른다.
 
 ### 13-9 걸어 보기

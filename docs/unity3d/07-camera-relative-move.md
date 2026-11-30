@@ -149,21 +149,21 @@ void Face(Vector3 direction)
 - `if (direction.sqrMagnitude < 0.0001f) return;`: 키를 떼면 이동 방향이 (0, 0, 0)입니다. 길이 0인 방향은 바라볼 수 없으므로 돌리지 않고 **마지막으로 보던 쪽을 그대로** 봅니다. 이 줄이 없으면 키를 뗄 때마다 캐릭터가 +z를 향해 휙 돌아섭니다.
 - `transform.rotation`: `Player` 부모를 돌립니다. 자식인 `Visual`과 `CameraTarget`도 함께 돕니다.
 
-실행해 보면 모험가가 걷는 쪽으로 몸을 돌립니다. 그런데 몸이 돌 때 카메라도 같이 돌아 버립니다. `CameraTarget`이 `Player`의 자식이라 함께 돌고, Orbital Follow가 대상의 방향을 따라 궤도를 돌리기 때문입니다.
+실행해 보면 모험가가 걷는 쪽으로 몸을 돌립니다. 이때 카메라까지 같이 돌면 안 됩니다. `CameraTarget`이 `Player`의 자식이라 함께 돌기 때문에, Orbital Follow가 대상의 방향을 따라 궤도를 돌리도록 설정되어 있으면 몸이 돌 때 카메라도 같이 돌아 버립니다.
 
 ### 07-5 카메라가 따라 돌지 않게
 
 3인칭 카메라는 캐릭터가 어디를 보든 **마우스로 정한 방향을 지켜야** 합니다. 캐릭터가 돌 때마다 카메라도 돌면, 오른쪽으로 걸으려고 `D`를 누르는 순간 카메라가 같이 돌아 "오른쪽"이 계속 바뀝니다.
 
-1. `CM PlayerCamera`의 **Cinemachine Orbital Follow**에서 **Tracker Settings**를 펼친다.
-2. **Binding Mode**를 `World Space`로 바꾼다. 이미 `World Space`면 그대로 둔다.
+1. `CM PlayerCamera`의 **Cinemachine Orbital Follow**에서 **Binding Mode** 칸을 찾는다.
+2. **Binding Mode**가 `World Space`인지 확인한다. 새로 만든 FreeLook Camera는 기본값이 `World Space`다. 다른 값이면 `World Space`로 바꾼다.
 
 | Binding Mode | 궤도의 기준 | 결과 |
 |---|---|---|
 | Lock To Target With World Up 등 | 대상의 방향 | 캐릭터가 돌면 카메라도 돈다 |
 | World Space | 월드의 방향 | 캐릭터가 돌아도 카메라는 마우스로 정한 방향을 지킨다 |
 
-![Orbital Follow의 Tracker Settings: 1 Binding Mode를 World Space로 바꾼 모습, 2 Position Damping](./img/07-binding-mode.png)
+![Orbital Follow의 설정: 1 World Space로 둔 Binding Mode, 2 Position Damping](./img/07-binding-mode.png)
 
 다시 실행해 `D`를 누르고 있으면, 모험가는 화면 오른쪽으로 돌아서 걸어가고 카메라는 제자리를 지킵니다. 마우스를 움직이면 카메라가 돌고, 그 방향에 맞춰 `W`의 뜻도 바뀝니다.
 

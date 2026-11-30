@@ -112,7 +112,7 @@ Animator는 `Player`가 아니라 `Visual`에 붙어 있다는 점을 기억하�
 
 1. `KayKit_CharacterAnimations/KayKit_Character_Animations_1.1/Mannequin Character/characters/Mannequin_Large.fbx`를 선택하고 Rig 탭에서 Humanoid, `Create From This Model`로 Apply한다. Configure로 동그라미가 모두 초록인지 확인한다.
 2. `Mannequin_Large.fbx`를 씬의 모험가 옆에 끌어다 놓는다.
-3. 골렘의 Animator **Controller** 칸에 `PlayerAnimator`를 넣는다. Avatar 칸에는 `Mannequin_LargeAvatar`가 들어 있다.
+3. 마네킹의 Animator **Controller** 칸에 `PlayerAnimator`를 넣는다. Avatar 칸에는 `Mannequin_LargeAvatar`가 들어 있다.
 4. 실행한다. 덩치 큰 마네킹이 모험가와 똑같이 숨 쉬며 서 있다.
 
 `Idle_A` 동작은 모험가의 아바타로 가져왔는데, 마네킹은 뼈대 크기가 다른데도 자기 아바타를 거쳐 같은 동작을 합니다. 약속된 이름표 덕분입니다. 확인했으면 마네킹을 씬에서 지웁니다. Chapter 21에서 보스로 다시 씁니다.

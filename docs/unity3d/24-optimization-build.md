@@ -35,7 +35,7 @@ Game 뷰 오른쪽 위의 **Stats** 버튼을 누르면 지금 프레임의 숫�
 
 ![Game 뷰 Stats 창: 1 Stats 버튼, 2 Hardware의 FPS와 프레임 시간, 3 Draw Calls와 인스턴스 수, 4 Triangles와 Vertices, 5 Set Pass Calls](./img/24-stats.png)
 
-에디터의 FPS는 Scene 뷰, Inspector 같은 에디터 창을 그리는 시간까지 섞여 실제보다 낮게 나옵니다. "대략 이 정도"로만 보고, 정확한 값은 24-12처럼 빌드에서 확인합니다.
+에디터의 FPS는 Scene 뷰, Inspector 같은 에디터 창을 그리는 시간까지 섞여 실제보다 낮게 나옵니다. "대략 이 정도"로만 보고, 정확한 값은 24-10, 24-11처럼 빌드에서 확인합니다.
 
 숲 한가운데와 사원 안에서 Stats를 각각 열어 숫자를 적어 둡니다. 이 장의 작업이 끝난 뒤 같은 자리에서 다시 재서 비교합니다.
 
@@ -59,9 +59,9 @@ Game 뷰 오른쪽 위의 **Stats** 버튼을 누르면 지금 프레임의 숫�
 | `Gfx.WaitForPresentOnGfxThread` | CPU가 일을 끝내고 GPU를 **기다린** 시간 |
 | `GC.Collect` | 버린 메모리를 치운 시간. 갑자기 튀는 막대의 흔한 원인 |
 
-`Gfx.WaitFor...`가 크면 CPU가 아니라 **GPU가 느린 것**입니다. 이때는 스크립트를 고쳐도 빨라지지 않고, 그림자, 포스트 프로세싱, 화면 크기 같은 그리는 일을 줄여야 합니다. 반대로 스크립트나 물리 항목이 크면 CPU 쪽을 고칩니다.
+`Gfx.WaitFor...`가 크면 CPU가 아니라 **GPU가 느린 것**입니다. 다만 VSync(24-9)를 켜 두면 모니터 주기를 기다리는 시간도 이 항목에 들어가므로, VSync를 끈 상태에서 판단합니다. 이때는 스크립트를 고쳐도 빨라지지 않고, 그림자, 포스트 프로세싱, 화면 크기 같은 그리는 일을 줄여야 합니다. 반대로 스크립트나 물리 항목이 크면 CPU 쪽을 고칩니다.
 
-**GC Alloc** 칸은 그 항목이 프레임마다 새로 만든 메모리입니다. 매 프레임 0이 아닌 스크립트가 있으면, 쌓인 메모리를 치우는 `GC.Collect`가 가끔 터지며 화면이 툭 끊깁니다. Chapter 17과 21에서 `OverlapCapsuleNonAlloc`과 미리 만든 배열을 쓴 것, Chapter 10에서 `Animator.StringToHash`로 이름을 숫자로 바꿔 둔 것이 모두 이 칸을 0으로 두기 위해서였습니다.
+**GC Alloc** 칸은 그 항목이 프레임마다 새로 만든 메모리입니다. 매 프레임 0이 아닌 스크립트가 있으면, 쌓인 메모리를 치우는 `GC.Collect`가 가끔 터지며 화면이 툭 끊깁니다. Chapter 17의 `OverlapCapsuleNonAlloc`과 Chapter 21의 `OverlapSphereNonAlloc`이 미리 만든 배열을 쓴 것, Chapter 10에서 `Animator.StringToHash`로 이름을 숫자로 바꿔 둔 것이 모두 이 칸을 0으로 두기 위해서였습니다.
 
 > 위쪽 툴바의 **Deep Profile**을 켜면 모든 함수의 시간이 보이지만, 재는 일 자체가 무거워 게임이 몇 배 느려집니다. 평소에는 끄고, 어느 스크립트인지까지 좁힌 뒤에만 잠깐 켭니다.
 
@@ -72,7 +72,7 @@ CPU가 GPU에게 물체 하나를 그리라고 할 때마다 "이 셰이더로, 
 URP에는 **SRP Batcher**가 기본으로 켜져 있습니다. 같은 셰이더를 쓰는 물체끼리는 머티리얼 값을 GPU에 미리 올려 두고, 셰이더 설정을 한 번만 바꾼 채 이어서 그립니다. 그래서 머티리얼이 서로 달라도 **셰이더만 같으면** 싸게 그려집니다.
 
 1. Chapter 14에서 찾은 URP 설정 에셋을 선택한다.
-2. Inspector 오른쪽 위의 점 세 개 메뉴에서 **Show Additional Properties**를 켠다.
+2. Inspector 오른쪽 위의 점 세 개 메뉴에서 **Show All Advanced Properties**를 켠다.
 3. **Rendering** 아래 **SRP Batcher**가 켜져 있는지 확인한다.
 
 이 게임의 물체는 대부분 Chapter 02부터 쓴 **URP/Lit** 셰이더라서 따로 할 일이 거의 없습니다. 다만 에셋 묶음 바깥에서 가져온 모델이 다른 셰이더를 쓰고 있으면 그 물체만 묶음에서 빠집니다. 가능하면 URP/Lit으로 바꿉니다.
@@ -99,16 +99,18 @@ Static을 켠 물체는 실행 중에 옮겨도 움직이지 않습니다. 골�
 
 가까이 있는 바위는 삼각형 2,000개로 그려야 울퉁불퉁해 보이지만, 50미터 밖의 바위는 화면에서 손톱만 해서 200개로 그려도 차이를 모릅니다. **LOD**(Level of Detail)는 거리에 따라 덜 자세한 메시로 바꿔 그리는 기능입니다.
 
-`LanternAssets/Environment`의 바위와 기둥에는 `Rock_01_LOD0`, `Rock_01_LOD1`처럼 자세함이 다른 메시가 함께 들어 있습니다. 숫자가 클수록 덜 자세합니다.
+LOD를 쓰는 에셋에는 `Rock_LOD0`, `Rock_LOD1`처럼 자세함이 다른 메시가 함께 들어 있습니다. 숫자가 클수록 덜 자세합니다. `LanternAssets`의 모델은 처음부터 삼각형이 적은 로우폴리라서 덜 자세한 메시가 따로 없습니다. 그래서 이 게임에서는 **LOD 0**과 **Culled** 두 단계만 써서, 화면에서 아주 작아진 물체를 아예 그리지 않게 합니다.
 
-1. `Rock_01` 프리팹을 열고 루트에 **Add Component > LOD Group**을 붙인다.
-2. Inspector의 띠에서 **LOD 0** 칸을 누르고 **Add**로 `Rock_01_LOD0`의 Mesh Renderer를 넣는다.
-3. **LOD 1** 칸에 `Rock_01_LOD1`을 넣는다.
-4. 띠 사이의 경계를 끌어 LOD 0을 40%, LOD 1을 10%까지, 그 뒤를 **Culled**로 둔다.
+1. 씬에 놓은 큰 바위(`Quaternius_StylizedNatureMegaKit`의 `Rock_Medium_1`)를 선택하고 **Add Component > LOD Group**을 붙인다.
+2. Inspector의 띠에서 **LOD 0** 칸을 누르고 **Add**로 바위의 Mesh Renderer를 넣는다.
+3. **LOD 1**, **LOD 2** 칸은 우클릭해 **Delete**로 지운다.
+4. LOD 0과 **Culled** 사이의 경계를 끌어 10%에 둔다.
 
 ![LOD Group: 1 LOD 0, LOD 1, Culled로 나뉜 색 띠, 2 경계의 퍼센트, 3 각 칸에 들어간 Renderer, 4 Scene 뷰에서 카메라를 당기면 바뀌는 메시](./img/24-lod-group.png)
 
-퍼센트는 거리가 아니라 **물체가 화면 높이에서 차지하는 비율**입니다. 화면의 40%보다 작아지면 LOD 1로, 10%보다 작아지면 아예 그리지 않습니다(Culled). 그래서 큰 사원 건물은 멀리서도 늦게 바뀌고, 작은 돌멩이는 금방 사라집니다.
+위 그림은 덜 자세한 메시가 있는 에셋에서 LOD 1 칸까지 채운 모습입니다. 그런 에셋이라면 LOD 1 칸에 덜 자세한 메시의 Renderer를 넣고 경계를 40%와 10%에 둡니다.
+
+퍼센트는 거리가 아니라 **물체가 화면 높이에서 차지하는 비율**입니다. 그림처럼 두면 화면의 40%보다 작아질 때 LOD 1로, 10%보다 작아지면 아예 그리지 않습니다(Culled). 그래서 큰 사원 건물은 멀리서도 늦게 바뀌고, 작은 돌멩이는 금방 사라집니다.
 
 바뀌는 순간 모양이 툭 달라져 보이면 **Fade Mode**를 `Cross Fade`로 둡니다. 두 메시가 잠깐 겹치며 부드럽게 바뀝니다.
 
@@ -142,14 +144,14 @@ Chapter 15의 안개(Exponential Squared, Density 0.02)는 약 80미터부터 �
 
 | 어디 | 칸 | 처음 값 | 바꾼 값 |
 |---|---|---|---|
-| `Main Camera`의 Camera | Clipping Planes > Far | 1000 | 150 |
+| `CM PlayerCamera`의 Cinemachine Camera | Lens > Far Clip Plane | 1000 | 150 |
 | Terrain Settings | Tree Distance | 2000 | 120 |
 | Terrain Settings | Billboard Start | 50 | 40 |
 | Terrain Settings | Detail Distance | 80 | 60 |
 | Terrain Settings | Pixel Error | 5 | 8 |
 | URP 설정 에셋 | Shadows > Max Distance | 50 | 50 (Chapter 14에서 이미 줄임) |
 
-Cinemachine을 쓰므로 Far 값은 `Main Camera`가 아니라 `FreeLookCamera`의 **Lens > Far Clip Plane**에서 바꿉니다. `Main Camera`에서 바꾸면 Cinemachine이 다시 덮어씁니다.
+Cinemachine을 쓰므로 Far 값은 `Main Camera`가 아니라 Chapter 06에서 만든 `CM PlayerCamera`의 **Lens > Far Clip Plane**에서 바꿉니다. `Main Camera`에서 바꾸면 Cinemachine이 다시 덮어씁니다.
 
 **Pixel Error**는 Terrain을 얼마나 거칠게 그려도 되는지입니다. 값이 클수록 멀리 있는 땅을 삼각형을 덜 써서 그립니다. 너무 크면 가까운 언덕의 모서리가 출렁거리므로 10을 넘기지 않습니다.
 
@@ -166,10 +168,10 @@ Windows 빌드는 `PC` 단계를 씁니다. URP 설정 에셋에서 성능에 �
 | 칸 | 낮추면 | 이 게임 |
 |---|---|---|
 | Quality > Render Scale | 화면을 작게 그린 뒤 늘린다. GPU가 크게 가벼워지지만 흐려진다 | 1 |
-| Quality > Anti Aliasing (MSAA) | 가장자리 계단이 보인다 | 2x |
-| Shadows > Cascade Count | 먼 그림자가 흐려진다 | 2 |
+| Quality > Anti Aliasing (MSAA) | 가장자리 계단이 보인다 | Disabled (템플릿 기본값) |
+| Shadows > Cascade Count | 먼 그림자가 흐려진다 | 4 (템플릿 기본값) |
 | Shadows > Soft Shadows | 그림자 가장자리가 딱딱하다 | 켬 |
-| Post-processing > Grading Mode | High Dynamic Range보다 Low Dynamic Range가 가볍다 | High Dynamic Range |
+| Post-processing > Grading Mode | High Dynamic Range보다 Low Dynamic Range가 가볍다 | Low Dynamic Range (템플릿 기본값) |
 
 사양이 낮은 컴퓨터에서 실행할 일이 많다면, 2D 과정 Chapter 33의 설정 화면에 "그래픽 품질" 드롭다운을 더하고 `QualitySettings.SetQualityLevel(번호)`로 단계를 바꾸게 할 수 있습니다.
 
@@ -236,7 +238,7 @@ namespace Lantern.UI
 
 빌드한 뒤에는 2D 과정 Chapter 35-4처럼 처음부터 끝까지 해 보며 점검합니다. 3D에서 더 볼 것은 아래와 같습니다.
 
-- 카메라를 돌리면 마우스 커서가 숨고, `Esc`로 일시정지하면 커서가 나타난다 (Chapter 06).
+- 카메라를 돌리는 동안 마우스 커서가 숨어 있다 (Chapter 06). 이 게임에는 일시정지 메뉴가 없어 빌드에서는 `Esc`를 눌러도 커서가 나오지 않으므로, 끌 때는 `Alt + F4`를 쓴다.
 - 사원 안에서 밖을 보아도 멀리 숲이 툭 끊겨 보이지 않는다 (24-8).
 - 빛을 구운 그림자와 등불 빛이 에디터와 같게 보인다 (Chapter 14).
 - 골렘의 공격 예고 원이 보이고, 해골이 길을 따라 쫓아온다 (Chapter 19~21).
@@ -259,14 +261,14 @@ README에 들어갈 항목은 2D 과정 Chapter 35-7과 같습니다. 3D 게임�
 
 마지막 "성능" 칸처럼 **고치기 전과 후의 숫자**가 있으면, 면접관은 내가 감으로 고치지 않았다는 것을 바로 알 수 있습니다.
 
-`LanternAssets`는 CC0라서 저장소에 그대로 올려도 되지만, Terrain과 라이트맵까지 합치면 저장소가 매우 커집니다. 2D 과정 Chapter 35-6처럼 `.gitignore`에 `/[Bb]uilds/`가 있는지 확인하고, 빌드 압축 파일은 저장소의 Releases에 올립니다.
+`LanternAssets`는 CC0라서 저장소에 그대로 올려도 되지만, Terrain과 라이트맵까지 합치면 저장소가 매우 커집니다. 2D 과정 Chapter 35-3처럼 `.gitignore`에 `/[Bb]uilds/`가 있는지 확인하고, 빌드 압축 파일은 저장소의 Releases에 올립니다.
 
 ### 24-13 따라하기 — 가볍게 만들어 내보내기
 
 1. 숲 한가운데, 사원 안, 보스방에서 Stats의 FPS, Draw Calls, Set Pass Calls, Triangles를 적는다.
 2. Profiler로 가장 오래 걸린 항목을 찾고, CPU와 GPU 가운데 어느 쪽이 느린지 적는다. GC Alloc이 매 프레임 생기는 스크립트가 있으면 고친다.
 3. URP 설정 에셋에서 SRP Batcher가 켜져 있는지, Player Settings에서 Static Batching이 켜져 있는지 확인한다.
-4. `Rock_01`, `Rock_02`, `Pillar` 프리팹에 LOD Group을 붙인다.
+4. 씬의 큰 바위(`Rock_Medium_1`, `Rock_Medium_2`)와 기둥(`pillar`)에 LOD Group을 붙이고 LOD 0과 Culled로 나눈다.
 5. 사원 벽과 큰 바위에 Occluder Static을 켜고 Occlusion Culling을 굽는다.
 6. 24-8의 표대로 카메라, Terrain 거리를 줄이고, 안개 너머에서 물체가 툭 사라지지 않는지 확인한다.
 7. `FrameRateDisplay`를 붙이고 Windows로 빌드해 24-11의 점검 목록을 확인한다.

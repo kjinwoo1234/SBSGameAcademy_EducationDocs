@@ -53,9 +53,9 @@ Shader Graph는 URP를 설치할 때 함께 들어오는 패키지라서 따로 
 
 **Name**은 사람이 Inspector에서 읽는 이름이고, **Reference**는 셰이더와 스크립트가 그 칸을 찾을 때 쓰는 진짜 이름입니다. Reference를 `_BaseMap`, `_BaseColor`로 맞춘 이유는 URP Lit 셰이더가 같은 칸에 쓰는 이름이기 때문입니다. 나중에 Lit 머티리얼의 셰이더를 이 그래프로 바꿔도, 이름이 같은 칸은 원래 넣어 둔 그림과 색을 그대로 가져옵니다.
 
-![Blackboard와 Graph Inspector: 1 Blackboard의 Base Map과 Base Color 프로퍼티, 2 Node Settings 탭의 Name 칸, 3 Reference 칸의 _BaseMap, 4 Exposed 체크](./img/26-blackboard-properties.png)
+![Blackboard와 Graph Inspector: 1 Blackboard의 Base Map과 Base Color 프로퍼티, 2 Node Settings 탭의 Name 칸, 3 Reference 칸의 _BaseMap, 4 Scope와 Show In Inspector](./img/26-blackboard-properties.png)
 
-**Exposed**는 켜 둡니다. 켜져 있어야 머티리얼 Inspector에 칸이 생기고, 머티리얼마다 다른 값을 가질 수 있습니다.
+**Scope**는 `Per Material`로, **Show In Inspector**는 켠 채로 둡니다. Show In Inspector가 켜져 있어야 머티리얼 Inspector에 칸이 생기고, Scope가 Per Material이어야 머티리얼마다 다른 값을 가질 수 있습니다.
 
 ### 26-4 노드 잇기: 그림에 색 곱하기
 

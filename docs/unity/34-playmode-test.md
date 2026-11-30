@@ -46,11 +46,11 @@ Unity는 평소에 `Assets` 안의 모든 스크립트를 `Assembly-CSharp`라�
 1. `Scripts` 폴더에서 **Create > Scripting > Assembly Definition**으로 `Bastion.Runtime`을 만든다.
 2. Inspector의 **Assembly Definition References**에 위 표의 패키지 묶음을 추가하고 Apply를 누른다. 게임 코드가 쓰는 패키지를 하나라도 빠뜨리면 Console에 "형식을 찾을 수 없다"는 오류가 나므로, 오류에 나온 이름을 보고 추가한다.
 3. `Scripts/Editor`처럼 에디터 전용 스크립트가 있는 폴더에는 따로 asmdef를 만들고 **Platforms**에서 Editor만 체크한다.
-4. `Tests/PlayMode` 폴더를 만들고 **Create > Testing > Test Assembly Folder**를 쓰면 테스트용 asmdef가 자동으로 만들어진다. 이름을 `Bastion.Tests.PlayMode`로 바꾸고, References에 `Bastion.Runtime`, `Unity.InputSystem`, `Unity.InputSystem.TestFramework`를 추가한다. Platforms가 **Any Platform**이어야 PlayMode 테스트가 된다.
+4. `Tests` 폴더를 만들어 선택하고 **Create > Testing > Test Assembly Folder**를 쓰면, 그 안에 새 폴더와 테스트용 asmdef가 자동으로 만들어진다. 새 폴더 이름을 `PlayMode`로 바꾼다. asmdef는 파일 이름과 Inspector의 **Name** 칸을 모두 `Bastion.Tests.PlayMode`로 바꾸고(파일 이름만 바꾸면 Name은 그대로 남는다), References에 `Bastion.Runtime`, `Unity.InputSystem`, `Unity.InputSystem.TestFramework`를 추가한다. Platforms가 **Any Platform**이어야 PlayMode 테스트가 된다.
 
 asmdef를 나누면 덤으로 **컴파일이 빨라집니다.** 테스트 코드 한 줄을 고쳐도 게임 코드 묶음은 다시 컴파일하지 않습니다.
 
-`Unity.InputSystem.TestFramework`가 보이지 않으면 `Packages/manifest.json` 맨 앞에 `"testables": ["com.unity.inputsystem"]`가 있어야 합니다. Input System 패키지의 테스트 도구를 프로젝트 테스트에서 쓸 수 있게 해 주는 설정입니다.
+`Unity.InputSystem.TestFramework`가 보이지 않으면 `Packages/manifest.json`의 맨 바깥 중괄호 안, `"dependencies"`와 같은 단계에 `"testables": ["com.unity.inputsystem"]`가 있어야 합니다. Input System 패키지의 테스트 도구를 프로젝트 테스트에서 쓸 수 있게 해 주는 설정입니다.
 
 ### 34-4 Test Runner
 

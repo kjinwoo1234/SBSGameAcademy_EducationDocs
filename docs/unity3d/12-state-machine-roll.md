@@ -99,7 +99,7 @@ namespace Lantern.Core
 [Min(0f)] public float RollCooldown = 0.3f;
 ```
 
-`RollDuration`은 `Roll` 클립 길이에 맞춥니다. Project 창에서 `Rig_Medium_MovementAdvanced.fbx` 안의 `Dodge_Forward` 클립을 선택하면 Inspector 아래 미리보기 창에 길이가 초로 나옵니다.
+`RollDuration`은 `Roll` 상태에 넣은 `Dodge_Forward` 클립 길이에 맞춥니다. Project 창에서 `Rig_Medium_MovementAdvanced.fbx` 안의 `Dodge_Forward` 클립을 선택하면 Inspector 아래 미리보기 창에 길이가 초로 나옵니다.
 
 ### 12-4 PlayerController를 몸으로 정리하기
 
@@ -459,7 +459,7 @@ void OnStateChanged(IState previous, IState next)
 ### 12-7 따라하기 — 상태로 움직이는 모험가
 
 1. `Scripts/Core`에 `IState`와 `StateMachine`을 만든다.
-2. `PlayerMovementData`에 `RollDuration`과 `RollCooldown`을 더하고, `RollDuration`을 `Roll` 클립 길이에 맞춘다.
+2. `PlayerMovementData`에 `RollDuration`과 `RollCooldown`을 더하고, `RollDuration`을 `Dodge_Forward` 클립 길이에 맞춘다.
 3. `PlayerController`를 12-4의 코드로 바꾼다.
 4. `PlayerState`, `PlayerGroundedState`, `PlayerAirborneState`, `PlayerRollState`를 만든다.
 5. `PlayerAnimation`에 `StateChanged` 구독과 `Roll` 트리거를 더한다.
@@ -475,7 +475,7 @@ Part 03이 끝났습니다. 모험가는 이제 걷고, 뛰고, 구르며, 동�
    - 조건: 점프 키를 누른 프레임을 기준으로
 2. 문제: 공중에서도 한 번 구를 수 있게 하려면 어느 파일의 어디를 바꾸면 되는지 쓰세요.
    - 출력: 파일 이름과 더할 조건문
-3. 문제: 구르기 도중 Chapter 17에서 만들 피격이 들어와 피격 상태로 바뀌어도 `UseRootMotion`이 꺼지는 이유를 쓰세요.
+3. 문제: 구르기 도중 Chapter 20에서 만들 피격이 들어와 피격 상태로 바뀌어도 `UseRootMotion`이 꺼지는 이유를 쓰세요.
 
 ### 정답 포인트
 

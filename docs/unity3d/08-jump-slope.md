@@ -66,7 +66,7 @@ namespace Lantern.Player
 - `GroundLayer`, `GroundCheckDistance`: 08-4의 바닥 법선 검사에 씁니다.
 - `SlideSpeed`: 08-6의 미끄러짐에 씁니다.
 
-`Assets/_Lantern`에 `Data` 폴더를 만들고 **Create > Lantern > Player Movement Data**로 `PlayerMovementData` 에셋을 만듭니다. 레이어도 하나 만듭니다. **Layer > Add Layer...** 에서 `Ground`를 만들고, 그레이박스의 바닥, 계단, 단을 모두 `Ground` 레이어로 바꿉니다. 에셋의 **Ground Layer**에서 `Ground`를 고릅니다.
+`Assets/_Lantern`에 `Data` 폴더를 만들고 **Create > Lantern > Player Movement Data**로 `PlayerMovementData` 에셋을 만듭니다. 레이어도 하나 만듭니다. **Layer > Add Layer...** 에서 `Ground`를 만들고, 그레이박스의 바닥, 계단, 단을 모두 `Ground` 레이어로 바꿉니다. 에셋의 **Ground Layer**에서 `Ground`를 고릅니다. 바닥이 `Default` 레이어를 떠났으므로 `CM PlayerCamera`의 Deoccluder(Chapter 06)에서 **Collide Against**에 `Ground`도 체크합니다. 빠뜨리면 카메라가 바닥과 계단을 피하지 않고 파고듭니다.
 
 ### 08-3 점프 입력과 점프
 

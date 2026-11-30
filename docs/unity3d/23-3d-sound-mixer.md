@@ -56,7 +56,7 @@ Chapter 11에서 걷기와 달리기 동작에 `Footstep` 이벤트를 달고 Co
 
 1. `Player`의 자식으로 `FootstepAudio` 오브젝트를 만들어 발밑(0, 0.1, 0)에 둔다.
 2. AudioSource를 붙이고 Play On Awake를 끄고, 23-3의 3D 설정을 넣는다.
-3. 아래 스크립트를 붙이고 **Clips**에 `LanternAssets/Audio/Footsteps`의 발소리 다섯 개를 넣는다.
+3. 아래 스크립트를 붙이고 **Clips**에 `LanternAssets/Kenney_ImpactSounds/Audio`의 `footstep_grass_000`부터 `footstep_grass_004`까지 발소리 다섯 개를 넣는다.
 
 ```csharp
 using UnityEngine;
@@ -119,7 +119,7 @@ namespace Lantern.Audio
 
 ### 23-6 설정 음량을 Mixer로
 
-2D 과정 Chapter 33의 `GameSettings`를 이름 공간만 `Lantern.Core`로 바꿔 가져옵니다. 이번에는 `SoundManager`가 AudioSource의 `volume`을 바꾸는 대신 **Mixer 그룹의 음량**을 바꿉니다.
+2D 과정 Chapter 33의 `GameSettings`를 이름 공간만 `Lantern.Core`로 바꿔 가져옵니다. 2D 과정에서는 `SoundManager`가 AudioSource의 `volume`을 바꿨지만, 이번에는 **Mixer 그룹의 음량**을 바꿉니다.
 
 코드에서 Mixer의 값을 바꾸려면 그 값을 **노출**(Expose)해야 합니다.
 
@@ -142,13 +142,11 @@ namespace Lantern.Audio
     {
         [SerializeField] AudioMixer mixer;
 
-        void OnEnable()
-        {
-            GameSettings.Changed += Apply;
-            Apply();
-        }
+        void OnEnable() => GameSettings.Changed += Apply;
 
         void OnDisable() => GameSettings.Changed -= Apply;
+
+        void Start() => Apply();
 
         void Apply()
         {
@@ -167,9 +165,21 @@ namespace Lantern.Audio
 - `mixer.SetFloat("이름", 값)`: 노출한 이름으로 값을 바꿉니다. 이름이 틀리면 아무 일도 일어나지 않고 `false`만 돌려주므로 23-6의 이름과 똑같이 적습니다.
 - `Mathf.Log10(음량) * 20f`: 0~1 음량을 데시벨로 바꾸는 식입니다. 1이면 0dB, 0.5면 약 -6dB, 0.1이면 -20dB, 0.0001이면 -80dB입니다.
 - `Mathf.Max(volume, 0.0001f)`: 0의 로그는 계산할 수 없으므로 아주 작은 값으로 막습니다. 슬라이더를 0으로 내리면 -80dB이 되어 들리지 않습니다.
-- `OnEnable`에서 바로 한 번 `Apply()`를 부르는 이유는 `Start`에서 `SetFloat`이 막 열린 Mixer에 늦게 적용되는 경우를 피하려는 것입니다. 씬을 열자마자 저장된 음량이 적용됩니다.
+- 첫 `Apply()`를 `OnEnable`이 아니라 `Start`에서 부르는 이유: 씬이 열릴 때 Mixer는 처음 값으로 한 번 되돌아갑니다. `Awake`나 `OnEnable`에서 `SetFloat`으로 넣은 값은 이때 덮여 사라지므로, 저장된 음량은 `Start`에서 넣어야 적용됩니다.
 
-`SoundManager` 오브젝트에 이 스크립트를 붙이고 Mixer 칸에 `LanternMixer`를 넣습니다. 2D 과정의 `SoundManager`와 `Trap`이 `volume`에 설정 음량을 곱하던 줄은 이제 지웁니다. Mixer가 대신하므로 두 번 줄어들기 때문입니다.
+빈 오브젝트 `Audio`를 만들어 이 스크립트를 붙이고 Mixer 칸에 `LanternMixer`를 넣습니다. 이제 AudioSource의 `volume`에는 설정 음량을 넣지 않습니다. 2D 과정의 `SoundManager`나 `Trap`처럼 `volume`에 `GameSettings` 값을 넣는 코드를 옮겨 왔다면 그 줄은 지웁니다. Mixer가 대신하므로 두 번 줄어들기 때문입니다.
+
+Lantern에는 설정 화면이 없으므로, 음량이 바뀌는지는 시험 코드로 확인합니다. 아래를 잠깐 `MixerVolumeApplier`에 넣고 실행 중에 `-`와 `=` 키를 누릅니다. 파일 맨 위에 `using UnityEngine.InputSystem;`도 더합니다. 확인이 끝나면 지웁니다. 2D 과정 Chapter 33의 설정 창을 옮겨 오면 슬라이더로도 바꿀 수 있습니다.
+
+```csharp
+void Update()
+{
+    if (Keyboard.current.minusKey.wasPressedThisFrame)
+        GameSettings.SfxVolume -= 0.1f;
+    if (Keyboard.current.equalsKey.wasPressedThisFrame)
+        GameSettings.SfxVolume += 0.1f;
+}
+```
 
 ### 23-7 사원 안의 울림
 
@@ -183,7 +193,7 @@ Chapter 15의 Local Volume처럼 **귀의 위치**로 판단합니다. 귀는 �
 
 ### 23-8 배경음과 환경음
 
-배경음은 2D 과정처럼 Spatial Blend 0(2D)으로 `SoundManager`가 틉니다. 여기에 **환경음**을 더하면 장소의 느낌이 크게 살아납니다.
+배경음은 2D 과정처럼 Spatial Blend 0(2D)으로 틉니다. Lantern에는 `SoundManager`가 없으므로 빈 오브젝트 `Music`에 AudioSource를 붙이고, Loop와 Play On Awake를 켜고 Output을 `Music` 그룹으로 둡니다. `LanternAssets`에는 배경음 파일이 없으니, 2D 과정 Chapter 32처럼 사용 조건을 확인한 음악을 구해 넣습니다. 여기에 **환경음**을 더하면 장소의 느낌이 크게 살아납니다.
 
 | 소리 | 놓는 곳 | 설정 |
 |---|---|---|
@@ -198,7 +208,7 @@ Chapter 15의 Local Volume처럼 **귀의 위치**로 판단합니다. 귀는 �
 1. 23-3의 3D 설정으로 모험가와 해골에게 `FootstepAudio`와 `RandomClipPlayer`를 단다.
 2. 발소리 이벤트를 `Play()`로 연결한다. 칼, 피격, 화염구, 골렘 주먹 소리도 같은 방법으로 붙인다.
 3. `LanternMixer`에 `Music`, `Sfx`, `Ambience` 그룹을 만들고 모든 AudioSource의 Output을 정한다.
-4. `MusicVolume`, `SfxVolume`을 노출하고 `MixerVolumeApplier`를 붙인다. 2D 과정의 설정 화면 슬라이더로 음량이 바뀌는지 확인한다.
+4. `MusicVolume`, `SfxVolume`을 노출하고 `MixerVolumeApplier`를 붙인다. 23-6의 시험 코드로 음량이 바뀌는지 확인한다.
 5. 사원 안에 `TempleReverb`를 둔다.
 6. 숲 바람, 시냇물, 등불 불꽃 환경음을 놓는다.
 7. 실행해 눈을 감고 해골이 어느 쪽에서 다가오는지 소리로 알 수 있는지, 사원 안에서 발소리가 울리는지 확인한다.
@@ -207,13 +217,13 @@ Chapter 15의 Local Volume처럼 **귀의 위치**로 판단합니다. 귀는 �
 
 1. 문제: 설정 음량 0.25를 데시벨로 바꾸면 대략 얼마인지 쓰세요.
    - 조건: log10(0.25)는 약 -0.6
-2. 문제: 발소리 AudioSource의 Volume Rolloff를 Linear, Max Distance 5로 두면 어떤 일이 생기는지 쓰세요.
+2. 문제: 발소리 AudioSource의 Volume Rolloff를 Linear, Min Distance 1, Max Distance 5로 두면 어떤 일이 생기는지 쓰세요.
    - 조건: 귀는 카메라에 있고 모험가와 4미터 떨어져 있다
-3. 문제: 효과음을 Mixer로 줄이게 바꾼 뒤에도 2D 과정의 `Trap`이 `volume`에 `GameSettings.SfxVolume`을 곱하고 있으면 어떻게 되는지 쓰세요.
+3. 문제: 효과음을 Mixer로 줄이게 바꾼 뒤에도 어떤 AudioSource의 `volume`에 `GameSettings.SfxVolume`을 넣는 코드가 남아 있으면 어떻게 되는지 쓰세요.
 
 ### 정답 포인트
 
-- -0.6 × 20 = 약 -12dB. 발밑에서 카메라까지 이미 4미터라 Linear로 줄어 거의 안 들리고, 카메라가 조금만 멀어지거나 위로 올라가면 아예 들리지 않는다. 설정 음량이 Mixer에서 한 번, AudioSource에서 또 한 번 곱해져 두 번 줄어든다. 설정 0.5면 실제로는 0.25만큼 작게 들린다.
+- -0.6 × 20 = 약 -12dB. 발밑에서 카메라까지 이미 4미터라 Linear로 (5 - 4) ÷ (5 - 1) = 4분의 1까지 줄어 작게 들리고, 카메라가 조금만 멀어지거나 위로 올라가면 아예 들리지 않는다. 설정 음량이 Mixer에서 한 번, AudioSource에서 또 한 번 곱해져 두 번 줄어든다. 설정 0.5면 실제로는 0.25만큼 작게 들린다.
 
 ---
 

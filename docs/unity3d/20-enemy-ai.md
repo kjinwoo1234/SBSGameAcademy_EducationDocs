@@ -141,7 +141,7 @@ namespace Lantern.Enemies
 }
 ```
 
-함수 이름이 Chapter 11과 같은 `AnimEvent`라서, 플레이어용으로 이벤트를 달아 둔 `Attack1.fbx`를 해골에게 그대로 쓸 수 있습니다. 해골은 `ComboOpen` 이벤트를 받아도 무시합니다.
+함수 이름이 Chapter 11과 같은 `AnimEvent`라서, 플레이어용으로 이벤트를 달아 둔 `Attack1` 클립(`Rig_Medium_CombatMelee.fbx`의 `Melee_1H_Attack_Chop`)을 해골에게 그대로 쓸 수 있습니다. 해골은 `ComboOpen` 이벤트를 받아도 무시합니다.
 
 ### 20-5 EnemyController
 
@@ -609,7 +609,7 @@ namespace Lantern.Enemies
 3. 화살 프리팹은 Chapter 18의 `Fireball`을 복제해 화살 모델(`Skeleton_Arrow.fbx`)로 바꾸고, Point Light를 지우고, Layer를 `EnemyAttack`으로 둔다.
 4. 활을 쥔 손 앞에 `Muzzle`을 두고 `EnemyController`의 Muzzle 칸에 넣는다. Weapon은 비운다.
 5. `Rig_Medium_CombatRanged.fbx`의 `Ranged_1H_Shoot` 클립을 공격 동작으로 쓰고, 시위를 놓는 프레임에 Function `AnimEvent`, String `Shoot` 이벤트를 단다. `EnemyAnimator`를 복제한 `ArcherAnimator`의 `Attack` 상태에 이 클립을 넣는다.
-6. NavMesh Agent의 Stopping Distance를 8로 둔다. 10미터 안에 들어오면 쏘고, 8미터보다 가까이 다가오지 않는다.
+6. NavMesh Agent의 Stopping Distance를 8로 둔다. 10미터 안에 들어오면 쏘고, 8미터보다 가까이 다가오지 않는다. 순찰의 도착 판정(`Arrived`)과 추격도 같은 값을 쓰므로, 궁수는 순찰 지점과 마지막으로 본 자리의 8미터 앞에서 멈춘다. 궁수의 순찰 지점은 서로 10미터 넘게 띄워 놓는다. 가까우면 제자리에서 지점 번호만 바뀐다.
 
 `Projectile`은 `IDamageable`을 찾아 피해를 주므로 화살도 그대로 모험가의 `Health`에 피해를 줍니다. Chapter 16의 레이어 충돌 표에서 `EnemyAttack`과 `Enemy`를 꺼 두었으므로 궁수가 쏜 화살이 앞에 선 해골 전사를 맞히지 않습니다.
 
@@ -724,7 +724,7 @@ namespace Lantern.Player
 - `Enter`에서 `UseRootMotion = false`: 공격이나 구르기 도중 맞으면 루트 모션을 끕니다. 그 상태의 `Exit`에서도 끄지만, 순서를 따지지 않아도 되게 한 번 더 확실히 합니다.
 - `SceneManager.LoadScene(…buildIndex)`: 3초 뒤 지금 씬을 다시 엽니다. 2D 과정 Chapter 29처럼 화면을 어둡게 하고 "다시 하기" 버튼을 띄우는 흐름으로 바꿔도 됩니다. 씬을 번호로 열려면 2D 과정 Chapter 31처럼 **Build Profiles**의 씬 목록에 `Stage01`이 들어 있어야 합니다.
 
-`PlayerAnimation`에서는 체력 이벤트를 바로 구독해 동작을 보냅니다. `Player.Health.Damaged`에 `Hit` 트리거, `Died`에 `Die` 트리거를 보내고, `PlayerAnimator`에 20-6의 적과 같은 모양으로 Any State → Hit, Any State → Die 전이를 만듭니다.
+`PlayerAnimation`에서는 체력 이벤트를 바로 구독해 동작을 보냅니다. Chapter 17의 `StepStarted`처럼 `Start`에서 `player.Health.Damaged`와 `player.Health.Died`를 구독해 각각 `Hit` 트리거, `Die` 트리거를 보내고 `OnDestroy`에서 해제합니다. 그리고 `PlayerAnimator`에 20-6의 적과 같은 모양으로 Any State → Hit, Any State → Die 전이를 만듭니다.
 
 ### 20-10 따라하기 — 숲의 해골들
 

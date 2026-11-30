@@ -151,7 +151,7 @@ World Space Canvas는 다른 3D 물체처럼 그려지므로 기둥 뒤에 있�
 1. 빈 오브젝트 `DamageNumber`를 만들고 자식으로 **UI > Canvas**를 둔다. Render Mode `World Space`, Width 200, Height 80, Scale 0.01.
 2. Canvas 아래 **UI > Text - TextMeshPro**를 만들고, 2D 과정 Chapter 29의 한글 폰트 에셋을 넣는다. 글자 크기 60, 가운데 정렬, 노란색.
 3. Canvas에 `CanvasGroup`과 Chapter 22-3의 `Billboard`를 붙인다.
-4. `DamageNumber` 루트에 아래 스크립트를 붙이고, 프리팹으로 저장한 뒤 씬에서 지운다.
+4. `DamageNumber` 루트에 아래 스크립트를 붙이고 **Label** 칸에 2번의 Text를, **Group** 칸에 Canvas의 CanvasGroup을 넣는다. 프리팹으로 저장한 뒤 씬에서 지운다.
 
 ```csharp
 using TMPro;
@@ -230,7 +230,7 @@ namespace Lantern.UI
 1. 해골 전사 프리팹에 `HealthBarCanvas`(World Space, Scale 0.01, 머리 위 2.2미터)와 체력바를 만든다.
 2. `Billboard`를 붙이고 Script Execution Order에서 Cinemachine Brain보다 뒤로 둔다.
 3. `WorldHealthBar`와 `CanvasGroup`을 붙이고 칸을 채운다.
-4. `DamageNumber` 프리팹을 만들고, 해골 루트에 `DamageNumberSpawner`를 붙인다.
+4. `DamageNumber` 프리팹을 만들고, 해골 루트에 `DamageNumberSpawner`를 붙여 **Prefab** 칸에 `DamageNumber` 프리팹을 넣는다.
 5. 해골 궁수 프리팹에도 똑같이 한다.
 6. 실행해 해골을 때려 체력바가 나타났다 3초 뒤 사라지는지, 카메라를 돌려도 체력바와 숫자가 늘 화면과 나란한지, 쓰러지면 체력바가 사라지는지 확인한다.
 

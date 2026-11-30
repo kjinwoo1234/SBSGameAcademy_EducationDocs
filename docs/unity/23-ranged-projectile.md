@@ -121,7 +121,7 @@ using UnityEngine;
 
 namespace Bastion.Enemy
 {
-    /// <summary>제자리에서 대상을 감지하면 거리를 유지하며 투사체를 쏜다. 예: Wizard.</summary>
+    /// <summary>제자리에서 대상을 감지하면 투사체를 쏜다. 예: Wizard.</summary>
     public sealed class RangedEnemy : EnemyController
     {
         IdleState idle;
@@ -210,13 +210,13 @@ namespace Bastion.Enemy
 - `Fire`: 바라보는 쪽 손 위치(`ProjectileSpawnOffset`)에서 화염구를 만들고, 기사의 몸 가운데(발밑에서 1 위)를 겨냥해 쏩니다. 기사가 위아래에 있으면 비스듬히 날아갑니다.
 - `Data.ProjectilePrefab`: `EnemyData`의 프리팹 칸입니다. 수치와 마찬가지로 "무엇을 쏠지"도 데이터 에셋에서 바꿀 수 있습니다.
 - `CastState`: 근접 공격의 판정 구간 대신 **한 번만** 쏘도록 `fired` 표시를 둡니다. 공격 시간표의 `ActiveStart`가 발사 순간입니다.
-- 이동 코드가 없으므로 마법사는 제자리에 서 있습니다. 순찰, 추적이 없는 대신 높은 발판에 세워 두면 까다로운 적이 됩니다.
+- 이동 코드가 없으므로 마법사는 제자리에 서 있습니다. 순찰, 추적이 없는 대신 높은 발판에 세워 두면 까다로운 적이 됩니다. `EnemyData`의 `PreferredDistance`는 거리를 벌리는 적을 만들 때를 위한 칸이고, 이 과정의 코드에서는 쓰지 않습니다.
 
 ### 23-6 마법사 배치
 
-1. GothicVania 팩의 `SPRITES/wizard` 프레임으로 `Idle`, `Cast`(Fire 폴더 그림), `Hurt`, `Death` 상태의 클립과 컨트롤러를 만든다. 피격과 사망 전용 그림은 없으므로, 있는 그림 몇 장으로 짧은 `Hurt`, `Death` 클립을 만들어 둔다. 상태 이름만 맞으면 코드가 그대로 동작한다.
+1. GothicVania 팩의 `SPRITES/wizard` 프레임으로 `Idle`, `Cast`(Fire 폴더 그림), `Hurt`, `Death` 상태의 클립과 컨트롤러를 만든다. 피격과 사망 전용 그림은 없으므로, 있는 그림 몇 장으로 짧은 `Hurt`, `Death` 클립을 만들어 둔다. 상태 이름만 맞으면 코드가 그대로 동작한다. `Cast`, `Hurt`, `Death` 클립은 Loop Time을 끈다.
 2. `Wizard` 프리팹을 해골과 같은 구조로 만들되 `MeleeEnemy` 대신 `RangedEnemy`를 붙인다.
-3. `WizardData` 에셋을 만들고 Projectile Prefab에 `Fireball`, Attack의 Animation State를 `Cast`, Duration을 1, Active Start를 0.6으로 둔다. Block Chance는 0이다.
+3. `WizardData` 에셋을 만들고 해골처럼 Target Layer를 `Player`, Ground Layer를 `Ground`로 둔다. 비워 두면 화염구가 기사를 그냥 지나가고 벽 너머도 보게 된다. Projectile Prefab에 `Fireball`, Attack의 Animation State를 `Cast`, Duration을 1, Active Start를 0.6으로 둔다. Block Chance는 0이다.
 4. 높은 발판 위에 마법사를 놓는다.
 
 ![마법사가 발판 위에서 기사를 노리는 장면](./img/23-wizard.png)

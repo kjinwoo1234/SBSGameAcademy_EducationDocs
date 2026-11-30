@@ -252,8 +252,7 @@ namespace Lantern.Enemies
         public void ShowTelegraph(Vector3 position, float radius)
         {
             telegraph.transform.position = position + Vector3.up * 2f;
-            telegraph.width = radius * 2f;
-            telegraph.height = radius * 2f;
+            telegraph.size = new Vector3(radius * 2f, radius * 2f, telegraph.size.z);
             telegraph.gameObject.SetActive(true);
         }
 
@@ -342,7 +341,7 @@ namespace Lantern.Enemies
 - `PickPattern`: 2D 과정 Chapter 25의 패턴 고르기와 같은 생각입니다. 지금 페이즈에서 쓸 수 있고 거리가 맞는 패턴을 후보에 모읍니다. 후보가 둘 이상이면 **바로 전에 쓴 패턴을 빼고** 고릅니다. 같은 공격이 세 번 연달아 나오면 단조롭고, 운에 따라 너무 어려워지기 때문입니다.
 - `candidates`: 매번 새 목록을 만들지 않고 비워서 다시 씁니다. `List<int>`는 크기가 바뀌는 배열로, C# 과정에서 배웠습니다.
 - `Random.Range(0, candidates.Count)`: 0부터 개수보다 하나 작은 수까지 중 하나를 고릅니다. 정수를 넣으면 끝 값은 나오지 않습니다.
-- `ShowTelegraph`: Decal Projector를 위험한 자리 위 2미터에 두고, 너비와 높이를 지름에 맞춥니다. Projection Depth가 4라서 아래로 4미터까지 바닥을 찾아 그립니다.
+- `ShowTelegraph`: Decal Projector를 위험한 자리 위 2미터에 두고, 너비와 높이를 지름에 맞춥니다. 코드에서는 Inspector의 Width, Height, Projection Depth가 `size`의 x, y, z입니다. z는 그대로 두려고 `telegraph.size.z`를 다시 넣었습니다. Projection Depth가 4라서 아래로 4미터까지 바닥을 찾아 그립니다.
 - `OnHealthChanged`: 체력이 바뀔 때마다 절반 아래로 내려갔는지 봅니다. `Phase == 1` 검사로 페이즈 전환은 한 번만 일어납니다.
 - `DoSlam`의 `break`: 플레이어는 하나뿐이라 한 명을 때리면 멈춥니다. 플레이어 몸에 콜라이더가 둘 있어도 두 번 맞지 않습니다.
 - `using UnityEngine.Rendering.Universal;`: `DecalProjector`가 들어 있는 이름 공간입니다.
@@ -416,10 +415,10 @@ namespace Lantern.Enemies
 
 - `radius`: 시간이 흐를수록 0에서 12미터까지 커집니다. Chapter 18의 `Mathf.Lerp`입니다. 그림(`ringVisual`)도 같은 반지름으로 키웁니다. 고리 모델은 지름 1미터로 만들어져 있어서 지름만큼 곱합니다.
 - `onRing`: 플레이어까지의 바닥 거리와 지금 반지름의 차이가 고리 두께의 절반 안이면 고리 위에 있는 것입니다.
-- `onGround`: 플레이어 발(`Player`의 위치)이 충격파가 시작된 높이에서 0.4미터 아래면 땅에 있는 것으로 봅니다. 점프해서 그보다 높이 떠 있으면 고리가 발밑으로 지나갑니다.
+- `onGround`: 플레이어 발(`Player`의 위치)이 충격파가 시작된 높이보다 0.4미터 넘게 떠 있지 않으면 땅에 있는 것으로 봅니다. 점프해서 그보다 높이 떠 있으면 고리가 발밑으로 지나갑니다.
 - `GetComponent<IDamageable>()`: 인터페이스로도 컴포넌트를 찾을 수 있습니다. 플레이어의 `Health`가 찾아집니다.
 
-빈 오브젝트 `Shockwave`를 만들어 이 스크립트를 붙이고, 자식에 고리 모양 모델을 넣어 **Ring Visual**에 연결합니다. `LanternAssets`에는 고리 모델이 없으므로 Blender 같은 도구로 반지름 1미터의 납작한 도넛(Torus)을 만들어 FBX로 가져오거나, 강사가 나눠 주는 완성본의 `Ring` 모델을 씁니다. 고리 머티리얼은 Emission을 켠 주황색으로 둡니다. 프리팹으로 저장해 `GolemData`의 Shockwave Prefab에 넣습니다. Rock Prefab에는 Chapter 20의 화살처럼 `Fireball`을 복제해 바위 모델(`Quaternius_StylizedNatureMegaKit`의 `Rock_Medium_3`)로 바꾸고 `EnemyAttack` 레이어로 둔 것을 넣습니다.
+빈 오브젝트 `Shockwave`를 만들어 이 스크립트를 붙이고, 자식에 고리 모양 모델을 넣어 **Ring Visual**에 연결합니다. `LanternAssets`에는 고리 모델이 없으므로 Blender 같은 도구로 지름 1미터(반지름 0.5미터)의 납작한 도넛(Torus)을 만들어 FBX로 가져오거나, 강사가 나눠 주는 완성본의 `Ring` 모델을 씁니다. 고리 머티리얼은 Emission을 켠 주황색으로 둡니다. 프리팹으로 저장해 `GolemData`의 Shockwave Prefab에 넣습니다. Rock Prefab에는 Chapter 20의 화살처럼 `Fireball`을 복제해 바위 모델(`Quaternius_StylizedNatureMegaKit`의 `Rock_Medium_3`)로 바꾸고 `EnemyAttack` 레이어로 둔 것을 넣습니다.
 
 ### 21-7 골렘의 상태
 
@@ -448,10 +447,18 @@ namespace Lantern.Enemies
     {
         public GolemDormantState(GolemController golem) : base(golem) { }
 
-        public override void Enter() => Golem.Agent.isStopped = true;
+        public override void Enter()
+        {
+            Golem.Agent.isStopped = true;
+            Golem.Health.InvincibleUntil = float.PositiveInfinity;
+        }
+
+        public override void Exit() => Golem.Health.InvincibleUntil = 0f;
     }
 }
 ```
+
+잠든 동안에는 `InvincibleUntil`을 끝없이 먼 시각으로 두어 피해를 받지 않게 합니다. 이 줄이 없으면 보스방 밖에서 화염구로 체력을 절반 아래로 깎았을 때, 문도 닫히지 않고 체력바도 없는 채로 페이즈 전환이 일어나 보스전이 시작됩니다. 깨어나 상태를 나갈 때 0으로 되돌립니다.
 
 **고르기** 상태는 쉬는 시간 동안 플레이어 쪽으로 걸어가다가, 시간이 되면 패턴을 고릅니다. 맞는 패턴이 없으면 계속 다가갑니다.
 
@@ -592,7 +599,20 @@ namespace Lantern.Enemies
 
 골렘은 맞아도 피격 상태로 가지 않습니다. 2D 과정 Chapter 25의 **슈퍼아머**처럼, 플레이어가 때려도 하던 공격을 멈추지 않습니다. 그래서 패턴 사이 쉬는 시간이 플레이어가 때릴 차례입니다.
 
-`Animations`의 `Golem_Slam`, `Golem_Throw`, `Golem_Shockwave`, `Golem_Roar`, `Golem_Die` 동작으로 `GolemAnimator`를 만듭니다. 트리거 이름은 패턴의 Trigger와 같게 하고, Any State → Die를 둡니다. 각 동작의 주먹이 땅에 닿는 프레임에 `Slam`, `Shockwave` 이벤트를, 바위가 손을 떠나는 프레임에 `Throw` 이벤트를 답니다. 예비 동작이 충분히 길어야 예고를 보고 피할 수 있습니다. 내려찍기는 이벤트까지 1초 이상이 좋습니다.
+골렘도 Humanoid라서 Chapter 09의 리타기팅으로 모험가용 `Rig_Medium` 동작을 그대로 씁니다. `_Lantern/Animations`에 `GolemAnimator`를 만들어 `Visual`의 Animator Controller에 넣습니다.
+
+| 상태 | 클립 | 들어가는 조건 |
+|---|---|---|
+| `Locomotion` (기본) | `Speed` 파라미터로 `Idle_A`와 `Walking_A`를 섞는 블렌드 트리 | 공격 상태에서 Has Exit Time으로 돌아옴 |
+| `Slam` | `Rig_Medium_CombatMelee.fbx`의 `Melee_2H_Attack_Chop` | Any State, `Slam` 트리거 |
+| `Throw` | `Rig_Medium_General.fbx`의 `Throw` | Any State, `Throw` 트리거 |
+| `Shockwave` | `Rig_Medium_CombatMelee.fbx`의 `Melee_1H_Attack_Jump_Chop` | Any State, `Shockwave` 트리거 |
+| `Roar` | `Rig_Medium_CombatRanged.fbx`의 `Ranged_Magic_Raise` | Any State, `Roar` 트리거 |
+| `Die` | `Rig_Medium_General.fbx`의 `Death_A` | Any State, `Die` 트리거. 나가는 전이 없음 |
+
+파라미터는 `Speed`(Float)와 트리거 다섯 개(`Slam`, `Throw`, `Shockwave`, `Roar`, `Die`)입니다. `Speed`는 `GolemController`의 `Update`가 매 프레임 보내므로 빠뜨리면 Console에 경고가 계속 찍힙니다. 공격 트리거 이름은 `GolemData` 패턴의 Trigger와 같아야 합니다. Any State에서 나가는 전이는 Has Exit Time을 끄고, `Slam`, `Throw`, `Shockwave`, `Roar`에서 `Locomotion`으로 돌아가는 전이는 Has Exit Time을 켭니다. 이 클립들은 모험가 몸집에 맞춘 빠른 동작이므로, 각 상태의 **Speed**를 0.5쯤으로 낮춰 덩치에 어울리게 느리게 합니다.
+
+각 동작의 주먹이 땅에 닿는 프레임에 `Slam`, `Shockwave` 이벤트를, 바위가 손을 떠나는 프레임에 `Throw` 이벤트를 답니다. 예비 동작이 충분히 길어야 예고를 보고 피할 수 있습니다. 내려찍기는 이벤트까지 1초 이상이 좋습니다.
 
 ### 21-8 보스방
 
@@ -617,8 +637,8 @@ namespace Lantern.Enemies
 
         bool started;
 
-        void OnEnable() => golem.Health.Died += OnBossDied;
-        void OnDisable() => golem.Health.Died -= OnBossDied;
+        void Start() => golem.Health.Died += OnBossDied;
+        void OnDestroy() => golem.Health.Died -= OnBossDied;
 
         void OnTriggerEnter(Collider other)
         {
@@ -640,7 +660,7 @@ namespace Lantern.Enemies
 }
 ```
 
-`golem.Health`는 골렘의 `Awake`에서 채워집니다. `BossArena`의 `OnEnable`이 골렘의 `Awake`보다 먼저 불리면 비어 있을 수 있으므로, Hierarchy에서 `StoneGolem`을 `BossArena`보다 위에 두는 것만으로는 순서가 보장되지 않습니다. 걱정되면 구독을 `Start`로 옮깁니다. Chapter 12-6에서 본 것과 같은 문제입니다.
+`golem.Health`는 골렘의 `Awake`에서 채워집니다. 구독을 `OnEnable`에 두면 `BossArena`의 `OnEnable`이 골렘의 `Awake`보다 먼저 불릴 때 `golem.Health`가 비어 있어 오류가 납니다. Hierarchy에서 `StoneGolem`을 `BossArena`보다 위에 두는 것만으로는 순서가 보장되지 않습니다. 그래서 모든 `Awake`가 끝난 뒤에 불리는 `Start`에서 구독합니다. Chapter 12-6에서 본 것과 같은 문제입니다.
 
 **보스 체력바**는 2D 과정 Chapter 28의 Image Filled 체력바를 `HUD` 아래 화면 위쪽 가운데에 넓게 만들고, Chapter 29의 TextMeshPro로 "사원의 수호자"라는 이름을 붙입니다. 이 묶음을 `BossHud`로 두고 꺼 둔 뒤 `BossArena`의 Boss Hud 칸에 넣습니다. 체력바는 골렘 `Health`의 `Changed` 이벤트를 구독해 채움 비율을 바꿉니다.
 
@@ -650,7 +670,7 @@ namespace Lantern.Enemies
 
 1. `Large` 에이전트 종류를 만들고 NavMesh Surface를 하나 더 붙여 굽는다.
 2. Decal Renderer Feature를 켜고 `M_Telegraph`와 `Telegraph` 데칼을 만든다.
-3. `GolemData`, `GolemController`, `Shockwave`, 골렘 상태 여섯 개를 만든다.
+3. `GolemData`, `GolemController`, `Shockwave`, `GolemState` 부모와 골렘 상태 다섯 개를 만든다.
 4. 바위와 충격파 프리팹을 만들어 데이터에 넣는다.
 5. `GolemAnimator`를 만들고 동작마다 이벤트를 단다. `Visual`에 `EnemyAnimationEvents`를 붙인다.
 6. 골렘에 `Health`(Max 300)를 붙이고 칸을 모두 채운다.
