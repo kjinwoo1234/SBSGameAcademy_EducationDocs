@@ -25,15 +25,14 @@
 Windows 프로그래밍
 - [Win32 API](./docs/windowsApi/README.md)
 
-게임 엔진
+게임 엔진: 유니티 (C#)
 - [유니티](./docs/unity/README.md)
 - [유니티 3D](./docs/unity3d/README.md)
-- [언리얼 엔진](./docs/unrealEngine/README.md)
+- [유니티 데이터베이스 (세이브 · SQL · SQLite · 웹 API)](./docs/unityDatabase/README.md)
+- [유니티 멀티플레이 (C# 소켓 · Netcode for GameObjects)](./docs/unityNetwork/README.md)
 
-게임 서버 · 데이터
-- [게임 데이터베이스](./docs/database/README.md)
-- [유니티 멀티플레이 (C# 소켓 · Netcode for GameObjects)](./docs/network/README.md)
-- 언리얼 엔진 멀티플레이(C++ · 리플리케이션)는 [언리얼 엔진](./docs/unrealEngine/README.md) Chapter 30~37
+게임 엔진: 언리얼 (C++)
+- [언리얼 엔진](./docs/unrealEngine/README.md) (멀티플레이는 Chapter 30~37, 리플리케이션)
 
 커리큘럼 · 포트폴리오
 - [언리얼 엔진 + C/C++ 커리큘럼 (6개월)](./curriculum.md)

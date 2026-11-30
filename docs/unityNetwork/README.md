@@ -16,7 +16,7 @@ Part 02에서는 유니티의 Netcode for GameObjects로 캐릭터와 체력을 
 
 - [C#](../csharp/README.md) 과정 Chapter 01~32. 특히 Chapter 19 async/await와 Chapter 27 비동기 심화를 많이 씁니다.
 - [Unity 2D](../unity/README.md) 과정과 [Unity 3D](../unity3d/README.md) 과정. 에디터, Input System, 프리팹, UI, 빌드는 다시 설명하지 않습니다.
-- [데이터베이스](../database/README.md) 과정 Chapter 09~10. 클라이언트와 서버, 요청과 응답이라는 말을 그 장에서 처음 배웁니다.
+- [유니티 데이터베이스](../unityDatabase/README.md) 과정 Chapter 09~10. 클라이언트와 서버, 요청과 응답이라는 말을 그 장에서 처음 배웁니다.
 
 ## 완주 후 역량
 
