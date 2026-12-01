@@ -1,0 +1,3 @@
+#!/bin/sh
+# 학습 문서 취소선 검사. 켜기: git config core.hooksPath .githooks
+powershell -NoProfile -ExecutionPolicy Bypass -File .cursor/skills/docs-review/scripts/check-strikethrough.ps1 || exit 1

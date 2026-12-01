@@ -3,6 +3,7 @@
 # 범위 표기 `1~3`은 `1\~3`으로 이스케이프한다.
 # 사용: powershell -NoProfile -File .cursor/skills/docs-review/scripts/check-strikethrough.ps1 [-Fix]
 param([switch]$Fix)
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
 
 $root = Resolve-Path "$PSScriptRoot/../../../.."
 $files = @(Get-ChildItem "$root/docs" -Recurse -Filter *.md) + @(Get-Item "$root/README.md", "$root/curriculum.md")

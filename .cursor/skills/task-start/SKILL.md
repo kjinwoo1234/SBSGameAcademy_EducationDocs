@@ -22,6 +22,7 @@ disable-model-invocation: true
 ls docs/*/README.md README.md .cursor/rules .cursor/skills 2>/dev/null
 ```
 
+`git config core.hooksPath`가 `.githooks`가 아니면 `git config core.hooksPath .githooks` (커밋 시 취소선 검사).  
 `project-domain.mdc` **구현 상태** 표와 대조.  
 `docs/` 작업이면 해당 과정 `README.md` 목차·파일 실존 확인. 품질 SSOT: `skills/docs-review/SKILL.md`(조건/반복 입문 등 언어 공통 포함).
 
