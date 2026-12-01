@@ -607,7 +607,7 @@ int main(void)
 **실행 결과**
 
 ```text
-짝수 개수: 4
+짝수 개수: 5
 양수 개수: 5
 100 이상 개수: 2
 ```
@@ -622,7 +622,7 @@ int main(void)
 | 250 | 1 | 1 | 1 |
 | 3 | 0 | 1 | 0 |
 | 0 | 1 | 0 | 0 |
-| 합계 | 4 | 5 | 2 |
+| 합계 | 5 | 5 | 2 |
 
 -5는 `-5 % 2`가 -1이라 짝수가 아니고, 0은 `0 % 2`가 0이라 짝수입니다. 0은 0보다 크지 않으므로 양수가 아닙니다.
 
@@ -630,7 +630,7 @@ int main(void)
 
 ### 19-8 정렬 기준을 콜백으로 바꾸기
 
-Chapter 09에서 배운 선택 정렬은 남은 칸 중 가장 작은 값을 찾아 앞으로 보냅니다. "가장 작은 값"을 찾는 비교 `a[j] < a[minIndex]`를 함수로 바꾸면, 함수만 바꿔 넘겨서 오름차순과 내림차순을 모두 할 수 있습니다.
+Chapter 15의 15-4에서 배운 선택 정렬은 남은 칸 중 가장 작은 값을 찾아 앞으로 보냅니다. "가장 작은 값"을 찾는 비교 `arr[i] < arr[minIndex]`를 함수로 바꾸면, 함수만 바꿔 넘겨서 오름차순과 내림차순을 모두 할 수 있습니다.
 
 비교 함수 `before(x, y)`는 "`x`가 `y`보다 앞에 와야 하면 1, 아니면 0"을 돌려줍니다.
 
@@ -2066,7 +2066,7 @@ int main(void)
 **출력 예**
 
 ```text
-11 12 13 14 15
+11 12 13 14 15 
 ```
 
 <details><summary>정답</summary>
@@ -2352,7 +2352,7 @@ one two three
 **출력 예**
 
 ```text
-three two one
+three two one 
 ```
 
 <details><summary>정답</summary>
@@ -2463,7 +2463,7 @@ int main(void)
 **출력 예**
 
 ```text
-37 29 14 13 10
+37 29 14 13 10 
 ```
 
 <details><summary>정답</summary>
@@ -2691,7 +2691,7 @@ int main(void)
 **출력 예**
 
 ```text
-4.75 3.00 2.25 1.50
+4.75 3.00 2.25 1.50 
 ```
 
 <details><summary>정답</summary>
@@ -2757,7 +2757,7 @@ int main(void)
 **출력 예**
 
 ```text
-9 9 5 3 0 -2
+9 9 5 3 0 -2 
 ```
 
 <details><summary>정답</summary>
@@ -2993,7 +2993,7 @@ pear apple banana app
 **출력 예**
 
 ```text
-app apple banana pear
+app apple banana pear 
 ```
 
 <details><summary>정답</summary>

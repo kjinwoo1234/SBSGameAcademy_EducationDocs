@@ -413,7 +413,7 @@ C에는 이런 헤더 파일이 여러 개 있고, 함수의 종류마다 나뉘
 |---|---|---|
 | `stdio.h` | `printf`, `scanf`, `getchar`, `fgets`, `fopen`, `fclose`, `EOF`, `FILE` | Chapter 02, 06, 20, 24 |
 | `string.h` | `strlen`, `strcmp`, `strcpy`, `strcat`, `strncpy` | Chapter 20 |
-| `stdlib.h` | `malloc`, `calloc`, `realloc`, `free` | Chapter 25 |
+| `stdlib.h` | `qsort`, `malloc`, `calloc`, `realloc`, `free` | Chapter 19, 25 |
 
 쓰려는 함수가 어느 헤더에 들어 있는지에 따라 필요한 `#include`를 적습니다. `strlen`을 쓰면서 `#include <string.h>`를 빠뜨리면 Chapter 10의 경고 C4013 「정의되지 않았습니다. extern은 int형을 반환하는 것으로 간주합니다.」가 나타납니다. 컴파일러가 `strlen`의 선언을 보지 못했다는 뜻입니다.
 
@@ -458,7 +458,7 @@ int main(void)
 
 `main.i`를 열면 세 가지를 확인할 수 있습니다.
 
-- 파일이 수천 줄입니다. 우리가 쓴 코드는 10줄인데, `#include <stdio.h>` 자리에 `stdio.h`와 그 안에서 다시 `#include`한 다른 헤더 파일의 내용이 모두 붙여 넣어졌기 때문입니다.
+- 파일이 1만 줄 안팎입니다. 우리가 쓴 코드는 10줄인데, `#include <stdio.h>` 자리에 `stdio.h`와 그 안에서 다시 `#include`한 다른 헤더 파일의 내용이 모두 붙여 넣어졌기 때문입니다.
 - 파일 맨 끝으로 가면(Ctrl+End) 우리가 쓴 `main` 함수가 있는데, `MAX_HP`가 `100`으로 바뀌어 있고 `#define` 줄과 주석은 사라졌습니다.
 - 중간중간 `#line`으로 시작하는 줄이 보입니다. 원래 어느 파일의 몇 번째 줄이었는지 컴파일러에게 알려 주는 표시입니다. 그래서 오류 메시지가 `main.i`가 아니라 `main.c`의 줄 번호로 나옵니다.
 

@@ -730,7 +730,7 @@ STATE_JUMP = 2
 
 열거 상수는 따로 값을 정하지 않으면 첫 번째가 0이고, 그다음부터 1씩 커집니다. 그래서 `STATE_IDLE`은 0, `STATE_MOVE`는 1, `STATE_JUMP`는 2입니다. 열거 상수는 정수이므로 `%d`로 출력할 수 있습니다.
 
-`enum State`는 구조체의 `struct Student`처럼 새 자료형 이름이고, `st`는 그 자료형의 변수입니다. `if (st == STATE_JUMP)`는 `if (state == 2)`와 똑같이 동작하지만, 읽는 사람은 "점프 상태인지 검사한다"는 것을 바로 알 수 있습니다.
+`enum State`는 구조체의 `struct Monster`처럼 새 자료형 이름이고, `st`는 그 자료형의 변수입니다. `if (st == STATE_JUMP)`는 `if (state == 2)`와 똑같이 동작하지만, 읽는 사람은 "점프 상태인지 검사한다"는 것을 바로 알 수 있습니다.
 
 ```text
 enum State

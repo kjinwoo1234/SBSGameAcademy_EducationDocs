@@ -106,7 +106,7 @@
 | 4단계 | 전투에 난수 넣기 | `rand`, `srand`, `time` (28-6 \~ 28-9) |
 | 5단계 | 마을 메뉴와 성장 | 함수, 반복문 |
 | 6단계 | 저장과 불러오기 | `fopen`, `fprintf`, `fscanf` (Chapter 24) |
-| 7단계 | 파일 나누기 | 헤더 파일, include 가드, `static` (Chapter 27) |
+| 7단계 | 파일 나누기 | 헤더 파일, include guard, `static` (Chapter 27) |
 
 ### 28-2 프로젝트 준비
 
@@ -2166,7 +2166,7 @@ Lv.2 용사  HP 45/45  공격 12  방어 4
 | `save.c` | `save.h` (→ `character.h`) |
 | `main.c` | `character.h`, `battle.h` (→ `character.h`), `save.h` (→ `character.h`) |
 
-`battle.h`와 `save.h`는 함수 원형에 `Player`, `Monster`가 나오므로 `character.h`를 포함합니다. `main.c`는 세 헤더를 모두 포함하므로 `character.h`가 `main.c` 안에 세 번 들어오게 됩니다. 그대로 두면 같은 구조체가 세 번 정의되어 빌드 오류가 나므로, 모든 헤더에 **include 가드**를 넣습니다. 두 번째부터는 `#ifndef`가 거짓이 되어 안쪽 내용을 건너뜁니다.
+`battle.h`와 `save.h`는 함수 원형에 `Player`, `Monster`가 나오므로 `character.h`를 포함합니다. `main.c`는 세 헤더를 모두 포함하므로 `character.h`가 `main.c` 안에 세 번 들어오게 됩니다. 그대로 두면 같은 구조체가 세 번 정의되어 빌드 오류가 나므로, 모든 헤더에 **include guard**를 넣습니다. 두 번째부터는 `#ifndef`가 거짓이 되어 안쪽 내용을 건너뜁니다.
 
 파일은 다음 순서로 추가합니다.
 
@@ -2228,8 +2228,8 @@ void rest_at_inn(Player *p);
 
 ```c
 #define _CRT_SECURE_NO_WARNINGS
-#include <stdio.h>
 #include "character.h"
+#include <stdio.h>
 
 void print_character(const Character *c)
 {
@@ -2335,9 +2335,9 @@ BattleResult battle(Player *p, Monster *m);
 
 ```c
 #define _CRT_SECURE_NO_WARNINGS
+#include "battle.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include "battle.h"
 
 #define MONSTER_KIND 3
 
@@ -2460,8 +2460,8 @@ int load_game(Player *p);
 
 ```c
 #define _CRT_SECURE_NO_WARNINGS
-#include <stdio.h>
 #include "save.h"
+#include <stdio.h>
 
 #define SAVE_FILE "save.txt"
 
@@ -2666,14 +2666,26 @@ void init_player(Player *p)
 
 몬스터 표에 박쥐(HP 15, 공격 6, 방어 0, 경험치 4, 골드 5)를 더하세요. 사냥을 여러 번 하면 박쥐도 나와야 합니다.
 
-**입력 예**: 박쥐가 나올 때까지 `1.사냥`을 고르고, 다른 몬스터가 나오면 `3.도망`
-
-**출력 예** (박쥐가 나왔을 때 전투 화면의 처음)
+**입력 예**
 
 ```text
+용사
+1
+1
+1
+3
+1
+1
+1
+```
+
+**출력 예** (두 번째 `1.사냥`부터)
+
+```text
+1.사냥 2.상태 3.여관(10골드) 4.저장 5.종료 > 1
 박쥐이(가) 나타났다!
 
-[용사 HP 40/40] vs [박쥐 HP 15/15]
+[용사 HP 20/40] vs [박쥐 HP 15/15]
 1.공격 2.포션(2개) 3.도망 >
 ```
 
@@ -2694,7 +2706,7 @@ const Monster MONSTER_TABLE[MONSTER_KIND] = {
 };
 ```
 
-박쥐는 방어가 0이라 용사의 피해가 10 이상 들어가고, 공격 6에서 용사의 방어 3을 빼면 박쥐의 기본 피해는 3입니다.
+입력 예에서는 첫 사냥에 고블린이 나오고, 고블린을 쓰러뜨린 뒤 두 번째 사냥에서 박쥐가 나옵니다. 박쥐는 방어가 0이라 용사의 피해가 10 이상 들어가고, 공격 6에서 용사의 방어 3을 빼면 박쥐의 기본 피해는 3입니다.
 
 </details>
 
@@ -3767,7 +3779,22 @@ int load_game(Player *p, int slot)
 
 전투에서 지면 게임을 끝내지 말고, 가진 골드의 절반(정수 나눗셈)을 잃고 HP가 최대 HP의 절반인 채로 마을에서 다시 시작하게 하세요.
 
-**입력 예**: Lv.2, 골드 25, 최대 HP 45인 용사로 사냥하다가 전투에서 진 경우
+**입력 예** (28-12 첫 번째 실행에서 만든 `save.txt`가 있는 상태)
+
+```text
+1
+3
+3
+3
+3
+1
+3
+3
+3
+1
+3
+3
+```
 
 **출력 예** (쓰러진 뒤 부분)
 
@@ -3795,7 +3822,7 @@ int load_game(Player *p, int slot)
             }
 ```
 
-골드 25의 절반은 `25 / 2` = 12이므로 12를 잃고 13이 남습니다. HP는 `45 / 2` = 22입니다. `lost`는 이 중괄호 안에서만 쓰는 지역 변수입니다.
+입력 예는 Lv.2, 골드 25, 최대 HP 45인 용사가 도망만 고르다가 세 번째 전투에서 쓰러지는 경우입니다. 골드 25의 절반은 `25 / 2` = 12이므로 12를 잃고 13이 남습니다. HP는 `45 / 2` = 22입니다. `lost`는 이 중괄호 안에서만 쓰는 지역 변수입니다.
 
 </details>
 
@@ -4544,7 +4571,7 @@ void explore_dungeon(Player *p)
         }
 ```
 
-`enemy`와 `result`는 이제 `explore_dungeon` 안에서 쓰므로 `main`에서는 지워도 됩니다. `map`은 지역 배열이라 함수를 부를 때마다 초기화 목록의 모양으로 새로 만들어집니다. 그래서 던전에 다시 들어가면 쓰러뜨린 몬스터도 다시 나타납니다. `scanf(" %c", &move)`의 `%c` 앞 빈칸은 앞에서 입력한 엔터를 건너뛰게 합니다(Chapter 06).
+`enemy`와 `result`는 이제 `explore_dungeon` 안에서 쓰므로 `main`에서는 지웁니다. 남겨 두면 쓰지 않는 지역 변수가 있다는 경고 C4101이 나옵니다. `map`은 지역 배열이라 함수를 부를 때마다 초기화 목록의 모양으로 새로 만들어집니다. 그래서 던전에 다시 들어가면 쓰러뜨린 몬스터도 다시 나타납니다. `scanf(" %c", &move)`의 `%c` 앞 빈칸은 앞에서 입력한 엔터를 건너뛰게 합니다(Chapter 06).
 
 </details>
 

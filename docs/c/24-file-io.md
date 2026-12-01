@@ -164,8 +164,9 @@ FILE *fopen(const char *filename, const char *mode);
 
 int main(void)
 {
-    FILE *fp = fopen("hello.txt", "w");
+    FILE *fp;
 
+    fp = fopen("hello.txt", "w");
     if (fp == NULL)
     {
         printf("파일을 열 수 없습니다\n");
@@ -245,7 +246,7 @@ Visual Studio에서 Ctrl+F5(디버그하지 않고 시작)나 F5로 실행하면
 3. 목록에서 `hello.txt`를 찾아 더블 클릭합니다. 메모장이 열리고 파일 내용이 보입니다.
 4. Visual Studio 안에서 열고 싶다면 메뉴 **파일 → 열기 → 파일**(Ctrl+O)을 누르고 프로젝트 폴더의 `hello.txt`를 고릅니다. 코드 창 옆에 새 탭으로 열립니다.
 
-파일 탐색기에서 `.txt`가 보이지 않고 `hello`로만 보인다면 확장자 표시가 꺼져 있는 것입니다. 파일 탐색기 위쪽 **보기** 탭에서 **파일 확장명**에 체크하면 `hello.txt`로 보입니다.
+파일 탐색기에서 `.txt`가 보이지 않고 `hello`로만 보인다면 확장자 표시가 꺼져 있는 것입니다. 파일 탐색기 위쪽 **보기**를 누르고 **표시 → 파일 확장명**에 체크하면 `hello.txt`로 보입니다.
 
 **`.exe`를 직접 실행할 때.** 파일 탐색기에서 `x64\Debug\Project1.exe`를 더블 클릭해 실행하면 작업 디렉터리가 `.exe`가 있는 `x64\Debug` 폴더가 됩니다. 그래서 `hello.txt`도 `x64\Debug` 폴더에 생깁니다. 같은 코드라도 어떻게 실행했는지에 따라 파일이 생기는 곳이 달라집니다.
 
