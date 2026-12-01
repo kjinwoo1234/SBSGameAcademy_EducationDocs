@@ -43,7 +43,7 @@ StartCoroutine(Flash());
 - `yield return new WaitForSeconds(0.12f);`에서 함수가 잠시 멈추고, 0.12초 뒤 Unity가 그 다음 줄부터 이어서 실행합니다.
 - `StartCoroutine(함수())`로 시작하고, `StopCoroutine`이나 `StopAllCoroutines`로 멈춥니다. 코루틴은 그것을 시작한 게임 오브젝트가 비활성화되거나 파괴되면 함께 멈춥니다. 컴포넌트의 체크만 끄는 것으로는 멈추지 않습니다.
 - `yield return null;`은 "다음 프레임까지 기다리기"입니다.
-- `Flash();`처럼 그냥 부르면 아무 일도 일어나지 않습니다. `yield`가 동작하는 원리는 C# 과정 Chapter 31, `async`와의 비교는 Chapter 32에 있습니다.
+- `Flash();`처럼 그냥 부르면 아무 일도 일어나지 않습니다. `yield`가 동작하는 원리는 C# 과정 Chapter 32, `async`와의 비교는 Chapter 33에 있습니다.
 
 ### 20-3 히트스톱
 

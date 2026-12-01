@@ -1,15 +1,15 @@
-# Chapter 32 유니티의 코루틴과 async 미리 보기
+# Chapter 33 유니티의 코루틴과 async 미리 보기
 
 ## 학습 목표
 - Unity 코드가 **메인 스레드** 한 곳에서 프레임 단위로 돈다는 것을 이해하고, 다른 스레드에서 Unity 기능을 쓰면 안 되는 이유를 설명할 수 있다.
 - 같은 "기다렸다가 이어서 하기"를 코루틴(`IEnumerator`)과 `async Awaitable` 두 방식으로 읽고 쓸 수 있다.
-- Chapter 27의 `CancellationToken`을 오브젝트 파괴와 연결해, 사라진 오브젝트를 건드리는 실수를 막을 수 있다.
+- Chapter 28의 `CancellationToken`을 오브젝트 파괴와 연결해, 사라진 오브젝트를 건드리는 실수를 막을 수 있다.
 
 ## 본문
 
-이 장은 Chapter 19·27의 `async`/`await`와 Chapter 31의 `yield`를 Unity로 이어 주는 **다리**입니다. 32-1만 콘솔에서 실행하고, 나머지 코드는 Unity 스크립트라 지금은 **읽기만** 합니다. 2D 과정 Chapter 20에서 코루틴을 처음 쓸 때 이 장을 다시 펼쳐 보세요. 이 자료의 Unity 코드는 Unity 6 기준입니다.
+이 장은 Chapter 20·27의 `async`/`await`와 Chapter 32의 `yield`를 Unity로 이어 주는 **다리**입니다. 33-1만 콘솔에서 실행하고, 나머지 코드는 Unity 스크립트라 지금은 **읽기만** 합니다. 2D 과정 Chapter 21에서 코루틴을 처음 쓸 때 이 장을 다시 펼쳐 보세요. 이 자료의 Unity 코드는 Unity 6 기준입니다.
 
-### 32-1 await 뒤에는 어느 스레드인가
+### 33-1 await 뒤에는 어느 스레드인가
 
 **스레드**는 코드를 실제로 한 줄씩 실행하는 일꾼입니다. 프로그램은 일꾼을 여러 명 둘 수 있습니다. 콘솔 프로그램에서 `await` 뒤의 코드는 **처음과 다른 일꾼**이 이어서 실행할 수 있습니다. 아래를 실행해 `await` 전후의 스레드 번호를 비교해 보세요. 번호 자체는 실행할 때마다 다를 수 있습니다.
 
@@ -54,9 +54,9 @@ Task.Run 안은 처음 스레드인가: False
 | `Task.Run(() => ...)` 안 | 다른 스레드 | 다른 스레드. **Unity 기능 사용 금지** |
 | 메인 스레드에서 오래 걸리는 계산 | 그동안 다음 줄이 늦어짐 | 그동안 **화면이 멈춤**(프레임이 안 넘어감) |
 
-### 32-2 코루틴 다시 보기
+### 33-2 코루틴 다시 보기
 
-Chapter 31에서 콘솔로 만든 실행기를 Unity에서는 `StartCoroutine`이 대신합니다. 아래는 맞았을 때 0.12초 동안 붉게 깜빡이는 코드입니다.
+Chapter 32에서 콘솔로 만든 실행기를 Unity에서는 `StartCoroutine`이 대신합니다. 아래는 맞았을 때 0.12초 동안 붉게 깜빡이는 코드입니다.
 
 ```csharp
 using System.Collections;
@@ -98,9 +98,9 @@ public class HitFlash : MonoBehaviour
 | `new WaitUntil(() => 조건)` | 람다 조건이 `true`가 될 때까지 |
 | 다른 코루틴의 `StartCoroutine(...)` | 그 코루틴이 끝날 때까지 |
 
-### 32-3 async Awaitable
+### 33-3 async Awaitable
 
-Unity 6에서는 Chapter 19의 `async`/`await`를 Unity 방식으로 쓸 수 있는 **`Awaitable`** 타입을 제공합니다. `Task` 자리에 `Awaitable`을, `Task<T>` 자리에 `Awaitable<T>`를 씁니다. 32-2의 깜빡임을 `async`로 바꾸면 이렇게 됩니다.
+Unity 6에서는 Chapter 20의 `async`/`await`를 Unity 방식으로 쓸 수 있는 **`Awaitable`** 타입을 제공합니다. `Task` 자리에 `Awaitable`을, `Task<T>` 자리에 `Awaitable<T>`를 씁니다. 33-2의 깜빡임을 `async`로 바꾸면 이렇게 됩니다.
 
 ```csharp
 using System;
@@ -126,9 +126,9 @@ public class HitFlashAsync : MonoBehaviour
 }
 ```
 
-- `async Awaitable`은 Chapter 19의 `async Task`와 같은 자리입니다. 기다린 뒤에도 **메인 스레드**에서 이어지므로 `spriteRenderer`를 써도 됩니다.
+- `async Awaitable`은 Chapter 20의 `async Task`와 같은 자리입니다. 기다린 뒤에도 **메인 스레드**에서 이어지므로 `spriteRenderer`를 써도 됩니다.
 - `Awaitable.WaitForSecondsAsync(초, 토큰)`이 `yield return new WaitForSeconds(초)`에 해당합니다.
-- **`destroyCancellationToken`**은 모든 `MonoBehaviour`가 가진 `CancellationToken`입니다. 이 컴포넌트가 파괴되면 취소됩니다. Chapter 27처럼 토큰을 넘기면, 기다리는 도중 파괴됐을 때 `OperationCanceledException`이 나고 남은 줄(`Color.white`)을 건너뜁니다.
+- **`destroyCancellationToken`**은 모든 `MonoBehaviour`가 가진 `CancellationToken`입니다. 이 컴포넌트가 파괴되면 취소됩니다. Chapter 28처럼 토큰을 넘기면, 기다리는 도중 파괴됐을 때 `OperationCanceledException`이 나고 남은 줄(`Color.white`)을 건너뜁니다.
 - 코루틴과 달리 `async` 메서드는 오브젝트가 사라져도 **알아서 멈추지 않습니다.** 토큰을 넘기지 않으면 파괴된 `spriteRenderer`를 건드려 오류(`MissingReferenceException`)가 날 수 있습니다.
 
 자주 쓰는 `Awaitable` 기능은 아래와 같습니다.
@@ -160,23 +160,23 @@ async Awaitable Start()
 ```
 
 - `Start`도 `async Awaitable Start()`로 쓸 수 있습니다. 다만 Unity는 이 `Start`가 끝나기를 기다리지 않습니다. `await`에서 멈춰 있는 동안에도 `Update`는 매 프레임 불립니다.
-- `HeavyCalculation()`은 순수 C# 계산이라고 가정합니다. 이 구간에서 `transform` 등을 건드리면 32-1의 오류가 납니다.
+- `HeavyCalculation()`은 순수 C# 계산이라고 가정합니다. 이 구간에서 `transform` 등을 건드리면 33-1의 오류가 납니다.
 
-### 32-4 무엇을 쓸까
+### 33-4 무엇을 쓸까
 
 | 도구 | 어울리는 일 | 장점 | 주의점 |
 |---|---|---|---|
 | 코루틴 | 연출, 순서가 있는 짧은 동작(깜빡임, 예고 후 공격) | 오브젝트가 꺼지면 자동으로 멈춤. 2D 과정 전체가 이 방식 | 결과값을 돌려줄 수 없음 |
-| `async Awaitable` | 결과가 필요한 대기, 여러 단계의 로딩, 다른 스레드 계산 | `try-catch`, 반환값, Chapter 27 취소를 그대로 씀 | `destroyCancellationToken`을 직접 넘겨야 함 |
+| `async Awaitable` | 결과가 필요한 대기, 여러 단계의 로딩, 다른 스레드 계산 | `try-catch`, 반환값, Chapter 28 취소를 그대로 씀 | `destroyCancellationToken`을 직접 넘겨야 함 |
 | `Task` | Unity와 상관없는 순수 C# 라이브러리 코드 | 일반 .NET 코드와 호환 | `Task.Delay`는 일시정지(`timeScale`)를 모름. Play 모드를 멈춰도 계속 돌 수 있음 |
 
 이 과정의 2D 장은 **코루틴**을 기본으로 씁니다. `Awaitable`은 코루틴이 익숙해진 뒤, 결과값이나 취소가 필요할 때 꺼내는 도구로 생각하면 됩니다.
 
-### 32-5 실수 포인트
+### 33-5 실수 포인트
 
-- **코루틴을 그냥 부르기**: `Flash();`는 아무 일도 하지 않습니다. `StartCoroutine(Flash());` (Chapter 31)
+- **코루틴을 그냥 부르기**: `Flash();`는 아무 일도 하지 않습니다. `StartCoroutine(Flash());` (Chapter 32)
 - **토큰 빼먹기**: `async Awaitable` 안에서 기다릴 때 `destroyCancellationToken`을 넘기지 않으면, 파괴된 뒤에 남은 줄이 실행될 수 있습니다.
-- **`async void`**: Chapter 19처럼 호출한 쪽이 기다리거나 예외를 잡을 수 없습니다. Unity에서도 `async Awaitable`로 씁니다.
+- **`async void`**: Chapter 20처럼 호출한 쪽이 기다리거나 예외를 잡을 수 없습니다. Unity에서도 `async Awaitable`로 씁니다.
 - **같은 `Awaitable`을 두 번 `await`**: Unity는 `Awaitable` 객체를 재사용하므로, 한 번 `await`한 `Awaitable`을 변수에 담아 두고 다시 `await`하면 안 됩니다. `Task`와 다른 점입니다.
 - **다른 스레드에서 Unity 기능 쓰기**: `Task.Run` 안이나 `BackgroundThreadAsync()` 뒤에서는 `transform`, `GetComponent` 같은 Unity 기능을 쓰지 않습니다. (`Debug.Log`는 예외적으로 어느 스레드에서나 쓸 수 있습니다.) 결과를 쓸 때는 메인 스레드로 돌아옵니다.
 
@@ -222,7 +222,7 @@ async Awaitable Start()
   3. 게임과 상관없이 콘솔 프로그램에서도 쓰는 점수 계산 라이브러리
 - 입력: 없음
 - 출력: 세 줄
-- 조건: 32-4 표를 근거로 쓸 것
+- 조건: 33-4 표를 근거로 쓸 것
 
 ### 정답 포인트
 

@@ -104,7 +104,7 @@ class Program
 
 엑셀이나 메모장에서 저장한 파일은 줄 끝에 눈에 보이지 않는 글자가 붙어 있는 경우가 많습니다. Windows는 줄을 바꿀 때 `\r`과 `\n` 두 글자를 쓰는데, `\n`에서 줄을 나누면 `\r`이 줄 끝에 남습니다. 칸 앞뒤에 실수로 띄어쓰기가 들어가기도 합니다. 문자열의 **`Trim()`**은 앞뒤의 띄어쓰기와 줄바꿈 글자를 모두 떼어 낸 새 문자열을 돌려줍니다.
 
-숫자 칸은 C# 과정 Chapter 03의 `int.Parse`로 바꿀 수 있지만, 기획자가 `열`처럼 숫자가 아닌 글자를 적어 두면 예외가 나서 멈춥니다. **`int.TryParse(글자, out int 결과)`**는 바꾸기에 성공하면 `true`를 돌려주고 `결과`에 숫자를 넣습니다. 실패하면 멈추지 않고 `false`를 돌려줍니다. C# 과정 Chapter 28의 `Enum.TryParse`, Chapter 24의 `TryGetValue`와 같은 모양입니다.
+숫자 칸은 C# 과정 Chapter 03의 `int.Parse`로 바꿀 수 있지만, 기획자가 `열`처럼 숫자가 아닌 글자를 적어 두면 예외가 나서 멈춥니다. **`int.TryParse(글자, out int 결과)`**는 바꾸기에 성공하면 `true`를 돌려주고 `결과`에 숫자를 넣습니다. 실패하면 멈추지 않고 `false`를 돌려줍니다. C# 과정 Chapter 29의 `Enum.TryParse`, Chapter 24의 `TryGetValue`와 같은 모양입니다.
 
 콘솔 프로젝트의 `Main`을 아래로 바꿔 실행해 보세요.
 
@@ -428,7 +428,7 @@ static bool IsValidRow(string[] cells, int lineNumber, HashSet<string> seenIds, 
 
 - `out int maxStack`: 검사하며 바꾼 숫자를 돌려주려고 `out`을 씁니다. `out` 매개변수는 어느 길로 함수를 나가든 값을 넣어야 하므로 맨 앞에서 0을 넣어 둡니다.
 - `cells.Length != ColumnCount`: 칸이 모자라거나 남는 줄입니다. 03-2의 주의처럼 칸 안의 쉼표가 가장 흔한 원인이라 경고에 적어 둡니다.
-- `seenIds`: C# 과정 Chapter 24의 `HashSet`입니다. 앞에서 받은 id를 넣어 두고, 같은 id가 또 나오면 뒷줄을 버립니다. 같은 id가 둘이면 에셋 하나를 두 번 덮어써 앞줄 값이 사라지기 때문입니다.
+- `seenIds`: C# 과정 Chapter 25의 `HashSet`입니다. 앞에서 받은 id를 넣어 두고, 같은 id가 또 나오면 뒷줄을 버립니다. 같은 id가 둘이면 에셋 하나를 두 번 덮어써 앞줄 값이 사라지기 때문입니다.
 - `!int.TryParse(...) || maxStack < 1`: 숫자가 아니거나, 숫자여도 0 이하면 잘못입니다. 최대 개수가 0인 아이템은 하나도 가질 수 없습니다.
 
 시험해 봅니다. `items.csv` 끝에 아래 세 줄을 더해 저장하고 메뉴를 누릅니다.

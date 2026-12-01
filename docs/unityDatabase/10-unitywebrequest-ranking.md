@@ -15,7 +15,7 @@
 
 Chapter 09에서는 브라우저와 `curl`이 클라이언트였습니다. 이제 Lantern이 클라이언트가 됩니다. Unity에서 HTTP 요청을 보내는 도구가 **`UnityWebRequest`**입니다. 요청 객체를 만들고, 보내고, 응답이 올 때까지 기다린 뒤 결과를 읽습니다.
 
-요청을 보내고 응답이 오기까지는 짧아도 몇십 밀리초, 서버가 멀거나 느리면 몇 초가 걸립니다. 그동안 게임이 멈춰 있으면 안 되므로, C# 과정 Chapter 32에서 배운 **코루틴**이나 **`Awaitable`**로 기다립니다. 기다리는 동안에도 다른 스크립트의 `Update`는 계속 돌아 화면이 움직입니다.
+요청을 보내고 응답이 오기까지는 짧아도 몇십 밀리초, 서버가 멀거나 느리면 몇 초가 걸립니다. 그동안 게임이 멈춰 있으면 안 되므로, C# 과정 Chapter 33에서 배운 **코루틴**이나 **`Awaitable`**로 기다립니다. 기다리는 동안에도 다른 스크립트의 `Update`는 계속 돌아 화면이 움직입니다.
 
 Unity 6은 보안 때문에 기본으로 `https://`가 아닌 `http://` 주소로 요청하지 못하게 막아 둡니다. 우리 서버는 같은 PC의 시험용 `http://` 서버이므로 허용해 줍니다.
 
@@ -129,18 +129,18 @@ namespace Lantern.Ranking
 
 - `using UnityEngine.Networking;`: `UnityWebRequest`가 들어 있는 이름 공간입니다.
 - `serverAddress`: 서버 주소를 Inspector 칸으로 둡니다. 서버를 다른 PC로 옮기거나 포트를 바꿔도 코드를 고치지 않습니다.
-- `using (UnityWebRequest request = …)`: 요청 객체도 내부에서 연결과 메모리를 붙잡으므로 다 쓰면 닫습니다. C# 과정 Chapter 20의 `using`입니다.
+- `using (UnityWebRequest request = …)`: 요청 객체도 내부에서 연결과 메모리를 붙잡으므로 다 쓰면 닫습니다. C# 과정 Chapter 21의 `using`입니다.
 - `yield return request.SendWebRequest();`: 요청을 보내고, 응답이 오거나 실패할 때까지 기다립니다. 기다리는 동안 게임은 계속 움직입니다.
 - `request.result`: 결과 종류입니다. `UnityWebRequest.Result.Success`면 2로 시작하는 상태 코드를 받았다는 뜻입니다. 다른 경우는 10-6에서 봅니다.
 - `request.error`: 실패했을 때 무엇이 잘못됐는지 알려 주는 영어 문장입니다.
 - `request.downloadHandler.text`: 응답 본문을 글자로 꺼냅니다. 이것을 `JsonUtility.FromJson`에 넘깁니다.
-- `yield break`: C# 과정 Chapter 31에서 배운, 코루틴을 여기서 끝내는 문입니다.
+- `yield break`: C# 과정 Chapter 32에서 배운, 코루틴을 여기서 끝내는 문입니다.
 
 서버 창에도 `GET /scores`가 한 줄 찍힙니다. 서버를 끄고 다시 실행해 보면 `랭킹을 받지 못했습니다: Cannot connect to destination host` 같은 경고가 나옵니다.
 
 ### 10-4 Awaitable로 바꾸기
 
-코루틴은 결과값을 돌려줄 수 없습니다. 그래서 10-3은 받은 랭킹을 코루틴 안에서 바로 찍었습니다. 하지만 랭킹을 받는 일과 화면에 그리는 일은 다른 스크립트가 맡는 편이 좋습니다. C# 과정 Chapter 32에서 본 것처럼 **`async Awaitable<T>`**는 기다린 뒤 결과를 돌려줄 수 있습니다. 결과가 필요한 서버 요청에 잘 맞습니다.
+코루틴은 결과값을 돌려줄 수 없습니다. 그래서 10-3은 받은 랭킹을 코루틴 안에서 바로 찍었습니다. 하지만 랭킹을 받는 일과 화면에 그리는 일은 다른 스크립트가 맡는 편이 좋습니다. C# 과정 Chapter 33에서 본 것처럼 **`async Awaitable<T>`**는 기다린 뒤 결과를 돌려줄 수 있습니다. 결과가 필요한 서버 요청에 잘 맞습니다.
 
 `SendWebRequest()`를 `await`할 때는 **`Awaitable.FromAsyncOperation(작업, 토큰)`**으로 감쌉니다. 토큰으로 Chapter 32의 `destroyCancellationToken`을 넘기면, 응답을 기다리는 도중 씬이 바뀌어 이 컴포넌트가 사라졌을 때 기다림이 취소됩니다.
 
@@ -217,7 +217,7 @@ async Awaitable Start()
 
 #### 코드 해석
 
-- `async Awaitable<ScoreList> GetTopAsync(int limit)`: 기다렸다가 `ScoreList`를 돌려주는 함수입니다. 부르는 쪽은 `await GetTopAsync(3)`으로 결과를 받습니다. C# 과정 Chapter 19의 `async Task<T>`와 같은 자리입니다.
+- `async Awaitable<ScoreList> GetTopAsync(int limit)`: 기다렸다가 `ScoreList`를 돌려주는 함수입니다. 부르는 쪽은 `await GetTopAsync(3)`으로 결과를 받습니다. C# 과정 Chapter 20의 `async Task<T>`와 같은 자리입니다.
 - `request.timeout = timeoutSeconds;`: 서버가 켜져 있지만 대답이 없을 때 끝없이 기다리지 않도록, 5초가 지나면 실패로 끝냅니다.
 - `Awaitable.FromAsyncOperation(…, destroyCancellationToken)`: 기다리는 도중 이 컴포넌트가 파괴되면 `OperationCanceledException`이 나서, 사라진 오브젝트를 건드리는 줄로 넘어가지 않습니다. 이 예외는 부르는 쪽에서 잡습니다. 10-7에서 봅니다.
 - `Parse<T>`: Chapter 02의 `SaveFiles.Read`처럼 JSON 해석 실패를 `try-catch`로 잡아 `null`로 바꿉니다. 서버가 JSON이 아닌 글을 보내도 게임이 멈추지 않습니다.
@@ -466,7 +466,7 @@ namespace Lantern.Ranking
 
 - `TMP_InputField`, `TMP_Text`: TextMeshPro의 입력 칸과 글입니다. `using TMPro;`가 필요합니다. `nameInput.text`로 적은 글을 읽습니다.
 - `onClick.AddListener(OnSubmitClicked)`: 2D 과정 Chapter 31의 타이틀 버튼과 같습니다. 버튼에 거는 함수는 결과가 없는 `void`여야 합니다.
-- `void OnRefreshClicked() => RefreshListAsync();`: `async Awaitable` 함수를 **부르기만 하고 기다리지 않습니다**. 버튼은 기다릴 수 없기 때문입니다. 대신 그 함수 안에서 생길 수 있는 예외를 모두 처리해 두었습니다. C# 과정 Chapter 32에서 피하라고 한 `async void`를 쓰지 않는 방법입니다.
+- `void OnRefreshClicked() => RefreshListAsync();`: `async Awaitable` 함수를 **부르기만 하고 기다리지 않습니다**. 버튼은 기다릴 수 없기 때문입니다. 대신 그 함수 안에서 생길 수 있는 예외를 모두 처리해 두었습니다. C# 과정 Chapter 33에서 피하라고 한 `async void`를 쓰지 않는 방법입니다.
 - `catch (OperationCanceledException) { return; }`: 기다리는 도중 씬이 바뀌어 화면이 사라졌다면 아무것도 하지 않고 끝냅니다. 사라진 `statusText`를 건드리지 않습니다.
 - `SetBusy(true, …)`: 기다리는 동안 버튼을 눌리지 않게 합니다. 응답을 기다리는 사이 올리기를 여러 번 눌러 같은 점수가 여러 번 올라가는 일을 막습니다.
 - `text += …\n`: 순위마다 한 줄씩 이어 붙입니다. 목록이 길지 않으므로 Text 하나에 여러 줄로 보여 줍니다.

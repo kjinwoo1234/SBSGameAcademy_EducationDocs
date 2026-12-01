@@ -1,4 +1,4 @@
-# Chapter 25 Null 안전성
+# Chapter 26 Null 안전성
 
 ## 학습 목표
 - 참조가 `null`일 때 `.` 접근이 `NullReferenceException`을 내는 이유를 설명한다.
@@ -7,7 +7,7 @@
 
 ## 본문
 
-### 25-1 null과 예외
+### 26-1 null과 예외
 
 참조형 변수는 객체를 가리키거나, 아무 것도 가리키지 않는 **`null`**일 수 있습니다. `null`인 변수에 `.`으로 멤버를 쓰면 실행 중 **`NullReferenceException`**이 납니다. **null 안전성**은 이런 실수를 컴파일 경고로 드러내고, 실행 시에는 기본값·조기 반환으로 막는 습관입니다.
 
@@ -43,7 +43,7 @@ safe
 - `user.Nickname`처럼 `.`으로 들어가면 `NullReferenceException`이 납니다.
 - 주석을 유지한 채 `"safe"`만 출력됩니다.
 
-### 25-2 nullable reference types
+### 26-2 nullable reference types
 
 **Nullable Reference Types**를 켜면 참조형에도 null 가능 여부를 타입에 적을 수 있습니다. 파일 위나 프로젝트에 `#nullable enable`을 두면, `string`은 null을 넣지 않겠다는 뜻이고 **`string?`**는 null일 수 있다는 뜻입니다. 컴파일러는 null 위험이 보이는 코드에 **경고**를 줍니다. 경고는 실행을 무조건 막지는 않지만, 실수 지점을 미리 보여 줍니다.
 
@@ -87,7 +87,7 @@ null
 | `string` | null 불가 | 반드시 문자열 값이 있음 |
 | `string?` | null 가능 | 아직 없거나 선택 값 |
 
-### 25-3 null 안전 연산자
+### 26-3 null 안전 연산자
 
 **`?.`**는 왼쪽이 null이면 멤버 접근을 하지 않고 null을 돌려줍니다. **`??`**는 왼쪽이 null일 때 오른쪽 기본값을 씁니다. 둘을 이어 `user?.Nickname ?? "Guest"`처럼 쓰면, 사용자가 없거나 닉네임이 없어도 예외 없이 표시 이름을 만들 수 있습니다.
 

@@ -243,13 +243,13 @@ namespace NetArena.Game
 
 #### 코드 해석
 
-- `enum RoundState`: C# 과정 Chapter 28의 `enum`입니다. 10-3에서 본 것처럼 `enum`은 네트워크로 보낼 수 있으므로 `NetworkVariable<RoundState>`에 바로 담습니다. 괄호 안 `RoundState.Waiting`이 처음 값입니다.
+- `enum RoundState`: C# 과정 Chapter 29의 `enum`입니다. 10-3에서 본 것처럼 `enum`은 네트워크로 보낼 수 있으므로 `NetworkVariable<RoundState>`에 바로 담습니다. 괄호 안 `RoundState.Waiting`이 처음 값입니다.
 - `static RoundManager Instance`: 화면 스크립트가 라운드 관리자를 쉽게 찾게 하는 자리입니다. 등장할 때 채우고 사라질 때 비웁니다. 접속하지 않았을 때는 `null`이라, 화면 쪽에서 "아직 경기장에 없다"를 알 수 있습니다.
 - `NetworkManager.ConnectedClientsList`: 접속한 모든 사람의 목록입니다. **서버에서만** 쓸 수 있습니다. 한 줄 `NetworkClient`에는 번호 `ClientId`와 그 사람의 플레이어 캐릭터 `PlayerObject`가 있습니다. NetworkBehaviour 안에서는 `NetworkManager.Singleton` 대신 `NetworkManager`라고만 써도 됩니다.
 - `Respawn()`: 12-5에서 `public`으로 만든 함수입니다. 살아 있는 사람도 체력을 채워 시작 자리로 옮기므로, 모두 같은 조건에서 시작합니다.
 - `timeLeft`와 `secondsLeft`: 실제 시간은 서버의 `float` 변수 `timeLeft`로 세고, 모두에게는 올림한 **정수 초**만 보냅니다. `secondsLeft.Value`는 매 프레임 적지만, 11-2에서 본 대로 값이 바뀐 때만, 곧 1초에 한 번만 네트워크로 나갑니다. 남은 시간을 `float`로 맞추면 값이 매 프레임 바뀌어 매번 보내게 됩니다.
 - `EndRound`: 점수가 가장 높은 사람을 찾습니다. 같은 점수면 먼저 찾은 사람이 이깁니다. 비긴 경우는 연습문제에서 다룹니다.
-- `ConnectedClients.TryGetValue(번호, out 값)`: C# 과정 Chapter 24의 `Dictionary`입니다. 번호로 그 사람을 찾습니다. 공격한 사람이 그사이 나갔으면 찾지 못하므로 점수를 주지 않습니다.
+- `ConnectedClients.TryGetValue(번호, out 값)`: C# 과정 Chapter 25의 `Dictionary`입니다. 번호로 그 사람을 찾습니다. 공격한 사람이 그사이 나갔으면 찾지 못하므로 점수를 주지 않습니다.
 - `if (state.Value != RoundState.Playing) return;`: 라운드 밖에서 쓰러뜨린 것은 점수가 되지 않습니다. 기다리는 동안 연습 삼아 싸워도 됩니다.
 
 ### 08-5 라운드 화면

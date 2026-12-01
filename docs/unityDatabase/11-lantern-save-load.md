@@ -282,7 +282,7 @@ for (int i = 0; i < tracked.Length; i++)
 #### 코드 해석
 
 - `FindObjectsByType<SaveId>()`: 씬에 있는 `SaveId`를 모두 찾아 배열로 돌려줍니다. 찾는 일은 느리므로 `Awake`에서 한 번만 합니다. 이때는 아직 아무것도 지워지지 않았으므로 전부 찾습니다.
-- `ids.Add(…)`가 `false`: C# 과정 Chapter 24의 `HashSet.Add`는 이미 있는 값이면 넣지 않고 `false`를 돌려줍니다. 이름표가 겹치면 하나를 불러올 때 다른 하나까지 지워지므로 경고합니다. `Debug.LogWarning`의 둘째 값으로 오브젝트를 넘기면, 경고를 클릭했을 때 Hierarchy에서 그 오브젝트가 표시됩니다.
+- `ids.Add(…)`가 `false`: C# 과정 Chapter 25의 `HashSet.Add`는 이미 있는 값이면 넣지 않고 `false`를 돌려줍니다. 이름표가 겹치면 하나를 불러올 때 다른 하나까지 지워지므로 경고합니다. `Debug.LogWarning`의 둘째 값으로 오브젝트를 넘기면, 경고를 클릭했을 때 Hierarchy에서 그 오브젝트가 표시됩니다.
 - `tracked[i] == null`: Unity에서는 `Destroy`로 지운 오브젝트를 가리키는 변수가 `null`과 같다고 나옵니다. 지워졌다는 것을 이것으로 압니다. 주운 물약도 3D 과정 Chapter 29의 `ItemPickup`이 `Destroy`하므로 여기에 걸립니다.
 - `System.DateTime.Now.ToString("yyyy-MM-dd HH:mm")`: 지금 날짜와 시각을 `2027-08-24 14:30` 모양 글자로 만듭니다. `yyyy`는 연, `MM`은 월, `dd`는 일, `HH`는 24시간제 시, `mm`은 분입니다.
 - `Apply`의 순서: 위치, 체력, 인벤토리, 사라진 오브젝트 순입니다. 인벤토리는 Chapter 08처럼 `Clear()` 뒤 `SetSlot`으로 채웁니다. 3D 과정 Chapter 29에서 Inspector로 넣어 둔 시작 물약도 이때 지워지고 저장한 내용으로 바뀝니다.

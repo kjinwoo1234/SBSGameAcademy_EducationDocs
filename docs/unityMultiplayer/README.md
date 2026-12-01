@@ -14,7 +14,7 @@
 ## 선수지식
 
 - [C# 소켓 프로그래밍](../csharpSocket/README.md) 과정 Chapter 01~06. 직접 만든 채팅 서버와 Netcode가 하는 일을 비교하며 배웁니다.
-- [C#](../csharp/README.md) 과정 Chapter 01~32.
+- [C#](../csharp/README.md) 과정 Chapter 01~33.
 - [Unity 2D](../unity/README.md) 과정과 [Unity 3D](../unity3d/README.md) 과정. 에디터, Input System, 프리팹, UI, 빌드는 다시 설명하지 않습니다.
 
 ## 완주 후 역량

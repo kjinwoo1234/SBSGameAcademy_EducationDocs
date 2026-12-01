@@ -268,7 +268,7 @@ class Program
 ```
 
 **코드 해석**
-- `new List<int> { … }`는 C# Chapter 24처럼 리스트를 만들면서 값을 바로 넣습니다.
+- `new List<int> { … }`는 C# Chapter 25처럼 리스트를 만들면서 값을 바로 넣습니다.
 - `scores.Sort();`는 새 리스트를 만들지 않고 `scores` 안의 순서를 바꿉니다. `Reverse()`도 같습니다.
 - `string.Join(" ", scores)`는 리스트 값을 공백으로 이어 한 줄 문자열로 만듭니다. `foreach`로 하나씩 찍는 것과 같은 결과를 짧게 씁니다.
 - 한글 이름은 가나다순으로 정렬됩니다.

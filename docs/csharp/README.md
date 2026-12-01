@@ -41,30 +41,31 @@
 - [Chapter 16 제네릭](./16-generics.md)
 - [Chapter 17 람다](./17-lambda.md)
 - [Chapter 18 LINQ](./18-linq.md)
+- [Chapter 19 콘솔 텍스트 RPG 만들기](./19-console-text-rpg.md)
 
 ### Part 04. 비동기와 런타임 이해
-- [Chapter 19 async/await](./19-async-await.md)
-- [Chapter 20 메모리 관리](./20-memory-management.md)
+- [Chapter 20 async/await](./20-async-await.md)
+- [Chapter 21 메모리 관리](./21-memory-management.md)
 
 ### Part 05. 이벤트 기반 프로그래밍
-- [Chapter 21 delegate](./21-delegate.md)
-- [Chapter 22 event](./22-event.md)
+- [Chapter 22 delegate](./22-delegate.md)
+- [Chapter 23 event](./23-event.md)
 
 ### Part 06. 콘솔 게임 실전
-- [Chapter 23 콘솔 제어로 뱀/테트리스 만들기](./23-console-game-snake-tetris.md)
+- [Chapter 24 콘솔 제어로 뱀/테트리스 만들기](./24-console-game-snake-tetris.md)
 
 ### Part 07. 실무 확장
-- [Chapter 24 컬렉션 심화](./24-collections-advanced.md)
-- [Chapter 25 Null 안전성](./25-null-safety.md)
-- [Chapter 26 테스트/디버깅 기초](./26-test-debug-basics.md)
-- [Chapter 27 비동기 심화](./27-advanced-async.md)
+- [Chapter 25 컬렉션 심화](./25-collections-advanced.md)
+- [Chapter 26 Null 안전성](./26-null-safety.md)
+- [Chapter 27 테스트/디버깅 기초](./27-test-debug-basics.md)
+- [Chapter 28 비동기 심화](./28-advanced-async.md)
 
 ### Part 08. 유니티로 넘어가기 전에
-- [Chapter 28 enum](./28-enum.md)
-- [Chapter 29 struct와 값 형식](./29-struct-value-type.md)
-- [Chapter 30 어트리뷰트](./30-attribute.md)
-- [Chapter 31 IEnumerator와 yield](./31-ienumerator-yield.md)
-- [Chapter 32 유니티의 코루틴과 async 미리 보기](./32-unity-coroutine-async.md)
+- [Chapter 29 enum](./29-enum.md)
+- [Chapter 30 struct와 값 형식](./30-struct-value-type.md)
+- [Chapter 31 어트리뷰트](./31-attribute.md)
+- [Chapter 32 IEnumerator와 yield](./32-ienumerator-yield.md)
+- [Chapter 33 유니티의 코루틴과 async 미리 보기](./33-unity-coroutine-async.md)
 
 ---
 

@@ -191,7 +191,7 @@ namespace Bastion.Hazards
 
 **상태 종류 (enum)**
 
-- `public enum Phase { Idle, Warning, Active, Recover }`: 함정이 가질 수 있는 네 가지 상태에 이름을 붙인 타입입니다. 클래스 안에 선언했으므로 바깥에서는 `Trap.Phase.Active`처럼 씁니다. `KnockbackMode`처럼 `[SerializeField]` 필드의 타입으로 쓰면 Inspector에 드롭다운으로 나옵니다. `enum` 문법은 C# 과정 Chapter 28에 있습니다.
+- `public enum Phase { Idle, Warning, Active, Recover }`: 함정이 가질 수 있는 네 가지 상태에 이름을 붙인 타입입니다. 클래스 안에 선언했으므로 바깥에서는 `Trap.Phase.Active`처럼 씁니다. `KnockbackMode`처럼 `[SerializeField]` 필드의 타입으로 쓰면 Inspector에 드롭다운으로 나옵니다. `enum` 문법은 C# 과정 Chapter 29에 있습니다.
 
 **시간 계산 (Update)**
 

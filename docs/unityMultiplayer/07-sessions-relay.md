@@ -155,7 +155,7 @@ namespace NetArena.Network
 
 #### 코드 해석
 
-- `async void Start()`: C# 과정 Chapter 19의 `async`입니다. 로그인은 인터넷 너머 서버의 대답을 기다려야 하므로 `await`로 기다립니다. 기다리는 동안 게임은 멈추지 않고 화면을 계속 그립니다. 유니티 이벤트 함수와 버튼 함수는 돌려줄 곳이 없어 `async void`로 씁니다.
+- `async void Start()`: C# 과정 Chapter 20의 `async`입니다. 로그인은 인터넷 너머 서버의 대답을 기다려야 하므로 `await`로 기다립니다. 기다리는 동안 게임은 멈추지 않고 화면을 계속 그립니다. 유니티 이벤트 함수와 버튼 함수는 돌려줄 곳이 없어 `async void`로 씁니다.
 - `await UnityServices.InitializeAsync()`: 설치된 Unity Gaming Services를 준비시킵니다. 13-3에서 연결한 프로젝트 정보를 여기서 씁니다. 다른 서비스 기능보다 먼저 불러야 합니다.
 - `AuthenticationService.Instance.IsSignedIn`: 이미 로그인되어 있으면 다시 하지 않습니다.
 - `SignInAnonymouslyAsync()`: 익명으로 로그인합니다. 이 컴퓨터에 저장된 번호가 있으면 그것으로, 없으면 새 번호를 만듭니다.

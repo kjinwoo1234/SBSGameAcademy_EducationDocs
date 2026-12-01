@@ -1,4 +1,4 @@
-# Chapter 31 IEnumerator와 yield
+# Chapter 32 IEnumerator와 yield
 
 ## 학습 목표
 - `foreach`가 안에서 `IEnumerator`의 `MoveNext`와 `Current`로 돌아간다는 것을 설명할 수 있다.
@@ -7,7 +7,7 @@
 
 ## 본문
 
-### 31-1 foreach의 속
+### 32-1 foreach의 속
 
 Chapter 07과 23에서 `foreach`로 배열과 `List`를 돌았습니다. `foreach`는 사실 **열거자**(Enumerator)라는 객체를 꺼내 쓰는 문법입니다. 열거자는 `IEnumerator` 인터페이스를 구현하고, 두 가지만 할 줄 압니다.
 
@@ -50,7 +50,7 @@ Potion
 - `MoveNext()`를 부를 때마다 한 칸씩 가고, 세 번째 다음에는 `false`가 되어 `while`이 끝납니다.
 - `foreach (string item in items)`는 컴파일러가 이 `while` 코드로 바꿔 줍니다.
 
-### 31-2 yield return
+### 32-2 yield return
 
 열거자를 직접 클래스로 만들려면 코드가 깁니다. **`yield return`**을 쓰면 메서드 하나로 열거자를 만들 수 있습니다. 반환 타입을 `IEnumerable<T>` 또는 `IEnumerator<T>`로 두고, 값을 내어 줄 자리에 `yield return 값;`을 씁니다. 이런 메서드를 **이터레이터**(Iterator)라고 합니다.
 
@@ -116,9 +116,9 @@ static IEnumerable<int> UntilNegative(int[] values)
 // UntilNegative(new[] { 3, 5, -1, 7 })는 3, 5만 내어 준다
 ```
 
-### 31-3 멈췄다 이어 가는 메서드
+### 32-3 멈췄다 이어 가는 메서드
 
-31-2에서는 `yield return`으로 **값**을 내어 주는 데 집중했습니다. 관점을 바꾸면 이터레이터는 **"중간에 멈췄다가 다음에 이어서 실행되는 메서드"**입니다. 내어 주는 값이 중요하지 않을 때는 `yield return null;`로 "여기서 일단 멈춤"만 표시하기도 합니다. 이때 반환 타입은 제네릭이 아닌 `IEnumerator`를 많이 씁니다. `using System.Collections;`가 필요합니다.
+32-2에서는 `yield return`으로 **값**을 내어 주는 데 집중했습니다. 관점을 바꾸면 이터레이터는 **"중간에 멈췄다가 다음에 이어서 실행되는 메서드"**입니다. 내어 주는 값이 중요하지 않을 때는 `yield return null;`로 "여기서 일단 멈춤"만 표시하기도 합니다. 이때 반환 타입은 제네릭이 아닌 `IEnumerator`를 많이 씁니다. `using System.Collections;`가 필요합니다.
 
 아래를 실행해 두 가지를 확인해 보세요. 첫째, `Door()`를 **부르기만 해서는 본문이 한 줄도 실행되지 않습니다.** 둘째, `MoveNext()`를 부를 때마다 다음 `yield`까지만 진행합니다.
 
@@ -166,9 +166,9 @@ False
 - 첫 `MoveNext()`가 첫 `yield return null;`까지 실행하고 `true`를 돌려줍니다.
 - 세 번째 `MoveNext()`는 마지막 줄을 실행하고 메서드가 끝났으므로 `false`입니다.
 
-### 31-4 콘솔로 만드는 코루틴 실행기
+### 32-4 콘솔로 만드는 코루틴 실행기
 
-게임은 **프레임**마다 화면을 다시 그리며 돌아갑니다. "빨갛게 칠하고, 2프레임 뒤에 원래 색으로"처럼 **시간에 걸친 일**을 쓰고 싶을 때, 31-3의 성질을 쓰면 됩니다. 매 프레임 `MoveNext()`를 한 번씩 불러 주는 반복문만 있으면, 메서드는 `yield`에서 멈춰 있다가 다음 프레임에 이어집니다.
+게임은 **프레임**마다 화면을 다시 그리며 돌아갑니다. "빨갛게 칠하고, 2프레임 뒤에 원래 색으로"처럼 **시간에 걸친 일**을 쓰고 싶을 때, 32-3의 성질을 쓰면 됩니다. 매 프레임 `MoveNext()`를 한 번씩 불러 주는 반복문만 있으면, 메서드는 `yield`에서 멈춰 있다가 다음 프레임에 이어집니다.
 
 아래는 그 반복문(실행기)을 직접 만든 예입니다. `yield return`으로 `WaitFrames` 객체를 내어 주면 실행기가 그 프레임 수만큼 `MoveNext()`를 건너뜁니다. 실행해 2프레임과 3프레임을 쉬고 4프레임에 이어지는지 확인해 보세요.
 
@@ -254,9 +254,9 @@ class Program
 | `yield break;` | 코루틴을 그 자리에서 끝냄 |
 | `running = false`로 더 부르지 않기 | `StopCoroutine(...)`, `StopAllCoroutines()` |
 
-> **자주 하는 실수.** Unity에서 `Flash();`처럼 코루틴 메서드를 그냥 부르면 31-3처럼 **아무 일도 일어나지 않습니다.** 오류도 나지 않으니 찾기 어렵습니다. 반드시 `StartCoroutine(Flash());`로 실행기에 넘겨야 합니다. 2D 과정 Chapter 20의 피격 깜빡임이 이 장의 `Flash`와 같은 코드입니다.
+> **자주 하는 실수.** Unity에서 `Flash();`처럼 코루틴 메서드를 그냥 부르면 32-3처럼 **아무 일도 일어나지 않습니다.** 오류도 나지 않으니 찾기 어렵습니다. 반드시 `StartCoroutine(Flash());`로 실행기에 넘겨야 합니다. 2D 과정 Chapter 21의 피격 깜빡임이 이 장의 `Flash`와 같은 코드입니다.
 
-이 장에서는 열거자·이터레이터·`yield`로 만드는 단계 실행까지입니다. Unity의 `WaitForSeconds`, `WaitUntil` 같은 대기 객체와 `async`와의 비교는 Chapter 32에서 다룹니다.
+이 장에서는 열거자·이터레이터·`yield`로 만드는 단계 실행까지입니다. Unity의 `WaitForSeconds`, `WaitUntil` 같은 대기 객체와 `async`와의 비교는 Chapter 33에서 다룹니다.
 
 ### 연습문제
 
@@ -297,7 +297,7 @@ class Program
 - 조건: `C`가 출력되는지와 그 이유도 적을 것
 
 **문제 3**
-- 문제: 31-4 실행기에 `Blink()` 코루틴을 넣으세요. `Blink`는 `"켜짐"`, `"꺼짐"`을 번갈아 세 번씩 출력하고, 출력마다 1프레임씩 쉽니다. 실행기의 프레임 수는 12로 늘리세요.
+- 문제: 32-4 실행기에 `Blink()` 코루틴을 넣으세요. `Blink`는 `"켜짐"`, `"꺼짐"`을 번갈아 세 번씩 출력하고, 출력마다 1프레임씩 쉽니다. 실행기의 프레임 수는 12로 늘리세요.
 - 입력: 없음
 - 출력: `켜짐`과 `꺼짐` 사이마다 `프레임 N` 줄이 두 개씩 끼어 있으면 성공
 - 조건: `for` 문 안에서 `yield return new WaitFrames(1);` 사용

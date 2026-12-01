@@ -1,4 +1,4 @@
-# Chapter 29 struct와 값 형식
+# Chapter 30 struct와 값 형식
 
 ## 학습 목표
 - `struct`에 필드·생성자·메서드를 두고, `class`와 대입·전달 방식이 어떻게 다른지 설명할 수 있다.
@@ -7,9 +7,9 @@
 
 ## 본문
 
-### 29-1 struct 다시 보기
+### 30-1 struct 다시 보기
 
-Chapter 20에서 `struct`는 **값 타입**이라 대입하면 복사된다고 배웠습니다. 이 장에서는 그 성질이 실제 코드에서 어떤 차이를 만드는지 봅니다. Unity의 위치·방향·색을 나타내는 `Vector2`, `Vector3`, `Quaternion`, `Color`가 모두 `struct`이기 때문입니다.
+Chapter 21에서 `struct`는 **값 타입**이라 대입하면 복사된다고 배웠습니다. 이 장에서는 그 성질이 실제 코드에서 어떤 차이를 만드는지 봅니다. Unity의 위치·방향·색을 나타내는 `Vector2`, `Vector3`, `Quaternion`, `Color`가 모두 `struct`이기 때문입니다.
 
 `struct`도 `class`처럼 필드·생성자·메서드를 가질 수 있습니다. 아래는 2차원 좌표를 담는 `Vec2`입니다. `ToString`을 `override`하면 `Console.WriteLine`으로 출력할 때 원하는 모양이 나옵니다. 실행해 `b`를 바꿔도 `a`는 그대로인지 확인해 보세요.
 
@@ -63,7 +63,7 @@ class Program
 - `new Vec2()`처럼 인자 없이 만들면 모든 필드가 기본값 `0`입니다.
 - `struct` 변수는 `null`이 될 수 없습니다. 항상 어떤 값이 들어 있습니다.
 
-### 29-2 프로퍼티는 복사본을 돌려준다
+### 30-2 프로퍼티는 복사본을 돌려준다
 
 이 장의 핵심입니다. 프로퍼티(Chapter 10)의 `get`은 **메서드처럼 값을 돌려주는 것**입니다. 돌려주는 값이 `struct`면, 호출한 쪽은 원본이 아니라 **복사본**을 받습니다. 그래서 `mover.Position.X = 5;`처럼 복사본의 필드를 바로 고치려 하면 컴파일러가 막습니다. 고쳐 봤자 곧 사라질 복사본이기 때문입니다.
 
@@ -148,7 +148,7 @@ class Program
 
 > **Unity에서는** `transform.position`이 바로 이 `Position` 프로퍼티와 같습니다. `Vector3`가 `struct`이므로 `transform.position.x = 5f;`는 CS1612 오류가 나고, `transform.position.Normalize();`는 아무 일도 하지 않습니다. 그래서 Unity 코드에서는 `Vector3 p = transform.position; p.x = 5f; transform.position = p;` 모양을 자주 보게 됩니다. `rigidbody.linearVelocity`, `spriteRenderer.color`도 마찬가지입니다.
 
-### 29-3 struct를 메서드에 넘기기
+### 30-3 struct를 메서드에 넘기기
 
 `struct`를 메서드 인자로 넘기면 역시 **복사본**이 넘어갑니다. 메서드 안에서 고쳐도 호출한 쪽은 그대로입니다. 바꾸고 싶다면 두 가지 방법이 있습니다. Chapter 08의 `ref`로 넘기거나, **바뀐 새 값을 돌려받아 다시 대입**하는 방법입니다. Unity의 `Vector3` 함수들은 대부분 두 번째 방법을 씁니다.
 
@@ -221,7 +221,7 @@ class Program
 - `MoveRef(ref pos)`는 `pos` 변수 자체를 넘겨 `(1, 0)`이 됩니다.
 - `pos = Moved(pos);`는 고친 복사본을 돌려받아 대입합니다. 결과는 `(2, 0)`입니다.
 
-### 29-4 연산자 오버로딩
+### 30-4 연산자 오버로딩
 
 `Vec2` 두 개를 더할 때마다 `new Vec2(a.X + b.X, a.Y + b.Y)`라고 쓰면 깁니다. **연산자 오버로딩**은 내가 만든 타입에 `+`, `-`, `*` 같은 연산자의 뜻을 정해 주는 문법입니다. `public static 반환타입 operator 기호(매개변수1, 매개변수2)` 모양의 `static` 메서드로 씁니다.
 
@@ -289,7 +289,7 @@ class Program
 
 > **Unity에서는** `transform.position += direction * speed * Time.deltaTime;`처럼 씁니다. `Vector3`에 `+`, `*`가 미리 오버로딩되어 있기 때문입니다. `transform.position`은 프로퍼티지만 `+=`는 "꺼내서 더하고 다시 넣기"가 되므로 정상 동작합니다.
 
-### 29-5 struct와 class 고르기
+### 30-5 struct와 class 고르기
 
 | 기준 | `struct` | `class` |
 |---|---|---|
@@ -325,7 +325,7 @@ class Program
 - 조건: `unit.Stats.Hp = 70;`은 쓰지 말고 "꺼내서 고치고 다시 넣기"로 바꿀 것
 
 **문제 3**
-- 문제: 29-4의 `Vec2`에 `-` 연산자를 추가하고, 적 위치 `(5, 3)`에서 플레이어 위치 `(2, 1)`을 빼서 방향을 출력하세요.
+- 문제: 30-4의 `Vec2`에 `-` 연산자를 추가하고, 적 위치 `(5, 3)`에서 플레이어 위치 `(2, 1)`을 빼서 방향을 출력하세요.
 - 입력: 없음
 - 출력: `(3, 2)`
 - 조건: `public static Vec2 operator -(Vec2 a, Vec2 b)` 정의
