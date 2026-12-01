@@ -83,7 +83,7 @@ Player 1 체력 80
 
 #### 코드 해석
 
-- `NetworkVariable<int>`: C# 과정 Chapter 16의 제네릭입니다. `<>` 안에 담을 값의 자료형을 적습니다. `int`, `float`, `bool`, `Vector3`, `enum`처럼 10-3에서 RPC로 보낼 수 있던 값이 대부분 들어갑니다. `string`은 넣지 않습니다.
+- `NetworkVariable<int>`: C# 과정 Chapter 16의 제네릭입니다. `<>` 안에 담을 값의 자료형을 적습니다. `int`, `float`, `bool`, `Vector3`, `enum`처럼 04-3에서 RPC로 보낼 수 있던 값이 대부분 들어갑니다. `string`은 넣지 않습니다.
 - `= new NetworkVariable<int>()`: 선언하는 줄에서 바로 만들어야 합니다. NGO는 NetworkBehaviour가 네트워크에 등장하기 전에 이 변수들을 찾아 번호를 붙여 두기 때문입니다. `OnNetworkSpawn` 안에서 만들면 너무 늦습니다.
 - `health.Value`: 담긴 값을 읽고 쓰는 곳입니다. `health`는 상자이고, 값은 `Value`에 들어 있습니다. `health = 80`이 아니라 `health.Value = 80`으로 씁니다.
 - `if (IsServer) health.Value = maxHealth`: 처음 값은 서버가 정합니다. 서버가 바꾼 값은 그 프레임이 끝날 무렵 모두에게 보내집니다.
@@ -217,7 +217,7 @@ Player 1 체력 100 -> 90
 
 1. `Player` 프리팹을 열고 자식으로 **UI > Canvas**를 만들어 `HealthBarCanvas`로 짓는다. Render Mode `World Space`, Width 100, Height 12, Scale (0.01, 0.01, 0.01), Position (0, 1.3, 0).
 2. 아래에 검은 `Background` Image와 빨간 `Fill` Image를 둔다. 둘 다 앵커를 늘림으로 두고, Fill의 Image Type을 `Filled`, Fill Method를 `Horizontal`로 둔다.
-3. `HealthBarCanvas`에 10-5의 `Billboard`를 붙인다.
+3. `HealthBarCanvas`에 04-5의 `Billboard`를 붙인다.
 
 `UI` 폴더에 `HealthBar`를 만들어 `HealthBarCanvas`에 붙이고, **Health**에 프리팹 루트의 `PlayerHealth`, **Fill**에 `Fill` Image를 넣습니다.
 
@@ -257,7 +257,7 @@ namespace NetArena.UI
 
 ### 05-6 늦게 들어온 플레이어
 
-Multiplayer Play Mode에서 추가 에디터를 둘로 늘립니다. 08-7의 Play Mode Scenarios 창에서 **Additional Editor Instances**의 **+**를 한 번 더 누르면 됩니다.
+Multiplayer Play Mode에서 추가 에디터를 둘로 늘립니다. 02-7의 Play Mode Scenarios 창에서 **Additional Editor Instances**의 **+**를 한 번 더 누르면 됩니다.
 
 1. 본래 에디터에서 Host, `Player 2`에서 Client를 누른다.
 2. 호스트에서 K를 세 번 눌러 둘 다 70이 되게 한다.
@@ -280,7 +280,7 @@ NGO는 캐릭터를 새 클라이언트에 만들어 줄 때, NetworkVariable에
         }
 ```
 
-다시 같은 순서로 시험하면 `Player 3` 창에서도 70% 체력바가 보입니다. 11-5에서 `HealthBar`가 `OnEnable`에서 미리 구독해 두었기 때문에 이 한 번의 알림을 받을 수 있습니다.
+다시 같은 순서로 시험하면 `Player 3` 창에서도 70% 체력바가 보입니다. 05-5에서 `HealthBar`가 `OnEnable`에서 미리 구독해 두었기 때문에 이 한 번의 알림을 받을 수 있습니다.
 
 NetworkVariable로 화면을 그릴 때는 이 두 가지를 늘 함께 둡니다.
 
@@ -318,7 +318,7 @@ NetworkVariable로 화면을 그릴 때는 이 두 가지를 늘 함께 둡니�
 
 1. 클라이언트는 쓰기 권한이 없어 `health.Value`를 바꾸지 못한다. 체력은 그대로이고 `Write permissions (Server) ... is not allowed!` 오류가 찍힌다. 서버 검사는 오류를 막아 주는 첫 번째 문이다.
 2. `OnChanged` 안에서 `if (health.IsOwner) fill.color = Color.green; else fill.color = Color.red;`를 둔다. `OnChanged`는 `OnNetworkSpawn`에서 처음 불리므로 그때는 `IsOwner`가 이미 정해져 있다. `Awake`나 `OnEnable`에서 정하면 아직 주인이 정해지지 않아 모두 빨갛게 된다.
-3. NetworkVariable을 쓰고 쓰기 권한은 `Server`로 둔다. 늦게 들어온 사람도 지금 남은 시간을 받아야 하고, 시간은 서버가 정하는 값이다. Chapter 08에서 실제로 만든다.
+3. NetworkVariable을 쓰고 쓰기 권한은 `Server`로 둔다. 늦게 들어온 사람도 지금 남은 시간을 받아야 하고, 시간은 서버가 정하는 값이다. Chapter 07에서 실제로 만든다.
 
 ---
 

@@ -49,7 +49,7 @@ NGO는 Chapter 01에서 비교한 구조 중 **서버 권한**과 **호스트**�
 
 ![Package Manager: 1 Unity Registry, 2 검색창의 Netcode for GameObjects, 3 버전 2.13.3, 4 Install 버튼](./img/02-install-ngo.png)
 
-이 자료는 Netcode for GameObjects **2.13.3**을 기준으로 씁니다. 설치하면 Unity Transport 패키지도 함께 들어옵니다. NGO가 Unity Transport 없이는 동작하지 않도록 정해 두었기 때문입니다. 설치가 끝나면 `Assets` 바로 아래에 `DefaultNetworkPrefabs`라는 파일이 생깁니다. 무엇인지는 08-4에서 봅니다.
+이 자료는 Netcode for GameObjects **2.13.3**을 기준으로 씁니다. 설치하면 Unity Transport 패키지도 함께 들어옵니다. NGO가 Unity Transport 없이는 동작하지 않도록 정해 두었기 때문입니다. 설치가 끝나면 `Assets` 바로 아래에 `DefaultNetworkPrefabs`라는 파일이 생깁니다. 무엇인지는 02-4에서 봅니다.
 
 ### 02-3 NetworkManager와 Unity Transport
 
@@ -69,7 +69,7 @@ Unity Transport의 **Connection Data**에 접속 주소를 적습니다. 처음 
 | Port | 7777 | 서버가 기다리는 포트 번호 |
 | Server Listen Address | 비어 있음 | 서버가 어느 주소로 오는 접속을 받을지. 비어 있으면 이 컴퓨터 안에서 오는 접속만 받는다 |
 
-같은 PC에서 시험할 때는 이대로 충분합니다. 같은 공유기에 연결된 다른 PC에서 접속하려면, 호스트 PC의 Server Listen Address를 `0.0.0.0`으로 두어 어디서 오는 접속이든 받게 하고, 클라이언트 PC의 Address에 호스트 PC의 사설 IP를 적습니다. 사설 IP는 C# 소켓 과정 Chapter 01처럼 `ipconfig`로 확인합니다. 집 밖의 친구와 접속하는 방법은 Chapter 07에서 다룹니다.
+같은 PC에서 시험할 때는 이대로 충분합니다. 같은 공유기에 연결된 다른 PC에서 접속하려면, 호스트 PC의 Server Listen Address를 `0.0.0.0`으로 두어 어디서 오는 접속이든 받게 하고, 클라이언트 PC의 Address에 호스트 PC의 사설 IP를 적습니다. 사설 IP는 C# 소켓 과정 Chapter 01처럼 `ipconfig`로 확인합니다. 집 밖의 친구와 인터넷으로 접속하려면 두 공유기 사이를 이어 주는 중계 서비스가 따로 필요하며, 이 과정에서는 다루지 않습니다.
 
 Network Manager 컴포넌트의 **Run In Background**는 켜 둡니다. 켜져 있으면 창이 뒤로 가도 게임이 멈추지 않습니다. 창 두 개를 번갈아 누르며 시험하므로 꼭 필요합니다.
 

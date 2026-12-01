@@ -1,15 +1,15 @@
-# Chapter 08 멀티플레이 미니게임 완성
+# Chapter 07 멀티플레이 미니게임 완성
 
 ## 학습 목표
 
 - 플레이어마다 NetworkVariable 점수를 두고, 점수판을 모든 화면에 보여 줄 수 있다.
 - 서버가 라운드의 시작과 끝, 남은 시간, 승자를 정하는 라운드 관리자를 만들 수 있다.
-- 결과 화면을 보여 주고, 빌드한 게임으로 다른 집의 친구와 한 판을 끝까지 할 수 있다.
+- 결과 화면을 보여 주고, 빌드한 게임으로 같은 공유기의 친구와 한 판을 끝까지 할 수 있다.
 - 멀티플레이 프로젝트에서 누가 무엇을 정하는지 표로 정리해 포트폴리오에 담을 수 있다.
 
 ## 본문
 
-### 08-1 경기 규칙 정하기
+### 07-1 경기 규칙 정하기
 
 지금 NetArena는 접속해서 서로 때리고 부활하는 데서 끝납니다. 언제 시작하고 언제 끝나는지, 누가 이겼는지가 없습니다. 규칙을 정합니다.
 
@@ -26,9 +26,9 @@
 | Playing | 남은 초와 점수판 | 남은 시간이 0 |
 | Finished | 결과 화면과 호스트의 Start 버튼 | 호스트가 Start를 누름 |
 
-이 규칙에서 정해야 할 값은 상태, 남은 시간, 점수, 승자입니다. 모두 **서버가 정하고, 늦게 들어온 사람도 알아야 하는 값**입니다. 11장에서 본 대로 NetworkVariable에 담고 쓰기 권한은 `Server`로 둡니다.
+이 규칙에서 정해야 할 값은 상태, 남은 시간, 점수, 승자입니다. 모두 **서버가 정하고, 늦게 들어온 사람도 알아야 하는 값**입니다. 05장에서 본 대로 NetworkVariable에 담고 쓰기 권한은 `Server`로 둡니다.
 
-### 08-2 플레이어 점수
+### 07-2 플레이어 점수
 
 점수는 플레이어마다 하나씩 있습니다. 체력처럼 플레이어 프리팹에 붙는 스크립트로 둡니다. `Player` 폴더에 `PlayerScore`를 만들어 `Player` 프리팹 루트에 붙입니다.
 
@@ -87,12 +87,12 @@ namespace NetArena.Player
 
 - `static readonly List<PlayerScore> All`: C# 과정 Chapter 11의 `static`입니다. 모든 `PlayerScore`가 함께 쓰는 목록 하나입니다. 점수판은 이 목록을 돌며 그립니다. 등장할 때 넣고 사라질 때 빼므로, 목록에는 늘 지금 접속한 사람만 있습니다.
 - `static event Action AnyChanged`: 어느 플레이어든 점수가 바뀌면 울리는 이벤트입니다. 점수판은 플레이어마다 따로 구독하지 않고 이것 하나만 구독합니다.
-- `OnNetworkSpawn`에서도 `AnyChanged`를 울립니다. 11-6처럼, 새 플레이어가 생기거나 늦게 들어와 이미 있던 점수를 받았을 때도 점수판을 다시 그려야 하기 때문입니다.
+- `OnNetworkSpawn`에서도 `AnyChanged`를 울립니다. 05-6처럼, 새 플레이어가 생기거나 늦게 들어와 이미 있던 점수를 받았을 때도 점수판을 다시 그려야 하기 때문입니다.
 - `score.Value += amount`: `score.Value = score.Value + amount`와 같습니다. 서버에서만 바꿉니다.
 
 점수를 담는 다른 방법으로 **NetworkList**가 있습니다. NetworkVariable이 값 하나를 맞춘다면, NetworkList는 `List`처럼 값 여러 개를 맞춥니다. 라운드 관리자 하나에 모든 점수를 목록으로 둘 수도 있지만, 그러면 "몇 번째 칸이 누구 점수인가"를 따로 관리해야 하고, 사람이 나갈 때 칸도 직접 지워야 합니다. 점수를 플레이어 자신에게 두면 그 사람이 나갈 때 점수도 함께 사라지므로 더 간단합니다.
 
-### 08-3 누가 쓰러뜨렸나
+### 07-3 누가 쓰러뜨렸나
 
 점수를 주려면 "누가 쓰러뜨렸는지"를 알아야 합니다. 지금 `TakeDamage`는 피해량만 받습니다. 공격한 사람의 번호를 함께 받고, 쓰러졌을 때 바깥에 알리게 바꿉니다.
 
@@ -126,14 +126,14 @@ namespace NetArena.Player
 
 `AttackRpc`는 서버에서 실행되지만, `OwnerClientId`는 이 캐릭터 주인의 번호라서 서버에서 읽어도 공격한 사람의 번호입니다. 클라이언트가 보낸 값이 아니므로 다른 사람인 척할 수 없습니다.
 
-### 08-4 라운드 관리자
+### 07-4 라운드 관리자
 
 라운드의 상태와 시간은 플레이어 한 명의 것이 아니라 경기장 전체의 것입니다. 그래서 플레이어 프리팹이 아니라 **씬에 미리 놓은** NetworkObject에 둡니다.
 
 1. Hierarchy에서 빈 오브젝트 `RoundManager`를 만든다.
 2. **Network Object**와, 아래의 `RoundManager` 스크립트를 붙인다.
 
-씬에 미리 놓은 NetworkObject는 09-2처럼 `Spawn`을 부르지 않아도 됩니다. 서버가 시작될 때 NGO가 씬에서 찾아 스스로 등장시키고, 클라이언트는 접속할 때 자기 씬의 같은 오브젝트와 짝을 맞춥니다. 주인은 서버입니다.
+씬에 미리 놓은 NetworkObject는 03-2처럼 `Spawn`을 부르지 않아도 됩니다. 서버가 시작될 때 NGO가 씬에서 찾아 스스로 등장시키고, 클라이언트는 접속할 때 자기 씬의 같은 오브젝트와 짝을 맞춥니다. 주인은 서버입니다.
 
 `Game` 폴더에 `RoundManager`를 적습니다.
 
@@ -243,18 +243,18 @@ namespace NetArena.Game
 
 #### 코드 해석
 
-- `enum RoundState`: C# 과정 Chapter 28의 `enum`입니다. 10-3에서 본 것처럼 `enum`은 네트워크로 보낼 수 있으므로 `NetworkVariable<RoundState>`에 바로 담습니다. 괄호 안 `RoundState.Waiting`이 처음 값입니다.
+- `enum RoundState`: C# 과정 Chapter 28의 `enum`입니다. 04-3에서 본 것처럼 `enum`은 네트워크로 보낼 수 있으므로 `NetworkVariable<RoundState>`에 바로 담습니다. 괄호 안 `RoundState.Waiting`이 처음 값입니다.
 - `static RoundManager Instance`: 화면 스크립트가 라운드 관리자를 쉽게 찾게 하는 자리입니다. 등장할 때 채우고 사라질 때 비웁니다. 접속하지 않았을 때는 `null`이라, 화면 쪽에서 "아직 경기장에 없다"를 알 수 있습니다.
 - `NetworkManager.ConnectedClientsList`: 접속한 모든 사람의 목록입니다. **서버에서만** 쓸 수 있습니다. 한 줄 `NetworkClient`에는 번호 `ClientId`와 그 사람의 플레이어 캐릭터 `PlayerObject`가 있습니다. NetworkBehaviour 안에서는 `NetworkManager.Singleton` 대신 `NetworkManager`라고만 써도 됩니다.
-- `Respawn()`: 12-5에서 `public`으로 만든 함수입니다. 살아 있는 사람도 체력을 채워 시작 자리로 옮기므로, 모두 같은 조건에서 시작합니다.
-- `timeLeft`와 `secondsLeft`: 실제 시간은 서버의 `float` 변수 `timeLeft`로 세고, 모두에게는 올림한 **정수 초**만 보냅니다. `secondsLeft.Value`는 매 프레임 적지만, 11-2에서 본 대로 값이 바뀐 때만, 곧 1초에 한 번만 네트워크로 나갑니다. 남은 시간을 `float`로 맞추면 값이 매 프레임 바뀌어 매번 보내게 됩니다.
+- `Respawn()`: 06-5에서 `public`으로 만든 함수입니다. 살아 있는 사람도 체력을 채워 시작 자리로 옮기므로, 모두 같은 조건에서 시작합니다.
+- `timeLeft`와 `secondsLeft`: 실제 시간은 서버의 `float` 변수 `timeLeft`로 세고, 모두에게는 올림한 **정수 초**만 보냅니다. `secondsLeft.Value`는 매 프레임 적지만, 05-2에서 본 대로 값이 바뀐 때만, 곧 1초에 한 번만 네트워크로 나갑니다. 남은 시간을 `float`로 맞추면 값이 매 프레임 바뀌어 매번 보내게 됩니다.
 - `EndRound`: 점수가 가장 높은 사람을 찾습니다. 같은 점수면 먼저 찾은 사람이 이깁니다. 비긴 경우는 연습문제에서 다룹니다.
 - `ConnectedClients.TryGetValue(번호, out 값)`: C# 과정 Chapter 24의 `Dictionary`입니다. 번호로 그 사람을 찾습니다. 공격한 사람이 그사이 나갔으면 찾지 못하므로 점수를 주지 않습니다.
 - `if (state.Value != RoundState.Playing) return;`: 라운드 밖에서 쓰러뜨린 것은 점수가 되지 않습니다. 기다리는 동안 연습 삼아 싸워도 됩니다.
 
-### 08-5 라운드 화면
+### 07-5 라운드 화면
 
-화면에 남은 시간, 점수판, Start 버튼, 결과를 보여 줍니다. 13장의 `SessionCanvas` 아래에 만듭니다.
+화면에 남은 시간, 점수판, Start 버튼, 결과를 보여 줍니다. 02장의 `Canvas` 아래에 만듭니다.
 
 | 오브젝트 | 내용 |
 |---|---|
@@ -264,7 +264,7 @@ namespace NetArena.Game
 | `ResultPanel` | 화면 가운데의 반투명 검은 패널 |
 | └ `ResultLabel` | 글자 크기 64 |
 
-`UI` 폴더에 `RoundUI`를 만들어 `SessionCanvas`에 붙이고 칸을 채웁니다.
+`UI` 폴더에 `RoundUI`를 만들어 `Canvas`에 붙이고 칸을 채웁니다.
 
 ```csharp
 using System.Collections.Generic;
@@ -345,7 +345,7 @@ namespace NetArena.UI
 }
 ```
 
-![라운드 중과 끝난 뒤의 화면: 1 위 가운데 남은 초 42, 2 오른쪽 점수판 Player 1: 3, Player 0: 2, 3 결과 화면의 YOU WIN!, 4 호스트 화면에만 보이는 Start 버튼](./img/08-round-ui.png)
+![라운드 중과 끝난 뒤의 화면: 1 위 가운데 남은 초 42, 2 오른쪽 점수판 Player 1: 3, Player 0: 2, 3 결과 화면의 YOU WIN!, 4 호스트 화면에만 보이는 Start 버튼](./img/07-round-ui.png)
 
 #### 코드 해석
 
@@ -354,7 +354,7 @@ namespace NetArena.UI
 - `round.WinnerId == NetworkManager.Singleton.LocalClientId`: 승자가 이 컴퓨터 사람이면 `YOU WIN!`, 아니면 승자 번호를 보여 줍니다. 같은 승자 값이라도 화면마다 다른 글이 나옵니다.
 - `RefreshScoreboard`: 점수판은 점수가 바뀔 때만 다시 그립니다. 원래 목록을 건드리지 않도록 복사본을 만들어 C# 과정 Chapter 17의 람다로 점수 내림차순 정렬합니다.
 
-### 08-6 친구와 한 판
+### 07-6 친구와 한 판
 
 같은 PC에서 Multiplayer Play Mode로 먼저 한 판을 끝까지 해 봅니다. 추가 에디터 둘을 켜 세 명으로 하면, 점수판 정렬과 늦게 들어온 사람까지 함께 확인할 수 있습니다.
 
@@ -366,13 +366,13 @@ namespace NetArena.UI
 | 라운드 중 늦게 들어옴 | 들어온 사람에게도 남은 초와 다른 사람 점수가 바로 보인다 |
 | 시간 끝 | 모두에게 결과 화면, 승자에게는 YOU WIN! |
 | 다시 Start | 점수가 모두 0이 되고 새 라운드 |
-| 호스트 Leave | 다른 사람은 메뉴로 돌아간다 |
+| 호스트 Leave | 다른 사람은 시작 화면으로 돌아간다 |
 
-모두 되면 빌드합니다. 2D 과정 Chapter 35처럼 Player Settings의 Product Name을 `NetArena`, Version을 `1.0`으로 두고 Windows로 빌드한 뒤, `BackUpThisFolder` 폴더를 뺀 나머지를 폴더째 압축해 친구에게 보냅니다. 친구가 처음 실행할 때 Windows가 낯선 프로그램이라는 경고를 띄울 수 있는데, 내가 보낸 파일이 맞으면 실행을 허락하게 안내합니다.
+모두 되면 빌드합니다. 빌드하기 전에 02-3처럼 `NetworkManager`의 Unity Transport에서 Server Listen Address를 `0.0.0.0`으로, Address를 호스트가 될 내 PC의 사설 IP로 바꿉니다. 빌드한 게임에는 빌드한 순간의 값이 들어가므로 친구는 주소를 적을 필요가 없습니다. 2D 과정 Chapter 35처럼 Player Settings의 Product Name을 `NetArena`, Version을 `1.0`으로 두고 Windows로 빌드한 뒤, `BackUpThisFolder` 폴더를 뺀 나머지를 폴더째 압축해 친구에게 보냅니다. 친구가 처음 실행할 때 Windows가 낯선 프로그램이라는 경고를 띄울 수 있는데, 내가 보낸 파일이 맞으면 실행을 허락하게 안내합니다.
 
-내가 빌드나 에디터에서 Create를 누르고 참가 코드를 메신저로 보내면, 친구가 Join으로 들어옵니다. 다른 집끼리 하면 12-7의 지연이 같은 PC보다 잘 느껴집니다. 사거리나 쿨다운을 조금씩 바꿔 가며 손맛이 어떻게 달라지는지 비교해 봅니다.
+같은 공유기에 연결된 PC에서 내가 빌드나 에디터로 Host를 누르면, 친구가 Client를 눌러 들어옵니다. 방화벽이 물으면 내 PC에서 개인 네트워크를 허용합니다. 다른 PC와 하면 06-7의 지연이 같은 PC보다 조금 더 느껴집니다. 사거리나 쿨다운을 조금씩 바꿔 가며 손맛이 어떻게 달라지는지 비교해 봅니다.
 
-### 08-7 포트폴리오 정리
+### 07-7 포트폴리오 정리
 
 README에 들어갈 기본 항목은 2D 과정 Chapter 35, 3D 과정 Chapter 24-12와 같습니다. 멀티플레이 프로젝트에서 보는 사람이 가장 궁금해하는 것은 **누가 무엇을 정하는가**입니다. 아래 표를 README에 그대로 넣고 내 말로 이유를 덧붙입니다.
 
@@ -383,28 +383,28 @@ README에 들어갈 기본 항목은 2D 과정 Chapter 35, 3D 과정 Chapter 24-
 | 체력, 쓰러짐 | 서버 | NetworkVariable, Server 쓰기 | 치트를 막아야 한다 (Chapter 05) |
 | 공격 판정 | 서버 | 주인은 요청만 | 거리, 쿨다운, 피해량을 서버가 정한다 (Chapter 06) |
 | 부활 위치 | 서버가 정하고 주인이 옮김 | `SendTo.Owner` RPC | 소유자 권한이라 서버가 직접 못 옮긴다 (Chapter 06) |
-| 라운드, 시간, 점수, 승자 | 서버 | 씬에 놓은 NetworkObject의 NetworkVariable | 늦게 들어온 사람도 알아야 한다 (Chapter 08) |
+| 라운드, 시간, 점수, 승자 | 서버 | 씬에 놓은 NetworkObject의 NetworkVariable | 늦게 들어온 사람도 알아야 한다 (Chapter 07) |
 
 함께 남기면 좋은 것들입니다.
 
 - **두 화면을 나란히 찍은 영상**: 한쪽에서 때리면 다른 쪽 체력바가 줄어드는 장면. 멀티플레이가 실제로 맞춰진다는 것이 한눈에 보인다.
-- **부딪힌 문제와 해결**: 11-6의 늦게 들어온 사람 체력바가 가득 차 보이던 문제, 12-5의 소유자 권한 캐릭터를 서버가 옮기지 못하던 문제처럼, 원인과 고친 방법을 짧게 적는다.
-- **C# 소켓 과정과의 비교**: 직접 만든 채팅 서버와 NGO가 각각 무엇을 했는지 08-1의 표를 바탕으로 한 단락. 원리를 알고 도구를 쓴다는 것을 보여 준다.
-- **실행 방법**: Create와 Join 순서, 참가 코드를 주고받는 방법.
+- **부딪힌 문제와 해결**: 05-6의 늦게 들어온 사람 체력바가 가득 차 보이던 문제, 06-5의 소유자 권한 캐릭터를 서버가 옮기지 못하던 문제처럼, 원인과 고친 방법을 짧게 적는다.
+- **C# 소켓 과정과의 비교**: 직접 만든 채팅 서버와 NGO가 각각 무엇을 했는지 02-1의 표를 바탕으로 한 단락. 원리를 알고 도구를 쓴다는 것을 보여 준다.
+- **실행 방법**: Host와 Client를 누르는 순서, 같은 공유기에서 접속할 때 Address에 적는 주소.
 
 빌드 압축 파일은 2D 과정 Chapter 35처럼 저장소가 아니라 Releases에 올리고, `.gitignore`에 `/[Bb]uilds/`가 있는지 확인합니다.
 
-### 08-8 따라하기 — NetArena 완성
+### 07-8 따라하기 — NetArena 완성
 
 1. `PlayerScore`를 만들어 `Player` 프리팹에 붙인다.
 2. `PlayerHealth`에 `AnyDied`를 더하고 `TakeDamage`에 공격한 사람 번호를 받게 바꾼 뒤, `PlayerAttack`의 호출을 고친다.
 3. 씬에 `RoundManager` 오브젝트를 놓고 Network Object와 `RoundManager`를 붙인다.
 4. 타이머, 점수판, Start 버튼, 결과 패널과 `RoundUI`를 만든다.
-5. Multiplayer Play Mode로 세 명이 14-6의 표를 모두 확인한다.
-6. 빌드해 친구와 참가 코드로 한 판을 끝까지 해 본다.
-7. README에 14-7의 표와 영상, 문제 해결 기록을 정리한다.
+5. Multiplayer Play Mode로 세 명이 07-6의 표를 모두 확인한다.
+6. Address를 내 사설 IP로 바꿔 빌드하고, 같은 공유기의 친구와 한 판을 끝까지 해 본다.
+7. README에 07-7의 표와 영상, 문제 해결 기록을 정리한다.
 
-이 장에서 NetArena를 끝까지 완성했습니다. 접속, 소유권, 위치 동기화, RPC, NetworkVariable, 서버 판정, Relay 세션까지 이 과정에서 다룬 것만으로 작은 온라인 대전 게임 하나가 돌아갑니다. 이 과정은 여기까지입니다.
+이 장에서 NetArena를 끝까지 완성했습니다. 접속, 소유권, 위치 동기화, RPC, NetworkVariable, 서버 판정, 라운드까지 이 과정에서 다룬 것만으로 작은 온라인 대전 게임 하나가 돌아갑니다. 이 과정은 여기까지입니다.
 
 ### 연습문제
 

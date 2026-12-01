@@ -151,7 +151,7 @@ Player 1: IsServer=False, IsClient=True, IsOwner=True, IsLocalPlayer=True
 | 클라이언트 | False | True | False |
 | 서버 | True | False | False |
 
-`IsOwner`와 `IsLocalPlayer`는 플레이어 캐릭터에서는 같지만 다른 물체에서는 다릅니다. 09-2의 상자는 서버가 만들었으므로 주인이 서버입니다. 호스트에서 상자의 `IsOwner`는 True이지만, 상자는 플레이어 캐릭터가 아니므로 `IsLocalPlayer`는 False입니다. 이 과정에서는 "내가 조종하는가"를 물을 때 `IsOwner`를 씁니다.
+`IsOwner`와 `IsLocalPlayer`는 플레이어 캐릭터에서는 같지만 다른 물체에서는 다릅니다. 03-2의 상자는 서버가 만들었으므로 주인이 서버입니다. 호스트에서 상자의 `IsOwner`는 True이지만, 상자는 플레이어 캐릭터가 아니므로 `IsLocalPlayer`는 False입니다. 이 과정에서는 "내가 조종하는가"를 물을 때 `IsOwner`를 씁니다.
 
 확인이 끝나면 `WhoAmI`는 프리팹에서 떼어도 됩니다.
 

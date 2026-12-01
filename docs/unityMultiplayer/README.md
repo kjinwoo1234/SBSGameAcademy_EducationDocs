@@ -22,7 +22,7 @@
 - 전용 서버, 호스트, P2P 구조를 비교하고 서버 권한이 필요한 이유를 설명할 수 있다.
 - NetworkManager로 호스트와 클라이언트를 접속시키고, 한 PC에서 게임 두 개를 띄워 시험할 수 있다.
 - NetworkTransform, RPC, NetworkVariable로 캐릭터 위치, 체력, 공격을 동기화할 수 있다.
-- 공격 판정을 서버에서 하도록 만들고, Relay로 다른 집의 친구와 접속할 수 있다.
+- 공격 판정을 서버에서 하도록 만들고, 서버가 시작과 끝을 정하는 라운드로 미니게임을 완성할 수 있다.
 
 ## 읽기 전에
 
@@ -39,8 +39,7 @@
 - [Chapter 04 RPC로 요청 보내기](./04-rpc.md)
 - [Chapter 05 NetworkVariable로 체력 동기화](./05-network-variable.md)
 - [Chapter 06 서버가 판정하는 공격](./06-server-authoritative-attack.md)
-- [Chapter 07 Relay와 세션으로 원격 접속](./07-sessions-relay.md)
-- [Chapter 08 멀티플레이 미니게임 완성](./08-multiplayer-minigame.md)
+- [Chapter 07 멀티플레이 미니게임 완성](./07-multiplayer-minigame.md)
 
 ---
 

@@ -24,11 +24,11 @@
 | 거리 | 클라이언트가 계산 | 서버가 아는 위치로 계산 |
 | 연타 | 막을 수 없다 | 서버가 쿨다운으로 막는다 |
 
-NetArena는 지금까지 이 원칙을 지켜 왔습니다. 10장의 인사는 서버가 쿨다운을 검사했고, 11장의 체력은 서버만 쓸 수 있습니다. 이 장의 공격도 같은 모양으로 만듭니다.
+NetArena는 지금까지 이 원칙을 지켜 왔습니다. 04장의 인사는 서버가 쿨다운을 검사했고, 05장의 체력은 서버만 쓸 수 있습니다. 이 장의 공격도 같은 모양으로 만듭니다.
 
 ### 06-2 공격 입력과 요청
 
-`ArenaControls`의 `Gameplay`에 `Attack` 액션을 더합니다. Action Type은 **Button**, 바인딩은 `Left Button [Mouse]`입니다. 저장한 뒤 `PlayerInputReader`에 10-4의 점프와 똑같은 모양으로 네 줄을 더합니다.
+`ArenaControls`의 `Gameplay`에 `Attack` 액션을 더합니다. Action Type은 **Button**, 바인딩은 `Left Button [Mouse]`입니다. 저장한 뒤 `PlayerInputReader`에 04-4의 점프와 똑같은 모양으로 네 줄을 더합니다.
 
 ```csharp
         [SerializeField] InputActionReference attackAction;
@@ -49,7 +49,7 @@ NetArena는 지금까지 이 원칙을 지켜 왔습니다. 10장의 인사는 �
         void OnAttack(InputAction.CallbackContext context) => AttackPressed?.Invoke();
 ```
 
-`Player` 프리팹의 **Attack Action**에 `Gameplay/Attack`을 넣습니다. 11장의 시험 키 K는 이제 필요 없으므로 `PlayerHealth`의 `Update`를 통째로 지우고, `using UnityEngine.InputSystem;`도 지웁니다.
+`Player` 프리팹의 **Attack Action**에 `Gameplay/Attack`을 넣습니다. 05장의 시험 키 K는 이제 필요 없으므로 `PlayerHealth`의 `Update`를 통째로 지우고, `using UnityEngine.InputSystem;`도 지웁니다.
 
 ### 06-3 서버가 거리로 판정하기
 
@@ -123,12 +123,12 @@ namespace NetArena.Player
 #### 코드 해석
 
 - `OnAttackPressed() => AttackRpc()`: 주인은 버튼을 눌렀다는 것만 보냅니다. 인자가 하나도 없습니다. 누구를 때렸는지, 얼마나 아픈지는 보내지 않습니다.
-- `InvokePermission = RpcInvokePermission.Owner`: 10-7처럼 이 캐릭터의 주인만 이 캐릭터의 공격을 요청할 수 있습니다. 2번이 1번 캐릭터로 공격하게 만들 수 없습니다.
+- `InvokePermission = RpcInvokePermission.Owner`: 04-7처럼 이 캐릭터의 주인만 이 캐릭터의 공격을 요청할 수 있습니다. 2번이 1번 캐릭터로 공격하게 만들 수 없습니다.
 - `nextAttackTime`: 서버의 사본에서만 쓰는 시각입니다. 클라이언트가 RPC를 아무리 많이 보내도 서버가 0.5초에 한 번만 통과시킵니다.
 - `transform.position + transform.forward * reach`: 이 함수는 **서버에서** 실행되므로 `transform`은 서버가 아는 이 캐릭터의 위치와 방향입니다. 소유자 권한이라 주인이 보낸 위치이지만, 판정에 쓰는 것은 서버가 받은 값입니다.
 - `OverlapSphereNonAlloc(중심, 반지름, 결과 배열, 레이어)`: 3D 과정 Chapter 16처럼 공 안에 걸친 콜라이더를 찾습니다. 공의 중심이 캐릭터 앞 1.2미터에 있으므로 사거리는 대략 2미터입니다. 이것이 서버가 하는 **거리 검사**입니다.
 - `target == health`: 공이 자기 몸에도 걸치므로 자기 자신은 건너뜁니다. 상자처럼 `PlayerHealth`가 없는 것도 건너뜁니다.
-- `target.TakeDamage(damage)`: 11장에서 서버만 체력을 쓸 수 있게 했으므로, 이 줄도 서버에서만 효과가 있습니다. 바뀐 체력은 NetworkVariable이 모두에게 보냅니다.
+- `target.TakeDamage(damage)`: 05장에서 서버만 체력을 쓸 수 있게 했으므로, 이 줄도 서버에서만 효과가 있습니다. 바뀐 체력은 NetworkVariable이 모두에게 보냅니다.
 
 ### 06-4 쓰러짐
 
@@ -238,12 +238,12 @@ namespace NetArena.Player
 - `NetworkVariable<bool> isDead`: 쓰러짐도 서버가 정하는 값입니다. 쓰기 권한은 처음 값 `Server` 그대로입니다.
 - `GetComponentsInChildren<Renderer>()`: 캡슐, `Nose`, 말풍선 글자처럼 그림을 그리는 부품을 모두 모읍니다. 체력바 Canvas는 Renderer가 아니므로 따로 모읍니다.
 - `body.enabled = visible`: 쓰러진 캐릭터의 콜라이더를 끕니다. 서버의 `OverlapSphereNonAlloc`에 걸리지 않아 쓰러진 뒤에 또 맞지 않습니다.
-- `SetVisible(!isDead.Value)`를 `OnNetworkSpawn`에서도 부릅니다. 11-6처럼, 누군가 쓰러져 있는 동안 들어온 사람에게도 그 캐릭터가 보이지 않아야 하기 때문입니다.
+- `SetVisible(!isDead.Value)`를 `OnNetworkSpawn`에서도 부릅니다. 05-6처럼, 누군가 쓰러져 있는 동안 들어온 사람에게도 그 캐릭터가 보이지 않아야 하기 때문입니다.
 - 걷기 검사는 주인 컴퓨터에서, 공격 검사는 서버에서 합니다. 걷기는 주인이 위치를 정하고, 공격은 서버가 정하기 때문입니다.
 
 ### 06-5 부활
 
-쓰러지고 3초 뒤 체력을 채워 시작 자리에 다시 세웁니다. 기다리는 일은 2D 과정 Chapter 20의 코루틴으로 합니다. 체력을 채우는 일은 서버가 할 수 있지만, **위치**는 문제입니다. 09-6에서 플레이어 이동을 소유자 권한으로 두었으므로 서버가 `transform.position`을 바꿔도 주인의 위치가 덮어씁니다. 그래서 서버는 주인에게 "여기로 옮겨라"라고 부탁합니다. 주인에게만 보내는 RPC가 `SendTo.Owner`입니다.
+쓰러지고 3초 뒤 체력을 채워 시작 자리에 다시 세웁니다. 기다리는 일은 2D 과정 Chapter 20의 코루틴으로 합니다. 체력을 채우는 일은 서버가 할 수 있지만, **위치**는 문제입니다. 03-6에서 플레이어 이동을 소유자 권한으로 두었으므로 서버가 `transform.position`을 바꿔도 주인의 위치가 덮어씁니다. 그래서 서버는 주인에게 "여기로 옮겨라"라고 부탁합니다. 주인에게만 보내는 RPC가 `SendTo.Owner`입니다.
 
 `PlayerHealth`에 아래를 더합니다. `using`과 필드, `Awake`, `TakeDamage`는 바뀐 줄만 보입니다.
 
@@ -356,14 +356,14 @@ using Unity.Netcode.Components;
 #### 코드 해석
 
 - `PlaySwingRpc(center)`: 판정에 쓴 바로 그 중심을 보냅니다. 각 화면이 위치를 다시 계산하지 않으므로, 서버가 판정한 자리와 연출 자리가 어긋나지 않습니다.
-- `Instantiate`만 하고 `Spawn`하지 않습니다. 09-2와 달리 이 공은 각 컴퓨터가 자기 화면에 그리는 장식이라, 모두가 같은 번호로 가질 필요가 없습니다. 0.15초 뒤 각자 지웁니다.
+- `Instantiate`만 하고 `Spawn`하지 않습니다. 03-2와 달리 이 공은 각 컴퓨터가 자기 화면에 그리는 장식이라, 모두가 같은 번호로 가질 필요가 없습니다. 0.15초 뒤 각자 지웁니다.
 - 쿨다운에 걸려 판정하지 않은 요청은 `AttackRpc` 앞에서 이미 돌아갔으므로 연출도 나오지 않습니다. 화면에 보이는 공격과 서버의 판정이 늘 짝을 이룹니다.
 
 ### 06-7 늦게 보이는 상대
 
 서로 움직이며 싸워 보면 가끔 "분명 앞에 있었는데 안 맞았다"는 느낌이 듭니다. Chapter 01에서 본 **지연** 때문입니다. 클릭한 순간 요청이 서버로 가는 데 시간이 걸리고, 서버가 아는 상대의 위치도 상대 컴퓨터에서 조금 전에 보낸 값입니다. 내 화면, 서버, 상대 화면이 보는 순간이 조금씩 다릅니다.
 
-같은 PC에서 시험할 때는 지연이 거의 없어 잘 느껴지지 않습니다. 다음 장에서 다른 집과 접속하면 더 잘 보입니다. 큰 게임은 서버가 "그 사람이 클릭한 순간에 상대가 어디 있었는지"를 거꾸로 계산해 판정하기도 합니다. 이 과정에서는 판정 공을 조금 넉넉하게 두는 것으로 대신합니다.
+같은 PC에서 시험할 때는 지연이 거의 없어 잘 느껴지지 않습니다. 같은 공유기의 다른 PC와 접속하면 조금 더 보이고, 인터넷 너머의 접속이라면 훨씬 잘 보입니다. 큰 게임은 서버가 "그 사람이 클릭한 순간에 상대가 어디 있었는지"를 거꾸로 계산해 판정하기도 합니다. 이 과정에서는 판정 공을 조금 넉넉하게 두는 것으로 대신합니다.
 
 ### 06-8 따라하기 — 서버가 판정하는 대전
 
@@ -374,7 +374,7 @@ using Unity.Netcode.Components;
 5. `SwingEffect` 프리팹과 `PlaySwingRpc`를 넣어 모든 창에 연출이 보이는지 본다.
 6. 한 명이 쓰러져 있는 동안 세 번째 플레이어를 들여보내, 그 캐릭터가 보이지 않는지 확인한다.
 
-이 장에서는 공격, 쓰러짐, 부활을 서버가 정하게 만들었습니다. 같은 PC가 아닌 다른 집의 친구와 접속하는 방법은 다음 장에서 다룹니다.
+이 장에서는 공격, 쓰러짐, 부활을 서버가 정하게 만들었습니다. 다음 장에서는 서버가 시작과 끝을 정하는 제한 시간 라운드를 만들어 NetArena를 완성합니다.
 
 ### 연습문제
 
@@ -399,6 +399,6 @@ using Unity.Netcode.Components;
 
 ---
 
-[다음 문서: Chapter 07 Relay와 세션으로 원격 접속](./07-sessions-relay.md)
+[다음 문서: Chapter 07 멀티플레이 미니게임 완성](./07-multiplayer-minigame.md)
 
 [상위 문서로 돌아가기](./README.md)
