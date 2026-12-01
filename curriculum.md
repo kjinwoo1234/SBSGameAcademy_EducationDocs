@@ -33,10 +33,10 @@
 |:---|:---|
 | 1개월 | [C](./docs/c/README.md) Chapter 01~28 |
 | 2개월 | [C++](./docs/cpp/README.md) Chapter 01~27 |
-| 3개월 | 언리얼 Chapter 01~03, 04~08, 09~12, 13~16 |
-| 4개월 | 언리얼 Chapter 17~19, 20~22, 23~24, 25~26 |
+| 3개월 | 언리얼 Chapter 01\~03, 04\~08, 09\~12, 13\~16 |
+| 4개월 | 언리얼 Chapter 17\~19, 20\~22, 23\~24, 25\~26 |
 | 5개월 | 언리얼 Chapter 27~28, 29, 언리얼 멀티플레이 Chapter 01, 02 |
-| 6개월 | 언리얼 멀티플레이 Chapter 03~04, 05~06, 07, 08 |
+| 6개월 | 언리얼 멀티플레이 Chapter 03\~04, 05\~06, 07, 08 |
 
 [Git](./docs/git/README.md)과 [포트폴리오](./docs/porfolio/README.md)는 이 주차표에 넣지 않았습니다. 포트폴리오 단계에서는 Pull Request로 코드 리뷰를 진행하므로, 그 전에 Git Chapter 0~3을 마쳐야 합니다.
 
@@ -71,12 +71,12 @@
 | 6개월 | 3주 | 적·보스 | NavMesh·적 AI·보스 | NavMesh Surface 굽기, NavMesh Agent와 SetDestination, NavMesh Obstacle과 Link, 거리·시야각·가림 검사 감지, 순찰·추격·공격·피격·사망 상태, 근접·원거리 적 데이터 분리, 에이전트 종류 추가, 보스 패턴과 페이즈, Decal Projector 공격 예고 | 해골 전사와 해골 궁수, 돌 골렘 보스전 |
 | 6개월 | 4주 | 3D 마무리 | UI·사운드·최적화·빌드 | World Space Canvas 적 체력바, 피해 숫자, 3D 소리 거리 감쇠, 애니메이션 이벤트 발소리, Audio Mixer와 데시벨 음량, Reverb Zone, Stats와 Profiler, SRP Batcher·Static 배칭·LOD Group·Occlusion Culling, 그림자·카메라 거리, Windows 빌드 | 3D 액션 게임 포트폴리오 완성 |
 
-주차별 학습 자료는 다음과 같습니다. 3~4개월은 [유니티 2D 자료](./docs/unity/README.md), 5~6개월은 [유니티 3D 자료](./docs/unity3d/README.md)의 장 순서를 그대로 따릅니다.
+주차별 학습 자료는 다음과 같습니다. 3\~4개월은 [유니티 2D 자료](./docs/unity/README.md), 5\~6개월은 [유니티 3D 자료](./docs/unity3d/README.md)의 장 순서를 그대로 따릅니다.
 
 | 기간 | 자료 |
 |:---|:---|
-| 1~2개월 | [C#](./docs/csharp/README.md) Chapter 01~33 (2개월 2주에 27, 3주에 25·26·29~31, 4주에 28·32·33·24) |
-| 3개월 | 유니티 2D Chapter 01~05, 06~09, 10~13, 14~17 |
-| 4개월 | 유니티 2D Chapter 18~21, 22~25, 26~31, 32~35 |
-| 5개월 | 유니티 3D Chapter 01~03, 04~06, 07~09, 10~12 |
-| 6개월 | 유니티 3D Chapter 13~15, 16~18, 19~21, 22~24 |
+| 1~2개월 | [C#](./docs/csharp/README.md) Chapter 01\~33 (2개월 2주에 27, 3주에 25·26·29\~31, 4주에 28·32·33·24) |
+| 3개월 | 유니티 2D Chapter 01\~05, 06\~09, 10\~13, 14\~17 |
+| 4개월 | 유니티 2D Chapter 18\~21, 22\~25, 26\~31, 32\~35 |
+| 5개월 | 유니티 3D Chapter 01\~03, 04\~06, 07\~09, 10\~12 |
+| 6개월 | 유니티 3D Chapter 13\~15, 16\~18, 19\~21, 22\~24 |

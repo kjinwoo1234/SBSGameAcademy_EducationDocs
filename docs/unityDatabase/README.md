@@ -33,7 +33,7 @@
 - **에디터 버전**: Unity 3D 과정과 같은 Unity 6(6000.6)의 영어 에디터 기준입니다. 메뉴와 창 이름은 화면에 보이는 영어 그대로 적었습니다.
 - **프로젝트**: 새 프로젝트를 만들지 않고 3D 과정의 `MyLantern` 프로젝트에 이어서 만듭니다. 이 과정에서 만드는 스크립트는 `Lantern.Save`, `Lantern.Ranking` 같은 이름 공간에 둡니다.
 - **도구**: SQL 실습은 무료 프로그램 DB Browser for SQLite로 합니다. 설치는 Chapter 04에서 다룹니다. 서버 실습은 C# 과정에서 쓴 Visual Studio 콘솔 앱으로 합니다.
-- **순서**: Chapter 01~03은 Unity, Chapter 04~07은 DB Browser, Chapter 08은 Unity, Chapter 09는 Visual Studio, Chapter 10~11은 다시 Unity입니다. Chapter 10을 하는 동안에는 Chapter 09의 서버를 켜 둡니다.
+- **순서**: Chapter 01\~03은 Unity, Chapter 04\~07은 DB Browser, Chapter 08은 Unity, Chapter 09는 Visual Studio, Chapter 10\~11은 다시 Unity입니다. Chapter 10을 하는 동안에는 Chapter 09의 서버를 켜 둡니다.
 - 본 과정 문서에는 설치용 공식 주소 외의 외부 사이트 링크를 넣지 않습니다.
 
 ## 목차

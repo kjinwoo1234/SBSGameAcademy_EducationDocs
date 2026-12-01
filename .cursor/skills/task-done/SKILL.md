@@ -23,6 +23,7 @@ disable-model-invocation: true
 - [ ] RULE-04 `docs/`·`.cursor/` 경로 혼동 없음
 - [ ] RULE-06 챕터/순서 변경 시 과정 README(+ 필요 시 루트 README) 동기화; 지침 변경 시 `.cursor/` 정합
 - [ ] `docs/` 변경 시 `docs-review` 패턴 (유형 구분·placeholder·링크·따라가기)
+- [ ] `docs/`·`README.md`·`curriculum.md` 변경 시 `powershell -NoProfile -ExecutionPolicy Bypass -File .cursor/skills/docs-review/scripts/check-strikethrough.ps1` 통과 (취소선 금지)
 - [ ] 구조·레이어 이슈 시 `solid-principles.mdc` / `@solid-review`
 
 ## STEP 3 — Branch / lock

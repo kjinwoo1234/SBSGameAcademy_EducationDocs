@@ -128,7 +128,7 @@ namespace Lantern.Audio
 3. Mixer 창 오른쪽 위 **Exposed Parameters** 목록을 열고, 생긴 이름을 더블클릭해 `MusicVolume`으로 바꾼다.
 4. `Sfx`도 같은 방법으로 `SfxVolume`으로 노출한다.
 
-Mixer의 음량은 0~1이 아니라 **데시벨**(dB)입니다. 0dB이 원래 크기, -80dB이 거의 안 들림입니다. 사람의 귀는 소리 크기를 곱셈처럼 느끼기 때문에, 설정 슬라이더의 0~1 값을 데시벨로 바꿀 때 **로그**를 씁니다. `Scripts/Audio`에 만듭니다.
+Mixer의 음량은 0\~1이 아니라 **데시벨**(dB)입니다. 0dB이 원래 크기, -80dB이 거의 안 들림입니다. 사람의 귀는 소리 크기를 곱셈처럼 느끼기 때문에, 설정 슬라이더의 0\~1 값을 데시벨로 바꿀 때 **로그**를 씁니다. `Scripts/Audio`에 만듭니다.
 
 ```csharp
 using Lantern.Core;
