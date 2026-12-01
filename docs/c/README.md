@@ -8,21 +8,17 @@
 
 컴퓨터 기본 사용(파일 저장·실행)이 가능하고, 사칙연산과 조건 판단 정도의 **수학·논리 기초**가 있으면 순서대로 따라가기 수월합니다.
 
-## 읽기 전에
-
-본문의 `![…](./img/….png)`는 아직 파일이 없는 화면 자리표시입니다. 캡처를 `docs/c/img/`에 같은 파일명으로 넣으면 됩니다.
-
 ## 목차
 ### Part 01. C언어 기본
 - [Chapter 01 개론](./01-intro.md)
 - [Chapter 02 프로그램의 기본구성](./02-program-structure.md)
 - [Chapter 03 변수와 연산자](./03-variables-operators.md)
-- [Chapter 04 데이터 표현방식의 이해](./04-data-representation.md)
-- [Chapter 05 상수와 기본 자료형](./05-constants-types.md)
-- [Chapter 06 `printf` 함수와 `scanf` 함수 정리](./06-printf-scanf.md)
+- [Chapter 04 자료형과 데이터 표현](./04-data-representation.md)
+- [Chapter 05 상수, 문자와 문자열](./05-constants-types.md)
+- [Chapter 06 printf 출력 서식과 scanf 입력](./06-printf-scanf.md)
 - [Chapter 07 조건문과 분기](./07-condition-branch.md)
 - [Chapter 08 반복문](./08-loops.md)
-- [Chapter 09 1차원 배열](./09-one-dimensional-array.md)
+- [Chapter 09 배열과 반복문](./09-one-dimensional-array.md)
 - [Chapter 10 함수](./10-functions.md)
 - [Chapter 11 도전! 프로그래밍 1](./11-challenge-1.md)
 
