@@ -13,7 +13,7 @@ C# 문법을 익힌 사람이 **컴퓨터끼리 데이터를 주고받는 원리
 
 ## 선수지식
 
-- [C#](../csharp/README.md) 과정 Chapter 01~32. 특히 Chapter 19 async/await와 Chapter 27 비동기 심화를 많이 씁니다.
+- [C#](../csharp/README.md) 과정 Chapter 01~33. 특히 Chapter 20 async/await와 Chapter 28 비동기 심화를 많이 씁니다.
 - Chapter 06만 [Unity 2D](../unity/README.md) 과정이 필요합니다. 에디터, uGUI, 한글 폰트는 다시 설명하지 않습니다.
 - [유니티 데이터베이스](../unityDatabase/README.md) 과정 Chapter 09~10을 먼저 들었다면 요청과 응답이라는 말이 익숙합니다. 듣지 않았어도 따라올 수 있습니다.
 

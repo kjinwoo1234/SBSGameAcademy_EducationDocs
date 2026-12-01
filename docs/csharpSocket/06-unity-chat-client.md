@@ -99,27 +99,27 @@ namespace Chat
 #### 코드 해석
 
 - `Instantiate(linePrefab, scrollRect.content)`: 프리팹을 복제해 `Content`의 자식으로 넣습니다. 2D 과정 Chapter 23에서 투사체를 만들 때 쓴 `Instantiate(프리팹, 위치, 회전)` 대신, 둘째 인자로 부모를 정하는 `Instantiate(프리팹, 부모)` 모양입니다. 프리팹을 `TMP_Text` 타입 칸으로 받았으므로 돌려받는 것도 `TMP_Text`입니다. `scrollRect.content`는 Scroll Rect의 **Content** 칸에 연결된 바로 그 `Content`입니다.
-- `Queue<TMP_Text> lines`: C# Chapter 24의 큐에 붙인 순서대로 줄을 모아 둡니다. 100줄을 넘으면 가장 먼저 붙인 줄을 `Dequeue()`로 꺼내 지웁니다. 줄이 끝없이 쌓이면 화면이 점점 무거워지기 때문입니다.
+- `Queue<TMP_Text> lines`: C# Chapter 25의 큐에 붙인 순서대로 줄을 모아 둡니다. 100줄을 넘으면 가장 먼저 붙인 줄을 `Dequeue()`로 꺼내 지웁니다. 줄이 끝없이 쌓이면 화면이 점점 무거워지기 때문입니다.
 - `Canvas.ForceUpdateCanvases()`: 방금 붙인 줄까지 포함해 Layout Group과 Content Size Fitter의 계산을 지금 바로 끝내게 합니다. 이 계산이 끝나야 늘어난 목록 높이를 기준으로 스크롤할 수 있습니다.
 - `verticalNormalizedPosition = 0f`: 세로 스크롤 위치를 0~1로 정합니다. 1이 맨 위, 0이 맨 아래입니다. 새 줄이 붙으면 맨 아래로 내려 최신 대화가 보이게 합니다.
 - 줄 색은 `AddLine`을 부르는 쪽이 정합니다. 06-6에서 채팅, 귓속말, 알림, 오류를 서로 다른 색으로 보여 줍니다.
 
 ### 06-4 받기는 다른 스레드에서
 
-콘솔 클라이언트의 `ReceiveLoopAsync`를 유니티로 옮기기 전에, 유니티라서 달라지는 점을 짚습니다. C# Chapter 32-1에서 배웠듯이 유니티는 `Start`, `Update` 등 우리 스크립트를 모두 **메인 스레드** 하나에서 프레임마다 차례로 부르고, `Instantiate`, `TMP_Text` 같은 유니티 기능은 **메인 스레드에서만** 쓸 수 있습니다.
+콘솔 클라이언트의 `ReceiveLoopAsync`를 유니티로 옮기기 전에, 유니티라서 달라지는 점을 짚습니다. C# Chapter 33-1에서 배웠듯이 유니티는 `Start`, `Update` 등 우리 스크립트를 모두 **메인 스레드** 하나에서 프레임마다 차례로 부르고, `Instantiate`, `TMP_Text` 같은 유니티 기능은 **메인 스레드에서만** 쓸 수 있습니다.
 
-그러면 받기를 어디서 해야 할까요. 메인 스레드에서 `reader.ReadLine()`을 부르면 줄이 올 때까지 그 자리에서 멈추고, 그동안 프레임이 넘어가지 않아 **화면 전체가 굳습니다.** 그래서 받기는 C# Chapter 32-1의 `Task.Run`으로 **다른 스레드**에 맡깁니다. 다른 스레드는 줄이 올 때까지 마음껏 멈춰 있어도 화면에 영향이 없습니다.
+그러면 받기를 어디서 해야 할까요. 메인 스레드에서 `reader.ReadLine()`을 부르면 줄이 올 때까지 그 자리에서 멈추고, 그동안 프레임이 넘어가지 않아 **화면 전체가 굳습니다.** 그래서 받기는 C# Chapter 33-1의 `Task.Run`으로 **다른 스레드**에 맡깁니다. 다른 스레드는 줄이 올 때까지 마음껏 멈춰 있어도 화면에 영향이 없습니다.
 
 그런데 이번에는 받은 줄을 화면에 붙일 수가 없습니다. 다른 스레드에서 `ChatLog.AddLine`을 부르면 `Instantiate`가 "메인 스레드에서만 부를 수 있다"는 뜻의 `UnityException`을 냅니다. 해결 아이디어는 **우편함**입니다. 받는 스레드는 받은 줄을 우편함에 넣기만 하고, 메인 스레드는 매 프레임 `Update`에서 우편함을 열어 쌓인 줄을 꺼내 화면에 붙입니다.
 
-우편함으로는 C# Chapter 24의 `Queue<T>`를 쓰면 될 것 같지만, 두 스레드가 동시에 넣고 꺼내면 Chapter 03-5의 `count++`처럼 망가질 수 있습니다. `lock`으로 지켜도 되지만, .NET에는 처음부터 여러 스레드가 함께 써도 안전하게 만든 **`ConcurrentQueue<T>`**가 있습니다. Concurrent는 "동시에"라는 뜻이고, `using System.Collections.Concurrent;`에 있습니다.
+우편함으로는 C# Chapter 25의 `Queue<T>`를 쓰면 될 것 같지만, 두 스레드가 동시에 넣고 꺼내면 Chapter 03-5의 `count++`처럼 망가질 수 있습니다. `lock`으로 지켜도 되지만, .NET에는 처음부터 여러 스레드가 함께 써도 안전하게 만든 **`ConcurrentQueue<T>`**가 있습니다. Concurrent는 "동시에"라는 뜻이고, `using System.Collections.Concurrent;`에 있습니다.
 
 | 메서드 | 뜻 | `Queue<T>`와 다른 점 |
 |---|---|---|
 | `inbox.Enqueue(값)` | 끝에 넣는다 | 여러 스레드가 동시에 불러도 안전하다 |
 | `inbox.TryDequeue(out 변수)` | 앞에서 하나 꺼내 `out` 변수에 담고 `true`. 비어 있으면 `false` | 빈 큐에서 예외 대신 `false`를 돌려준다 |
 
-`TryDequeue`는 C# Chapter 24의 `TryGetValue`와 같은 모양입니다. 꺼내기 전에 "비었나?"를 따로 묻는 사이에 다른 스레드가 값을 가져갈 수 있으므로, 묻기와 꺼내기를 한 번에 합니다.
+`TryDequeue`는 C# Chapter 25의 `TryGetValue`와 같은 모양입니다. 꺼내기 전에 "비었나?"를 따로 묻는 사이에 다른 스레드가 값을 가져갈 수 있으므로, 묻기와 꺼내기를 한 번에 합니다.
 
 유니티에 넣기 전에 이 흐름만 콘솔에서 먼저 확인해 봅시다. 받는 스레드 흉내는 0.1초마다 한 줄씩 넣고, `Main`의 반복은 16밀리초마다 한 번 도는 "프레임"이 되어 쌓인 줄을 꺼냅니다. 새 콘솔 앱에서 실행해 보세요.
 
@@ -180,7 +180,7 @@ class Program
 ```
 
 **코드 해석**
-- `ReceiveLoop`는 `Task.Run`으로 다른 스레드에서 돕니다. `Thread.Sleep(100)`은 C# Chapter 23에서 쓴 "잠시 멈추기"로, 서버에서 줄이 오기를 기다리는 시간을 흉내 냅니다.
+- `ReceiveLoop`는 `Task.Run`으로 다른 스레드에서 돕니다. `Thread.Sleep(100)`은 C# Chapter 24에서 쓴 "잠시 멈추기"로, 서버에서 줄이 오기를 기다리는 시간을 흉내 냅니다.
 - `Main`의 바깥 `while`은 유니티의 프레임 반복, 안쪽 `while (inbox.TryDequeue(...))`는 `Update` 한 번에서 쌓인 줄을 **모두** 꺼내는 부분입니다. 한 프레임 사이에 줄이 여러 개 와도 한꺼번에 처리합니다.
 - 넣는 스레드와 꺼내는 스레드가 다르다는 것을 마지막 줄의 `True`로 확인합니다. 출력은 모두 `Main` 쪽, 곧 메인 스레드에서 했습니다.
 
@@ -296,7 +296,7 @@ namespace Chat
 
 #### 코드 해석
 
-- `async Awaitable<bool> ConnectAsync()`: C# Chapter 32-3의 `Awaitable<T>`로 접속 성공 여부를 돌려줍니다. 안에서 `await`한 `client.ConnectAsync`는 `Task`지만, 유니티는 `await` 뒤를 **메인 스레드로 돌려서** 이어 줍니다. 그래서 접속 뒤의 줄들은 메인 스레드에서 실행됩니다.
+- `async Awaitable<bool> ConnectAsync()`: C# Chapter 33-3의 `Awaitable<T>`로 접속 성공 여부를 돌려줍니다. 안에서 `await`한 `client.ConnectAsync`는 `Task`지만, 유니티는 `await` 뒤를 **메인 스레드로 돌려서** 이어 줍니다. 그래서 접속 뒤의 줄들은 메인 스레드에서 실행됩니다.
 - `catch (Exception)`: 서버가 꺼져 있으면 Chapter 02-3의 `SocketException`이, 접속하는 도중 Play를 멈추면 다른 예외가 납니다. 어느 쪽이든 "접속 못 함"이므로 하나로 받아 `false`를 돌려줍니다.
 - `_ = Task.Run(() => ReceiveLoop(reader))`: 받기 반복을 다른 스레드에 맡기고 기다리지 않습니다. Chapter 03-3의 `_ =`과 같은 뜻입니다. 다른 스레드라서 동기 `ReadLine()`으로 마음 놓고 기다립니다.
 - `ReceiveLoop`: 줄을 받으면 우편함에 넣기만 합니다. 연결이 끝나면 규칙표 모양의 `INFO|` 줄을 하나 넣어, 화면에 "끊어졌다"는 알림이 뜨게 합니다. 이 메서드 안에는 `Debug.Log`를 빼고는 어떤 유니티 기능도 쓰지 않습니다.
@@ -443,7 +443,7 @@ namespace Chat
 
 #### 코드 해석
 
-- `async Awaitable Start()`: C# Chapter 32-3처럼 `Start`에서 접속을 기다립니다. 접속하는 1~2초 동안에도 `Update`는 계속 불려 화면이 굳지 않습니다.
+- `async Awaitable Start()`: C# Chapter 33-3처럼 `Start`에서 접속을 기다립니다. 접속하는 1~2초 동안에도 `Update`는 계속 불려 화면이 굳지 않습니다.
 - `input.onSubmit.AddListener(Submit)`: 입력창에서 Enter를 누르면 입력한 글자를 인자로 `Submit`을 부릅니다. 2D 과정 Chapter 31의 `onClick.AddListener`와 같은 생각이고, `onSubmit`은 글자 하나를 넘겨 주는 이벤트라서 `string`을 받는 메서드를 등록합니다.
 - `sendButton.onClick.AddListener(() => Submit(input.text))`: 버튼은 글자를 넘겨 주지 않으므로, 람다로 지금 입력창의 글자를 꺼내 `Submit`에 넘깁니다.
 - `Submit`의 `input.ActivateInputField()`: Enter를 누르면 입력창에서 커서가 빠집니다. 다시 커서를 넣어 두어 이어서 바로 칠 수 있게 합니다. 실제로 커서가 들어가는 것은 다음 프레임입니다.

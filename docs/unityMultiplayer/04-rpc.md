@@ -67,7 +67,7 @@ namespace NetArena.Player
 #### 코드 해석
 
 - `Keyboard.current.tKey.wasPressedThisFrame`: 3D 과정 Chapter 16의 시험용 키 입력과 같습니다. 이 프레임에 T가 눌렸는지 묻습니다.
-- `[Rpc(SendTo.Server)]`: C# 과정 Chapter 30의 **특성**(Attribute)입니다. 함수 위에 붙여 "이 함수는 서버에서 실행된다"고 표시합니다. 괄호 안 `SendTo.Server`가 받는 쪽입니다.
+- `[Rpc(SendTo.Server)]`: C# 과정 Chapter 31의 **특성**(Attribute)입니다. 함수 위에 붙여 "이 함수는 서버에서 실행된다"고 표시합니다. 괄호 안 `SendTo.Server`가 받는 쪽입니다.
 - `HelloRpc(Time.frameCount)`: 평범한 함수 호출처럼 부릅니다. NGO가 함수 번호와 인자를 묶어 서버로 보내고, 서버에서 몸통을 실행합니다. 부른 쪽에서는 몸통이 실행되지 않고, 결과를 기다리지도 않고 바로 다음 줄로 갑니다.
 - `RpcParams rpcParams = default`: 마지막 인자로 두면 NGO가 받는 쪽에서 정보를 채워 줍니다. 보낼 때는 적지 않아도 됩니다.
 - `rpcParams.Receive.SenderClientId`: 이 RPC를 보낸 사람의 클라이언트 번호입니다. 서버는 이것으로 누가 요청했는지 압니다.
@@ -158,8 +158,8 @@ namespace NetArena.Player
 #### 코드 해석
 
 - `performed += OnJump`: 2D 과정 Chapter 06처럼 버튼을 누른 순간 `OnJump`가 불립니다.
-- `public event Action JumpPressed`: C# 과정 Chapter 22의 이벤트입니다. 입력을 읽는 스크립트는 "점프가 눌렸다"고 알리기만 하고, 무엇을 할지는 구독한 스크립트가 정합니다.
-- `JumpPressed?.Invoke()`: C# 과정 Chapter 25의 `?.`입니다. 구독한 함수가 하나도 없으면 아무것도 하지 않습니다.
+- `public event Action JumpPressed`: C# 과정 Chapter 23의 이벤트입니다. 입력을 읽는 스크립트는 "점프가 눌렸다"고 알리기만 하고, 무엇을 할지는 구독한 스크립트가 정합니다.
+- `JumpPressed?.Invoke()`: C# 과정 Chapter 26의 `?.`입니다. 구독한 함수가 하나도 없으면 아무것도 하지 않습니다.
 
 `Player` 프리팹의 **Jump Action**에 `Gameplay/Jump`를, **Emote Action**에 `Gameplay/Emote`를 넣습니다.
 

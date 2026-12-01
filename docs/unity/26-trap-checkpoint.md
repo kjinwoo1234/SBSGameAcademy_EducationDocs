@@ -25,7 +25,7 @@
 
 ### 26-2 함정 한 번의 주기
 
-불기둥 함정의 그림 `Assets/ThirdParty/Traps/Fire_Trap.png`는 가로로 이어 붙인 14장의 프레임입니다. 0번은 꺼진 구멍, 2~7번은 불씨가 피어오르는 모습, 8~12번은 불기둥, 13번은 꺼지는 모습입니다.
+불기둥 함정의 그림 `Assets/ThirdParty/Traps/Fire_Trap.png`는 가로로 이어 붙인 14장의 프레임입니다. 0번은 꺼진 구멍, 2\~7번은 불씨가 피어오르는 모습, 8\~12번은 불기둥, 13번은 꺼지는 모습입니다.
 
 함정 한 번의 주기를 시간으로 펼치면 다음과 같습니다.
 
@@ -191,7 +191,7 @@ namespace Bastion.Hazards
 
 **상태 종류 (enum)**
 
-- `public enum Phase { Idle, Warning, Active, Recover }`: 함정이 가질 수 있는 네 가지 상태에 이름을 붙인 타입입니다. 클래스 안에 선언했으므로 바깥에서는 `Trap.Phase.Active`처럼 씁니다. `KnockbackMode`처럼 `[SerializeField]` 필드의 타입으로 쓰면 Inspector에 드롭다운으로 나옵니다. `enum` 문법은 C# 과정 Chapter 28에 있습니다.
+- `public enum Phase { Idle, Warning, Active, Recover }`: 함정이 가질 수 있는 네 가지 상태에 이름을 붙인 타입입니다. 클래스 안에 선언했으므로 바깥에서는 `Trap.Phase.Active`처럼 씁니다. `KnockbackMode`처럼 `[SerializeField]` 필드의 타입으로 쓰면 Inspector에 드롭다운으로 나옵니다. `enum` 문법은 C# 과정 Chapter 29에 있습니다.
 
 **시간 계산 (Update)**
 

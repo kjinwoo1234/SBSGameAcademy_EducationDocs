@@ -71,7 +71,7 @@ Unity에는 SQLite를 쓰는 기능이 들어 있지 않습니다. 그래서 다
 
 어느 파일에 연결할지는 **연결 문자열**로 알려 줍니다. `"Data Source=파일 경로"` 모양의 글자이고, 파일이 없으면 SQLite가 새로 만듭니다. 파일 경로는 Chapter 01처럼 `persistentDataPath` 안에 둡니다.
 
-세 객체는 모두 파일 같은 바깥 자원을 붙잡으므로 다 쓰면 반드시 닫아야 합니다. 닫지 않으면 파일이 잠겨 DB Browser로 열 수 없거나, 다음에 연결할 때 오류가 납니다. C# 과정 Chapter 20의 **`using (자원) { … }`**으로 감싸면 블록이 끝날 때 저절로 닫힙니다.
+세 객체는 모두 파일 같은 바깥 자원을 붙잡으므로 다 쓰면 반드시 닫아야 합니다. 닫지 않으면 파일이 잠겨 DB Browser로 열 수 없거나, 다음에 연결할 때 오류가 납니다. C# 과정 Chapter 21의 **`using (자원) { … }`**으로 감싸면 블록이 끝날 때 저절로 닫힙니다.
 
 `Scripts/Save`에 `SqliteTester`를 만들어 `Stage01`의 빈 오브젝트 `SaveTester`에 붙이고 실행해 봅니다.
 
@@ -196,7 +196,7 @@ using (SqliteConnection connection = new SqliteConnection(connectionString))
 
 #### 코드 해석
 
-- `while (reader.Read())`: 행이 있는 동안 돕니다. 처음 `Read()`가 첫 행으로 갑니다. C# 과정 Chapter 31에서 본 `MoveNext()`와 같은 모양입니다.
+- `while (reader.Read())`: 행이 있는 동안 돕니다. 처음 `Read()`가 첫 행으로 갑니다. C# 과정 Chapter 32에서 본 `MoveNext()`와 같은 모양입니다.
 - `reader.GetInt32(0)`: 0번 열 `slot_index`를 `int`로 꺼냅니다. `GetString(1)`은 1번 열 `item_id`입니다. 열의 자료형과 다른 함수를 쓰면 예외가 납니다.
 - `SqliteDataReader`도 `using`으로 닫습니다. 리더가 열려 있는 동안에는 같은 연결로 다른 명령을 실행할 수 없습니다.
 

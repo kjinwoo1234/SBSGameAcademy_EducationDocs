@@ -14,7 +14,7 @@
 ## 선수지식
 
 - [Unity 2D 과정](../unity/README.md) Chapter 01~35. 에디터 사용법, 컴포넌트와 스크립트, Input System, ScriptableObject, Animator Controller, 상태 머신, 프리팹, 파티클, UI, 사운드, 빌드는 이 과정에서 다시 설명하지 않습니다. 처음 보는 말이 나오면 2D 과정의 같은 이름을 찾아 복습하세요.
-- [C#](../csharp/README.md) 과정 Chapter 01~22
+- [C#](../csharp/README.md) 과정 Chapter 01~23
 
 ## 완주 후 역량
 

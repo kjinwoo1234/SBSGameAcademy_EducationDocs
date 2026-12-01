@@ -201,7 +201,7 @@ namespace NetArena.UI
 - `StartHost()`: 호스트로 시작합니다. 시작에 실패하면 `false`를 돌려주므로, 성공했을 때만 패널을 숨깁니다. 실패하면 Console에 이유가 찍힙니다.
 - `StartClient()`: 접속을 **시작**만 합니다. `true`가 나와도 아직 접속된 것은 아닙니다. 서버가 받아 주면 `ClientConnected` 알림이 오고, 서버가 없으면 몇 초 뒤 `ClientDisconnected` 알림이 옵니다.
 - `Shutdown()`: 호스트, 클라이언트, 서버 무엇이든 끝냅니다. 호스트가 끝내면 접속한 클라이언트도 모두 끊깁니다.
-- `OnConnectionEvent`: 누가 접속하거나 끊길 때마다 불리는 이벤트입니다. C# 과정 Chapter 22의 `event`와 같아 `+=`로 구독하고, 오브젝트가 사라질 때 `-=`로 풉니다. 함수는 NetworkManager와 알림 내용 `ConnectionEventData`를 받습니다.
+- `OnConnectionEvent`: 누가 접속하거나 끊길 때마다 불리는 이벤트입니다. C# 과정 Chapter 23의 `event`와 같아 `+=`로 구독하고, 오브젝트가 사라질 때 `-=`로 풉니다. 함수는 NetworkManager와 알림 내용 `ConnectionEventData`를 받습니다.
 - `data.EventType`: 무슨 일이 생겼는지 알려 주는 `enum`입니다. 서버에서는 누가 들어오고 나갈 때마다 `ClientConnected`, `ClientDisconnected`가 오고, 클라이언트에서는 **자기 자신**이 접속되거나 끊길 때 같은 이름이 옵니다. 다른 사람의 소식은 클라이언트에 `PeerConnected`, `PeerDisconnected`로 옵니다.
 - `data.ClientId`: 접속한 사람의 번호입니다. NGO는 접속한 사람마다 `ulong` 번호를 붙입니다. 서버이자 호스트 자신은 0, 그다음 들어온 사람부터 1, 2, 3입니다.
 - `!manager.IsServer`: 이 컴퓨터가 서버가 아니라 클라이언트일 때만 상태 글자를 바꾸고, 끊기면 시작 화면으로 돌아갑니다. 호스트에서는 다른 사람이 나가도 화면을 바꾸지 않습니다.
