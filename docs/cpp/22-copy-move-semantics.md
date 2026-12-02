@@ -269,6 +269,8 @@ main 끝
 
 마지막 줄이 출력된 직후 프로그램이 멈추고 제목이 「Microsoft Visual C++ Runtime Library」인 대화 상자가 뜹니다. 대화 상자에는 `Debug Assertion Failed!`와 `Expression: _CrtIsValidHeapPointer(block)`이 보이며, 「중단」을 누르면 프로그램이 끝납니다.
 
+![같은 주소의 해제 두 줄 뒤에 _CrtIsValidHeapPointer(block) 창이 뜬 화면](./img/22-shallow-01-double-free.png)
+
 - `할당`은 한 번만 출력됐습니다. `ScoreBoard b = a;`는 컴파일러가 만든 복사 생성자를 불렀고, 이 복사는 `new`를 부르지 않습니다.
 - `b.Set(0, 99)`로 `b`만 바꿨는데 `a`의 첫 칸도 99가 됐습니다.
 - `main`이 끝나면 `b`, `a` 순서로 소멸자가 불립니다. 두 `해제` 줄의 주소가 같습니다. 같은 블록을 두 번째로 `delete[]`하다가 멈춘 것입니다.
