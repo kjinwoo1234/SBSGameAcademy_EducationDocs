@@ -1,4 +1,4 @@
-﻿# 개편한 챕터 검사: 연습문제 25개(쉬움 15, 보통 7, 어려움 3)와 정답, 메타 문구, 이미지 경로.
+﻿# 개편한 챕터 검사: 연습문제 25개(쉬움 15, 보통 7, 어려움 3) 또는 10개(5, 3, 2)와 정답, 메타 문구, 이미지 경로.
 # 대상: 인자로 준 파일, 없으면 이번 커밋에 스테이징된 docs/**/NN-*.md 중 첫 줄 아래에 '## 연습문제'가 있는 챕터.
 # 사용: powershell -NoProfile -File .githooks/check-lecture.ps1 [파일 ...]
 param([string[]]$Files)
@@ -15,7 +15,9 @@ foreach ($f in $Files) {
   $name = Split-Path $f -Leaf
   $err = @()
   $ex = $text.Substring($text.IndexOf('## 연습문제'))
-  $sections = @{ '쉬움' = 15; '보통' = 7; '어려움' = 3 }
+  # 연습문제는 25개(쉬움 15, 보통 7, 어려움 3) 또는 10개(쉬움 5, 보통 3, 어려움 2) 둘 중 하나
+  $total = ([regex]::Matches($ex, '(?m)^#### ')).Count
+  if ($total -eq 10) { $sections = @{ '쉬움' = 5; '보통' = 3; '어려움' = 2 } } else { $sections = @{ '쉬움' = 15; '보통' = 7; '어려움' = 3 } }
   foreach ($k in $sections.Keys) {
     $m = [regex]::Match($ex, "(?ms)^### $k\s*\r?\n(.*?)(?=^### |^---|\z)")
     if (-not $m.Success) { $err += "'### $k' 없음"; continue }
