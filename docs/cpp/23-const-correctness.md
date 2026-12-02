@@ -206,6 +206,8 @@ main.cpp(56): error C2662: 'int Player::GetHp(void)': 'this' 포인터를 'const
 main.cpp(56): error C2088: 기본 제공 연산자 '<<'은(는) 'std::basic_ostream<char,std::char_traits<char>>' 형식의 피연산자에 적용될 수 없습니다.
 ```
 
+![오류 목록 창에 C2662와 C2088이 표시된 화면](./img/23-const-01-c2662.png)
+
 `PrintStatus`의 출력 줄(45번 줄)에서 getter마다 오류 C2662가 한 번씩 나고, `main`에서 `guard.GetHp()`를 부르는 56번 줄에서도 납니다. 중간의 C2088은 첫 호출이 실패해 `<<`에 넘길 값이 없어져서 따라 나온 오류입니다. 한 오류 때문에 딸려 나오는 오류가 있으므로 오류 목록은 맨 위부터 고칩니다. C2662의 메시지를 나눠 읽으면 다음과 같습니다.
 
 | 메시지 부분 | 뜻 |
@@ -1292,6 +1294,8 @@ int main()
 ```text
 main.cpp(17): warning C4834: [[nodiscard]] 특성이 포함된 함수의 반환 값을 버리는 중입니다.
 ```
+
+![오류 목록 창에 nodiscard 경고 C4834가 표시된 화면](./img/23-nodiscard-01-c4834.png)
 
 **실행 결과**
 
