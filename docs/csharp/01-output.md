@@ -203,7 +203,7 @@ class Program
 }
 ```
 
-**빌드 결과**
+**빌드 오류**
 
 ```text
 Program.cs(5,22): error CS1519: 멤버 선언에 잘못된 토큰 '('이(가) 있습니다.
@@ -605,7 +605,7 @@ class Program
 }
 ```
 
-**빌드 결과**
+**빌드 오류**
 
 ```text
 Program.cs(7,38): error CS1003: 구문 오류입니다. ','이(가) 필요합니다.
@@ -664,7 +664,7 @@ class Program
 }
 ```
 
-**빌드 결과**
+**빌드 오류**
 
 ```text
 Program.cs(7,30): error CS1009: 인식할 수 없는 이스케이프 시퀀스입니다.
@@ -867,7 +867,7 @@ class Program
 }
 ```
 
-**빌드 결과**
+**빌드 오류**
 
 ```text
 Program.cs(8,35): error CS1002: ;이 필요합니다.
@@ -913,7 +913,7 @@ class Program
 }
 ```
 
-**빌드 결과**
+**빌드 오류**
 
 ```text
 Program.cs(7,9): error CS0103: 'console' 이름이 현재 컨텍스트에 없습니다.
@@ -958,7 +958,7 @@ class Program
 }
 ```
 
-**빌드 결과**
+**빌드 오류**
 
 ```text
 Program.cs(7,27): error CS1010: 상수에 줄 바꿈 문자가 있습니다.
@@ -1026,7 +1026,7 @@ class Program
 }
 ```
 
-**빌드 결과**
+**빌드 오류**
 
 ```text
 Program.cs(7,17): error CS0117: 'Console'에는 'writeLine'에 대한 정의가 포함되어 있지 않습니다.
@@ -1049,7 +1049,7 @@ class Program
 }
 ```
 
-**빌드 결과**
+**빌드 오류**
 
 ```text
 error CS5001: 프로그램에는 진입점에 적합한 정적 'Main' 메서드가 포함되어 있지 않습니다.
@@ -1113,7 +1113,7 @@ class Program
 }
 ```
 
-**빌드 결과**
+**빌드 오류**
 
 ```text
 Program.cs(7,17): error CS1003: 구문 오류입니다. ','이(가) 필요합니다.
@@ -1312,7 +1312,7 @@ class Program
 }
 ```
 
-**빌드 결과**
+**빌드 오류**
 
 ```text
 Program.cs(8,43): error CS1002: ;이 필요합니다.
@@ -1447,7 +1447,7 @@ class Program
 }
 ```
 
-**빌드 결과**
+**빌드 오류**
 
 ```text
 Program.cs(8,38): error CS1002: ;이 필요합니다.
@@ -1482,7 +1482,7 @@ class Program
 }
 ```
 
-**빌드 결과**
+**빌드 오류**
 
 ```text
 Program.cs(7,9): error CS0103: 'console' 이름이 현재 컨텍스트에 없습니다.
@@ -1576,7 +1576,7 @@ class Program
 }
 ```
 
-**빌드 결과**
+**빌드 오류**
 
 ```text
 Program.cs(9,38): error CS1009: 인식할 수 없는 이스케이프 시퀀스입니다.
@@ -1623,7 +1623,7 @@ class Program
 }
 ```
 
-**빌드 결과**
+**빌드 오류**
 
 ```text
 Program.cs(7,9): error CS0103: 'console' 이름이 현재 컨텍스트에 없습니다.
