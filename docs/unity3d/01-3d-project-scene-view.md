@@ -55,7 +55,9 @@
 
 ![Hub 새 프로젝트 화면: 1 Universal 3D 템플릿, 2 프로젝트 이름 MyLantern, 3 위치, 4 프로젝트 생성 버튼](./img/01-hub-universal-3d.png)
 
-처음 여는 데는 몇 분이 걸립니다. 에디터가 열리면 `SampleScene`이 열려 있고, Scene 뷰에 회색 바닥과 하늘이 보입니다. 2D 프로젝트의 빈 파란 화면과 달리 Hierarchy에 **Main Camera**, **Directional Light**, **Global Volume**이 처음부터 들어 있습니다.
+처음 여는 데는 몇 분이 걸립니다. 에디터가 열리면 `SampleScene`이 열려 있고, Scene 뷰에 하늘과 회색 지평선, 바닥 격자가 보입니다. 2D 프로젝트의 빈 파란 화면과 달리 Hierarchy에 **Main Camera**, **Directional Light**, **Global Volume**이 처음부터 들어 있습니다.
+
+![Universal 3D 프로젝트를 처음 연 화면: 1 Hierarchy의 Main Camera, Directional Light, Global Volume, 2 Scene 뷰의 하늘과 바닥 격자](./img/01-sample-scene.png)
 
 ### 01-4 과정용 폴더 정리
 
@@ -69,17 +71,22 @@
 
 ### 01-5 연습용 씬 만들기
 
-**File > New Scene**을 누르면 새 씬의 템플릿을 고르는 창이 열립니다. Universal 3D 프로젝트에는 세 가지가 있습니다.
+**File > New Scene**을 누르면 새 씬의 템플릿을 고르는 창이 열립니다. Universal 3D 프로젝트에는 다섯 가지가 있습니다.
 
 | 씬 템플릿 | 들어 있는 것 |
 |---|---|
 | **Basic (URP)** | 카메라와 Directional Light만 있다 |
-| **Standard (URP)** | 카메라, Directional Light, Global Volume과 넓은 바닥, 소품 몇 개가 든 `Geometry` 그룹 |
-| **Indoors** | 실내 예제 씬 |
+| **Indoors (URP)** | 실내 예제 씬 |
+| **Outdoors (URP)** | 카메라, Directional Light, Global Volume과 넓은 바닥, 공 모양 소품이 든 `Geometry` 그룹 |
+| **Empty** | 아무것도 없다 |
+| **Basic (Built-in / Deprecated)** | 옛 그리기 방식용. URP 프로젝트에서는 쓰지 않는다 |
 
-화면 효과까지 갖춘 **Standard (URP)** 로 만듭니다.
+화면 효과까지 갖춘 **Outdoors (URP)** 로 만듭니다.
 
-1. **File > New Scene**에서 **Standard (URP)** 를 고르고 **Create**를 누른다.
+1. **File > New Scene**에서 **Outdoors (URP)** 를 고르고 **Create**를 누른다.
+
+![New Scene 창: 1 Outdoors (URP) 템플릿, 2 Create 버튼](./img/01-new-scene.png)
+
 2. **File > Save As**를 누르고 `Assets/_Lantern/Scenes`에 `Sandbox`라는 이름으로 저장한다.
 3. Hierarchy에서 `Geometry`를 선택하고 `Delete`를 눌러 지운다. 나머지는 그대로 둔다.
 4. `Ctrl + S`로 다시 저장한다.
@@ -229,7 +236,7 @@ Move 도구의 화살표 하나를 끌면 그 축 방향으로만 움직입니�
 ### 01-13 따라하기 — 3D 연습장 둘러보기
 
 1. Universal 3D 템플릿으로 `MyLantern` 프로젝트를 만들고 `_Lantern`, `ThirdParty` 폴더를 정리한다.
-2. Standard (URP) 템플릿으로 `Sandbox` 씬을 만들어 `_Lantern/Scenes`에 저장하고 `Geometry`를 지운다.
+2. Outdoors (URP) 템플릿으로 `Sandbox` 씬을 만들어 `_Lantern/Scenes`에 저장하고 `Geometry`를 지운다.
 3. **3D Object > Plane**으로 바닥을 만들고 Position을 (0, 0, 0)에 둔다.
 4. Cube 세 개를 만들어 Position을 (0, 0.5, 0), (3, 0.5, 0), (0, 0.5, 3)에 둔다.
 5. Scene 뷰에서 `F`, `Alt` + 끌기, 오른쪽 버튼 + `W` `A` `S` `D`로 세 상자 사이를 날아다닌다.
