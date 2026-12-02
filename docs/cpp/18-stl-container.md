@@ -449,6 +449,8 @@ Visual Studio의 Debug 구성에서 이 프로그램을 실행하면 「Debug As
 can't increment invalidated vector iterator
 ```
 
+![can't increment invalidated vector iterator가 적힌 Debug Assertion Failed! 창](./img/18-iter-01-invalidated.png)
+
 "무효가 된 vector 반복자는 증가시킬 수 없다"는 뜻입니다. Debug 구성의 표준 라이브러리는 반복자가 무효인지 검사해서 알려 줍니다. Release 구성에는 이 검사가 없어서 창이 뜨지 않고, 원소를 건너뛰거나 엉뚱한 메모리를 읽는 채로 실행이 이어집니다.
 
 범위 기반 for도 컴파일러가 같은 반복자 반복문으로 바꾸므로(18-3), 범위 기반 for 안에서 그 컨테이너의 원소를 지우거나 추가해도 같은 문제가 생깁니다. 범위 기반 for로 도는 동안에는 그 컨테이너의 원소 개수를 바꾸지 않습니다.
