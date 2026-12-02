@@ -30,7 +30,7 @@ Windows 프로그래밍
 - [C/C++ 소켓 프로그래밍](./docs/cppSocket/README.md)
 
 게임 엔진: 유니티
-- [유니티](./docs/unity/README.md)
+- [유니티 2D](./docs/unity/README.md)
 - [유니티 3D](./docs/unity3d/README.md)
 - [유니티 데이터베이스](./docs/unityDatabase/README.md)
 - [유니티 멀티플레이](./docs/unityMultiplayer/README.md)
