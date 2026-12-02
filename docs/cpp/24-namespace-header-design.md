@@ -1481,6 +1481,8 @@ main.cpp(14): error C2065: 'cout': 선언되지 않은 식별자입니다.
 main.cpp(14): error C2065: 'endl': 선언되지 않은 식별자입니다.
 ```
 
+![오류 목록 창에 컴파일 오류 C3861과 C2065가 표시된 화면](./img/24-link-01-compile.png)
+
 C3861은 함수 호출에서, C2065는 그 밖의 이름에서 납니다. 둘 다 "이 이름을 본 적이 없다"는 뜻이므로 `audio::Init()`, `std::cout`처럼 구역 이름을 붙이거나 빠진 `#include`를 더합니다.
 
 링크 오류의 예입니다. 헤더는 `audio` 구역 안에 `Init`을 선언했는데, `Audio.cpp`가 블록을 열지 않고 `void Init()`으로 정의했습니다.
@@ -1524,6 +1526,8 @@ int main()
 main.obj : error LNK2019: "void __cdecl audio::Init(void)" (?Init@audio@@YAXXZ)main 함수에서 참조되는 확인할 수 없는 외부 기호
 CppStudy.exe : fatal error LNK1120: 1개의 확인할 수 없는 외부 참조입니다.
 ```
+
+![오류 목록 창에 LNK2019와 LNK1120이 main.obj, CppStudy.exe와 함께 표시된 화면](./img/24-link-02-lnk2019.png)
 
 - 컴파일은 모두 성공했습니다. `Audio.cpp`의 `void Init()`은 전역 구역의 새 함수로 정의되었을 뿐 문법은 맞습니다.
 - LNK2019 메시지 속 기호 `"void __cdecl audio::Init(void)"`가 단서입니다. 링커는 `audio::Init`을 찾는데 정의된 것은 `::Init`입니다. 정의를 `namespace audio { ... }` 안으로 옮기거나 `void audio::Init()`으로 적으면 고쳐집니다. 한정된 이름으로 정의하는 습관을 들이면 이름이나 구역이 어긋났을 때 링크까지 가지 않고 컴파일 오류 C2039로 드러납니다.
