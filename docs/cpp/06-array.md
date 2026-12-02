@@ -955,6 +955,8 @@ Visual Studio의 기본 구성인 Debug로 빌드해 실행하면 `damages[2]: 8
 vector subscript out of range
 ```
 
+![vector subscript out of range가 적힌 Debug Assertion Failed! 창과 콘솔 창](./img/06-range-01-subscript.png)
+
 subscript는 인덱스, out of range는 범위 밖이라는 뜻입니다. "벡터의 인덱스가 범위를 벗어났다"는 말입니다. Debug 구성에서는 표준 라이브러리가 `[]`를 쓸 때마다 인덱스를 검사해서 이렇게 알려 줍니다. 창에서 「중단」을 누르면 프로그램이 끝납니다.
 
 **Release 구성**
@@ -1017,12 +1019,13 @@ int main()
     return 0;
 }
 ```
-
 **실행 결과**
 
 ```text
 읽기 전
 ```
+
+![콘솔 창에 읽기 전만 출력되고 abort() has been called 창이 뜬 화면](./img/06-range-02-at-abort.png)
 
 `읽기 전`만 출력되고 프로그램이 그 자리에서 끝납니다. `읽은 뒤`는 출력되지 않습니다. Debug 구성에서는 `abort() has been called`라는 문장이 든 오류 창이 함께 뜹니다. 쓰레기값을 읽은 채로 계속 실행되는 일은 어떤 구성에서도 일어나지 않습니다.
 
@@ -1097,6 +1100,8 @@ int main()
 CppStudy.cpp(8): warning C4267: '초기화 중': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
 ```
 
+![오류 목록 창에 경고 C4267이 표시된 화면](./img/06-size-01-c4267.png)
+
 **실행 결과**
 
 ```text
@@ -1162,6 +1167,8 @@ int main()
 ```text
 CppStudy.cpp(9): warning C4018: '<': signed 또는 unsigned가 일치하지 않습니다.
 ```
+
+![오류 목록 창에 경고 C4018이 표시된 화면](./img/06-size-02-c4018.png)
 
 **실행 결과**
 
