@@ -382,6 +382,8 @@ note: 다음 멤버가 원인입니다.
 note: 'void Monster::Attack(Player &)': abstract입니다.
 ```
 
+![오류 목록 창에 'Monster' 추상 클래스 오류 C2259가 표시된 화면](./img/15-abstract-01-c2259.png)
+
 - 오류 메시지의 **인스턴스화**는 클래스로 객체를 만드는 일을 뜻합니다. C2259는 "추상 클래스로는 객체를 만들 수 없다"는 오류입니다.
 - 아래 두 줄은 원인이 된 함수를 알려 줍니다. `Monster::Attack`이 `abstract`, 곧 본문이 없는 순수 가상 함수라서 `Monster`가 추상 클래스가 되었다는 뜻입니다.
 
@@ -535,6 +537,8 @@ error C2259: 'Goblin': 추상 클래스를 인스턴스화할 수 없습니다.
 note: 다음 멤버가 원인입니다.
 note: 'void Monster::Attack(Player &)': abstract입니다.
 ```
+
+![오류 목록 창에 'Goblin' 추상 클래스 오류 C2259가 memory 파일 위치로 표시된 화면](./img/15-abstract-02-goblin.png)
 
 - `Goblin`을 추상 클래스라고 부르고 있습니다. `Attack`을 구현하지 않아서 `Monster::Attack`이 순수 가상 함수인 채로 남았기 때문입니다.
 - 세 번째 줄이 빠뜨린 함수를 정확히 알려 줍니다. `void Monster::Attack(Player &)`를 `Goblin`에 구현하면 오류가 사라집니다.
