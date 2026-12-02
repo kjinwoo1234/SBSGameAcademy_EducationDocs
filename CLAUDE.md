@@ -2,7 +2,7 @@
 
 ## 구조
 - 과목별 문서는 `docs/<과목>/NN-주제.md`, 목차는 각 과목 `README.md`, 주차표는 `curriculum.md`.
-- 장 형식 검사는 `.githooks/check-lecture.ps1`이 한다. 연습문제 25개(쉬움 15, 보통 7, 어려움 3)와 정답, 메타 문구, 이미지 경로를 본다. 형식을 확인하려고 다른 장을 읽지 말고 이 스크립트를 돌린다.
+- 장 형식 검사는 `.githooks/check-lecture.ps1`이 한다. 연습문제 0~5개와 정답, 메타 문구, 이미지 경로를 본다. 형식을 확인하려고 다른 장을 읽지 말고 이 스크립트를 돌린다.
   `powershell -NoProfile -File .githooks/check-lecture.ps1 docs/cpp/11-class.md`
 
 ## 토큰 절약
