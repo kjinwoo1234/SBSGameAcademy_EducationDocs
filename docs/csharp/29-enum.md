@@ -1617,7 +1617,7 @@ class Program
 }
 ```
 
-`Dictionary`를 그대로 `foreach`로 돌면 넣은 순서대로 나오고 `Shield`처럼 없는 키는 빠집니다. 그래서 출력은 `Enum.GetValues`로 `enum` 순서대로 돌면서 `TryGetValue`로 개수를 찾고, 없으면 0으로 둡니다.
+`Dictionary`를 그대로 `foreach`로 돌면 순서가 약속되지 않고 `Shield`처럼 없는 키는 빠집니다. 그래서 출력은 `Enum.GetValues`로 `enum` 순서대로 돌면서 `TryGetValue`로 개수를 찾고, 없으면 0으로 둡니다.
 
 </details>
 
