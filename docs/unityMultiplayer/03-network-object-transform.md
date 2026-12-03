@@ -25,7 +25,7 @@
 | IsOwner | 이 컴퓨터가 주인인지 |
 | IsLocalPlayer | 이 컴퓨터 사람의 플레이어 캐릭터인지 |
 
-![실행 중 Player(Clone)의 Network Object 컴포넌트: 1 NetworkObjectId, 2 OwnerClientId 1, 3 IsSpawned 켜짐, 4 IsOwner와 IsLocalPlayer. 호스트 창과 클라이언트 창에서 같은 캐릭터를 골라 번호가 같은지 비교](./img/03-network-object-info.png)
+![실행 중 1번 클라이언트의 Player(Clone)을 고른 Network Object 컴포넌트. 왼쪽은 호스트 창, 오른쪽은 클라이언트 창: 1 양쪽이 같은 NetworkObjectId 2, 2 OwnerClientId 1, 3 IsSpawned 켜짐, 4 클라이언트 창에서만 켜진 IsLocalPlayer와 IsOwner](./img/03-network-object-info.png)
 
 호스트 창과 클라이언트 창에서 같은 캐릭터를 골라 보면 NetworkObjectId와 OwnerClientId는 같고, IsOwner는 한쪽에서만 켜져 있습니다.
 
@@ -269,7 +269,7 @@ namespace NetArena.Player
 
 `Player` 프리팹에 **Add Component > Netcode > Network Transform**을 붙입니다. **Authority Mode**의 처음 값은 `Server`입니다.
 
-![Player 프리팹의 Network Transform: 1 Authority Mode Server, 2 Position, Rotation, Scale의 Sync 체크, 3 Interpolate 켜짐](./img/03-network-transform.png)
+![Player 프리팹의 Network Transform: 1 Authority Mode Server, 2 Axis to Synchronize의 Position, Rotation, Scale 체크, 3 Interpolate 켜짐](./img/03-network-transform.png)
 
 이 상태로 접속해 봅니다.
 

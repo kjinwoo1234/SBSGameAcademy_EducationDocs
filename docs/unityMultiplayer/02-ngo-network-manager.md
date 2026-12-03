@@ -37,7 +37,7 @@ NGO는 Chapter 01에서 비교한 구조 중 **서버 권한**과 **호스트**�
 2. `Assets`에 `_NetArena` 폴더를 만들고, 그 안에 `Scenes`, `Scripts`, `Prefabs`, `Input` 폴더를 만든다.
 3. **File > New Scene**에서 **Standard (URP)**로 새 씬을 만들고 `_NetArena/Scenes`에 `Arena`로 저장한다.
 4. **3D Object > Plane**으로 바닥을 만들고 Position (0, 0, 0), Scale (2, 1, 2)로 둔다. 가로세로 20미터 바닥이 된다.
-5. `Main Camera`를 Position (0, 14, -12), Rotation (50, 0, 0)으로 두어 바닥 전체를 비스듬히 내려다보게 한다.
+5. `Main Camera`를 Position (0, 14, -12), Rotation (50, 0, 0)으로 두어 바닥 가운데를 비스듬히 내려다보게 한다.
 
 카메라는 움직이지 않습니다. 모든 플레이어가 같은 경기장을 위에서 보는 방식이라 카메라 추적을 만들 필요가 없습니다.
 
@@ -47,9 +47,9 @@ NGO는 Chapter 01에서 비교한 구조 중 **서버 권한**과 **호스트**�
 2. 왼쪽에서 **Unity Registry**를 고르고 검색창에 `Netcode for GameObjects`를 적는다.
 3. 패키지를 고르고 **Install**을 누른다.
 
-![Package Manager: 1 Unity Registry, 2 검색창의 Netcode for GameObjects, 3 버전 2.13.3, 4 Install 버튼](./img/02-install-ngo.png)
+![Package Manager: 1 Unity Registry, 2 검색창의 Netcode for GameObjects, 3 버전 2.14.0, 4 Install 버튼](./img/02-install-ngo.png)
 
-이 자료는 Netcode for GameObjects **2.13.3**을 기준으로 씁니다. 설치하면 Unity Transport 패키지도 함께 들어옵니다. NGO가 Unity Transport 없이는 동작하지 않도록 정해 두었기 때문입니다. 설치가 끝나면 `Assets` 바로 아래에 `DefaultNetworkPrefabs`라는 파일이 생깁니다. 무엇인지는 02-4에서 봅니다.
+이 자료는 Netcode for GameObjects **2.14.0**을 기준으로 씁니다. 설치하면 Unity Transport 패키지도 함께 들어옵니다. NGO가 Unity Transport 없이는 동작하지 않도록 정해 두었기 때문입니다. 설치가 끝나면 `Assets` 바로 아래에 `DefaultNetworkPrefabs`라는 파일이 생깁니다. 무엇인지는 02-4에서 봅니다.
 
 ### 02-3 NetworkManager와 Unity Transport
 
@@ -59,17 +59,17 @@ NGO는 Chapter 01에서 비교한 구조 중 **서버 권한**과 **호스트**�
 2. **Add Component > Netcode > Network Manager**를 붙인다.
 3. Inspector의 **Network Transport** 칸 아래에 "전송 부품이 없다"는 경고와 고르기 칸이 보인다. 고르기 칸에서 `UnityTransport`를 고른다. 같은 오브젝트에 **Unity Transport** 컴포넌트가 붙고 칸이 채워진다.
 
-![NetworkManager의 Inspector: 1 Network Manager 컴포넌트의 Network Transport 칸에 들어간 UnityTransport, 2 Default Player Prefab 칸, 3 Network Prefabs Lists의 DefaultNetworkPrefabs, 4 Unity Transport 컴포넌트의 Address, Port, Server Listen Address](./img/02-network-manager.png)
+![NetworkManager의 Inspector: 1 Network Manager 컴포넌트의 Network Transport 칸에 들어간 UnityTransport, 2 Default Player Prefab 칸, 3 Network Prefabs Lists의 DefaultNetworkPrefabs, 4 Unity Transport 컴포넌트의 Address와 Port, 5 Allow Remote Connections? 체크](./img/02-network-manager.png)
 
-Unity Transport의 **Connection Data**에 접속 주소를 적습니다. 처음 값 그대로 둡니다.
+Unity Transport 컴포넌트 아래쪽에 접속 주소 칸이 있습니다. 처음 값 그대로 둡니다.
 
 | 칸 | 처음 값 | 뜻 |
 |---|---|---|
 | Address | 127.0.0.1 | 클라이언트가 접속할 서버 주소. C# 소켓 과정 Chapter 01에서 본 루프백 주소, 곧 이 컴퓨터 자신 |
 | Port | 7777 | 서버가 기다리는 포트 번호 |
-| Server Listen Address | 비어 있음 | 서버가 어느 주소로 오는 접속을 받을지. 비어 있으면 이 컴퓨터 안에서 오는 접속만 받는다 |
+| Allow Remote Connections? | 꺼짐 | 다른 컴퓨터에서 오는 접속도 받을지. 꺼져 있으면 이 컴퓨터 안에서 오는 접속만 받는다 |
 
-같은 PC에서 시험할 때는 이대로 충분합니다. 같은 공유기에 연결된 다른 PC에서 접속하려면, 호스트 PC의 Server Listen Address를 `0.0.0.0`으로 두어 어디서 오는 접속이든 받게 하고, 클라이언트 PC의 Address에 호스트 PC의 사설 IP를 적습니다. 사설 IP는 C# 소켓 과정 Chapter 01처럼 `ipconfig`로 확인합니다. 집 밖의 친구와 인터넷으로 접속하려면 두 공유기 사이를 이어 주는 중계 서비스가 따로 필요하며, 이 과정에서는 다루지 않습니다.
+같은 PC에서 시험할 때는 이대로 충분합니다. 같은 공유기에 연결된 다른 PC에서 접속하려면, 호스트 PC의 **Allow Remote Connections?**를 켜서 다른 컴퓨터에서 오는 접속도 받게 하고, 클라이언트 PC의 Address에 호스트 PC의 사설 IP를 적습니다. 사설 IP는 C# 소켓 과정 Chapter 01처럼 `ipconfig`로 확인합니다. 집 밖의 친구와 인터넷으로 접속하려면 두 공유기 사이를 이어 주는 중계 서비스가 따로 필요하며, 이 과정에서는 다루지 않습니다.
 
 Network Manager 컴포넌트의 **Run In Background**는 켜 둡니다. 켜져 있으면 창이 뒤로 가도 게임이 멈추지 않습니다. 창 두 개를 번갈아 누르며 시험하므로 꼭 필요합니다.
 
@@ -253,10 +253,10 @@ ClientConnected: Client 0
 1. **Window > Package Manager > Unity Registry**에서 `Multiplayer Play Mode`를 찾아 **Install**을 누른다.
 2. **Window > Play Mode > Scenarios**를 연다.
 3. **+** 버튼으로 시나리오를 만들고 이름을 `TwoPlayers`로 짓는다. **Initial Scene**에 `Arena`를 고른다.
-4. **Main Editor** 아래 **Editor** 체크가 켜져 있는지 보고, **Additional Editor Instances**의 **+**를 한 번 눌러 추가 에디터 하나를 만든다. 이름은 `Player 2`로 둔다.
+4. **Editor** 체크가 켜져 있는지 보고, **Additional Editor Instances**의 **+**를 한 번 눌러 추가 에디터 하나를 만든다. 이름은 `Player 2`로 둔다.
 5. 툴바의 Play 버튼 옆 시나리오 고르기 칸에서 `TwoPlayers`를 고르고 Play를 누른다.
 
-![Play Mode Scenarios 창과 툴바: 1 시나리오 목록의 TwoPlayers, 2 Initial Scene Arena, 3 Main Editor, 4 Additional Editor Instances의 Player 2와 + 버튼, 5 Play 버튼 옆 시나리오 고르기 칸](./img/02-play-mode-scenario.png)
+![Play Mode Scenarios 창과 툴바: 1 시나리오 목록의 TwoPlayers, 2 Initial Scene Arena, 3 Editor 체크, 4 Additional Editor Instances의 Player 2와 + 버튼, 5 Play 버튼 옆 시나리오 고르기 칸](./img/02-play-mode-scenario.png)
 
 처음에는 추가 에디터가 뜨는 데 시간이 조금 걸립니다. 창이 뜨면 본래 에디터에서 **Host**, `Player 2` 창에서 **Client**를 누릅니다. 창끼리 앞으로 꺼낼 때는 `Ctrl` + `F9`부터 `Ctrl` + `F12`까지가 1번부터 4번 플레이어 창입니다.
 
@@ -270,7 +270,7 @@ ClientConnected: Client 0
 ### 02-8 따라하기 — 처음 접속
 
 1. Universal 3D로 `NetArena`를 만들고 `Arena` 씬에 바닥과 카메라를 둔다.
-2. Netcode for GameObjects 2.13.3을 설치한다.
+2. Netcode for GameObjects 2.14.0을 설치한다.
 3. `NetworkManager` 오브젝트에 Network Manager와 Unity Transport를 붙인다.
 4. Network Object가 붙은 `Player` 캡슐 프리팹을 Default Player Prefab에 넣고, `Arena`를 Scene List에 넣는다.
 5. `NetworkStartUI`와 버튼 넷, 상태 글자를 만든다.
@@ -291,14 +291,14 @@ ClientConnected: Client 0
    - 조건: 두 창 모두 같은 PC에서 실행
 3. 문제: 같은 공유기의 다른 PC에서 접속하려면 두 PC의 Unity Transport 칸을 각각 어떻게 바꿔야 하는지 쓰세요.
    - 입력: 호스트 PC의 사설 IP가 `192.168.0.12`
-   - 출력: 호스트 PC의 Server Listen Address, 클라이언트 PC의 Address
+   - 출력: 호스트 PC의 Allow Remote Connections?, 클라이언트 PC의 Address
    - 조건: Port는 둘 다 7777
 
 ### 정답 포인트
 
 1. 호스트는 서버이면서 플레이어라 생기고, 클라이언트는 접속한 플레이어라 생긴다. 서버는 판정만 하고 플레이어가 아니라 생기지 않는다.
 2. 두 창의 Address와 Port가 같은지, 특히 빌드한 뒤 Port를 바꾸지 않았는지 본다. 빌드가 오래된 코드나 설정으로 돌고 있지 않은지 보고, 방화벽 창에서 막지 않았는지 확인한다.
-3. 호스트 PC는 Server Listen Address를 `0.0.0.0`으로 두어 밖에서 오는 접속도 받는다. 클라이언트 PC는 Address를 `192.168.0.12`로 바꾼다. 다른 PC에서 오는 접속이므로 호스트 PC 방화벽에서 개인 네트워크를 허용해야 한다.
+3. 호스트 PC는 Allow Remote Connections?를 켜서 밖에서 오는 접속도 받는다. 클라이언트 PC는 Address를 `192.168.0.12`로 바꾼다. 다른 PC에서 오는 접속이므로 호스트 PC 방화벽에서 개인 네트워크를 허용해야 한다.
 
 ---
 

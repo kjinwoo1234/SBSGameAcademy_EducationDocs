@@ -345,7 +345,7 @@ namespace NetArena.UI
 }
 ```
 
-![라운드 중과 끝난 뒤의 화면: 1 위 가운데 남은 초 42, 2 오른쪽 점수판 Player 1: 3, Player 0: 2, 3 결과 화면의 YOU WIN!, 4 호스트 화면에만 보이는 Start 버튼](./img/07-round-ui.png)
+![왼쪽부터 라운드 중의 클라이언트 창, 끝난 뒤의 호스트 창과 클라이언트 창: 1 위 가운데 남은 초 31, 2 오른쪽 점수판 Player 0: 2, Player 1: 1, 3 이긴 호스트 창의 YOU WIN!, 4 호스트 창에만 보이는 Start 버튼](./img/07-round-ui.png)
 
 #### 코드 해석
 
@@ -368,7 +368,7 @@ namespace NetArena.UI
 | 다시 Start | 점수가 모두 0이 되고 새 라운드 |
 | 호스트 Leave | 다른 사람은 시작 화면으로 돌아간다 |
 
-모두 되면 빌드합니다. 빌드하기 전에 02-3처럼 `NetworkManager`의 Unity Transport에서 Server Listen Address를 `0.0.0.0`으로, Address를 호스트가 될 내 PC의 사설 IP로 바꿉니다. 빌드한 게임에는 빌드한 순간의 값이 들어가므로 친구는 주소를 적을 필요가 없습니다. 2D 과정 Chapter 35처럼 Player Settings의 Product Name을 `NetArena`, Version을 `1.0`으로 두고 Windows로 빌드한 뒤, `BackUpThisFolder` 폴더를 뺀 나머지를 폴더째 압축해 친구에게 보냅니다. 친구가 처음 실행할 때 Windows가 낯선 프로그램이라는 경고를 띄울 수 있는데, 내가 보낸 파일이 맞으면 실행을 허락하게 안내합니다.
+모두 되면 빌드합니다. 빌드하기 전에 02-3처럼 `NetworkManager`의 Unity Transport에서 Allow Remote Connections?를 켜고, Address를 호스트가 될 내 PC의 사설 IP로 바꿉니다. 빌드한 게임에는 빌드한 순간의 값이 들어가므로 친구는 주소를 적을 필요가 없습니다. 2D 과정 Chapter 35처럼 Player Settings의 Product Name을 `NetArena`, Version을 `1.0`으로 두고 Windows로 빌드한 뒤, `BackUpThisFolder` 폴더를 뺀 나머지를 폴더째 압축해 친구에게 보냅니다. 친구가 처음 실행할 때 Windows가 낯선 프로그램이라는 경고를 띄울 수 있는데, 내가 보낸 파일이 맞으면 실행을 허락하게 안내합니다.
 
 같은 공유기에 연결된 PC에서 내가 빌드나 에디터로 Host를 누르면, 친구가 Client를 눌러 들어옵니다. 방화벽이 물으면 내 PC에서 개인 네트워크를 허용합니다. 다른 PC와 하면 06-7의 지연이 같은 PC보다 조금 더 느껴집니다. 사거리나 쿨다운을 조금씩 바꿔 가며 손맛이 어떻게 달라지는지 비교해 봅니다.
 
