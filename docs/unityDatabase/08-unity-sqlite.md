@@ -26,12 +26,12 @@ Unity에는 SQLite를 쓰는 기능이 들어 있지 않습니다. 그래서 다
 
 먼저 `Mono.Data.Sqlite.dll`을 내 PC의 Unity 설치 폴더에서 찾습니다.
 
-1. Unity Hub를 열고 왼쪽 **Installs**를 누른다. 이 과정에서 쓰는 Unity 6 버전 오른쪽의 톱니바퀴를 누르고 **Show in Explorer**를 누르면 설치 폴더가 열린다.
+1. Unity Hub를 열고 왼쪽 **설치**(Installs)를 누른다. 이 과정에서 쓰는 Unity 6 버전 오른쪽의 **관리**(Manage)를 누르고 **탐색기에 표시**(Show in Explorer)를 누르면 설치 폴더가 열린다.
 2. 열린 폴더에서 `Editor\Data\MonoBleedingEdge\lib\mono\4.5`로 들어간다. 전체 경로는 `C:\Program Files\Unity\Hub\Editor\6000.6.x\Editor\Data\MonoBleedingEdge\lib\mono\4.5`처럼 생겼다. 설치할 때 다른 드라이브를 골랐다면 앞부분이 다르다.
 3. 그 안의 `Mono.Data.Sqlite.dll`을 **복사**한다. 이 폴더의 파일은 Unity가 쓰는 것이므로 옮기거나 지우지 않는다.
 4. 이름이 비슷한 `4.5-api` 같은 폴더에도 같은 이름의 파일이 있지만, 그것은 내용이 빈 목록용 파일이라 쓸 수 없다. 꼭 `4.5` 폴더의 것을 쓴다.
 
-![Unity 설치 폴더: 1 Unity Hub Installs의 톱니바퀴 메뉴와 Show in Explorer, 2 탐색기 주소 표시줄의 Editor\Data\MonoBleedingEdge\lib\mono\4.5 경로, 3 폴더 안의 Mono.Data.Sqlite.dll](./img/08-unity-install-folder.png)
+![Unity 설치 폴더: 1 Unity Hub 설치 화면의 관리 메뉴와 탐색기에 표시, 2 탐색기 주소 표시줄의 Editor\Data\MonoBleedingEdge\lib\mono\4.5 경로, 3 폴더 안의 Mono.Data.Sqlite.dll](./img/08-unity-install-folder.png)
 
 다음은 `sqlite3.dll`입니다.
 

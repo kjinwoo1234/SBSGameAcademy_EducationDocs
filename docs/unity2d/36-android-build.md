@@ -28,7 +28,7 @@ Chapter 35에서 만든 `Bastion.exe`는 Windows에서만 실행됩니다. 휴�
 Chapter 01에서 에디터를 설치할 때 **Windows Build Support** 모듈을 함께 넣었습니다. Android용으로 빌드하려면 같은 자리에서 Android 모듈을 더합니다.
 
 1. Unity 에디터를 닫고 Unity Hub를 연다.
-2. 왼쪽 **설치**(Installs)를 누르고, 쓰고 있는 Unity 6000.6 오른쪽의 톱니바퀴 아이콘을 눌러 **모듈 추가**(Add modules)를 고른다.
+2. 왼쪽 **설치**(Installs)를 누르고, 쓰고 있는 Unity 6000.6 오른쪽의 **관리**(Manage)를 눌러 **모듈 관리**(Manage modules)를 고른다.
 3. 목록에서 **Android Build Support**를 체크한다. 왼쪽 화살표로 펼쳐 **OpenJDK**와 **Android SDK & NDK Tools**도 체크되어 있는지 확인한다.
 4. 다음으로 넘어가 약관 화면이 나오면 내용을 읽고, 동의하면 동의 칸을 체크한 뒤 **설치**(Install)를 누른다.
 
