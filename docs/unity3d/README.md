@@ -1,6 +1,6 @@
 # Unity 3D 자습 자료
 
-[Unity 2D 과정](../unity/README.md)을 마친 사람이 **3인칭 3D 액션 게임 한 편**을 만들며 3D 기능을 배우는 자료입니다.
+[Unity 2D 과정](../unity2d/README.md)을 마친 사람이 **3인칭 3D 액션 게임 한 편**을 만들며 3D 기능을 배우는 자료입니다.
 완성할 게임은 등불을 든 모험가가 안개 낀 숲의 옛 사원에 들어가 해골 전사와 해골 궁수를 물리치고, 사원을 지키는 돌 골렘(보스)을 쓰러뜨리는 **Lantern**입니다.
 장 번호는 만드는 순서입니다. 앞 장에서 만든 씬과 스크립트를 뒤 장에서 이어서 고치므로 순서대로 진행합니다.
 
@@ -13,7 +13,7 @@
 
 ## 선수지식
 
-- [Unity 2D 과정](../unity/README.md) Chapter 01~35. 에디터 사용법, 컴포넌트와 스크립트, Input System, ScriptableObject, Animator Controller, 상태 머신, 프리팹, 파티클, UI, 사운드, 빌드는 이 과정에서 다시 설명하지 않습니다. 처음 보는 말이 나오면 2D 과정의 같은 이름을 찾아 복습하세요.
+- [Unity 2D 과정](../unity2d/README.md) Chapter 01~35. 에디터 사용법, 컴포넌트와 스크립트, Input System, ScriptableObject, Animator Controller, 상태 머신, 프리팹, 파티클, UI, 사운드, 빌드는 이 과정에서 다시 설명하지 않습니다. 처음 보는 말이 나오면 2D 과정의 같은 이름을 찾아 복습하세요.
 - [C#](../csharp/README.md) 과정 Chapter 01~23
 
 ## 완주 후 역량

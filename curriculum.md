@@ -71,7 +71,7 @@
 | 6개월 | 3주 | 적·보스 | NavMesh·적 AI·보스 | NavMesh Surface 굽기, NavMesh Agent와 SetDestination, NavMesh Obstacle과 Link, 거리·시야각·가림 검사 감지, 순찰·추격·공격·피격·사망 상태, 근접·원거리 적 데이터 분리, 에이전트 종류 추가, 보스 패턴과 페이즈, Decal Projector 공격 예고 | 해골 전사와 해골 궁수, 돌 골렘 보스전 |
 | 6개월 | 4주 | 3D 마무리 | UI·사운드·최적화·빌드 | World Space Canvas 적 체력바, 피해 숫자, 3D 소리 거리 감쇠, 애니메이션 이벤트 발소리, Audio Mixer와 데시벨 음량, Reverb Zone, Stats와 Profiler, SRP Batcher·Static 배칭·LOD Group·Occlusion Culling, 그림자·카메라 거리, Windows 빌드 | 3D 액션 게임 포트폴리오 완성 |
 
-주차별 학습 자료는 다음과 같습니다. 3\~4개월은 [유니티 2D 자료](./docs/unity/README.md), 5\~6개월은 [유니티 3D 자료](./docs/unity3d/README.md)의 장 순서를 그대로 따릅니다.
+주차별 학습 자료는 다음과 같습니다. 3\~4개월은 [유니티 2D 자료](./docs/unity2d/README.md), 5\~6개월은 [유니티 3D 자료](./docs/unity3d/README.md)의 장 순서를 그대로 따릅니다.
 
 | 기간 | 자료 |
 |:---|:---|
