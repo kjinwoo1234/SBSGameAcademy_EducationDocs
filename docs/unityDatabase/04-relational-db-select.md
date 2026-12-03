@@ -254,7 +254,7 @@ SELECT name, gold FROM characters ORDER BY gold DESC LIMIT 3;
 - `LIMIT 3`: 줄 세운 결과에서 앞의 세 행만 남깁니다. `ORDER BY` 없이 `LIMIT`만 쓰면 어떤 세 행이 나올지 정해져 있지 않습니다.
 - 문의 순서는 늘 `SELECT … FROM … WHERE … ORDER BY … LIMIT …`입니다. 순서를 바꾸면 오류가 납니다.
 
-`WHERE`와 함께 쓰면 "전사가 아닌 캐릭터 가운데 레벨 낮은 두 명"처럼 질문을 조립할 수 있습니다.
+`WHERE`와 함께 쓰면 "마법사가 아닌 캐릭터 가운데 레벨 낮은 두 명"처럼 질문을 조립할 수 있습니다.
 
 ```sql
 SELECT name, level FROM characters WHERE job != '마법사' ORDER BY level LIMIT 2;
