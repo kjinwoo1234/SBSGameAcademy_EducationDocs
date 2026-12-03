@@ -181,7 +181,7 @@ Gravity Modifier가 음수면 중력을 거꾸로 받아 천천히 떠오릅니�
 
 마지막으로 불똥은 27-3~27-6에서 만든 것을 다시 씁니다. `FX_SwordSpark` 프리팹을 `FX_FireballExplosion` 위로 끌어다 자식으로 넣고 이름을 `Sparks`로 바꿉니다. 2D 과정 Chapter 24의 **중첩 프리팹**입니다. Shape를 `Sphere`로, Burst Count를 `40`으로 바꿔 사방으로 튀게 합니다. Stop Action은 `None`으로 바꿉니다. 지우는 일은 부모가 맡습니다.
 
-![FX_FireballExplosion의 구성: 1 Hierarchy의 부모 FX_FireballExplosion과 자식 Fire, Sparks, 2 부모의 Stop Action Destroy, 3 Scene 뷰에서 주황 불덩이와 그 둘레의 회색 연기, 사방으로 튀는 불똥](./img/27-explosion-hierarchy.png)
+![FX_FireballExplosion의 구성: 1 Hierarchy의 부모 FX_FireballExplosion과 자식 Fire, Sparks, 27-9에서 만들 Debris, 2 부모의 Stop Action Destroy, 3 Scene 뷰에서 터지는 불덩이와 사방으로 튀는 불똥](./img/27-explosion-hierarchy.png)
 
 | 오브젝트 | 사는 시간 | Order in Layer | 역할 |
 |---|---|---|---|
@@ -223,7 +223,7 @@ Chapter 18의 `Projectile`에는 이미 `hitEffectPrefab` 칸이 있고, 무언�
 
 `Projectile`은 이펙트를 `Quaternion.identity`, 즉 회전 없이 만듭니다. 그래서 프리팹 루트 `FX_FireballExplosion`의 회전은 쓰이지 않습니다. 연기와 불은 Sphere라서 방향이 없으니 괜찮고, 방향이 필요한 `Debris`는 자식의 회전으로 정해 두었으므로 늘 위로 튑니다. 루트 회전은 만드는 쪽 코드가 정하고, 그 안의 자식 회전은 프리팹이 정한다고 나눠 두면 헷갈리지 않습니다.
 
-![화염구 폭발: 1 벽에 맞아 터지는 주황 불덩이, 2 피어오르는 회색 연기, 3 사방으로 튀는 불똥, 4 바닥에서 튀어 오른 돌조각](./img/27-fireball-explosion.png)
+![화염구 폭발: 1 벽에 맞아 터지는 주황 불덩이, 2 불덩이 둘레로 번지는 불빛과 연기, 3 사방으로 튀는 불똥, 4 튀어 오른 돌조각](./img/27-fireball-explosion.png)
 
 ### 27-11 따라하기 — 타격과 폭발
 
