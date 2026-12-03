@@ -114,9 +114,9 @@ namespace Lantern.Save
 
 1. `Stage01`의 해골 전사, 해골 궁수, 골렘마다 `SaveId`를 붙이고 **Id**를 겹치지 않게 적는다.
 2. 숲길에 놓은 3D 과정 Chapter 29의 아이템 `Pickup_PotionSmall`, 금화, 열쇠에도 `SaveId`를 붙이고 Id를 적는다.
-3. 프리팹에 `SaveId`를 붙였다면 Id 칸은 비워 두고, 씬에 놓은 오브젝트마다 Id를 적는다. 씬에서 바꾼 칸은 Inspector에서 굵은 글씨로 보인다.
+3. 프리팹에 `SaveId`를 붙였다면 Id 칸은 비워 두고, 씬에 놓은 오브젝트마다 Id를 적는다. 씬에서 바꾼 칸은 Inspector에서 왼쪽에 파란 줄이 붙는다.
 
-![SaveId가 붙은 해골 전사: 1 Hierarchy의 SkeletonWarrior (1), 2 Inspector의 Save Id 컴포넌트와 Id 칸 forest_warrior_01, 3 프리팹 값과 달라 굵게 보이는 Id 칸](./img/11-save-id.png)
+![SaveId가 붙은 해골 전사: 1 Hierarchy의 SkeletonWarrior (1), 2 Inspector의 Save Id 컴포넌트와 Id 칸 forest_warrior_01, 3 프리팹 값과 달라 왼쪽에 파란 줄이 붙은 Id 칸](./img/11-save-id.png)
 
 ### 11-4 Health와 PlayerController에 함수 더하기
 
@@ -363,7 +363,7 @@ void OnCheckpoint(Checkpoint checkpoint)
 4. 땅 위에 빈 자식 `SpawnPoint`를 만들어 기둥에서 1.5미터쯤 떨어진 길 위에 두고 **Spawn Point** 칸에 넣는다.
 5. 숲 입구, 해골들을 지난 곳, 보스 방 앞에 하나씩 놓는다.
 
-![등불 기둥 체크포인트: 1 Scene 뷰의 CheckpointPost와 초록 Sphere Collider 범위, 2 기둥 옆 땅 위의 SpawnPoint와 길 쪽을 보는 파란 화살표, 3 Inspector의 Checkpoint 칸에 들어간 SpawnPoint와 Point Light](./img/11-checkpoint.png)
+![등불 기둥 체크포인트: 1 Scene 뷰의 CheckpointPost와 초록 Sphere Collider 범위, 2 Hierarchy의 자식 Point Light와 SpawnPoint, 3 Inspector의 Checkpoint 칸에 들어간 SpawnPoint와 Point Light](./img/11-checkpoint.png)
 
 실행해 체크포인트에 닿아 봅니다.
 

@@ -44,10 +44,10 @@ Unity에는 SQLite를 쓰는 기능이 들어 있지 않습니다. 그래서 다
 1. Project 창에서 `Assets` 바로 아래에 `Plugins` 폴더를 만들고, 그 안에 `x86_64` 폴더를 만든다.
 2. `Mono.Data.Sqlite.dll`을 `Assets/Plugins`에 끌어다 놓는다.
 3. `sqlite3.dll`을 `Assets/Plugins/x86_64`에 끌어다 놓는다.
-4. Project 창에서 `sqlite3.dll`을 클릭하고 Inspector를 본다. **Select platforms for plugin**에서 **Editor**와 **Standalone**에 체크가 있는지, 아래 **Platform settings**에서 Editor의 CPU가 `x86_64`, OS가 `Windows`인지, Standalone의 **Windows x86_64**에 체크가 있는지 확인한다. 다르면 고치고 **Apply**를 누른다.
+4. Project 창에서 `sqlite3.dll`을 클릭하고 Inspector를 본다. **Select platforms for plugin**에서 **Editor**와 **Standalone**에 체크가 있는지, 아래 **Platform settings**에서 Editor 탭의 Windows 아래 CPU가 `x64`인지, Standalone의 **Windows x86_64**에 체크가 있는지 확인한다. 다르면 고치고 **Apply**를 누른다.
 5. Unity 에디터를 껐다 다시 켠다. 네이티브 플러그인은 에디터가 한 번 읽어 들이면 바꿔도 바로 반영되지 않기 때문이다.
 
-![sqlite3.dll의 Inspector: 1 Assets/Plugins/x86_64 폴더의 sqlite3.dll, 2 Select platforms for plugin의 Editor와 Standalone 체크, 3 Platform settings의 CPU x86_64와 OS Windows, 4 Apply 버튼](./img/08-plugin-settings.png)
+![sqlite3.dll의 Inspector: 1 Assets/Plugins/x86_64 폴더의 sqlite3.dll, 2 Select platforms for plugin의 Editor와 Standalone 체크, 3 Platform settings의 Editor 탭에서 Windows 아래 CPU x64, 4 Apply 버튼](./img/08-plugin-settings.png)
 
 `Mono.Data.Sqlite.dll`은 원래 .NET Framework라는 C# 환경을 위해 만든 파일이라 안에서 `System.Data`라는 묶음을 씁니다. Unity 6의 기본 설정에서 그대로 컴파일되면 다음 소절로 넘어갑니다. 아래 표의 오류가 나면 하나씩 확인합니다.
 

@@ -381,7 +381,7 @@ namespace Lantern.EditorTools
 아이템 표 가져오기 끝: 5개
 ```
 
-![표를 가져온 뒤의 Unity: 1 위쪽 메뉴 Lantern > Import Item Table, 2 Data/Items 폴더의 potion_small, coin, temple_key와 새로 생긴 potion_large, bone 에셋, 3 potion_small 에셋 Inspector의 Id, Display Name, Max Stack, Description 값, 4 ItemCatalog의 Items 목록 5칸](./img/03-import-menu.png)
+![표를 가져온 뒤의 Unity: 1 Data/Items 폴더의 potion_small, coin, temple_key와 새로 생긴 potion_large, bone 에셋, 2 potion_small 에셋 Inspector의 Id, Display Name, Max Stack, Description 값](./img/03-import-menu.png)
 
 이제 `items.csv`에서 `potion_small`의 최대 개수를 5에서 10으로 고쳐 저장하고, Unity로 돌아와 메뉴를 다시 누릅니다. `potion_small` 에셋의 Max Stack이 10으로 바뀌어 있으면 성공입니다. Chapter 29의 인벤토리에서 작은 물약이 이제 한 칸에 10개까지 겹쳐 담깁니다.
 
