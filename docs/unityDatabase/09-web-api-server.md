@@ -210,7 +210,7 @@ class Program
 {"Error":"없는 주소입니다"}
 ```
 
-![브라우저로 연 랭킹 서버: 1 주소창의 http://localhost:5000/scores, 2 화면에 보이는 Entries JSON, 3 브라우저가 JSON을 보기 좋게 펼쳐 보여 주는 경우의 모습](./img/09-browser-json.png)
+브라우저에 따라 JSON을 줄을 바꾸고 들여써서 보기 좋게 펼쳐 보여 주기도 합니다. 모양만 다르고 내용은 같습니다.
 
 #### 코드 해석
 

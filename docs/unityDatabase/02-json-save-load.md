@@ -360,7 +360,18 @@ namespace Lantern.Save
 
 Chapter 01의 01-6처럼 저장 폴더를 열어 `save_1.json`을 메모장으로 열어 보세요. 02-5에서 본 들여쓰기 모양의 JSON이 들어 있습니다.
 
-![저장 폴더의 save_1.json을 메모장으로 연 화면: 1 파일 목록의 save_1.json, 2 들여쓰기된 Name, Level, Gold, Bag 키와 값](./img/02-save-json.png)
+**예상 결과** (메모장으로 연 `save_1.json`)
+
+```json
+{
+    "Name": "Arin",
+    "Level": 1,
+    "Gold": 30,
+    "Bag": []
+}
+```
+
+`Bag`은 아직 아무것도 넣지 않았으므로 빈 배열 `[]`로 저장됩니다.
 
 ### 02-7 저장 파일 버전
 
