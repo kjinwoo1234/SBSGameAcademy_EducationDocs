@@ -51,7 +51,7 @@ Chapter 08에서는 회전 속도 `90`을 곱하기 노드에 직접 적었습�
 
 **인스턴스 편집가능**(Instance Editable)은 레벨에 놓인 인스턴스마다 디테일 패널에서 값을 바꿀 수 있게 해 주는 옵션입니다. 켜면 내 블루프린트 탭의 변수 옆 눈 모양 아이콘이 뜬 눈으로 바뀝니다. 눈 아이콘을 눌러도 같은 옵션이 켜지고 꺼집니다.
 
-<!-- 그림 필요: 10-variable-move-direction.png — 번호 1 내 블루프린트 탭의 변수 + 버튼, 2 MoveDirection 변수와 뜬 눈 아이콘, 3 디테일 패널의 변수 타입 벡터, 4 인스턴스 편집가능 체크, 5 기본값 칸 을 표시 -->
+![1 내 블루프린트 탭의 변수 + 버튼, 2 MoveDirection 변수와 뜬 눈 아이콘, 3 디테일 패널의 변수 타입 벡터, 4 인스턴스 편집가능 체크, 5 기본값 칸](./img/10-variable-move-direction.png)
 
 #### 매 프레임 움직이기
 
@@ -148,7 +148,7 @@ On Component Begin Overlap (Trigger) ──▶ Print String
 |---|---|---|
 | 라이트 컬러 | 주황이나 빨강처럼 눈에 띄는 색 | 켜졌는지 바로 알아보려고 |
 | 강도 | 기본값의 두세 배 | 어두운 레벨에서 잘 보이게 |
-| 감쇠 반경 | `500` 정도 | 빛이 닿는 범위를 상자 주변으로 |
+| 어테뉴에이션 반경 | `500` 정도 | 빛이 닿는 범위를 상자 주변으로 |
 | 렌더링 → 표시 | 체크 해제 | 처음에는 꺼진 상태로 시작 |
 
 **표시**(Visible)를 끄면 컴포넌트가 사라진 것처럼 그려지지 않고, 라이트라면 빛을 내지 않습니다. 실행 중에 이 값을 켜면 불이 켜집니다.
@@ -172,7 +172,7 @@ On Component Begin Overlap (Trigger) ──▶ Cast To BP_Patrol ──(성공)�
                                          (Cast Failed: 연결 없음)        New Visibility ☑
 ```
 
-<!-- 그림 필요: 10-overlap-cast-light-on.png — 번호 1 On Component Begin Overlap (Trigger), 2 Cast To BP_Patrol의 Object 입력과 Other Actor 연결, 3 성공 실행 핀, 4 Cast Failed 핀, 5 Lamp와 Set Visibility의 New Visibility 체크 를 표시 -->
+![1 On Component Begin Overlap (Trigger), 2 Other Actor와 Cast To BP_Patrol의 Object 입력 연결, 3 성공 실행 핀, 4 Cast Failed 핀, 5 Lamp를 받은 Set Visibility의 New Visibility 체크](./img/10-overlap-cast-light-on.png)
 
 #### 노드 해석
 
@@ -283,7 +283,7 @@ L ──Pressed──▶ Set Visibility (Lamp, New Visibility ☑)
 
 #### 노드 해석
 
-- **입력 자동 수신**(Auto Receive Input): 게임이 시작될 때 이 액터가 지정한 플레이어의 키 입력을 받도록 등록합니다. `Player 0`은 첫 번째 플레이어를 뜻합니다. `사용 안 함`으로 두면 키 이벤트 노드를 연결해도 아무 일도 일어나지 않습니다.
+- **입력 자동 수신**(Auto Receive Input): 게임이 시작될 때 이 액터가 지정한 플레이어의 키 입력을 받도록 등록합니다. `Player 0`은 첫 번째 플레이어를 뜻합니다. `Disabled`으로 두면 키 이벤트 노드를 연결해도 아무 일도 일어나지 않습니다.
 - `Pressed`와 `Released`: 누르는 순간과 떼는 순간이 따로 나오므로, 둘을 반대 동작에 연결하면 "누르고 있는 동안만" 동작이 됩니다. `Pressed`만 쓰면 한 번 켜진 불이 꺼지지 않습니다.
 - `Set Visibility`는 10-3, 10-4에서 만든 노드를 다시 써도 됩니다. 실행 입력 핀에는 선을 여러 개 연결할 수 있습니다.
 
@@ -291,9 +291,9 @@ L ──Pressed──▶ Set Visibility (Lamp, New Visibility ☑)
 
 | 증상 | 원인 | 고치는 법 |
 |---|---|---|
-| 어떤 키도 반응하지 않는다 | 입력 자동 수신이 `사용 안 함` | 클래스 디폴트에서 `Player 0`으로 바꾼다 |
+| 어떤 키도 반응하지 않는다 | 입력 자동 수신이 `Disabled` | 클래스 디폴트에서 `Player 0`으로 바꾼다 |
 | 플레이 직후 키가 먹지 않는다 | 게임 화면에 포커스가 없다 | 플레이 화면을 한 번 클릭한다 |
-| 같은 키를 쓰는 두 액터 중 하나만 반응한다 | 먼저 받은 액터가 키를 써 버린다 | 키를 서로 다르게 하거나, 키 이벤트 노드의 디테일 패널에서 **입력 소비** 체크를 해제한다 |
+| 같은 키를 쓰는 두 액터 중 하나만 반응한다 | 먼저 받은 액터가 키를 써 버린다 | 키를 서로 다르게 하거나, 키 이벤트 노드의 디테일 패널에서 **Consume Input** 체크를 해제한다 |
 
 이 방법은 연습용으로 간단하지만 키가 블루프린트에 고정되어 버립니다. 플레이어가 조작 키를 바꾸거나 게임패드로 같은 동작을 하게 하기 어렵습니다. 키와 동작을 분리하는 제대로 된 입력 방식은 Chapter 19에서 다룹니다.
 
