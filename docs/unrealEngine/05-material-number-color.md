@@ -122,7 +122,7 @@ Chapter 04의 `M_MyMaterial`은 베이스 컬러에 색을 넣었지만, 미리�
 
 노드가 많아지면 볼 때마다 최종 색에 다시 연결하기 번거롭습니다. 디버그 노드를 우클릭하고 **노드 프리뷰 시작**을 누르면 그 노드가 파랗게 바뀌고, 최종 색에 연결하지 않아도 미리보기에 그 노드의 결과가 나옵니다. 끝나면 다시 우클릭해 **노드 프리뷰 중지**를 누릅니다. 노드 프리뷰는 연결을 바꾸지 않으므로, 확인을 마친 뒤 연결을 되돌리는 것을 잊어도 머티리얼이 망가지지 않습니다.
 
-<!-- 그림 필요: 05-debug-node-preview.png — 1 노드 프리뷰를 켠 DebugFloat3Values 노드(파란 테두리), 2 미리보기 창에 표시된 RGB 세 숫자 를 표시 -->
+![1 노드 프리뷰를 켠 DebugFloat3Values 노드, 2 미리보기 창에 표시된 RGB 세 숫자](./img/05-debug-node-preview.png)
 
 | 방법 | 연결을 바꾸나 | 쓰는 때 |
 |---|---|---|
@@ -269,7 +269,7 @@ HSV도 수 세 개이므로 3차원 벡터에 담습니다. RGB와 HSV 사이의
 
 미리보기가 빨강의 보색인 청록색 `(0, 1, 1)`이 되면 성공입니다. `HSVToRGB` 뒤에 `DebugFloat3Values`를 잠깐 붙여 숫자로 확인해도 좋습니다.
 
-<!-- 그림 필요: 05-complementary-color-graph.png — 1 RGBToHSV, 2 ComponentMask(R) → Add 0.5 → Frac, 3 ComponentMask(GB), 4 Append, 5 HSVToRGB → 최종 색 을 표시 -->
+![1 RGBToHSV, 2 ComponentMask(R) → Add 0.5 → Frac, 3 ComponentMask(GB), 4 Append, 5 HSVToRGB → 최종 색](./img/05-complementary-color-graph.png)
 
 #### 노드 해석
 
