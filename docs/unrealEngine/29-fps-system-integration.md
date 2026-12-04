@@ -101,6 +101,12 @@ public:
 	UFUNCTION(BlueprintPure, Category = Health)
 	float GetHealthPercent() const { return CurrentHealth / MaxHealth; }
 
+	UFUNCTION(BlueprintPure, Category = Health)
+	float GetCurrentHealth() const { return CurrentHealth; }
+
+	UFUNCTION(BlueprintPure, Category = Health)
+	float GetMaxHealth() const { return MaxHealth; }
+
 	bool IsDead() const { return CurrentHealth <= 0.0f; }
 
 	UPROPERTY(BlueprintAssignable, Category = Health)
@@ -130,7 +136,7 @@ private:
 - `FOnHealthChangedDelegate`는 Chapter 25에서 캐릭터에 만들었던 것과 같은 이름, 같은 모양입니다. 이름을 그대로 쓰므로 체력바 쪽 커스텀 이벤트의 `Current`, `Max` 핀도 그대로 맞습니다. 대신 캐릭터 헤더의 옛 선언은 29-4에서 반드시 지웁니다.
 - `FOnDeathDelegate`는 쓰러뜨린 컨트롤러 `Killer`를 함께 전달합니다. Chapter 24의 `OnCharacterDead`가 `Killer`를 받으므로 그대로 넘겨줄 수 있습니다.
 - `ReduceHealth`와 `Heal`이 체력을 바꾸는 유일한 길입니다. 길이 두 개뿐이라 체력이 바뀔 때 방송을 빠뜨릴 일이 없습니다.
-- `GetHealthPercent`에 `BlueprintPure`를 붙여 위젯 블루프린트에서 실행 핀 없이 값을 꺼낼 수 있게 했습니다. `ClampMin = "1.0"`은 디테일 패널에서 `MaxHealth`를 `0`으로 넣지 못하게 막아 나누기 오류를 예방합니다.
+- `GetHealthPercent`, `GetCurrentHealth`, `GetMaxHealth`에 `BlueprintPure`를 붙여 위젯 블루프린트에서 실행 핀 없이 값을 꺼낼 수 있게 했습니다. 변수 자체는 `private`이라 블루프린트가 직접 바꿀 수 없고, 읽는 길만 열어 둡니다. `ClampMin = "1.0"`은 디테일 패널에서 `MaxHealth`를 `0`으로 넣지 못하게 막아 나누기 오류를 예방합니다.
 - `HandleTakeAnyDamage`는 `OnTakeAnyDamage`에 등록할 함수라 매개변수 다섯 개를 엔진이 정한 순서 그대로 적고 `UFUNCTION()`을 붙입니다. 다이내믹 델리게이트에 등록하는 함수는 `UFUNCTION()`이 없으면 등록되지 않습니다.
 
 ```cpp
@@ -269,7 +275,8 @@ void AMyCharacter::HandleHitFlash(AActor* DamagedActor, float Damage, const UDam
 3. **Event Construct** 뒤 캐릭터 캐스트 결과 핀에서 `Get Health Component`를 꺼낸다.
 4. `Get Health Component`의 결과 핀에서 `Bind Event to On Health Changed`를 꺼낸다.
 5. 남겨 둔 커스텀 이벤트의 빨간 델리게이트 핀을 새 노드의 **Event** 핀에 연결한다.
-6. 캐스트의 실행 핀을 새 `Bind Event` 노드에 연결하고 **컴파일**을 누른다.
+6. 캐스트의 실행 핀을 새 `Bind Event` 노드에 연결한다.
+7. Chapter 25의 25-8에서 처음 값을 넣으려고 캐릭터에서 꺼낸 `Health`, `Max Health` 노드도 오류가 나 있다. 둘을 지우고, 3번의 `Get Health Component` 결과에서 `Get Current Health`와 `Get Max Health`를 꺼내 `HandleHealthChanged` 호출 노드의 **Current**와 **Max**에 연결한 뒤 **컴파일**을 누른다.
 
 <!-- 그림 필요: 29-widget-bind-health-component.png — 1 캐스트 결과에서 꺼낸 Get Health Component, 2 그 결과에 연결한 Bind Event to On Health Changed, 3 Event 핀에 이어진 커스텀 이벤트 를 표시 -->
 
@@ -286,6 +293,7 @@ void AMyCharacter::HandleHitFlash(AActor* DamagedActor, float Damage, const UDam
 | 빌드할 때 `FOnHealthChangedDelegate` 형식이 다시 정의되었다는 오류 | 캐릭터 헤더의 옛 선언을 지우지 않았습니다. `MyCharacter.cpp`가 두 헤더를 모두 포함하므로 같은 이름이 두 번 선언됩니다. 캐릭터 헤더 쪽을 지웁니다 |
 | 한 번 맞았는데 체력이 두 배로 깎인다 | 캐릭터의 `TakeDamage` 재정의를 남겨 두고 그 안에서도 체력을 깎고 있습니다. `TakeDamage`를 지웁니다 |
 | 맞아도 체력바가 움직이지 않는다 | `Bind Event` 노드의 실행 핀이 이어져 있지 않거나, 컴포넌트가 아닌 다른 대상에서 꺼냈습니다. 6번 단계를 확인합니다 |
+| 위젯 컴파일 오류가 남고 시작할 때 체력 글자가 비어 있다 | 처음 값을 넣는 호출이 아직 캐릭터의 지운 `Health`, `Max Health`를 읽고 있습니다. 7번 단계대로 컴포넌트의 getter로 바꿉니다 |
 
 ### 29-5 함정, 회복 아이템, 부서지는 상자
 
