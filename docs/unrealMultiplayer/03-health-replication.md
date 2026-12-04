@@ -29,14 +29,14 @@ Chapter 01에서 배운 원칙대로 고칩니다.
 
 ```cpp
 // HealthComponent.cpp
-void UHealthComponent::ReduceHealth(float Amount)
+void UHealthComponent::ReduceHealth(float Amount, AController* DamageInstigator)
 {
 	if (!GetOwner()->HasAuthority())
 	{
 		return;
 	}
 
-	if (Amount <= 0.0f || CurrentHealth <= 0.0f)
+	if (Amount <= 0.0f || IsDead())
 	{
 		return;
 	}
@@ -44,9 +44,9 @@ void UHealthComponent::ReduceHealth(float Amount)
 	CurrentHealth = FMath::Clamp(CurrentHealth - Amount, 0.0f, MaxHealth);
 	OnHealthChanged.Broadcast(CurrentHealth, MaxHealth);
 
-	if (CurrentHealth <= 0.0f)
+	if (IsDead())
 	{
-		OnDeath.Broadcast();
+		OnDeath.Broadcast(DamageInstigator);
 	}
 }
 ```
@@ -106,7 +106,7 @@ void UHealthComponent::OnRep_CurrentHealth()
 - `DOREPLIFETIME`으로 `CurrentHealth`를 복제 목록에 등록합니다.
 - `OnRep_CurrentHealth`는 클라이언트에 새 값이 도착하면 호출됩니다. 여기서 `OnHealthChanged`를 방송하면 언리얼 엔진 과정 Chapter 25에서 만든 체력바 위젯이 그대로 반응합니다. RepNotify 함수에는 `UFUNCTION()`이 필요합니다.
 
-RepNotify 함수는 **클라이언트에서만** 자동으로 호출됩니다. 서버에서는 호출되지 않으므로, 서버는 32-2의 `ReduceHealth` 안에서 직접 `OnHealthChanged`를 방송합니다. 리슨 서버의 호스트도 화면이 있는 플레이어이기 때문에 이 방송이 있어야 호스트의 체력바가 움직입니다.
+RepNotify 함수는 **클라이언트에서만** 자동으로 호출됩니다. 서버에서는 호출되지 않으므로, 서버는 03-2의 `ReduceHealth` 안에서 직접 `OnHealthChanged`를 방송합니다. 리슨 서버의 호스트도 화면이 있는 플레이어이기 때문에 이 방송이 있어야 호스트의 체력바가 움직입니다.
 
 ### 03-4 사망 처리 나누기
 

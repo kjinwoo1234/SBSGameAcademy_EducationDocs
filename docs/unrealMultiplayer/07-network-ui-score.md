@@ -168,7 +168,7 @@ void AMyPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
 
 복제되는 액터는 서버에서 만들어진 뒤 조금 늦게 클라이언트에 나타납니다. 클라이언트에서 "시작하자마자 한 번" 가져오는 코드는 이 시간 차이 때문에 실패할 수 있다는 점을 기억해 둡니다.
 
-클라이언트 창에서 체력바가 움직이지 않는다면 같은 원인입니다. 위젯이 만들어질 때 내 폰이 아직 도착하지 않아 Event Construct의 등록이 실패한 것입니다. 이때는 `HealthComponent.h`의 `GetHealthPercent` 위에 `UFUNCTION(BlueprintPure, Category = Health)`를 붙이고, 체력바의 퍼센트도 바인딩으로 바꿔 이 함수를 읽게 합니다.
+클라이언트 창에서 체력바가 움직이지 않는다면 같은 원인입니다. 위젯이 만들어질 때 내 폰이 아직 도착하지 않아 Event Construct의 등록이 실패한 것입니다. 이때는 체력바의 퍼센트를 바인딩으로 바꿔, 언리얼 엔진 과정 Chapter 29에서 `BlueprintPure`로 만든 `HealthComponent`의 `GetHealthPercent`를 읽게 합니다.
 
 ### 07-6 모두의 점수판
 
