@@ -368,8 +368,8 @@ void AMyProjectile::OnHit(UPrimitiveComponent* HitComponent, AActor* OtherActor,
 
 6. 빌드하고 에디터를 다시 연다.
 7. 콘텐츠 브라우저의 **C++ 클래스 → Practice** 폴더에서 `MyProjectile`을 우클릭하고 **MyProjectile 기반 블루프린트 클래스 생성**을 골라 이름을 `BP_MyProjectile`로 짓는다.
-8. `BP_MyProjectile`의 컴포넌트 탭에서 `Mesh`를 고르고 **스태틱 메시**에 시작용 콘텐츠의 구체 모형(`Shape_Sphere`)을 지정한다.
-9. `Mesh`의 **스케일**을 `0.2`로 줄여 `Collision` 구체(반지름 10cm) 크기에 맞춘다.
+8. `BP_MyProjectile`의 컴포넌트 탭에서 `Mesh`를 고르고 **스태틱 메시**에 엔진 기본 도형 `Sphere`를 지정한다. 목록에서 `엔진/콘텐츠/BasicShapes` 폴더를 열거나 `Sphere`로 검색한다. `엔진` 폴더가 보이지 않으면 콘텐츠 브라우저의 톱니바퀴 **세팅** → **엔진 콘텐츠**를 체크한다.
+9. 엔진의 `Sphere`는 지름 100cm에 피벗이 중심이므로, `Mesh`의 **스케일**을 `0.2`로 줄여 지름 20cm로 만들면 `Collision` 구체(반지름 10cm) 크기에 맞는다.
 10. 컴파일하고 저장한다.
 
 <!-- 그림 필요: 28-projectile-components.png — BP_MyProjectile 블루프린트의 컴포넌트 계층: Collision 아래 Mesh, 그리고 Movement 컴포넌트 -->
@@ -505,7 +505,7 @@ void AMyCharacter::FireProjectile()
 5. `GetMuzzleTransform`을 만들고 `Fire`에 로그를 찍어, **Fire Action**에 `IA_Fire`를 지정한 뒤 입력을 확인한다.
 6. `FireRange`, `FireDamage`를 추가하고 `Fire`를 라인 트레이스로 바꾼다. 과녁을 다섯 번 맞혀 쓰러지는지, 디버그 선 색이 맞는지 확인한다.
 7. 액터를 부모로 C++ 클래스 `MyProjectile`을 만들고 `Collision`, `Mesh`, `Movement`, `OnHit`을 채운다.
-8. 빌드하고 `BP_MyProjectile`을 만들어 메시에 `Shape_Sphere`를 넣고 스케일을 `0.2`로 줄인다.
+8. 빌드하고 `BP_MyProjectile`을 만들어 메시에 엔진 기본 도형 `Sphere`(`엔진/콘텐츠/BasicShapes`)를 넣고 스케일을 `0.2`로 줄인다.
 9. 캐릭터에 `ProjectileClass`를 추가하고 `Fire`를 발사체 스폰으로 바꾼 뒤, **Projectile Class**에 `BP_MyProjectile`을 지정해 쏴 본다.
 10. `BP_MyProjectile`의 `ProjectileGravityScale`을 `1`로 바꿔 포물선으로 날아가는지 본다.
 11. `bUseHitscan`, `FireHitscan`, `FireProjectile`을 추가해 `Fire`를 나누고, **Use Hitscan** 체크로 두 방식을 바꿔 가며 쏴 본다.

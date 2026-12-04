@@ -219,7 +219,7 @@ AMyActor::AMyActor()
 3. `F5`로 에디터를 다시 실행한다.
 4. 콘텐츠 브라우저의 `C++ 클래스/Practice` 폴더에서 `MyActor`를 레벨로 끌어다 놓는다.
 5. 아웃라이너에서 `MyActor`를 선택하고 디테일 패널 위쪽의 컴포넌트 목록을 본다.
-6. `Mesh1`을 선택하고 **스태틱 메시** 칸에서 `Shape_Sphere`를 고른다. `Mesh2`에는 `Shape_Cube`를 고른다.
+6. `Mesh1`을 선택하고 **스태틱 메시** 칸에서 `Sphere`를 고른다. 목록 위 검색 칸에 `Sphere`를 치면 빨리 찾을 수 있다. 엔진의 기본 도형(`엔진/콘텐츠/BasicShapes` 폴더)이다. `Mesh2`에는 `Cube`를 고른다.
 
 디테일 패널에 `Mesh1` 아래로 `Mesh2`가 들여쓰기되어 달려 있고, 뷰포트에서 구 위로 1미터 떨어진 곳에 큐브가 보이면 성공입니다. 레벨에서 액터를 옮기면 두 모양이 함께 움직입니다.
 
@@ -279,7 +279,7 @@ float Power = 10.0f;
 
 // MyActor.cpp 생성자 끝에 추가
 static ConstructorHelpers::FObjectFinder<UStaticMesh> SphereAsset(
-	TEXT("/Game/StarterContent/Shapes/Shape_Sphere.Shape_Sphere"));
+	TEXT("/Engine/BasicShapes/Sphere.Sphere"));
 
 if (SphereAsset.Succeeded())
 {
@@ -293,10 +293,10 @@ if (SphereAsset.Succeeded())
 - `UObject/ConstructorHelpers.h`는 `ConstructorHelpers`가 선언된 헤더입니다. 빠졌을 때 "`ConstructorHelpers`: 선언되지 않은 식별자" 오류가 나면 이 줄을 넣습니다.
 - `FObjectFinder<UStaticMesh>`의 꺾쇠 안은 찾을 에셋의 타입입니다. 스태틱 메시 에셋은 `UStaticMesh`, 그것을 보여 주는 부품은 `UStaticMeshComponent`로 서로 다른 클래스입니다. 꺾쇠에 컴포넌트 타입을 넣으면 찾기에 실패합니다.
 - `static`은 이 찾기를 처음 한 번만 하게 합니다. 생성자는 생각보다 자주 불리므로(17-7), 매번 디스크에서 에셋을 찾지 않게 하는 장치입니다.
-- 경로는 Chapter 15에서 배운 대로 콘텐츠 브라우저에서 에셋을 우클릭하고 **레퍼런스 복사**로 얻은 글자의 작은따옴표 안쪽입니다. 한 글자라도 틀리면 `Succeeded()`가 거짓이 되어 모양이 비고, 출력 로그에 경로를 찾지 못했다는 경고가 남습니다.
+- 경로는 Chapter 15에서 배운 대로 콘텐츠 브라우저에서 에셋을 우클릭하고 **레퍼런스 복사**로 얻은 글자의 작은따옴표 안쪽입니다. `/Engine/`으로 시작하는 경로는 엔진이 가진 콘텐츠이고, `/Game/`은 프로젝트의 `콘텐츠` 폴더입니다. 기본 도형은 엔진 쪽의 `BasicShapes` 폴더에 있고, `Sphere`는 지름 100센티미터에 피벗이 중심에 있는 구입니다. 한 글자라도 틀리면 `Succeeded()`가 거짓이 되어 모양이 비고, 출력 로그에 경로를 찾지 못했다는 경고가 남습니다.
 - 같은 에셋 하나를 두 컴포넌트가 함께 씁니다. 에셋은 "설계도"라서 여러 컴포넌트가 나눠 써도 복사되지 않습니다.
 
-빌드한 뒤 레벨에 `MyActor`를 새로 놓았을 때 두 컴포넌트 모두 스태틱 메시 칸에 `Shape_Sphere`가 들어 있으면 성공입니다. 이미 레벨에 놓여 있던 `MyActor`는 17-4에서 손으로 고른 값이 그대로 남아 있을 수 있습니다. 디테일 패널에서 바꾼 값이 클래스 기본값보다 우선하기 때문입니다. 지우고 새로 놓아 확인합니다.
+빌드한 뒤 레벨에 `MyActor`를 새로 놓았을 때 두 컴포넌트 모두 스태틱 메시 칸에 `Sphere`가 들어 있으면 성공입니다. 이미 레벨에 놓여 있던 `MyActor`는 17-4에서 손으로 고른 값이 그대로 남아 있을 수 있습니다. 디테일 패널에서 바꾼 값이 클래스 기본값보다 우선하기 때문입니다. 지우고 새로 놓아 확인합니다.
 
 `FObjectFinder`는 편리하지만 에셋 경로가 코드에 박힌다는 단점이 있습니다. 에셋을 다른 폴더로 옮기거나 이름을 바꾸면 찾지 못하고, 경로를 고치려면 다시 빌드해야 합니다. 그래서 실제 프로젝트에서는 아래처럼 나누는 방식을 더 많이 씁니다.
 
@@ -310,7 +310,7 @@ if (SphereAsset.Succeeded())
 1. 콘텐츠 브라우저의 `C++ 클래스/Practice` 폴더에서 `MyActor`를 우클릭한다.
 2. **MyActor 기반 블루프린트 클래스 생성**을 누르고 이름을 `BP_MyActor`로 짓는다.
 3. `BP_MyActor`를 열고 컴포넌트 탭에서 `Mesh2`를 선택한다.
-4. 디테일 패널의 **스태틱 메시** 칸에서 `Shape_Cube`를 고르고 **컴파일**, **저장**을 누른다.
+4. 디테일 패널의 **스태틱 메시** 칸에서 `Cube`를 고르고 **컴파일**, **저장**을 누른다.
 
 레벨에 `BP_MyActor`를 놓았을 때 `Mesh1`은 C++에서 정한 구, `Mesh2`는 블루프린트에서 고른 큐브로 나오면 성공입니다. C++ 기본값 위에 블루프린트 값이 덮어쓰인 것입니다.
 
@@ -507,7 +507,7 @@ AMyActor::AMyActor()
 	Mesh2->SetRelativeScale3D(FVector(0.6f, 0.6f, 0.6f));
 
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> SphereAsset(
-		TEXT("/Game/StarterContent/Shapes/Shape_Sphere.Shape_Sphere"));
+		TEXT("/Engine/BasicShapes/Sphere.Sphere"));
 
 	if (SphereAsset.Succeeded())
 	{

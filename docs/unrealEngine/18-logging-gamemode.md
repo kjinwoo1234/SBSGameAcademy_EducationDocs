@@ -341,7 +341,7 @@ void AMyGameMode::PostLogin(APlayerController* NewPlayer)
 
 월드 세팅에 값이 있으면 그 레벨에서는 프로젝트 세팅의 값보다 우선합니다. 연습 중에는 레벨 하나에만 적용하는 월드 세팅을 씁니다.
 
-1. `Minimal_Default` 레벨을 연다.
+1. Chapter 15에서 만든 `L_Practice` 레벨을 연다.
 2. 메뉴 바에서 **창 → 월드 세팅**을 누른다.
 3. **게임 모드** 항목의 **게임모드 오버라이드** 드롭다운에서 `MyGameMode`를 고른다.
 4. **선택된 게임 모드**를 펼쳐 디폴트 폰 클래스가 `DefaultPawn`, 플레이어 컨트롤러 클래스가 `MyPlayerController`인지 확인한다. 두 칸은 회색으로 잠겨 있다.
@@ -467,7 +467,7 @@ Chapter 19의 3인칭 템플릿 게임모드는 방법 1을 씁니다. 이 과�
 7. **툴 → 새 C++ 클래스**로 `MyGameMode`(Game Mode Base)와 `MyPlayerController`(Player Controller)를 만든다.
 8. `MyPlayerController`에 `PostInitializeComponents`와 `OnPossess`를 재정의해 `PLOG`를 넣는다.
 9. `MyGameMode` 생성자에서 `DefaultPawnClass`를 `ADefaultPawn::StaticClass()`, `PlayerControllerClass`를 `AMyPlayerController::StaticClass()`로 정하고, `PostLogin` 앞뒤에 `PLOG`를 넣는다.
-10. 에디터를 끄고 빌드한 뒤, `Minimal_Default` 레벨의 월드 세팅에서 게임모드 오버라이드를 `MyGameMode`로 정한다.
+10. 에디터를 끄고 빌드한 뒤, `L_Practice` 레벨의 월드 세팅에서 게임모드 오버라이드를 `MyGameMode`로 정한다.
 11. 플레이해 `PostInitializeComponents` → `PostLogin Begin` → `Possess` → `PostLogin End` 순서로 찍히는지 확인한다.
 12. `DefaultPawn`을 부모로 `BP_MyPawn`을 만들어 최대 속도를 `300`으로 낮추고, `FClassFinder`로 디폴트 폰을 `BP_MyPawn`으로 바꿔 느리게 날아다니는지와 `BP_MyPawn_C_0` 로그를 확인한다.
 13. `MyGameMode`를 부모로 `BP_MyGameMode`를 만들어 디폴트 폰 클래스를 `SpectatorPawn`으로 바꾸고, 월드 세팅에 지정해 `PostLogin End`의 폰 이름이 달라지는지 확인한다.

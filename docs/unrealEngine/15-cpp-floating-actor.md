@@ -52,10 +52,14 @@ Part 02에서는 블루프린트만으로 액터를 움직였습니다. Chapter 
 이제 C++ 프로젝트를 만듭니다. Part 02까지 쓴 레벨 연습 프로젝트는 블루프린트 프로젝트였으므로, 새 프로젝트를 만듭니다.
 
 1. 프로젝트 브라우저에서 **게임 → 기본**을 고른다.
-2. 프로젝트 디폴트에서 **C++**를 고르고 **시작용 콘텐츠**에 체크한다.
-3. 위치와 이름을 정하고 **생성**을 누른다. 이 과정의 예제 프로젝트 이름은 `Practice`이다.
+2. 프로젝트 디폴트에서 **C++**를 고른다.
+3. **프로젝트 위치**와 **프로젝트 이름**을 정하고 **생성**을 누른다. 이 과정의 예제 프로젝트 이름은 `Practice`이다.
 4. 처음 한 번은 빌드가 돌아 몇 분 걸린다. 끝나면 Visual Studio와 언리얼 에디터가 함께 열린다.
-5. 에디터에서 `콘텐츠/StarterContent/Maps/Minimal_Default` 레벨을 연다.
+5. 처음 열린 오픈 월드 예제 레벨 대신 새 레벨을 만든다. **파일 → 새 레벨**에서 **기본**을 고르고 **생성**을 누른다.
+6. `Ctrl + S`로 `콘텐츠/Maps` 폴더에 `L_Practice`라는 이름으로 저장한다.
+7. **편집 → 프로젝트 세팅 → 맵 & 모드**에서 **에디터 시작 맵**과 **게임 기본 맵**을 모두 `L_Practice`로 정한다.
+
+5~7은 Chapter 02의 02-3에서 한 것과 같습니다. `L_Practice`는 이후 장에서도 `Practice` 프로젝트의 연습 레벨로 씁니다.
 
 에디터가 열리고 콘텐츠 브라우저 왼쪽에 **C++ 클래스** 폴더가 보이면 성공입니다. 블루프린트 프로젝트에는 이 폴더가 없습니다.
 
@@ -205,7 +209,7 @@ AFloatingActor::AFloatingActor()
 	RootComponent = VisualMesh;
 
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeVisualAsset(
-		TEXT("/Game/StarterContent/Shapes/Shape_Cube.Shape_Cube"));
+		TEXT("/Engine/BasicShapes/Cube.Cube"));
 
 	if (CubeVisualAsset.Succeeded())
 	{
@@ -227,19 +231,26 @@ AFloatingActor::AFloatingActor()
 
 경로 문자열은 직접 외워 적지 않습니다. 엔진이 애셋을 찾을 때 쓰는 주소를 복사해 붙여 넣습니다.
 
-1. 콘텐츠 브라우저에서 `StarterContent/Shapes` 폴더를 연다.
-2. `Shape_Cube`를 우클릭하고 **레퍼런스 복사**를 누른다.
+1. 콘텐츠 브라우저에서 `엔진/콘텐츠/BasicShapes` 폴더를 연다. `엔진`이 보이지 않으면 콘텐츠 브라우저 오른쪽 위의 톱니바퀴 **세팅** 버튼에서 **엔진 콘텐츠**에 체크한다.
+2. `Cube`를 우클릭하고 **레퍼런스 복사**를 누른다.
 3. Visual Studio에서 `TEXT("")`의 따옴표 사이에 붙여 넣는다.
-4. 붙여 넣은 글자 `StaticMesh'/Game/StarterContent/Shapes/Shape_Cube.Shape_Cube'`에서 작은따옴표 안쪽만 남기고 앞의 `StaticMesh'`와 끝의 `'`를 지운다.
+4. 붙여 넣은 글자 `StaticMesh'/Engine/BasicShapes/Cube.Cube'`에서 작은따옴표 안쪽만 남기고 앞의 `StaticMesh'`와 끝의 `'`를 지운다.
 
 | 복사 메뉴 | 복사되는 것 | `FObjectFinder`에 쓰나 |
 |---|---|---|
-| **레퍼런스 복사** | `StaticMesh'/Game/...'` 엔진 안의 주소 | 쓴다. 작은따옴표 안쪽만 |
-| **파일 경로 복사** | `D:\...\Content\...\Shape_Cube.uasset` 하드디스크의 파일 위치 | 쓰지 않는다 |
+| **레퍼런스 복사** | `StaticMesh'/Engine/...'` 엔진 안의 주소 | 쓴다. 작은따옴표 안쪽만 |
+| **파일 경로 복사** | `C:\...\Engine\Content\BasicShapes\Cube.uasset` 하드디스크의 파일 위치 | 쓰지 않는다 |
 
-경로의 `/Game`은 프로젝트의 `Content` 폴더를 가리키는 이름입니다. 콘텐츠 브라우저에서 보이는 `콘텐츠` 폴더와 같습니다.
+경로의 맨 앞 이름은 애셋이 어느 콘텐츠에 들어 있는지를 가리킵니다.
 
-자주 하는 실수는 프로젝트를 만들 때 **시작용 콘텐츠**를 빼먹는 것입니다. 그러면 `StarterContent` 폴더가 없어 찾기가 실패하고, 빌드는 되는데 레벨에 놓은 `FloatingActor`가 보이지 않습니다. 출력 로그에 경로를 찾지 못했다는 메시지가 남습니다. 콘텐츠 브라우저의 **추가 → 기능 또는 콘텐츠 팩 추가**에서 시작용 콘텐츠를 추가하거나, 경로를 프로젝트에 있는 다른 메시로 바꿉니다.
+| 경로 앞부분 | 가리키는 곳 | 콘텐츠 브라우저에서 |
+|---|---|---|
+| `/Game/` | 프로젝트의 `Content` 폴더 | `콘텐츠` |
+| `/Engine/` | 엔진에 들어 있는 콘텐츠 | `엔진/콘텐츠` |
+
+`Cube`는 엔진에 들어 있는 기본 모형이라 어느 프로젝트에서나 같은 경로로 찾을 수 있습니다. 엔진 애셋은 여러 프로젝트가 함께 쓰므로 열어서 고치지 않고, 이렇게 가져다 쓰기만 합니다.
+
+자주 하는 실수는 경로를 손으로 적다가 틀리는 것입니다. `/Engine/` 대신 `/Game/`을 적거나 `BasicShapes`의 철자를 틀리면 찾기가 실패하고, 빌드는 되는데 레벨에 놓은 `FloatingActor`가 보이지 않습니다. 출력 로그에 경로를 찾지 못했다는 메시지가 남습니다. 이때는 **레퍼런스 복사**로 경로를 다시 붙여 넣습니다.
 
 ### 15-6 Tick에서 부유와 회전
 
@@ -402,16 +413,16 @@ Visual Studio 코드 창의 빨간 밑줄과 **오류 목록** 창은 **IntelliS
 
 ### 15-9 블루프린트와 연계
 
-큐브 말고 의자나 구가 떠다니게 하고 싶다면 어떻게 할까요? 생성자의 경로를 바꾸고 다시 빌드할 수도 있지만, 모양이 바뀔 때마다 코드를 고치는 것은 15-1에서 말한 "겉모습은 블루프린트" 원칙에 맞지 않습니다. 이 C++ 클래스를 부모로 블루프린트를 만들어 모양을 바꿉니다. Chapter 08에서 부모로 **액터**를 골랐던 자리에 직접 만든 `FloatingActor`를 고르는 것과 같습니다.
+큐브 말고 구나 원기둥이 떠다니게 하고 싶다면 어떻게 할까요? 생성자의 경로를 바꾸고 다시 빌드할 수도 있지만, 모양이 바뀔 때마다 코드를 고치는 것은 15-1에서 말한 "겉모습은 블루프린트" 원칙에 맞지 않습니다. 이 C++ 클래스를 부모로 블루프린트를 만들어 모양을 바꿉니다. Chapter 08에서 부모로 **액터**를 골랐던 자리에 직접 만든 `FloatingActor`를 고르는 것과 같습니다.
 
 1. 콘텐츠 브라우저에서 `C++ 클래스/Practice` 폴더의 `FloatingActor`를 우클릭하고 **FloatingActor 기반 블루프린트 클래스 생성**을 누른다.
 2. 이름을 `BP_FloatingActor`로 짓고 `콘텐츠` 폴더에 저장한다.
 3. 열린 블루프린트 에디터의 **컴포넌트** 탭에서 `VisualMesh`를 선택한다.
-4. 디테일 패널의 **스태틱 메시**를 다른 모형(예: `Shape_Sphere`)으로 바꾼다.
+4. 콘텐츠 브라우저의 `엔진/콘텐츠/BasicShapes`에서 다른 모형(예: `Sphere`)을 끌어다 디테일 패널의 **스태틱 메시** 칸에 놓는다.
 5. 툴바의 **클래스 디폴트**를 누르고 디테일 패널의 **FloatingActor** 묶음에서 **Rotation Speed**를 `90`으로 바꾼다.
 6. **컴파일**과 **저장**을 누르고 `BP_FloatingActor`를 레벨에 놓는다.
 
-<!-- 그림 필요: 15-bp-floating-actor-mesh.png — BP_FloatingActor 블루프린트 에디터에서 번호 1 컴포넌트 탭의 VisualMesh, 2 디테일 패널의 스태틱 메시 칸(Shape_Sphere), 3 툴바의 클래스 디폴트 버튼을 표시 -->
+<!-- 그림 필요: 15-bp-floating-actor-mesh.png — BP_FloatingActor 블루프린트 에디터에서 번호 1 컴포넌트 탭의 VisualMesh, 2 디테일 패널의 스태틱 메시 칸(Sphere), 3 툴바의 클래스 디폴트 버튼을 표시 -->
 
 
 플레이했을 때 바꾼 모형이 `FloatingActor`보다 빠르게 돌며 떠다니면 성공입니다. 이벤트 그래프에는 노드를 하나도 넣지 않았는데 움직이는 것은, 부모인 C++ 클래스의 `Tick`을 그대로 물려받았기 때문입니다.
@@ -429,20 +440,20 @@ Visual Studio 코드 창의 빨간 밑줄과 **오류 목록** 창은 **IntelliS
 ### 15-10 따라하기 — 부유하는 큐브
 
 1. Visual Studio Installer에서 **C++를 사용한 게임 개발** 워크로드가 설치되어 있는지 확인한다.
-2. 프로젝트 브라우저에서 **게임 → 기본**, **C++**, **시작용 콘텐츠** 체크로 `Practice` 프로젝트를 만든다.
-3. `Minimal_Default` 레벨을 열고 콘텐츠 브라우저에 **C++ 클래스** 폴더가 있는지 확인한다.
+2. 프로젝트 브라우저에서 **게임 → 기본**, **C++**로 `Practice` 프로젝트를 만든다.
+3. **파일 → 새 레벨 → 기본**으로 레벨을 만들어 `콘텐츠/Maps/L_Practice`로 저장하고, 에디터 시작 맵과 게임 기본 맵으로 정한다. 콘텐츠 브라우저에 **C++ 클래스** 폴더가 있는지 확인한다.
 4. **툴 → 새 C++ 클래스**에서 부모 **액터**, 이름 `FloatingActor`로 클래스를 만든다.
 5. `FloatingActor.h`의 `public:` 아래에 `UPROPERTY(VisibleAnywhere)`와 `UStaticMeshComponent* VisualMesh;`를 선언한다.
 6. `FloatingActor.cpp` 위쪽에 `Components/StaticMeshComponent.h`와 `UObject/ConstructorHelpers.h`를 `#include`한다.
 7. 생성자에서 `CreateDefaultSubobject`로 `VisualMesh`를 만들고 `RootComponent`로 정한다.
-8. `Shape_Cube`를 **레퍼런스 복사**해 `FObjectFinder` 경로로 넣고, `Succeeded()`일 때 `SetStaticMesh`로 지정한다.
+8. `엔진/콘텐츠/BasicShapes`의 `Cube`를 **레퍼런스 복사**해 `FObjectFinder` 경로로 넣고, `Succeeded()`일 때 `SetStaticMesh`로 지정한다.
 9. `Tick`에 부유와 회전 코드를 넣는다.
 10. 에디터를 닫고 Visual Studio에서 `Ctrl + Shift + B`로 빌드한 뒤 `F5`로 에디터를 연다.
 11. `C++ 클래스/Practice`의 `FloatingActor`를 레벨에 놓고 플레이해 떠다니며 도는지 확인한다.
 12. `Tick`의 회전 숫자를 `20.0f`에서 `60.0f`로 바꾸고 `Ctrl + Alt + F11`로 라이브 코딩해 더 빨리 도는지 확인한다. 확인한 뒤 `20.0f`로 되돌린다.
 13. 헤더에 `FloatSpeed`, `RotationSpeed`를 추가하고 `Tick`의 숫자를 변수로 바꾼 뒤, 에디터를 닫고 빌드한다.
 14. 레벨에 `FloatingActor`를 세 개 놓고 디테일 패널에서 **Rotation Speed**를 `20`, `90`, `180`으로 다르게 준다.
-15. `FloatingActor`를 부모로 `BP_FloatingActor`를 만들고 `VisualMesh`의 스태틱 메시를 `Shape_Sphere`로, 클래스 디폴트의 **Rotation Speed**를 `90`으로 바꾼다.
+15. `FloatingActor`를 부모로 `BP_FloatingActor`를 만들고 `VisualMesh`의 스태틱 메시를 `Sphere`로, 클래스 디폴트의 **Rotation Speed**를 `90`으로 바꾼다.
 16. `BP_FloatingActor`를 레벨에 놓고 플레이해 네 액터가 모두 다른 속도로 떠다니면 완성이다.
 
 헤더에 그대로 적은 `UCLASS`, `UPROPERTY`와 이름 앞의 `A`, `U`, `F`가 무엇인지는 Chapter 16에서 배웁니다.
@@ -481,14 +492,14 @@ Visual Studio 코드 창의 빨간 밑줄과 **오류 목록** 창은 **IntelliS
 
 ### 3. 보이지 않는 큐브
 
-빌드는 성공했고 `FloatingActor`를 레벨에 놓아 선택하면 위치 기즈모는 나타나는데, 큐브가 보이지 않습니다. 확인한 결과 프로젝트에 `StarterContent` 폴더가 없었습니다. 큐브가 보이지 않는 이유를 코드의 함수 이름을 넣어 한 문장으로 쓰세요.
+빌드는 성공했고 `FloatingActor`를 레벨에 놓아 선택하면 위치 기즈모는 나타나는데, 큐브가 보이지 않습니다. 확인한 결과 생성자의 경로가 `TEXT("/Game/BasicShapes/Cube.Cube")`로 적혀 있었습니다. 큐브가 보이지 않는 이유를 코드의 함수 이름을 넣어 한 문장으로 쓰세요.
 
 <details>
 <summary>정답</summary>
 
-`FObjectFinder`가 `/Game/StarterContent/Shapes/Shape_Cube` 경로에서 애셋을 찾지 못해 `Succeeded()`가 거짓이 되었고, 그래서 `SetStaticMesh`가 호출되지 않아 메시가 비어 있기 때문입니다.
+`FObjectFinder`가 `/Game/BasicShapes/Cube` 경로에서 애셋을 찾지 못해 `Succeeded()`가 거짓이 되었고, 그래서 `SetStaticMesh`가 호출되지 않아 메시가 비어 있기 때문입니다.
 
-시작용 콘텐츠를 추가하거나 경로를 프로젝트에 있는 다른 메시의 **레퍼런스 복사** 값으로 바꾸면 해결됩니다.
+`/Game/`은 프로젝트의 `콘텐츠` 폴더를 가리키는데, `BasicShapes`는 엔진 콘텐츠에 있습니다. `Cube`를 **레퍼런스 복사**해 `/Engine/BasicShapes/Cube.Cube`로 고치면 해결됩니다.
 
 </details>
 
