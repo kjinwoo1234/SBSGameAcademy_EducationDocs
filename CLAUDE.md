@@ -5,6 +5,10 @@
 - 장 형식 검사는 `.githooks/check-lecture.ps1`이 한다. 연습문제 0~5개와 정답, 메타 문구, 이미지 경로를 본다. 형식을 확인하려고 다른 장을 읽지 말고 이 스크립트를 돌린다.
   `powershell -NoProfile -File .githooks/check-lecture.ps1 docs/cpp/11-class.md`
 
+## 에디터 캡처
+- 언리얼·유니티 에디터 화면 조작과 캡처는 `agent-desktop` CLI로 한다. computer-use 도구는 쓰지 않는다.
+- 언리얼 에디터는 접근성 트리가 비어 있어 `--headed`로만 조작된다. 사용자에게 허락받고 쓴다.
+
 ## 토큰 절약
 장 문서 하나가 10만~17만 바이트라 통째로 읽으면 매우 비싸다.
 
