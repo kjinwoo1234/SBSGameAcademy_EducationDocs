@@ -7,9 +7,9 @@
 |---|---|
 | `01-blueprint-event-graph-example.png` | 블루프린트 이벤트 그래프: 이벤트 노드와 기능 노드가 선으로 연결된 예시 화면 |
 | `01-launcher-library-install.png` | 에픽게임즈 런처의 언리얼 엔진 > 라이브러리 탭에서 엔진 버전을 설치하는 화면 |
-| `01-project-browser-first-person.png` | 프로젝트 브라우저에서 게임 > 일인칭 템플릿과 블루프린트를 고르고 저장 위치·이름을 입력한 화면 |
-| `01-world-settings-default-pawn.png` | 월드 세팅 패널의 게임 모드 항목에서 디폴트 폰 클래스 드롭다운을 연 화면 |
-| `01-level-editor-layout.png` | 레벨 에디터 전체 화면에 메뉴 바·툴바·뷰포트·아웃라이너·디테일 패널·콘텐츠 브라우저 위치를 번호로 표시한 그림 |
+| `01-project-browser-first-person.png` | 새 프로젝트 창에서 게임 > 1인칭 템플릿과 블루프린트를 고르고 프로젝트 위치·이름을 입력한 화면 |
+| `01-world-settings-default-pawn.png` | 월드 세팅 탭에서 선택된 게임 모드를 펼치고 디폴트 폰 클래스 드롭다운을 연 화면 |
+| `01-level-editor-layout.png` | 레벨 에디터 전체 화면에 메뉴 바·툴바·뷰포트·아웃라이너·디테일 패널·콘텐츠 브라우저·콘텐츠 드로어 버튼 위치를 번호로 표시한 그림 |
 | `02-viewport-perspective-menu.png` | 뷰포트 왼쪽 위 원근 버튼을 눌러 상단·정면·좌측 뷰 목록이 펼쳐진 화면 |
 | `02-place-actors-panel.png` | 툴바의 추가 버튼을 눌러 액터 배치 패널을 연 화면과 셰이프 분류의 큐브 항목 |
 | `02-room-example.png` | 시작용 콘텐츠의 탁자·의자·벽을 배치해 만든 작은 방의 완성 예시 |
