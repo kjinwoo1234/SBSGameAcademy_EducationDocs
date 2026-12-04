@@ -21,8 +21,8 @@
 | `04-landscape-material-layer-group.png` | M_MyLandscape 그래프: TextureCoordinate·Tiling·Multiply가 텍스처 샘플 세 개의 UVs에 연결되고 MakeMaterialAttributes로 모이는 묶음 |
 | `04-landscape-paint-layers.png` | 랜드스케이프 페인트 탭의 레이어 목록에서 Grass·Asphalt 레이어를 만들고 지형 일부를 칠한 화면 |
 | `05-debug-node-preview.png` | DebugFloat3Values 노드에 노드 프리뷰를 켜서 미리보기 창에 RGB 세 값이 숫자로 표시된 화면 |
-| `05-complementary-color-graph.png` | 보색 머티리얼 그래프: RGBToHSV → ComponentMask(R) → Add 0.5 → Frac → Append ← ComponentMask(GB) → HSVToRGB → 최종 색 |
-| `06-pingpong-graph.png` | 왕복 흐름 그래프: Time → Frac 과 1-x 를 Min 으로 합치고 Multiply 2 를 거쳐 최종 색에 연결한 노드와 삼각형 모양 그래프 |
+| `05-complementary-color-graph.png` | 보색 머티리얼 그래프: RGBToHSV → ComponentMask(R) → Add 0.5 → Frac → Append ← ComponentMask(GB) → HSVToRGB → 최종색 |
+| `06-pingpong-graph.png` | 왕복 흐름 그래프: Time → Frac 과 1-x 를 Min 으로 합치고 Multiply 2 를 거쳐 최종색에 연결한 노드와 삼각형 모양 그래프 |
 | `06-uv-coordinates.png` | UV 좌표계: 왼쪽 위가 (0,0), 오른쪽 위가 (1,0), 왼쪽 아래가 (0,1), 오른쪽 아래가 (1,1)인 사각형 그림 |
 | `06-hsv-rainbow-gradient.png` | 가로 그레이디언트를 H로 사용해 만든 무지개 그레이디언트 그래프와 미리보기 |
 | `07-water-body-lake-placed.png` | 랜드스케이프 위에 호수 워터 바디를 놓아 지형이 자동으로 파이고 물이 채워진 화면 |
