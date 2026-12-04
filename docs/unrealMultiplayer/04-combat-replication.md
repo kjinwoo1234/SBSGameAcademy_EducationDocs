@@ -27,7 +27,7 @@ Chapter 03까지 고친 게임을 플레이어 수 2, 리슨 서버로 실행하
 
 Chapter 01에서 선언만 해 본 `Server_RequestFire`를 실제로 구현합니다. 클라이언트는 "쏘고 싶다"는 요청만 보내고, 쏠 수 있는지 판단하고 쏘는 일은 서버가 합니다.
 
-먼저 언리얼 엔진 과정 Chapter 27의 `Fire` 안에 있던 내용을 함수 두 개로 옮깁니다. 27-7의 6번을 이미 했다면 그 함수를 그대로 씁니다.
+먼저 언리얼 엔진 과정 Chapter 28의 `Fire` 안에 있던 내용을 함수 두 개로 옮깁니다. 27-7의 6번을 이미 했다면 그 함수를 그대로 씁니다.
 
 ```cpp
 // MyCharacter.h
@@ -188,7 +188,7 @@ Multicast_PlayFireFX(bHit, Hit.ImpactPoint, Hit.ImpactNormal);
 
 ### 04-5 근접 공격에 적용하기
 
-언리얼 엔진 과정 Chapter 20의 콤보 공격도 같은 원칙으로 나눕니다. 공격 동작은 모든 컴퓨터에서 보여야 하고, 판정과 데미지는 서버에서만 일어나야 합니다.
+언리얼 엔진 과정 Chapter 22의 콤보 공격도 같은 원칙으로 나눕니다. 공격 동작은 모든 컴퓨터에서 보여야 하고, 판정과 데미지는 서버에서만 일어나야 합니다.
 
 ```cpp
 // MyCharacter.h
@@ -220,7 +220,7 @@ void AMyCharacter::Multicast_Attack_Implementation()
 }
 ```
 
-`DoAttack`에는 언리얼 엔진 과정 Chapter 20에서 `Attack`에 있던 콤보 로직을 그대로 옮깁니다.
+`DoAttack`에는 언리얼 엔진 과정 Chapter 22에서 `Attack`에 있던 콤보 로직을 그대로 옮깁니다.
 
 **코드 해석**
 
@@ -238,7 +238,7 @@ void AMyCharacter::AttackCheck()
 		return;
 	}
 
-	// 언리얼 엔진 과정 Chapter 21의 스윕과 언리얼 엔진 과정 Chapter 22의 ApplyDamage는 그대로 둔다
+	// 언리얼 엔진 과정 Chapter 23의 스윕과 언리얼 엔진 과정 Chapter 24의 ApplyDamage는 그대로 둔다
 }
 ```
 

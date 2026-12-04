@@ -131,7 +131,7 @@ void UMyGameInstance::Init()
 - `Init`은 프로그램이 실행되자마자 한 번 호출됩니다.
 - `IOnlineSubsystem::Get()`은 설정에서 고른 온라인 서브시스템을 가져옵니다. 로그로 이름을 찍어 `NULL`인지 `Steam`인지 확인합니다.
 - `GetSessionInterface()`로 세션 인터페이스를 얻습니다. `IOnlineSessionPtr`은 이 인터페이스를 가리키는 스마트 포인터 타입이고, `IsValid()`로 비어 있지 않은지 확인합니다.
-- 네 개의 완료 델리게이트에 함수를 미리 등록해 둡니다. 언리얼 엔진 과정 Chapter 21에서 쓴 `AddUObject`입니다.
+- 네 개의 완료 델리게이트에 함수를 미리 등록해 둡니다. 언리얼 엔진 과정 Chapter 23에서 쓴 `AddUObject`입니다.
 
 빌드한 뒤 **편집 → 프로젝트 세팅 → 맵 & 모드 → 게임 인스턴스 클래스**를 `MyGameInstance`로 바꿉니다.
 

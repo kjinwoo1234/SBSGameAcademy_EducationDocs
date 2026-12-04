@@ -1,4 +1,4 @@
-# Chapter 17 3인칭 템플릿 분석
+# Chapter 19 3인칭 템플릿 분석
 
 ## 학습 목표
 
@@ -9,7 +9,7 @@
 
 ## 본문
 
-### 17-1 템플릿을 프로젝트에 추가하기
+### 19-1 템플릿을 프로젝트에 추가하기
 
 잘 만들어진 코드를 읽는 것은 좋은 공부 방법입니다. 에픽게임즈가 만든 3인칭 템플릿의 C++ 코드를 한 줄씩 읽으며 캐릭터가 어떻게 만들어지는지 배웁니다.
 
@@ -22,7 +22,7 @@
 
 최신 엔진 버전의 템플릿은 입력 처리 일부가 다른 클래스로 옮겨져 있어 아래 코드와 구성이 다를 수 있습니다. 함수 이름이 달라도 하는 일은 같으므로, 같은 역할을 하는 코드를 찾아 대조하며 읽습니다.
 
-### 17-2 게임모드가 폰을 지정하는 방법
+### 19-2 게임모드가 폰을 지정하는 방법
 
 월드 세팅을 열면 이 레벨의 게임모드가 템플릿의 게임모드로 되어 있고, 디폴트 폰 클래스만 바뀌어 있습니다. 게임모드 코드를 봅니다.
 
@@ -41,14 +41,14 @@ ATP_ThirdPersonGameMode::ATP_ThirdPersonGameMode()
 
 **코드 해석**
 
-- `FClassFinder`는 Chapter 13의 `FObjectFinder`와 비슷하지만 에셋이 아니라 **클래스**를 찾습니다. 블루프린트 클래스의 경로를 주면 그 클래스를 가져옵니다.
+- `FClassFinder`는 Chapter 15의 `FObjectFinder`와 비슷하지만 에셋이 아니라 **클래스**를 찾습니다. 블루프린트 클래스의 경로를 주면 그 클래스를 가져옵니다.
 - 찾은 클래스를 `DefaultPawnClass`에 넣습니다.
 
 게임모드가 하는 일은 이것뿐입니다. 이 템플릿의 모든 기능은 폰 쪽에 들어 있다는 뜻입니다.
 
-콘텐츠 브라우저에서 `BP_ThirdPersonCharacter`를 열어 보면 오른쪽 위에 부모 클래스가 C++ 캐릭터 클래스로 표시됩니다. 이벤트 그래프에는 기능이 없습니다. Chapter 13에서 배운 대로 기능은 C++에 두고, 블루프린트는 모형과 수치를 정하는 용도로만 쓴 구조입니다.
+콘텐츠 브라우저에서 `BP_ThirdPersonCharacter`를 열어 보면 오른쪽 위에 부모 클래스가 C++ 캐릭터 클래스로 표시됩니다. 이벤트 그래프에는 기능이 없습니다. Chapter 15에서 배운 대로 기능은 C++에 두고, 블루프린트는 모형과 수치를 정하는 용도로만 쓴 구조입니다.
 
-### 17-3 Config 지정자
+### 19-3 Config 지정자
 
 캐릭터 헤더의 클래스 선언은 이렇게 시작합니다.
 
@@ -73,7 +73,7 @@ int32 MyCustomProperty;
 MyCustomProperty=3
 ```
 
-`BeginPlay`에서 값을 로그로 확인합니다. Chapter 16에서 만든 `PLOG`를 쓰기 위해 캐릭터 소스 파일 위쪽에 `#include "Practice.h"`를 추가합니다.
+`BeginPlay`에서 값을 로그로 확인합니다. Chapter 18에서 만든 `PLOG`를 쓰기 위해 캐릭터 소스 파일 위쪽에 `#include "Practice.h"`를 추가합니다.
 
 ```cpp
 PLOG(Warning, TEXT("MyCustomProperty = %d"), MyCustomProperty);
@@ -91,7 +91,7 @@ PracticeLog: Warning: AMyCharacter::BeginPlay(52) MyCustomProperty = 3
 
 코드에서 `SaveConfig();`를 호출하면 반대로 지금 변수 값이 설정 파일에 저장됩니다. 이때 저장되는 위치는 `Saved/Config/WindowsEditor/Game.ini`입니다. 음량이나 마우스 감도처럼 다음 실행 때도 유지되어야 하는 설정에 씁니다.
 
-### 17-4 블루프린트 노출 지정자
+### 19-4 블루프린트 노출 지정자
 
 헤더의 멤버 변수 선언입니다.
 
@@ -109,7 +109,7 @@ UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input, meta = (AllowPrivat
 UInputAction* MoveAction;
 ```
 
-컴포넌트는 `VisibleAnywhere`, 에디터에서 지정할 에셋은 `EditAnywhere`입니다. Chapter 15에서 배운 규칙 그대로입니다. 나머지 지정자를 하나씩 봅니다.
+컴포넌트는 `VisibleAnywhere`, 에디터에서 지정할 에셋은 `EditAnywhere`입니다. Chapter 17에서 배운 규칙 그대로입니다. 나머지 지정자를 하나씩 봅니다.
 
 `BlueprintReadOnly`와 `BlueprintReadWrite`의 차이는 직접 비교하면 분명합니다. 헤더에 변수 두 개를 추가하고 빌드합니다.
 
@@ -132,7 +132,7 @@ int32 ReadWriteInteger;
 
 `meta = (...)`는 추가 옵션을 넣는 자리입니다. `AllowPrivateAccess = "true"`는 `private` 영역에 선언한 변수도 블루프린트에 노출되게 합니다. C++에서 클래스의 접근 지정자를 적지 않으면 `private`이라 다른 클래스가 접근할 수 없습니다. 다른 C++ 클래스에는 숨기면서 블루프린트 자식에게만 보여 주고 싶을 때 이 옵션을 씁니다.
 
-### 17-5 캡슐과 회전 설정
+### 19-5 캡슐과 회전 설정
 
 생성자의 첫 부분입니다.
 
@@ -154,7 +154,7 @@ AMyCharacter::AMyCharacter()
 
 `Pitch`는 고개를 끄덕이는 방향, `Yaw`는 좌우로 도는 방향, `Roll`은 옆으로 기울이는 방향의 회전입니다. 일인칭 게임이라면 `bUseControllerRotationYaw`를 `true`로 두어 마우스 방향으로 몸이 돌게 합니다.
 
-### 17-6 캐릭터 무브먼트 설정
+### 19-6 캐릭터 무브먼트 설정
 
 ```cpp
 	GetCharacterMovement()->bOrientRotationToMovement = true;
@@ -181,9 +181,9 @@ AMyCharacter::AMyCharacter()
 
 이 값들은 `BP_ThirdPersonCharacter`에서 캐릭터 무브먼트 컴포넌트를 선택하면 디테일 패널에 그대로 보입니다. 코드에 적힌 값은 기본값이고, 블루프린트에서 덮어쓸 수 있습니다.
 
-![BP_ThirdPersonCharacter에서 캐릭터 무브먼트 컴포넌트를 선택한 디테일 패널의 Max Walk Speed·Jump Z Velocity 항목](./img/17-character-movement-details.png)
+![BP_ThirdPersonCharacter에서 캐릭터 무브먼트 컴포넌트를 선택한 디테일 패널의 Max Walk Speed·Jump Z Velocity 항목](./img/19-character-movement-details.png)
 
-### 17-7 스프링 암과 카메라
+### 19-7 스프링 암과 카메라
 
 ```cpp
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
@@ -206,9 +206,9 @@ AMyCharacter::AMyCharacter()
 - `SetupAttachment(CameraBoom, USpringArmComponent::SocketName)`의 두 번째 값은 **소켓** 이름입니다. 소켓은 컴포넌트에서 다른 것을 붙일 수 있도록 미리 정해 둔 자리이고, 스프링 암은 막대 끝에 소켓을 하나 가지고 있습니다.
 - 카메라의 `bUsePawnControlRotation`은 `false`입니다. 막대가 이미 돌고 있으므로 카메라가 따로 돌 필요가 없습니다.
 
-### 17-8 Enhanced Input 에셋
+### 19-8 Enhanced Input 에셋
 
-Chapter 12에서는 키보드 이벤트 노드로 입력을 받았습니다. 그 방식은 키가 코드에 고정되어 키 설정을 바꾸거나 게임패드를 지원하기 어렵습니다.
+Chapter 10에서는 키보드 이벤트 노드로 입력을 받았습니다. 그 방식은 키가 코드에 고정되어 키 설정을 바꾸거나 게임패드를 지원하기 어렵습니다.
 
 **Enhanced Input**은 "어떤 키를 눌렀는가"와 "어떤 행동을 하려는가"를 분리하는 입력 시스템입니다. 에셋 두 종류를 씁니다.
 
@@ -219,13 +219,13 @@ Chapter 12에서는 키보드 이벤트 노드로 입력을 받았습니다. 그
 
 `콘텐츠/ThirdPerson/Input` 폴더에서 이 에셋들을 열어 봅니다. `IMC_Default`를 열면 `IA_Move`에 `W`, `A`, `S`, `D`와 게임패드 스틱이 함께 연결되어 있습니다.
 
-![입력 매핑 컨텍스트 IMC_Default 에디터에서 IA_Move 액션에 W·A·S·D 키가 매핑된 화면](./img/17-mapping-context-wasd.png)
+![입력 매핑 컨텍스트 IMC_Default 에디터에서 IA_Move 액션에 W·A·S·D 키가 매핑된 화면](./img/19-mapping-context-wasd.png)
 
 입력 액션에는 **값 타입**이 있습니다. 점프처럼 눌렀는지만 알면 되는 액션은 `Digital (bool)`, 이동처럼 앞뒤와 좌우 두 값이 필요한 액션은 `Axis2D`입니다.
 
 헤더에서 `EditAnywhere`로 선언된 `DefaultMappingContext`와 `MoveAction` 변수에 어떤 에셋을 넣을지는 `BP_ThirdPersonCharacter`의 디테일 패널에서 지정되어 있습니다.
 
-### 17-9 매핑 컨텍스트 등록과 액션 바인딩
+### 19-9 매핑 컨텍스트 등록과 액션 바인딩
 
 에셋을 만들었다고 바로 동작하지는 않습니다. 두 가지 연결이 필요합니다.
 
@@ -277,7 +277,7 @@ void AMyCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 - 시점 `Started`는 누르기 시작한 순간, `Triggered`는 누르고 있는 동안 매 프레임, `Completed`는 뗀 순간입니다.
 - `Jump`와 `StopJumping`은 `ACharacter`에 이미 만들어져 있는 함수입니다.
 
-### 17-10 이동과 시점 회전
+### 19-10 이동과 시점 회전
 
 바인딩된 두 함수입니다.
 
@@ -317,7 +317,7 @@ void AMyCharacter::Look(const FInputActionValue& Value)
 - `GetControlRotation()`은 컨트롤러가 바라보는 방향입니다. 그중 `Yaw`만 남겨 바닥과 평행한 방향을 만듭니다. 카메라가 위를 보고 있어도 캐릭터는 바닥을 따라 움직여야 하기 때문입니다.
 - `GetUnitAxis(EAxis::X)`는 그 방향을 기준으로 한 앞쪽, `EAxis::Y`는 오른쪽을 가리키는 길이 1의 벡터입니다.
 - `AddMovementInput(방향, 세기)`는 "이 방향으로 가고 싶다"고 캐릭터 무브먼트에 전달합니다. 실제 이동, 가속, 충돌 처리는 캐릭터 무브먼트가 합니다.
-- `AddControllerYawInput`과 `AddControllerPitchInput`은 컨트롤러의 바라보는 방향을 돌립니다. 17-7에서 스프링 암이 이 회전을 따라가도록 설정했으므로 카메라가 돕니다.
+- `AddControllerYawInput`과 `AddControllerPitchInput`은 컨트롤러의 바라보는 방향을 돌립니다. 19-7에서 스프링 암이 이 회전을 따라가도록 설정했으므로 카메라가 돕니다.
 
 키 입력부터 캐릭터가 움직이기까지의 흐름을 정리하면 다음과 같습니다.
 
@@ -327,7 +327,7 @@ void AMyCharacter::Look(const FInputActionValue& Value)
 4. `AddMovementInput`으로 방향이 전달된다.
 5. 캐릭터 무브먼트가 캐릭터를 이동시킨다.
 
-### 17-11 따라하기 — 템플릿 고쳐 보기
+### 19-11 따라하기 — 템플릿 고쳐 보기
 
 1. 프로젝트에 C++ 삼인칭 피처를 추가하고 빌드한다.
 2. `MyCustomProperty`를 `DefaultGame.ini`에서 읽어 로그로 확인한다.

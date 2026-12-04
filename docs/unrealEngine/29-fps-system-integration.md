@@ -44,7 +44,7 @@ Must 항목에는 구현 순서대로 번호를 붙입니다. 순서의 기준�
 
 ### 29-2 체력 컴포넌트
 
-Chapter 22에서 체력을 캐릭터 클래스에 넣었습니다. 29-1에서 정한 대로 체력을 컴포넌트로 옮겨 플레이어, 적, 부서지는 상자가 같은 코드를 쓰게 합니다.
+Chapter 24에서 체력을 캐릭터 클래스에 넣었습니다. 29-1에서 정한 대로 체력을 컴포넌트로 옮겨 플레이어, 적, 부서지는 상자가 같은 코드를 쓰게 합니다.
 
 **툴 → 새 C++ 클래스**로 부모가 **액터 컴포넌트**인 `HealthComponent`를 만듭니다.
 
@@ -158,11 +158,11 @@ void AMyCharacter::HandleDeath()
 }
 ```
 
-`LastDamageInstigator`는 `AController*` 타입의 멤버 변수로 헤더에 `UPROPERTY()`와 함께 추가합니다. 마지막으로 공격한 컨트롤러를 기억해 두었다가 쓰러질 때 Chapter 22의 `OnCharacterDead`로 전달합니다. 캐릭터에 있던 `Health`, `MaxHealth`, `OnHealthChanged`는 지우고, Chapter 25의 체력바 위젯은 캐릭터 대신 `HealthComponent`의 `OnHealthChanged`에 등록하도록 고칩니다.
+`LastDamageInstigator`는 `AController*` 타입의 멤버 변수로 헤더에 `UPROPERTY()`와 함께 추가합니다. 마지막으로 공격한 컨트롤러를 기억해 두었다가 쓰러질 때 Chapter 24의 `OnCharacterDead`로 전달합니다. 캐릭터에 있던 `Health`, `MaxHealth`, `OnHealthChanged`는 지우고, Chapter 25의 체력바 위젯은 캐릭터 대신 `HealthComponent`의 `OnHealthChanged`에 등록하도록 고칩니다.
 
 ### 29-3 데미지 오브젝트와 회복 아이템
 
-레벨에 놓아 두는 함정과 회복 아이템을 만듭니다. Chapter 12의 오버랩 감지를 C++로 옮긴 것입니다. 부모가 액터인 `DamageVolume` 클래스를 만듭니다.
+레벨에 놓아 두는 함정과 회복 아이템을 만듭니다. Chapter 10의 오버랩 감지를 C++로 옮긴 것입니다. 부모가 액터인 `DamageVolume` 클래스를 만듭니다.
 
 ```cpp
 // DamageVolume.h 의 클래스 안
@@ -286,7 +286,7 @@ if (bHit && ImpactFX != nullptr)
 
 ### 29-5 한 판의 흐름
 
-Chapter 22의 게임모드는 목표 점수에 도달하면 바로 레벨을 다시 열었습니다. 결과를 보여 주고 플레이어가 다시 시작을 고르게 바꿉니다.
+Chapter 24의 게임모드는 목표 점수에 도달하면 바로 레벨을 다시 열었습니다. 결과를 보여 주고 플레이어가 다시 시작을 고르게 바꿉니다.
 
 1. 위젯 블루프린트 `WBP_Result`를 만든다. 결과 문구 텍스트와 **다시 시작** 버튼을 놓는다.
 2. 버튼의 **On Clicked** 이벤트에 `Open Level (by Name)`과 `Get Current Level Name`을 연결한다.
@@ -331,7 +331,7 @@ if (PC != nullptr && ResultWidgetClass != nullptr)
 4. `DamageVolume`으로 함정과 회복 아이템을 만들어 레벨에 놓는다.
 5. 발사와 명중에 사운드와 이펙트를 붙인다.
 6. 승리와 패배 시 결과 화면을 띄우고 다시 시작 버튼을 연결한다.
-7. Chapter 23의 적을 여러 마리 놓고, 적이 플레이어에게 닿으면 데미지를 주게 한다.
+7. Chapter 26의 적을 여러 마리 놓고, 적이 플레이어에게 닿으면 데미지를 주게 한다.
 8. 폴리싱 점검 다섯 항목을 통과시키고, 남은 시간에 Should 항목을 넣는다.
 
 이 장으로 혼자 플레이하는 FPS 미니 게임이 한 바퀴 돕니다. [언리얼 멀티플레이](../unrealMultiplayer/README.md) 과정에서는 같은 게임을 여러 사람이 함께 플레이하도록 확장합니다.

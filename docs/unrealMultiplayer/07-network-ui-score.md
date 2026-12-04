@@ -129,7 +129,7 @@ void UMyGameInstance::OnFindSessionsComplete(bool bSuccess)
 
 ### 07-4 처치 점수 복제하기
 
-게임 레벨로 넘어갑니다. 언리얼 엔진 과정 Chapter 22에서 만든 `KillScore`는 아직 복제되지 않습니다. 서버에서만 값이 오르므로 클라이언트의 화면에는 계속 `0`으로 보입니다. Chapter 01의 방법으로 복제를 켭니다.
+게임 레벨로 넘어갑니다. 언리얼 엔진 과정 Chapter 24에서 만든 `KillScore`는 아직 복제되지 않습니다. 서버에서만 값이 오르므로 클라이언트의 화면에는 계속 `0`으로 보입니다. Chapter 01의 방법으로 복제를 켭니다.
 
 ```cpp
 // MyPlayerState.h
@@ -207,7 +207,7 @@ FString AMyGameState::GetScoreboardText() const
 
 **코드 해석**
 
-- `PlayerArray`는 언리얼 엔진 과정 Chapter 22의 게임모드에서 쓴 것과 같은 배열입니다. 게임 스테이트가 복제되므로 클라이언트에서도 읽을 수 있습니다.
+- `PlayerArray`는 언리얼 엔진 과정 Chapter 24의 게임모드에서 쓴 것과 같은 배열입니다. 게임 스테이트가 복제되므로 클라이언트에서도 읽을 수 있습니다.
 - `GetPlayerName()`은 플레이어 스테이트에 들어 있는 플레이어 이름입니다. 스팀 서브시스템에서는 스팀 닉네임이 들어옵니다.
 
 위젯에 붙입니다.
