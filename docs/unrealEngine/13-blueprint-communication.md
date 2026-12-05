@@ -66,9 +66,9 @@ Chapter 11에서 만든 **커스텀 이벤트**(Custom Event)는 이 블루프�
 5. 디테일 패널의 **변수 타입**을 눌러 `BP_Door`를 검색하고 **오브젝트 레퍼런스**를 고른다.
 6. **인스턴스 편집가능**에 체크하고 컴파일한다.
 
-<!-- 그림 필요: 13-variable-target-door.png — 번호 1 변수 타입에서 BP_Door 검색, 2 오브젝트 레퍼런스 항목, 3 인스턴스 편집가능 체크를 표시 -->
+![1 변수 타입 검색 칸의 BP_Door, 2 오브젝트 레퍼런스, 3 인스턴스 편집가능을 나타내는 눈 아이콘](./img/13-variable-target-door.png)
 
-변수 타입 목록에서 `BP_Door`에 마우스를 올리면 여러 갈래가 나옵니다. **오브젝트 레퍼런스**는 레벨에 있는 실물 하나를 가리키고, **클래스 레퍼런스**는 설계도 자체를 가리킵니다. 문을 열려면 실물이 필요하므로 오브젝트 레퍼런스를 고릅니다. 변수 아이콘이 파란색이면 오브젝트 레퍼런스, 보라색이면 클래스 레퍼런스입니다.
+변수 타입 목록에서 `BP_Door`에 마우스를 올리면 여러 갈래가 나옵니다. **오브젝트 레퍼런스**는 레벨에 있는 실물 하나를 가리키고, **클래스 레퍼런스**는 설계도 자체를 가리킵니다. 문을 열려면 실물이 필요하므로 오브젝트 레퍼런스를 고릅니다. 변수 아이콘이 파란색이면 오브젝트 레퍼런스, 보라색이면 클래스 레퍼런스입니다. **인스턴스 편집가능**에 체크하면 내 블루프린트 탭의 변수 오른쪽 눈 아이콘이 뜬 눈으로 바뀝니다. 이 눈 아이콘을 눌러도 같은 설정이 켜지고 꺼집니다.
 
 이제 변수를 통해 문을 부릅니다.
 
@@ -100,7 +100,7 @@ Chapter 11에서 만든 **커스텀 이벤트**(Custom Event)는 이 블루프�
 
 #### 레벨 블루프린트에서 레퍼런스 만들기
 
-레벨에 놓인 액터를 가리키는 또 다른 길이 있습니다. 툴바의 블루프린트 아이콘에서 **레벨 블루프린트 열기**를 누르면 그 레벨에서만 실행되는 **레벨 블루프린트**(Level Blueprint)가 열립니다. 뷰포트에서 문을 선택한 채 레벨 블루프린트 그래프를 우클릭하면 맨 위에 **선택한 액터로 레퍼런스 생성**이 나옵니다. 이것을 누르면 그 문을 가리키는 노드가 바로 생깁니다.
+레벨에 놓인 액터를 가리키는 또 다른 길이 있습니다. 툴바의 블루프린트 아이콘에서 **레벨 블루프린트 열기**를 누르면 그 레벨에서만 실행되는 **레벨 블루프린트**(Level Blueprint)가 열립니다. 뷰포트에서 문을 선택한 채 레벨 블루프린트 그래프를 우클릭하면 맨 위에 **BP_Door에 대한 레퍼런스 생성**이 나옵니다. 이것을 누르면 그 문을 가리키는 노드가 바로 생깁니다.
 
 레벨 블루프린트는 레벨에 놓인 액터를 이렇게 직접 가리킬 수 있지만, 다른 레벨에서는 쓸 수 없습니다. 여러 레벨에서 다시 쓸 장치는 `BP_Switch`처럼 액터 블루프린트에 레퍼런스 변수를 두고 만드는 것이 좋습니다. Chapter 14의 창고 부수기 게임은 레벨이 하나뿐이라 레벨 블루프린트로 진행합니다.
 
@@ -149,11 +149,11 @@ Chapter 11에서 만든 **커스텀 이벤트**(Custom Event)는 이 블루프�
 - 입력 **Object**: 확인할 레퍼런스입니다. 여기서는 상자에 들어온 **Other Actor**입니다.
 - 위쪽 실행 출력: Object가 `Pawn`이거나 그 자식 클래스일 때 실행됩니다. `DefaultPawn`, `BP_BallPawn`, 캐릭터 모두 `Pawn`의 자식이라 통과합니다.
 - **Cast Failed**: Object가 다른 클래스이거나 None일 때 실행됩니다. 실패는 오류가 아니라 정상적인 갈래입니다. 여기서는 확인용으로 글자를 찍었지만 실제로는 비워 두는 경우가 많습니다.
-- 출력 **As Pawn**: 성공했을 때 같은 실물을 `Pawn` 타입으로 가리키는 레퍼런스입니다. 이 핀에서는 액터에는 없고 폰에만 있는 함수, 예를 들어 `Get Controller`나 `Is Player Controlled`를 꺼낼 수 있습니다.
+- 출력 **As폰**: 성공했을 때 같은 실물을 `Pawn` 타입으로 가리키는 레퍼런스입니다. 이 핀에서는 액터에는 없고 폰에만 있는 함수, 예를 들어 `Get Controller`나 `Is Player Controlled`를 꺼낼 수 있습니다.
 
 폰을 몰고 스위치 상자에 들어가면 문이 열리고, `BP_Patrol` 공이 스위치 위를 지나가면 화면에 "플레이어가 아님"만 찍히면 성공입니다.
 
-캐스트는 클래스의 부모·자식 관계를 따라 확인합니다. 나중에 적 캐릭터처럼 AI가 조종하는 폰이 생기면 `Cast To Pawn`도 통과합니다. 그때는 **As Pawn**에서 `Is Player Controlled`를 꺼내 `Branch`로 한 번 더 거르거나, 플레이어 캐릭터 블루프린트로 직접 캐스트합니다.
+캐스트는 클래스의 부모·자식 관계를 따라 확인합니다. 나중에 적 캐릭터처럼 AI가 조종하는 폰이 생기면 `Cast To Pawn`도 통과합니다. 그때는 **As폰**에서 `Is Player Controlled`를 꺼내 `Branch`로 한 번 더 거르거나, 플레이어 캐릭터 블루프린트로 직접 캐스트합니다.
 
 **자주 하는 실수**: 같은 일을 하려고 `Get Player Character`를 썼는데 항상 None이 나옵니다. 이 노드는 조종 중인 폰이 **캐릭터**(Character)일 때만 레퍼런스를 줍니다. 레벨 연습 프로젝트의 `DefaultPawn`은 폰이지만 캐릭터가 아니므로 None입니다. 폰이면 충분한 일에는 `Get Player Pawn`을 씁니다.
 
@@ -198,7 +198,7 @@ Chapter 11에서 만든 **커스텀 이벤트**(Custom Event)는 이 블루프�
 5. `Event Interact`에 `Flip Flop` 노드를 연결한다. **A**에 `OpenDoor`를, **B**에 `CloseDoor`를 연결한다.
 6. 컴파일한다.
 
-<!-- 그림 필요: 13-class-settings-interface.png — 번호 1 툴바 클래스 세팅 버튼, 2 구현된 인터페이스의 추가 드롭다운, 3 내 블루프린트 탭의 인터페이스 항목을 표시 -->
+![1 툴바의 클래스 세팅, 2 구현된 인터페이스의 추가 드롭다운, 3 내 블루프린트 탭의 인터페이스 항목](./img/13-class-settings-interface.png)
 
 출력이 없는 인터페이스 함수는 구현하는 쪽에서 이벤트(`Event Interact`)가 됩니다. 출력을 하나라도 추가하면 이벤트가 아니라 함수가 되어, 내 블루프린트 탭의 인터페이스 목록에서 더블클릭해 안을 채웁니다. **Flip Flop**은 실행될 때마다 A와 B로 번갈아 내보내는 노드라서, 문은 메시지를 받을 때마다 열렸다 닫혔다 합니다.
 
@@ -218,12 +218,12 @@ Chapter 11에서 만든 **커스텀 이벤트**(Custom Event)는 이 블루프�
 1. `BP_Switch`에 변수 `Targets`를 만든다. 타입은 **액터 → 오브젝트 레퍼런스**, 변수 타입 오른쪽 아이콘을 눌러 **배열**로 바꾼다. **인스턴스 편집가능**에 체크한다.
 2. 캐스트 성공 뒤의 `Is Valid`와 `Open Door`를 지우고 `For Each Loop`를 연결한다. **Array**에 `Get Targets`를 연결한다.
 3. **Array Element** 핀을 드래그해 `Interact`를 검색하고, 편지봉투 아이콘이 있는 `Interact (Message)`를 고른다.
-4. **Loop Body**를 `Interact (Message)`에 연결하고, **Interactor**에 캐스트의 **As Pawn**을 연결한다.
+4. **Loop Body**를 `Interact (Message)`에 연결하고, **Interactor**에 캐스트의 **As폰**을 연결한다.
 5. 컴파일한다.
 6. 레벨에서 스위치를 선택하고 **Targets**에 `+`로 칸 세 개를 만들어 문, 램프, `BP_Patrol` 공을 하나씩 지정한다.
 7. 플레이하고 스위치를 밟았다 내려왔다 다시 밟는다.
 
-<!-- 그림 필요: 13-interface-message-node.png — 번호 1 For Each Loop의 Array Element, 2 편지봉투 아이콘이 있는 Interact (Message), 3 Interactor에 연결된 캐스트 출력을 표시 -->
+![1 For Each Loop의 Array Element, 2 편지봉투 아이콘이 붙은 Interact 메시지 노드, 3 Interactor에 연결된 캐스트 출력 As폰](./img/13-interface-message-node.png)
 
 밟을 때마다 문이 열렸다 닫히고, 램프가 켜졌다 꺼지고, 공이 멈추면 성공입니다.
 
@@ -245,8 +245,8 @@ Chapter 11에서 만든 **커스텀 이벤트**(Custom Event)는 이 블루프�
 #### 만들고 호출하기
 
 1. `BP_Switch`의 **내 블루프린트** 탭에서 **이벤트 디스패처** 옆 `+`를 누르고 이름을 `OnSwitchPressed`로 짓는다.
-2. `OnSwitchPressed`를 그래프로 끌어다 놓고 나오는 메뉴에서 **호출**을 고른다. `Call OnSwitchPressed` 노드가 생긴다.
-3. 캐스트 성공 출력과 `For Each Loop` 사이에 `Call OnSwitchPressed`를 끼워 넣는다.
+2. `OnSwitchPressed`를 그래프로 끌어다 놓고 나오는 메뉴에서 **호출**을 고른다. `Call On Switch Pressed` 노드가 생긴다.
+3. 캐스트 성공 출력과 `For Each Loop` 사이에 `Call On Switch Pressed`를 끼워 넣는다.
 4. 컴파일한다.
 
 이벤트 디스패처 이름은 `On`으로 시작해 "~했을 때"를 나타내는 것이 관례입니다. 디스패처를 선택하면 디테일 패널에서 입력을 추가할 수 있습니다. 입력을 넣으면 호출할 때 값을 함께 보내고, 듣는 쪽이 그 값을 받습니다.
@@ -258,24 +258,24 @@ Chapter 11에서 만든 **커스텀 이벤트**(Custom Event)는 이 블루프�
 1. 액터를 부모로 `BP_WarningLight`를 만들고 **포인트 라이트**를 붙인다. **라이트 컬러**를 빨간색으로, **렌더링 → 표시**는 체크 해제한다.
 2. 변수 `WatchedSwitch`를 만들고 타입을 `BP_Switch` **오브젝트 레퍼런스**로, **인스턴스 편집가능**에 체크한다.
 3. `Event BeginPlay`에 `Is Valid`를 연결하고 입력에 `Get WatchedSwitch`를 넣는다.
-4. `Get WatchedSwitch` 핀을 드래그해 `Bind Event to OnSwitchPressed`를 만들고 **Is Valid** 출력에 연결한다.
+4. `Get WatchedSwitch` 핀을 드래그해 `Bind Event to On Switch Pressed`를 만들고 **Is Valid** 출력에 연결한다.
 5. 바인드 노드 왼쪽 빨간 **Event** 핀을 드래그해 **커스텀 이벤트 추가**를 고르고 이름을 `HandleSwitchPressed`로 짓는다.
 6. `HandleSwitchPressed` 뒤에 포인트 라이트의 `Set Visibility`(**New Visibility** 체크) → `Delay`(**Duration** `2`) → `Set Visibility`(체크 해제)를 잇는다.
 7. 컴파일한다.
 8. 레벨의 천장 근처에 `BP_WarningLight`를 세 개 놓고, 세 개 모두 **Watched Switch**에 스위치를 지정한다.
 9. 플레이하고 스위치를 밟는다.
 
-<!-- 그림 필요: 13-bind-event-dispatcher.png — 번호 1 Event BeginPlay와 Is Valid, 2 Bind Event to OnSwitchPressed의 Target 핀, 3 빨간 Event 핀과 연결된 HandleSwitchPressed 커스텀 이벤트를 표시 -->
+![1 Event BeginPlay와 Is Valid, 2 Bind Event to On Switch Pressed의 Target 핀, 3 빨간 Event 핀과 연결된 HandleSwitchPressed 커스텀 이벤트](./img/13-bind-event-dispatcher.png)
 
 스위치를 밟는 순간 경고등 세 개가 동시에 2초 동안 켜지면 성공입니다. 스위치의 그래프에는 경고등이 한 번도 등장하지 않았다는 점을 확인하세요.
 
 #### 노드 해석
 
 - `Event BeginPlay` → `Is Valid`: 바인드는 게임이 시작될 때 한 번만 하면 됩니다. 스위치를 지정하지 않은 경고등은 건너뜁니다.
-- `Bind Event to OnSwitchPressed (Target: WatchedSwitch)`: "이 스위치가 OnSwitchPressed를 호출하면 내 이벤트를 실행해 달라"고 등록합니다. Target이 "누구의 외침을 들을지"입니다.
+- `Bind Event to On Switch Pressed (Target: WatchedSwitch)`: "이 스위치가 OnSwitchPressed를 호출하면 내 이벤트를 실행해 달라"고 등록합니다. Target이 "누구의 외침을 들을지"입니다.
 - 빨간 **Event** 핀 → `HandleSwitchPressed`: 호출되었을 때 실행될 이벤트입니다. 디스패처에 입력이 있으면 이 커스텀 이벤트에도 같은 입력 핀이 생깁니다.
-- `Call OnSwitchPressed`(스위치 쪽): 바인드한 모든 이벤트를 차례로 실행합니다. 아무도 바인드하지 않았으면 아무 일도 없습니다.
-- 더 이상 듣지 않으려면 `Unbind Event from OnSwitchPressed`를 부릅니다. 듣는 액터가 파괴되면 등록은 저절로 풀립니다.
+- `Call On Switch Pressed`(스위치 쪽): 바인드한 모든 이벤트를 차례로 실행합니다. 아무도 바인드하지 않았으면 아무 일도 없습니다.
+- 더 이상 듣지 않으려면 `Unbind Event from On Switch Pressed`를 부릅니다. 듣는 액터가 파괴되면 등록은 저절로 풀립니다.
 
 **자주 하는 실수**: 경고등 하나만 켜지고 나머지는 그대로입니다. **Watched Switch**는 인스턴스마다 따로 지정해야 하는데 처음 놓은 경고등에만 지정한 것입니다. 놓인 경고등을 모두 선택하면 디테일 패널에서 한 번에 지정할 수 있습니다.
 
@@ -283,8 +283,8 @@ Chapter 11에서 만든 **커스텀 이벤트**(Custom Event)는 이 블루프�
 
 레벨 블루프린트도 디스패처를 들을 수 있습니다.
 
-1. 뷰포트에서 스위치를 선택하고 레벨 블루프린트 그래프를 우클릭해 **선택한 액터로 레퍼런스 생성**을 누른다.
-2. 레퍼런스 핀을 드래그해 `Bind Event to OnSwitchPressed`를 만들고 `Event BeginPlay`에 연결한다.
+1. 뷰포트에서 스위치를 선택하고 레벨 블루프린트 그래프를 우클릭해 **BP_Switch에 대한 레퍼런스 생성**을 누른다.
+2. 레퍼런스 핀을 드래그해 `Bind Event to On Switch Pressed`를 만들고 `Event BeginPlay`에 연결한다.
 3. 빨간 **Event** 핀에서 커스텀 이벤트 `ShowOpenMessage`를 만들고 `Print String`으로 `창고 문이 열렸습니다`를 찍는다.
 
 스위치를 밟았을 때 경고등과 함께 화면에 글자가 찍히면 성공입니다. 스위치 하나의 호출을 경고등 세 개와 레벨 블루프린트가 함께 들었습니다.
