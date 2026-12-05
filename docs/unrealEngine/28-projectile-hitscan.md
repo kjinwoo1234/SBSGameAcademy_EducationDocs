@@ -74,7 +74,7 @@ GetMesh()->SetOwnerNoSee(true);
 
 총을 쏘려면 먼저 "쏜다"는 입력이 필요합니다. 근접 공격이 마우스 왼쪽 버튼을 쓰고 있으므로 발사는 오른쪽 버튼에 연결합니다. Chapter 22에서 `IA_Attack`을 만든 것과 같은 순서입니다.
 
-1. 콘텐츠 브라우저에서 `콘텐츠/ThirdPerson/Input/Actions` 폴더를 연다.
+1. 콘텐츠 브라우저에서 `콘텐츠/Input` 폴더를 연다.
 2. 빈 곳을 우클릭하고 **입력 → 입력 액션**을 골라 이름을 `IA_Fire`로 짓는다. 값 타입은 `Digital (bool)` 그대로 둔다.
 3. `IMC_Default`를 열어 **매핑** 옆의 **+**를 누르고, 새 칸에 `IA_Fire`를 고른 뒤 키를 **오른쪽 마우스 버튼**으로 정한다.
 4. 캐릭터 헤더에 액션 변수와 함수 두 개를 추가한다.
@@ -500,7 +500,7 @@ void AMyCharacter::FireProjectile()
 
 1. `MyCharacter` 생성자에서 `bUseControllerRotationYaw`를 켜고, `bOrientRotationToMovement`를 끄고, `CameraBoom` 길이를 `0`, 높이를 `70`으로 바꾸고, 메시의 소유자 숨김을 켠다.
 2. 빌드하고 `BP_ThirdPersonCharacter`의 같은 칸이 C++ 값과 같은지 확인한 뒤 1인칭으로 보이는지 플레이한다.
-3. `콘텐츠/ThirdPerson/Input/Actions`에 `IA_Fire`를 만들고 `IMC_Default`에서 오른쪽 마우스 버튼에 연결한다.
+3. `콘텐츠/Input`에 `IA_Fire`를 만들고 `IMC_Default`에서 오른쪽 마우스 버튼에 연결한다.
 4. 헤더에 `FireAction`, `Fire`, `GetMuzzleTransform`을 추가하고 `SetupPlayerInputComponent`에서 `Started`로 바인딩한다.
 5. `GetMuzzleTransform`을 만들고 `Fire`에 로그를 찍어, **Fire Action**에 `IA_Fire`를 지정한 뒤 입력을 확인한다.
 6. `FireRange`, `FireDamage`를 추가하고 `Fire`를 라인 트레이스로 바꾼다. 과녁을 다섯 번 맞혀 쓰러지는지, 디버그 선 색이 맞는지 확인한다.

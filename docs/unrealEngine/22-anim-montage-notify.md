@@ -59,7 +59,7 @@ Chapter 20의 스테이트 머신으로도 만들 수 있습니다. 공격 스�
 
 공격은 클릭으로 시작합니다. Chapter 19에서 점프 입력이 `IA_Jump` → `IMC_Default` → `BindAction` 순서로 연결되어 있던 것을 보았습니다. 공격도 같은 세 단계로 추가합니다.
 
-1. `콘텐츠/ThirdPerson/Input/Actions`에 입력 액션 `IA_Attack`을 만든다. 값 타입은 `Digital (bool)`이다.
+1. `콘텐츠/Input`에 입력 액션 `IA_Attack`을 만든다. 값 타입은 `Digital (bool)`이다.
 2. `IMC_Default`를 열어 매핑을 추가하고 `IA_Attack`에 **왼쪽 마우스 버튼**을 연결한다.
 3. 캐릭터 헤더에 액션 변수와 함수를 추가한다.
 

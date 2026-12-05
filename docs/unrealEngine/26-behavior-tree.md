@@ -262,7 +262,7 @@ PublicDependencyModuleNames.AddRange(new string[] {
 
 이제 태스크 클래스를 만듭니다.
 
-1. 에디터를 다시 열고 **툴 → 새로운 C++ 클래스**에서 **모든 클래스**를 펼쳐 `BTTask_BlackboardBase`를 찾아 부모로 고른다.
+1. 에디터를 다시 열고 **툴 → 새로운 C++ 클래스**에서 **모든 클래스** 탭을 눌러 `BTTask_BlackboardBase`를 찾아 부모로 고른다.
 2. 이름을 `BTTask_FindRandomPatrol`로 짓고 클래스를 만든다.
 3. 만들어진 헤더 파일을 아래처럼 고친다.
 

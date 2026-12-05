@@ -30,7 +30,7 @@ Chapter 10의 박스 콜리전은 두 번째 방법이었고, Chapter 19의 19-5
 
 콜리전은 평소에 보이지 않으므로 직접 켜서 확인해 봅니다.
 
-1. `Practice` 프로젝트에서 `ThirdPersonMap`을 열고 플레이를 누른다.
+1. `Practice` 프로젝트에서 `Lvl_ThirdPerson`을 열고 플레이를 누른다.
 2. 물결표(`~`) 키를 눌러 콘솔 창을 열고 `show collision`을 입력한 뒤 Enter를 누른다.
 3. 같은 명령을 한 번 더 입력해 원래대로 끈다.
 
@@ -424,7 +424,7 @@ void AMyCharacter::AttackCheck()
 
 ### 23-8 따라하기 — 공격 판정
 
-1. `ThirdPersonMap`에서 플레이하고 콘솔에 `show collision`을 입력해 캐릭터 캡슐과 벽의 콜리전을 확인한 뒤 끈다.
+1. `Lvl_ThirdPerson`에서 플레이하고 콘솔에 `show collision`을 입력해 캐릭터 캡슐과 벽의 콜리전을 확인한 뒤 끈다.
 2. **편집 → 프로젝트 세팅 → 엔진 → 콜리전**을 연다.
 3. 새 오브젝트 채널 `MyCharacter`(기본 반응 `Block`)를 만든다.
 4. 새 트레이스 채널 `Attack`(기본 반응 `Ignore`)을 만든다.
