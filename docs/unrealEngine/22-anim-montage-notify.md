@@ -36,10 +36,10 @@ Chapter 20의 스테이트 머신으로도 만들 수 있습니다. 공격 스�
 1. 콘텐츠 브라우저를 우클릭해 **애니메이션 → 애니메이션 몽타주**를 누른다.
 2. 스켈레톤으로 `SK_Mannequin`을 고르고 이름을 `AM_Attack`으로 짓는다.
 3. 더블클릭해 몽타주 에디터를 연다.
-4. 타임라인 위쪽 **몽타주** 트랙에 `Default`라는 **섹션**이 하나 있다. 우클릭해 이름을 `Attack1`로 바꾼다.
+4. 타임라인 위쪽 **몽타주** 트랙에 `Default`라는 **섹션**이 하나 있다. 클릭하면 디테일 패널에 **섹션 이름** 칸이 나온다. 이름을 `Attack1`로 바꾼다.
 5. 애셋 브라우저에서 Chapter 21에서 익스포트한 공격 시퀀스 `Paladin/Retargeted/AS_Attack1`~`AS_Attack4` 네 개를 번호 순서대로 타임라인으로 끌어다 놓는다.
 
-<!-- 그림 필요: 22-montage-editor.png — 몽타주 에디터: 위쪽 몽타주 트랙의 섹션 이름, 그 아래 지그재그로 배치된 공격 시퀀스 네 개, 아래쪽 노티파이 트랙 -->
+![몽타주 에디터: 몽타주 트랙의 Attack1 섹션, 슬롯 트랙에 지그재그로 놓인 AS_Attack1부터 AS_Attack4, 아래쪽 노티파이 트랙](./img/22-montage-editor.png)
 
 몽타주 에디터는 애니메이션 시퀀스 에디터와 비슷하지만 타임라인에 트랙이 더 있습니다.
 
@@ -47,7 +47,8 @@ Chapter 20의 스테이트 머신으로도 만들 수 있습니다. 공격 스�
 |---|---|
 | 몽타주 트랙 (맨 위) | 섹션 이름표가 붙는 곳. 섹션을 추가하고 이름을 바꾼다 |
 | 슬롯 트랙 | 끌어다 놓은 시퀀스가 놓이는 곳. 트랙 이름은 기본으로 `DefaultGroup.DefaultSlot`이다 |
-| 노티파이 트랙 | 동작 중 특정 시점에 신호를 보낼 표시(노티파이)를 꽂는 곳 (22-8) |
+| 타이밍 트랙 | 섹션 시작과 노티파이가 놓인 시점을 번호 표시로 보여 준다 |
+| 노티파이 트랙 | 동작 중 특정 시점에 신호를 보낼 표시(노티파이)를 꽂는 곳. 트랙 이름은 `1`, `2`로 붙는다 (22-8) |
 | 애셋 브라우저 | 이 스켈레톤으로 재생할 수 있는 시퀀스 목록 |
 | 몽타주 섹션 탭 | 섹션끼리 다음 섹션으로 이어지는지 연결을 보고 고치는 곳 (22-9) |
 
@@ -363,7 +364,7 @@ void AMyCharacter::OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted
 2. **노티파이 추가 → 새 노티파이**를 누르고 이름을 `AttackHitCheck`로 짓는다.
 3. 나머지 세 공격에도 같은 이름의 노티파이를 꽂는다. 두 번째부터는 목록에서 `AttackHitCheck`를 고르면 된다.
 
-<!-- 그림 필요: 22-notify-attackhitcheck.png — 1 노티파이 트랙, 2 첫 공격의 검이 앞을 지나는 지점에 꽂힌 AttackHitCheck, 3 나머지 공격의 AttackHitCheck 세 개를 표시 -->
+![AttackHitCheck 노티파이: 1 노티파이 트랙, 2 첫 공격에서 팔을 앞으로 뻗은 프레임에 꽂힌 AttackHitCheck, 3 나머지 공격의 AttackHitCheck 세 개](./img/22-notify-attackhitcheck.png)
 
 엔진은 노티파이를 지날 때 애님 인스턴스에서 `AnimNotify_노티파이이름`이라는 함수를 찾아 호출합니다. 다이내믹 델리게이트처럼 **이름으로** 찾기 때문에 반드시 `UFUNCTION()`이 붙어 있어야 합니다.
 
@@ -406,10 +407,10 @@ void UMyAnimInstance::AnimNotify_AttackHitCheck()
 
 1. `AM_Attack`의 몽타주 트랙에서 두 번째 공격이 시작되는 지점을 우클릭해 **새 몽타주 섹션**을 누르고 이름을 `Attack2`로 짓는다.
 2. 같은 방법으로 `Attack3`, `Attack4`를 만든다.
-3. 에디터 오른쪽 아래 **몽타주 섹션** 탭을 연다. 섹션들이 화살표로 이어져 있다.
-4. **링크 지우기**를 눌러 모든 연결을 끊는다.
+3. 에디터 오른쪽 아래 **몽타주 섹션** 탭을 연다. 섹션들이 서로 이어져 있다.
+4. **지우기**를 눌러 모든 연결을 끊는다. 끊으면 섹션마다 `프리뷰 [Attack1]`처럼 한 줄씩 따로 놓인다.
 
-<!-- 그림 필요: 22-montage-sections-unlinked.png — 몽타주 섹션 탭: Attack1~Attack4 섹션이 서로 연결되지 않고 따로 나열된 화면 -->
+![몽타주 트랙의 Attack1부터 Attack4 섹션과, 오른쪽 몽타주 섹션 탭에 서로 이어지지 않고 한 줄씩 따로 놓인 Attack1부터 Attack4](./img/22-montage-sections-unlinked.png)
 
 섹션이 이어져 있으면 한 섹션이 끝난 뒤 다음 섹션으로 자동으로 넘어갑니다. 연결을 끊으면 섹션 하나가 끝나는 순간 몽타주가 끝납니다. 다음 섹션으로 갈지는 이제 코드가 정합니다.
 
@@ -425,9 +426,9 @@ void UMyAnimInstance::AnimNotify_AttackHitCheck()
 5. 노티파이 트랙 이름 옆 메뉴에서 **노티파이 트랙 추가**를 눌러 두 번째 트랙을 만든다. 판정용과 콤보용 노티파이가 한 줄에 섞이지 않게 나누는 것이다.
 6. 새 트랙에서 첫 번째 공격의 휘두르기가 끝나갈 무렵을 우클릭해 `NextAttackCheck` 노티파이를 꽂는다.
 7. 두 번째, 세 번째 공격에도 꽂는다. 네 번째 공격은 다음 콤보가 없으므로 꽂지 않는다.
-8. `NextAttackCheck` 노티파이를 하나씩 선택하고 디테일 패널의 **몽타주 틱 타입**을 `Branching Point`로 바꾼다.
+8. `NextAttackCheck` 노티파이를 하나씩 선택하고 디테일 패널의 **카테고리 → 이벤트**를 펼치고 **몽타주 틱 타입**을 `Branching Point`로 바꾼다. 이벤트는 처음에 접혀 있다. 바꾸면 노티파이 앞에 화살표 아이콘이 붙는다.
 
-<!-- 그림 필요: 22-notify-tracks-combo.png — 1 AttackHitCheck가 있는 첫 번째 노티파이 트랙, 2 NextAttackCheck가 있는 두 번째 노티파이 트랙, 3 디테일 패널의 몽타주 틱 타입 Branching Point를 표시 -->
+![콤보 노티파이 트랙: 1 AttackHitCheck가 있는 노티파이 트랙 1, 2 NextAttackCheck 세 개가 있는 노티파이 트랙 2, 3 디테일 패널의 몽타주 틱 타입 Branching Point](./img/22-notify-tracks-combo.png)
 
 | 몽타주 틱 타입 | 신호를 받는 방식 | 쓰는 곳 |
 |---|---|---|
@@ -649,7 +650,7 @@ void AMyCharacter::AttackEndComboState()
 
 | 증상 | 원인 | 고치는 법 |
 |---|---|---|
-| 한 번 클릭했는데 네 동작이 모두 나온다 | 몽타주 섹션 링크가 남아 있다 | 22-9의 **링크 지우기**를 다시 한다 |
+| 한 번 클릭했는데 네 동작이 모두 나온다 | 몽타주 섹션 링크가 남아 있다 | 22-9의 **지우기**를 다시 한다 |
 | 연타해도 첫 공격만 나온다 | `AnimNotify_NextAttackCheck`의 철자가 노티파이 이름과 다르거나 `UFUNCTION()`이 없다 | 노티파이 이름과 함수 이름을 맞춘다 |
 | 연타하면 같은 동작이 다시 처음부터 나온다 | 섹션 이름이 `Attack2`가 아니어서 `Montage_JumpToSection`이 실패했다 | 섹션 이름을 띄어쓰기·대소문자까지 맞춘다 |
 | 콤보가 가끔 끊긴다 | `NextAttackCheck`의 몽타주 틱 타입이 `Queued`다 | `Branching Point`로 바꾼다 |
@@ -679,7 +680,7 @@ void AMyCharacter::AttackEndComboState()
 5. 캐릭터의 `PostInitializeComponents`에서 `OnMontageEnded`에 `OnAttackMontageEnded`를 `AddDynamic`으로 등록하고 `bIsAttacking`을 관리한다.
 6. 플레이 중 `F8`로 빠져나와 캐릭터를 선택하고, 디테일 패널의 **Is Attacking**이 공격 동안만 켜지는지 본다.
 7. 첫 번째 노티파이 트랙에 `AttackHitCheck` 노티파이 네 개를 꽂고 `AnimNotify_AttackHitCheck`의 로그가 네 번 찍히는지 확인한다.
-8. 몽타주 트랙에 `Attack2`~`Attack4` 섹션을 만들고 **몽타주 섹션** 탭에서 **링크 지우기**를 누른다.
+8. 몽타주 트랙에 `Attack2`~`Attack4` 섹션을 만들고 **몽타주 섹션** 탭에서 **지우기**를 누른다.
 9. 두 번째 노티파이 트랙에 `NextAttackCheck` 노티파이 세 개를 꽂고 몽타주 틱 타입을 `Branching Point`로 바꾼다.
 10. `MyAnimInstance`에 `OnNextAttackCheck`, `OnAttackHitCheck` 델리게이트와 섹션 이동 함수를 추가한다.
 11. 캐릭터에 콤보 변수 네 개와 `AttackStartComboState`, `AttackEndComboState`를 추가하고 `OnNextAttackCheck`에 람다를 등록한다.
