@@ -35,7 +35,7 @@ NGO는 Chapter 01에서 비교한 구조 중 **서버 권한**과 **호스트**�
 
 1. Unity Hub에서 **Universal 3D** 템플릿으로 `NetArena` 프로젝트를 만든다. 3D 과정 Chapter 01과 같다.
 2. `Assets`에 `_NetArena` 폴더를 만들고, 그 안에 `Scenes`, `Scripts`, `Prefabs`, `Input` 폴더를 만든다.
-3. **File > New Scene**에서 **Standard (URP)**로 새 씬을 만들고 `_NetArena/Scenes`에 `Arena`로 저장한다.
+3. **File > New Scene**에서 **Basic (URP)**로 새 씬을 만들고 `_NetArena/Scenes`에 `Arena`로 저장한다.
 4. **3D Object > Plane**으로 바닥을 만들고 Position (0, 0, 0), Scale (2, 1, 2)로 둔다. 가로세로 20미터 바닥이 된다.
 5. `Main Camera`를 Position (0, 14, -12), Rotation (50, 0, 0)으로 두어 바닥 가운데를 비스듬히 내려다보게 한다.
 

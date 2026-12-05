@@ -394,6 +394,8 @@ namespace NetArena.Player
 5. 에디터가 호스트일 때 Hierarchy에서 Network Object 컴포넌트의 OwnerClientId가 1인 `Player(Clone)`을 고른다. 03-6에서 고른 1번 캐릭터다.
 6. 클라이언트 창에서 스페이스바를 누르고, Inspector의 Transform에서 Position Y가 1보다 커졌다가 다시 1로 돌아오는지 본다.
 
+![클라이언트가 점프한 순간의 두 창. 왼쪽은 호스트 창, 오른쪽은 클라이언트 창: 1 호스트 창에서 떠오른 1번 캐릭터, 2 클라이언트 창에서 떠오른 1번 캐릭터, 3 캐릭터에서 떨어져 바닥에 남은 그림자](./img/04-jump-sync.png)
+
 호스트의 Position Y가 바뀌는 것은 클라이언트가 바꾼 위치가 NetworkTransform으로 도착했다는 뜻입니다. RPC 코드는 한 줄도 쓰지 않았습니다.
 
 정리하면 RPC가 필요한 곳은 **위치나 값으로 남지 않는 일**입니다.
