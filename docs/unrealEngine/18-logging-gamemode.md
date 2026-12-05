@@ -246,9 +246,9 @@ C++ 게임모드의 부모 클래스는 두 가지입니다.
 
 Chapter 12에서 `BP_PracticeGameMode`의 디폴트 폰 칸을 드롭다운으로 골랐다면, C++ 게임모드는 생성자에서 변수에 클래스를 넣어 같은 일을 합니다. 입장 순서를 확인하려면 플레이어 컨트롤러 쪽에서도 로그를 찍어야 하므로, 플레이어 컨트롤러 클래스도 함께 만듭니다.
 
-1. 에디터에서 **툴 → 새 C++ 클래스**를 누른다.
+1. 에디터에서 **툴 → 새로운 C++ 클래스**를 누른다.
 2. 부모 클래스 목록에서 **Game Mode Base**를 고르고 **다음**을 누른다. 이름을 `MyGameMode`로 짓고 **클래스 생성**을 누른다.
-3. 다시 **툴 → 새 C++ 클래스**를 누르고 **Player Controller**를 골라 이름을 `MyPlayerController`로 짓는다.
+3. 다시 **툴 → 새로운 C++ 클래스**를 누르고 **Player Controller**를 골라 이름을 `MyPlayerController`로 짓는다.
 4. 에디터를 닫고 아래 코드를 넣는다.
 
 ```cpp
@@ -464,7 +464,7 @@ Chapter 19의 3인칭 템플릿 게임모드는 방법 1을 씁니다. 이 과�
 4. `Practice.h`에 `PLOG_CALLINFO`, `PLOG_S`, `PLOG` 매크로를 추가한다.
 5. `FloatingActor`의 `BeginPlay`에 `PLOG_S(Warning);`을 넣어 `AFloatingActor::BeginPlay(줄번호)`가 찍히는지 확인한다.
 6. Chapter 16의 컨테이너 예제에서 `Total`과 `RifleAmmo` 값을 `PLOG`로 찍어 `60`과 `30`이 나오는지 확인한다.
-7. **툴 → 새 C++ 클래스**로 `MyGameMode`(Game Mode Base)와 `MyPlayerController`(Player Controller)를 만든다.
+7. **툴 → 새로운 C++ 클래스**로 `MyGameMode`(Game Mode Base)와 `MyPlayerController`(Player Controller)를 만든다.
 8. `MyPlayerController`에 `PostInitializeComponents`와 `OnPossess`를 재정의해 `PLOG`를 넣는다.
 9. `MyGameMode` 생성자에서 `DefaultPawnClass`를 `ADefaultPawn::StaticClass()`, `PlayerControllerClass`를 `AMyPlayerController::StaticClass()`로 정하고, `PostLogin` 앞뒤에 `PLOG`를 넣는다.
 10. 에디터를 끄고 빌드한 뒤, `L_Practice` 레벨의 월드 세팅에서 게임모드 오버라이드를 `MyGameMode`로 정한다.

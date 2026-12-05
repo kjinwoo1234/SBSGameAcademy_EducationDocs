@@ -61,7 +61,7 @@ Part 02에서는 블루프린트만으로 액터를 움직였습니다. Chapter 
 
 5~7은 Chapter 02의 02-3에서 한 것과 같습니다. `L_Practice`는 이후 장에서도 `Practice` 프로젝트의 연습 레벨로 씁니다.
 
-에디터가 열리고 콘텐츠 브라우저 왼쪽에 **C++ 클래스** 폴더가 보이면 성공입니다. 블루프린트 프로젝트에는 이 폴더가 없습니다.
+에디터가 열리고 뷰포트에 `L_Practice` 레벨이 보이면 성공입니다. 콘텐츠 브라우저 왼쪽의 **C++ 클래스** 폴더는 아직 없습니다. 15-3에서 첫 C++ 클래스를 만들면 생깁니다. 블루프린트 프로젝트에는 이 폴더가 생기지 않습니다.
 
 프로젝트 이름에는 영문과 숫자만 쓰고 띄어쓰기나 한글을 넣지 않습니다. 프로젝트 이름이 그대로 C++ 코드 안의 이름(`PRACTICE_API` 등)으로 쓰이기 때문입니다. 저장 위치의 경로도 한글이 없고 짧은 곳(`D:\Unreal\Practice` 등)이 안전합니다.
 
@@ -84,15 +84,22 @@ Part 02에서는 블루프린트만으로 액터를 움직였습니다. Chapter 
 
 Chapter 08에서는 콘텐츠 브라우저를 우클릭해 **블루프린트 클래스**를 누르고 부모로 **액터**를 골라 `BP_RotatingCube`를 만들었습니다. C++ 클래스도 같은 방식으로 부모를 고르고 이름을 붙여 만듭니다. 차이는 결과물이 `.uasset` 하나가 아니라 `.h`(헤더)와 `.cpp`(소스) 두 파일이라는 점입니다.
 
-<!-- 그림 필요: 15-new-cpp-class.png — 번호 1 툴 메뉴의 새 C++ 클래스, 2 공통 클래스 목록의 액터, 3 이름 칸 FloatingActor, 4 클래스 생성 버튼을 표시 -->
+1. 에디터 메뉴 바에서 **툴 → 새로운 C++ 클래스**를 누른다.
 
-1. 에디터 메뉴 바에서 **툴 → 새 C++ 클래스**를 누른다.
-2. 부모 클래스로 **액터**를 고르고 **다음**을 누른다.
-3. 이름을 `FloatingActor`로 짓고 **클래스 생성**을 누른다.
+![1 툴 메뉴의 새로운 C++ 클래스](./img/15-new-cpp-class-menu.png)
+
+2. **C++ 클래스 추가** 창의 **일반 클래스** 목록에서 부모 클래스로 **액터**를 고르고 **다음**을 누른다.
+
+![1 일반 클래스 탭, 2 액터, 3 다음 버튼](./img/15-new-cpp-class.png)
+
+3. **이름** 칸에 `FloatingActor`를 적고 **클래스 생성**을 누른다. 아래쪽 헤더 파일과 소스 파일 줄에서 만들어질 `.h`, `.cpp` 파일의 위치를 미리 볼 수 있다.
+
+![1 이름 칸의 FloatingActor, 2 클래스 생성 버튼](./img/15-new-cpp-class-name.png)
+
 4. 에디터가 새 클래스를 빌드하는 동안 기다린다. 오른쪽 아래에 진행 알림이 뜬다.
 5. Visual Studio에 파일이 바뀌었다는 창이 뜨면 **모두 다시 로드**를 누른다.
 
-Visual Studio의 솔루션 탐색기에서 `Games/Practice/Source/Practice` 아래에 `FloatingActor.h`와 `FloatingActor.cpp`가 보이면 성공입니다. 탐색기로 보면 프로젝트 폴더의 `Source/Practice`에 들어 있습니다.
+Visual Studio의 솔루션 탐색기에서 `Games/Practice/Source/Practice` 아래에 `FloatingActor.h`와 `FloatingActor.cpp`가 보이면 성공입니다. 에디터의 콘텐츠 브라우저 왼쪽에도 **C++ 클래스** 폴더가 생깁니다. 탐색기로 보면 프로젝트 폴더의 `Source/Practice`에 들어 있습니다.
 
 클래스 이름은 `FloatingActor`로 지었지만 코드 안에서는 `AFloatingActor`로 되어 있습니다. 액터를 상속받는 클래스 이름 앞에는 `A`를 붙이는 것이 언리얼의 규칙이고, 엔진이 자동으로 붙여 줍니다. 이름 규칙은 Chapter 16에서 정리합니다.
 
@@ -328,9 +335,11 @@ void AFloatingActor::Tick(float DeltaTime)
 
 1. Visual Studio에서 `Ctrl + S`로 코드를 저장한다.
 2. 언리얼 에디터를 클릭해 앞으로 가져온 뒤 `Ctrl + Alt + F11`을 누른다. 에디터 오른쪽 아래의 라이브 코딩(컴파일) 버튼을 눌러도 된다.
-3. 라이브 코딩 창이 뜨고 빌드가 진행된다. 성공 메시지가 뜨면 반영된 것이다.
+3. **Live Coding** 창이 뜨고 빌드가 진행된다. 마지막에 초록색으로 `Patch creation for module ... successful` 줄이 찍히면 반영된 것이다.
 
-<!-- 그림 필요: 15-live-coding.png — 번호 1 에디터 오른쪽 아래 라이브 코딩 버튼, 2 라이브 코딩 창의 성공 메시지를 표시 -->
+![1 에디터 오른쪽 아래의 라이브 코딩 버튼, 2 Live Coding 창의 초록색 성공 메시지](./img/15-live-coding.png)
+
+Live Coding 창의 글자는 한국어 에디터에서도 영어로 나옵니다.
 
 | 비교 | 에디터를 끄고 빌드 | 라이브 코딩 |
 |---|---|---|
@@ -349,7 +358,7 @@ void AFloatingActor::Tick(float DeltaTime)
 
 큐브가 위아래로 천천히 떠다니며 제자리에서 돌면 성공입니다.
 
-<!-- 그림 필요: 15-floating-actor-in-level.png — 번호 1 콘텐츠 브라우저의 C++ 클래스/Practice 폴더, 2 FloatingActor 클래스, 3 레벨에 배치되어 떠 있는 큐브를 표시 -->
+![1 콘텐츠 브라우저의 C++ 클래스/Practice 폴더, 2 FloatingActor 클래스, 3 레벨에 놓여 떠 있는 큐브](./img/15-floating-actor-in-level.png)
 
 
 **빌드 오류 읽기**
@@ -400,7 +409,7 @@ Visual Studio 코드 창의 빨간 밑줄과 **오류 목록** 창은 **IntelliS
 - `Category = "FloatingActor"`는 디테일 패널에서 이 값이 표시될 묶음의 이름입니다. 빼면 기본 묶음에 섞여 찾기 어렵습니다.
 - `FloatSpeed`는 이름과 달리 15-6에서 본 것처럼 떠다니는 폭을 정합니다. 이름은 Chapter 16 이후 장에서도 그대로 쓰므로 바꾸지 않습니다.
 
-헤더를 바꿨으므로 에디터를 끄고 빌드한 뒤 다시 엽니다. 레벨의 `FloatingActor`를 선택하면 디테일 패널의 **FloatingActor** 묶음에 **Float Speed**와 **Rotation Speed** 칸이 생깁니다. 변수 이름 `FloatSpeed`가 에디터에서는 단어마다 띄어 쓴 **Float Speed**로 보입니다.
+헤더를 바꿨으므로 에디터를 끄고 빌드한 뒤 다시 엽니다. 레벨의 `FloatingActor`를 선택하면 디테일 패널의 **Floating Actor** 묶음에 **Float Speed**와 **Rotation Speed** 칸이 생깁니다. 변수 이름 `FloatSpeed`가 에디터에서는 단어마다 띄어 쓴 **Float Speed**로 보이고, 카테고리 이름 `FloatingActor`도 **Floating Actor**로 띄어 써서 보입니다.
 
 **Rotation Speed**를 `180`으로 바꾸고 플레이했을 때 큐브가 1초에 반 바퀴씩 빠르게 돌면 성공입니다.
 
@@ -417,12 +426,14 @@ Visual Studio 코드 창의 빨간 밑줄과 **오류 목록** 창은 **IntelliS
 
 1. 콘텐츠 브라우저에서 `C++ 클래스/Practice` 폴더의 `FloatingActor`를 우클릭하고 **FloatingActor 기반 블루프린트 클래스 생성**을 누른다.
 2. 이름을 `BP_FloatingActor`로 짓고 `콘텐츠` 폴더에 저장한다.
-3. 열린 블루프린트 에디터의 **컴포넌트** 탭에서 `VisualMesh`를 선택한다.
+3. 열린 블루프린트 에디터의 **컴포넌트** 탭에서 **Visual Mesh (Mesh)**를 선택한다.
 4. 콘텐츠 브라우저의 `엔진/콘텐츠/BasicShapes`에서 다른 모형(예: `Sphere`)을 끌어다 디테일 패널의 **스태틱 메시** 칸에 놓는다.
-5. 툴바의 **클래스 디폴트**를 누르고 디테일 패널의 **FloatingActor** 묶음에서 **Rotation Speed**를 `90`으로 바꾼다.
+5. 툴바의 **클래스 디폴트**를 누르고 디테일 패널의 **Floating Actor** 묶음에서 **Rotation Speed**를 `90`으로 바꾼다.
 6. **컴파일**과 **저장**을 누르고 `BP_FloatingActor`를 레벨에 놓는다.
 
-<!-- 그림 필요: 15-bp-floating-actor-mesh.png — BP_FloatingActor 블루프린트 에디터에서 번호 1 컴포넌트 탭의 VisualMesh, 2 디테일 패널의 스태틱 메시 칸(Sphere), 3 툴바의 클래스 디폴트 버튼을 표시 -->
+![1 컴포넌트 탭의 Visual Mesh, 2 디테일 패널의 스태틱 메시 칸에 들어간 Sphere, 3 툴바의 클래스 디폴트](./img/15-bp-floating-actor-mesh.png)
+
+컴포넌트 탭의 **Visual Mesh (Mesh)**는 앞쪽이 변수 이름 `VisualMesh`를 띄어 쓴 것이고, 괄호 안은 `CreateDefaultSubobject`에 준 이름 `Mesh`입니다. 오른쪽의 **C++에서 편집**은 이 컴포넌트가 C++ 부모 클래스에서 만들어졌다는 표시입니다.
 
 
 플레이했을 때 바꾼 모형이 `FloatingActor`보다 빠르게 돌며 떠다니면 성공입니다. 이벤트 그래프에는 노드를 하나도 넣지 않았는데 움직이는 것은, 부모인 C++ 클래스의 `Tick`을 그대로 물려받았기 때문입니다.
@@ -435,14 +446,14 @@ Visual Studio 코드 창의 빨간 밑줄과 **오류 목록** 창은 **IntelliS
 | 기본 모형, 기본 속도 | `BP_FloatingActor`의 컴포넌트 탭, 클래스 디폴트 | 컴파일만 하면 된다 |
 | 레벨에 놓인 하나의 속도 | 레벨에서 선택한 액터의 디테일 패널 | 그 액터 하나만 바뀐다 |
 
-블루프린트 에디터에서 컴포넌트 탭에 `VisualMesh`가 안 보이거나 선택해도 디테일 패널이 비어 있다면, 헤더에서 `UPROPERTY(VisibleAnywhere)`를 빼먹었는지 확인합니다. 고친 뒤에는 에디터를 끄고 빌드합니다.
+블루프린트 에디터에서 컴포넌트 탭에 **Visual Mesh**가 안 보이거나 선택해도 디테일 패널이 비어 있다면, 헤더에서 `UPROPERTY(VisibleAnywhere)`를 빼먹었는지 확인합니다. 고친 뒤에는 에디터를 끄고 빌드합니다.
 
 ### 15-10 따라하기 — 부유하는 큐브
 
 1. Visual Studio Installer에서 **C++를 사용한 게임 개발** 워크로드가 설치되어 있는지 확인한다.
 2. 프로젝트 브라우저에서 **게임 → 기본**, **C++**로 `Practice` 프로젝트를 만든다.
-3. **파일 → 새 레벨 → 기본**으로 레벨을 만들어 `콘텐츠/Maps/L_Practice`로 저장하고, 에디터 시작 맵과 게임 기본 맵으로 정한다. 콘텐츠 브라우저에 **C++ 클래스** 폴더가 있는지 확인한다.
-4. **툴 → 새 C++ 클래스**에서 부모 **액터**, 이름 `FloatingActor`로 클래스를 만든다.
+3. **파일 → 새 레벨 → 기본**으로 레벨을 만들어 `콘텐츠/Maps/L_Practice`로 저장하고, 에디터 시작 맵과 게임 기본 맵으로 정한다.
+4. **툴 → 새로운 C++ 클래스**에서 부모 **액터**, 이름 `FloatingActor`로 클래스를 만든다.
 5. `FloatingActor.h`의 `public:` 아래에 `UPROPERTY(VisibleAnywhere)`와 `UStaticMeshComponent* VisualMesh;`를 선언한다.
 6. `FloatingActor.cpp` 위쪽에 `Components/StaticMeshComponent.h`와 `UObject/ConstructorHelpers.h`를 `#include`한다.
 7. 생성자에서 `CreateDefaultSubobject`로 `VisualMesh`를 만들고 `RootComponent`로 정한다.

@@ -398,7 +398,7 @@ if (FinalDamage > 0.0f)
 | 플레이어 스테이트(`AMyPlayerState`) | 플레이어마다 | 플레이어가 게임을 나갈 때 | 처치 점수, 플레이어 이름 |
 | 게임모드(`AMyGameMode`) | 레벨에 하나 | 레벨이 바뀔 때 | 목표 점수 같은 게임 규칙 |
 
-1. **툴 → 새 C++ 클래스**에서 부모로 `PlayerState`를 고르고 이름을 `MyPlayerState`로 짓는다.
+1. **툴 → 새로운 C++ 클래스**에서 부모로 `PlayerState`를 고르고 이름을 `MyPlayerState`로 짓는다.
 
 ```cpp
 // MyPlayerState.h 의 클래스 안

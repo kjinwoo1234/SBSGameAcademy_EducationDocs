@@ -262,7 +262,7 @@ PublicDependencyModuleNames.AddRange(new string[] {
 
 이제 태스크 클래스를 만듭니다.
 
-1. 에디터를 다시 열고 **툴 → 새 C++ 클래스**에서 **모든 클래스**를 펼쳐 `BTTask_BlackboardBase`를 찾아 부모로 고른다.
+1. 에디터를 다시 열고 **툴 → 새로운 C++ 클래스**에서 **모든 클래스**를 펼쳐 `BTTask_BlackboardBase`를 찾아 부모로 고른다.
 2. 이름을 `BTTask_FindRandomPatrol`로 짓고 클래스를 만든다.
 3. 만들어진 헤더 파일을 아래처럼 고친다.
 
@@ -354,7 +354,7 @@ EBTNodeResult::Type UBTTask_FindRandomPatrol::ExecuteTask(UBehaviorTreeComponent
 
 | 비교 | 블루프린트 태스크 `BTT_FindRandomPatrol` | C++ 태스크 `UBTTask_FindRandomPatrol` |
 |---|---|---|
-| 만드는 곳 | 트리 에디터의 **새 태스크** | **툴 → 새 C++ 클래스** |
+| 만드는 곳 | 트리 에디터의 **새 태스크** | **툴 → 새로운 C++ 클래스** |
 | 시작 이벤트 | `Event Receive Execute AI` | `ExecuteTask` 재정의 |
 | 끝 알리기 | `Finish Execute` 노드 | 결과 값을 `return` |
 | 키 고르는 칸 | **Blackboard Key Selector** 변수를 직접 추가 | 부모가 가진 `BlackboardKey` |
