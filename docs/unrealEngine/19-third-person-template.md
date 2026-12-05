@@ -34,7 +34,7 @@ Chapter 15부터 Chapter 18까지는 부유하는 큐브, 컴포넌트를 붙인
 4. 추가가 끝났다는 알림이 뜨면 에디터를 닫는다.
 5. Visual Studio에서 `Practice` 솔루션을 열고 **빌드 → 솔루션 빌드**를 누른다.
 6. 빌드가 성공하면 `Practice.uproject`를 더블클릭해 에디터를 다시 연다.
-7. 콘텐츠 브라우저에서 `콘텐츠/ThirdPerson/Maps` 폴더의 `ThirdPersonMap` 레벨을 연다.
+7. 콘텐츠 브라우저에서 `콘텐츠/ThirdPerson` 폴더의 `Lvl_ThirdPerson` 레벨을 연다.
 8. **플레이**를 누르고 `W`, `A`, `S`, `D`로 움직이고 마우스로 카메라를 돌리고 스페이스 바로 점프해 본다.
 
 캐릭터가 뒤에서 따라오는 카메라와 함께 움직이고 점프하면 성공입니다.
@@ -47,8 +47,8 @@ Chapter 15부터 Chapter 18까지는 부유하는 큐브, 컴포넌트를 붙인
 |---|---|
 | `Source/Practice` | 캐릭터 클래스, 게임모드 클래스(버전에 따라 플레이어 컨트롤러 클래스도)의 `.h`와 `.cpp` |
 | `콘텐츠/ThirdPerson/Blueprints` | C++ 캐릭터를 부모로 쓰는 `BP_ThirdPersonCharacter`, 게임모드 블루프린트 |
-| `콘텐츠/ThirdPerson/Input` | 입력 액션(`IA_`)과 입력 매핑 컨텍스트(`IMC_`) 에셋 |
-| `콘텐츠/ThirdPerson/Maps` | `ThirdPersonMap` 레벨 |
+| `콘텐츠/Input` | 입력 액션(`IA_`)과 입력 매핑 컨텍스트(`IMC_`) 에셋 |
+| `콘텐츠/ThirdPerson` | `Lvl_ThirdPerson` 레벨 |
 | `콘텐츠/Characters/Mannequins` | 마네킹 메시와 애니메이션. Chapter 20에서 쓴다 |
 
 추가된 클래스의 이름은 `ATP_ThirdPersonCharacter`, `ATP_ThirdPersonGameMode`처럼 길고, 엔진 버전에 따라 다릅니다. 이 과정에서는 캐릭터 클래스를 줄여서 `AMyCharacter`로 적습니다. 코드를 따라 칠 때는 자신의 프로젝트에 생긴 실제 이름으로 바꿔 적으세요.
@@ -75,7 +75,7 @@ Chapter 15부터 Chapter 18까지는 부유하는 큐브, 컴포넌트를 붙인
 
 Chapter 12의 12-6에서 월드 세팅의 디폴트 폰 클래스를 바꾸면 주인공이 바뀌는 것을 확인했고, Chapter 18에서는 `MyGameMode` 생성자에서 같은 일을 C++로 했습니다. 템플릿도 같은 방법으로 플레이어에게 캐릭터를 줍니다. 먼저 에디터에서 확인합니다.
 
-1. `ThirdPersonMap`을 연 상태에서 메뉴 바의 **창 → 월드 세팅**을 누른다.
+1. `Lvl_ThirdPerson`을 연 상태에서 메뉴 바의 **창 → 월드 세팅**을 누른다.
 2. **게임 모드** 항목의 **게임 모드 오버라이드**에 템플릿의 게임모드가 지정되어 있는지 본다.
 3. 그 아래 **선택된 게임 모드**를 펼쳐 **디폴트 폰 클래스**가 `BP_ThirdPersonCharacter`인지 본다.
 
@@ -159,7 +159,7 @@ MyCustomProperty=3
 PLOG(Warning, TEXT("MyCustomProperty = %d"), MyCustomProperty);
 ```
 
-6. 에디터를 열고 `ThirdPersonMap`에서 플레이한다.
+6. 에디터를 열고 `Lvl_ThirdPerson`에서 플레이한다.
 
 ```text
 PracticeLog: Warning: AMyCharacter::BeginPlay(52) MyCustomProperty = 3
@@ -274,9 +274,9 @@ Chapter 17에서 액터를 만들 때는 `CreateDefaultSubobject`로 컴포넌�
 | 스켈레탈 메시 컴포넌트 | `GetMesh()` | 화면에 보이는 마네킹. Chapter 20에서 애니메이션을 붙인다 |
 | 캐릭터 무브먼트 컴포넌트 | `GetCharacterMovement()` | 걷기, 점프, 떨어지기, 미끄러지지 않고 계단 오르기 |
 
-`BP_ThirdPersonCharacter`를 열고 왼쪽 **컴포넌트** 패널을 보면 이 세 개가 회색 이름(상속된 컴포넌트)으로, 템플릿이 더한 `CameraBoom`과 `FollowCamera`가 그 아래에 보입니다.
+`BP_ThirdPersonCharacter`를 열고 왼쪽 **컴포넌트** 패널을 보면 이 세 개가 보입니다. 템플릿의 C++ 생성자가 더한 `CameraBoom`과 `FollowCamera`도 캡슐 아래에 **Camera Boom**, **Follow Camera**로 보입니다. C++에서 만든 컴포넌트라 줄 오른쪽에 **C++에서 편집**이 붙어 있습니다.
 
-<!-- 그림 필요: 19-character-components.png — 번호 1 캡슐 컴포넌트, 2 메시, 3 캐릭터 무브먼트, 4 CameraBoom, 5 FollowCamera 를 표시 -->
+![1 캡슐 컴포넌트, 2 메시, 3 캐릭터 무브먼트, 4 Camera Boom, 5 Follow Camera](./img/19-character-components.png)
 
 생성자의 첫 부분입니다.
 
@@ -315,7 +315,7 @@ AMyCharacter::AMyCharacter()
 	GetCharacterMovement()->bOrientRotationToMovement = true;
 	GetCharacterMovement()->RotationRate = FRotator(0.0f, 500.0f, 0.0f);
 
-	GetCharacterMovement()->JumpZVelocity = 700.0f;
+	GetCharacterMovement()->JumpZVelocity = 500.0f;
 	GetCharacterMovement()->AirControl = 0.35f;
 	GetCharacterMovement()->MaxWalkSpeed = 500.0f;
 	GetCharacterMovement()->MinAnalogWalkSpeed = 20.0f;
@@ -344,7 +344,7 @@ AMyCharacter::AMyCharacter()
 
 이 값들은 `BP_ThirdPersonCharacter`에서 캐릭터 무브먼트 컴포넌트를 선택하면 디테일 패널에 그대로 보입니다. 코드에 적힌 값은 기본값이고, 블루프린트에서 덮어쓸 수 있습니다.
 
-<!-- 그림 필요: 19-character-movement-details.png — BP_ThirdPersonCharacter에서 캐릭터 무브먼트 컴포넌트를 선택한 디테일 패널. 번호 1 컴포넌트 패널의 캐릭터 무브먼트, 2 Max Walk Speed, 3 Jump Z Velocity 를 표시 (img/README.md 목록에는 있으나 파일이 없음) -->
+![1 컴포넌트 패널의 캐릭터 무브먼트, 2 최대 걷기 속도, 3 점프 Z 속도](./img/19-character-movement-details.png)
 
 C++ 값과 블루프린트 값의 관계를 확인합니다.
 
@@ -387,7 +387,9 @@ C++ 값과 블루프린트 값의 관계를 확인합니다.
 
 스프링 암이 벽 앞으로 당기는 동작은 플레이 중에 캐릭터를 벽에 등지게 세우고 카메라를 벽 쪽으로 돌려 보면 확인할 수 있습니다. 카메라가 벽을 뚫지 않고 캐릭터 쪽으로 다가오면 성공입니다.
 
-<!-- 그림 필요: 19-spring-arm-wall.png — 번호 1 캐릭터, 2 줄어든 스프링 암, 3 벽 앞에 멈춘 카메라 를 표시 -->
+에디터에서도 볼 수 있습니다. `BP_ThirdPersonCharacter`를 레벨에 벽을 등지게 놓고 선택하면 스프링 암이 빨간 선으로 그려지고, 오른쪽 아래 작은 창에 그 카메라가 보는 화면이 나옵니다.
+
+![1 캐릭터, 2 줄어든 스프링 암, 3 벽 앞에 멈춘 카메라](./img/19-spring-arm-wall.png)
 
 스프링 암 디테일 패널의 **카메라 콜리전** 분류에 있는 **충돌 테스트 실행**(Do Collision Test)을 끄면 카메라가 벽 속으로 들어갑니다. 벽에 부딪힐 일이 없는 탑뷰 카메라가 아니라면 켜 둡니다.
 
@@ -406,7 +408,7 @@ Chapter 10과 Chapter 14에서는 `Space Bar` 같은 키보드 이벤트 노드�
 
 **입력 액션 살펴보기**
 
-1. 콘텐츠 브라우저에서 `콘텐츠/ThirdPerson/Input/Actions` 폴더를 연다. 버전에 따라 `콘텐츠/ThirdPerson/Input` 바로 아래에 있을 수 있다.
+1. 콘텐츠 브라우저에서 `콘텐츠/Input/Actions` 폴더를 연다. 버전에 따라 `콘텐츠/ThirdPerson/Input` 아래에 있을 수 있다.
 2. `IA_Jump`를 더블클릭해 열고 **값 타입**(Value Type)을 본다.
 3. `IA_Move`를 열고 값 타입을 본다.
 
@@ -421,19 +423,21 @@ Chapter 10과 Chapter 14에서는 `Space Bar` 같은 키보드 이벤트 노드�
 
 **입력 매핑 컨텍스트 살펴보기**
 
-1. `콘텐츠/ThirdPerson/Input` 폴더의 `IMC_Default`를 더블클릭해 연다.
-2. **매핑**(Mappings) 목록에서 `IA_Jump`, `IA_Move`, `IA_Look` 항목을 펼친다.
-3. `IA_Move` 아래 `W` 키 항목을 펼쳐 **모디파이어**(Modifiers) 칸을 본다.
+1. `콘텐츠/Input` 폴더의 `IMC_Default`를 더블클릭해 연다.
+2. **디폴트 키 매핑** 아래 **매핑**(Mappings) 목록을 펼치고 `IA_Jump`, `IA_Move`, `IA_Look` 항목을 펼친다.
+3. `IA_Move` 아래 `W` 키 항목을 펼치고, 그 안의 **모디파이어**(Modifiers) 칸을 펼쳐 본다.
 
-`IMC_Default`를 열면 `IA_Move`에 `W`, `A`, `S`, `D`와 게임패드 스틱이 함께 연결되어 있습니다.
+`IMC_Default`를 열면 `IA_Move`에 `W`, `A`, `S`, `D`와 방향키, 게임패드 스틱이 함께 연결되어 있습니다.
 
-<!-- 그림 필요: 19-mapping-context-wasd.png — IMC_Default 에디터. 번호 1 IA_Move 매핑, 2 W·A·S·D 키, 3 W 키의 Swizzle Input Axis Values 모디파이어 를 표시 (img/README.md 목록에는 있으나 파일이 없음) -->
+![1 IA_Move 매핑, 2 W·S·A·D 키, 3 W 키의 스위즐 입력 축 값 모디파이어](./img/19-mapping-context-wasd.png)
 
 | 액션 | 연결된 입력 | 결과 |
 |---|---|---|
 | `IA_Jump` | 스페이스 바, 게임패드 아래쪽 버튼 | 누르면 점프 |
-| `IA_Move` | `W`, `A`, `S`, `D`, 게임패드 왼쪽 스틱 | 앞뒤·좌우 이동 |
-| `IA_Look` | 마우스 움직임, 게임패드 오른쪽 스틱 | 카메라 회전 |
+| `IA_Move` | `W`, `A`, `S`, `D`, 방향키, 게임패드 왼쪽 스틱 | 앞뒤·좌우 이동 |
+| `IA_Look` | 게임패드 오른쪽 스틱 | 카메라 회전 |
+
+마우스로 카메라를 돌리는 입력은 같은 폴더의 `IMC_MouseLook`에 따로 있습니다. 이 매핑 컨텍스트는 마우스 움직임을 `IA_MouseLook` 액션에 연결합니다. 19-1의 표에서 본 것처럼 마우스용과 게임패드용 시점 액션이 나뉜 것입니다.
 
 키 하나는 "눌렸다 = 1"이라는 값 하나만 만듭니다. 그런데 `IA_Move`는 `Axis2D`라 값 두 개(X는 좌우, Y는 앞뒤)가 필요합니다. 네 키가 각자 맞는 칸에 맞는 부호로 값을 넣도록 바꿔 주는 것이 **모디파이어**입니다.
 
@@ -445,7 +449,7 @@ Chapter 10과 Chapter 14에서는 `Space Bar` 같은 키보드 이벤트 노드�
 | `S` | `Swizzle Input Axis Values`, `Negate` | X = 1 | (0, -1) | 뒤 |
 
 - `Negate`는 값의 부호를 뒤집습니다.
-- `Swizzle Input Axis Values`는 X 칸과 Y 칸의 값을 바꿉니다. 키 값은 늘 X 칸에 들어오므로, 앞뒤를 맡은 키는 Y 칸으로 옮겨야 합니다.
+- `Swizzle Input Axis Values`는 X 칸과 Y 칸의 값을 바꿉니다. 에디터에는 **스위즐 입력 축 값**으로 표시됩니다. 키 값은 늘 X 칸에 들어오므로, 앞뒤를 맡은 키는 Y 칸으로 옮겨야 합니다.
 - 게임패드 스틱은 처음부터 X와 Y 두 값을 만들기 때문에 부호나 칸을 바꿀 필요가 없습니다. 대신 스틱을 놓아도 0이 정확히 안 되는 떨림을 없애는 `Dead Zone`이 붙어 있습니다.
 
 `W`의 `Swizzle Input Axis Values`를 지우면 `W`를 눌렀을 때 앞이 아니라 오른쪽으로 갑니다. 이동 방향이 엉뚱하면 모디파이어부터 확인합니다.
@@ -644,7 +648,7 @@ void AMyCharacter::Look(const FInputActionValue& Value)
 장 전체를 처음부터 다시 해 보며 값을 바꿔 결과를 확인합니다. 각 단계에서 값을 바꾼 뒤 확인이 끝나면 원래 값으로 되돌립니다.
 
 1. `Practice` 프로젝트에서 **추가 → 피처 또는 콘텐츠 팩 추가 → C++ 피처 → 삼인칭**을 추가하고, 에디터를 닫고 빌드한다.
-2. `ThirdPersonMap`을 열고 플레이해 이동, 점프, 카메라 회전이 되는지 확인한다.
+2. `Lvl_ThirdPerson`을 열고 플레이해 이동, 점프, 카메라 회전이 되는지 확인한다.
 3. **월드 세팅**에서 디폴트 폰 클래스가 `BP_ThirdPersonCharacter`인지 확인한다.
 4. 캐릭터 클래스에 `UCLASS(config=Game)`이 있는지 보고, `MyCustomProperty`를 추가해 `DefaultGame.ini`에서 `3`을 읽어 `PLOG`로 찍는다.
 5. `ReadOnlyInteger`와 `ReadWriteInteger`를 추가해 `BP_ThirdPersonCharacter`의 이벤트 그래프에서 Set 노드 유무를 확인한다.
