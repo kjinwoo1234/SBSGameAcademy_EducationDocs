@@ -252,6 +252,8 @@ namespace NetArena.Game
 - `ConnectedClients.TryGetValue(번호, out 값)`: C# 과정 Chapter 25의 `Dictionary`입니다. 번호로 그 사람을 찾습니다. 공격한 사람이 그사이 나갔으면 찾지 못하므로 점수를 주지 않습니다.
 - `if (state.Value != RoundState.Playing) return;`: 라운드 밖에서 쓰러뜨린 것은 점수가 되지 않습니다. 기다리는 동안 연습 삼아 싸워도 됩니다.
 
+시간과 점수는 아직 화면에 나오지 않습니다. 여기서 점수가 오르는지는 볼 수 없으므로, 확인은 07-5에서 화면을 만든 뒤에 합니다.
+
 ### 07-5 라운드 화면
 
 화면에 남은 시간, 점수판, Start 버튼, 결과를 보여 줍니다. 02장의 `Canvas` 아래에 만듭니다.
@@ -354,6 +356,19 @@ namespace NetArena.UI
 - `round.WinnerId == NetworkManager.Singleton.LocalClientId`: 승자가 이 컴퓨터 사람이면 `YOU WIN!`, 아니면 승자 번호를 보여 줍니다. 같은 승자 값이라도 화면마다 다른 글이 나옵니다.
 - `RefreshScoreboard`: 점수판은 점수가 바뀔 때만 다시 그립니다. 원래 목록을 건드리지 않도록 복사본을 만들어 C# 과정 Chapter 17의 람다로 점수 내림차순 정렬합니다.
 
+#### 두 창에서 확인
+
+호스트 창과 클라이언트 창을 나란히 두고, 둘 다 Host와 Client로 접속한 상태에서 합니다.
+
+1. 두 창의 위 가운데 글자를 본다. 둘 다 Waiting for host이다.
+2. 호스트 창에는 Start 버튼이 있고, 클라이언트 창에는 없는지 본다.
+3. 오른쪽 점수판에 두 창 모두 `Player 0: 0`과 `Player 1: 0`이 있는지 본다.
+4. 호스트 창에서 Start를 누른다. 두 창 모두 60에서 줄어들기 시작하고, 같은 숫자인지 본다.
+5. 클라이언트 창에서 호스트의 캐릭터가 쓰러질 때까지 공격한다.
+6. 두 창 모두 점수판에서 `Player 1`이 1점이 되었는지 본다.
+
+3번이 어긋나면 07-2의 `PlayerScore`를, 4번이 어긋나면 07-4의 `RoundManager`를, 6번에서 점수가 오르지 않으면 07-3의 공격한 사람 번호 전달을 먼저 봅니다.
+
 ### 07-6 친구와 한 판
 
 같은 PC에서 Multiplayer Play Mode로 먼저 한 판을 끝까지 해 봅니다. 추가 에디터 둘을 켜 세 명으로 하면, 점수판 정렬과 늦게 들어온 사람까지 함께 확인할 수 있습니다.
@@ -400,9 +415,10 @@ README에 들어갈 기본 항목은 2D 과정 Chapter 35, 3D 과정 Chapter 24-
 2. `PlayerHealth`에 `AnyDied`를 더하고 `TakeDamage`에 공격한 사람 번호를 받게 바꾼 뒤, `PlayerAttack`의 호출을 고친다.
 3. 씬에 `RoundManager` 오브젝트를 놓고 Network Object와 `RoundManager`를 붙인다.
 4. 타이머, 점수판, Start 버튼, 결과 패널과 `RoundUI`를 만든다.
-5. Multiplayer Play Mode로 세 명이 07-6의 표를 모두 확인한다.
-6. Address를 내 사설 IP로 바꿔 빌드하고, 같은 공유기의 친구와 한 판을 끝까지 해 본다.
-7. README에 07-7의 표와 영상, 문제 해결 기록을 정리한다.
+5. 호스트 창과 클라이언트 창으로 07-5의 확인을 한다. 호스트에는 Start가 보이고 클라이언트에는 Waiting for host가 보인다. Start를 누르면 두 창의 숫자가 같고, 클라이언트가 호스트를 쓰러뜨리면 두 점수판에서 `Player 1`이 1점이 된다.
+6. Multiplayer Play Mode로 세 명이 07-6의 표를 모두 확인한다.
+7. Address를 내 사설 IP로 바꿔 빌드하고, 같은 공유기의 친구와 한 판을 끝까지 해 본다.
+8. README에 07-7의 표와 영상, 문제 해결 기록을 정리한다.
 
 이 장에서 NetArena를 끝까지 완성했습니다. 접속, 소유권, 위치 동기화, RPC, NetworkVariable, 서버 판정, 라운드까지 이 과정에서 다룬 것만으로 작은 온라인 대전 게임 하나가 돌아갑니다. 이 과정은 여기까지입니다.
 
