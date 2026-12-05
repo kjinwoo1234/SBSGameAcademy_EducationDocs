@@ -207,11 +207,11 @@ float AFloatingActor::GetTotalSpeed() const
 1. 에디터를 끄고 `Ctrl + Shift + B`로 빌드한 뒤 `F5`로 에디터를 다시 실행한다.
 2. `BP_FloatingActor`를 열고 이벤트 그래프의 빈 곳에서 우클릭해 `Set Speeds`를 검색해 추가한다.
 3. **Event BeginPlay**의 실행 핀을 **Set Speeds**에 잇고, **New Float Speed**에 `50`, **New Rotation Speed**에 `90`을 넣는다.
-4. 빈 곳에서 우클릭해 `On Speeds Changed`를 검색해 **Event On Speeds Changed**를 추가한다.
+4. 빈 곳에서 우클릭해 `On Speeds Changed`를 검색해 **Event OnSpeedsChanged**를 추가한다. 함수 노드와 달리 이벤트 노드 이름은 C++ 이름 그대로 띄어쓰기 없이 보인다.
 5. 이벤트에 **Print String**을 잇고, 빈 곳에서 `Get Total Speed`를 검색해 추가한 뒤 그 출력 핀을 **Print String**의 **In String**에 잇는다. 숫자를 문자열 핀에 이으면 변환 노드가 자동으로 끼워진다.
 6. 컴파일하고 저장한 뒤 플레이한다. 화면 왼쪽 위에 `140.0`이 출력되고 큐브가 전보다 빠르게 오르내리며 돌면 성공입니다.
 
-<!-- 그림 필요: 16-bp-set-speeds-event.png — 번호 1 Event BeginPlay → Set Speeds(50, 90), 2 Event On Speeds Changed → Print String, 3 Get Total Speed(초록 Pure 노드)를 표시 -->
+![1 Event BeginPlay에서 Set Speeds(50, 90)로, 2 Event OnSpeedsChanged에서 Print String으로, 3 실행 핀 없는 초록 노드 Get Total Speed](./img/16-bp-set-speeds-event.png)
 
 `Set Speeds`가 검색되지 않으면 대부분 빌드가 반영되지 않은 것입니다. 에디터를 완전히 끄고 다시 빌드했는지, `UFUNCTION` 괄호 안에 `BlueprintCallable`을 적었는지 확인합니다. 노드 검색은 지금 열린 블루프린트에서 쓸 수 있는 노드 위주로 보여 주므로, 다른 블루프린트가 아니라 `BP_FloatingActor` 안에서 찾고 있는지도 확인합니다.
 
@@ -471,7 +471,7 @@ Visual Studio 없이 에디터를 바로 실행했다면 `ensure`가 걸려도 �
 2. `FloatSpeed`의 `EditAnywhere`를 `EditDefaultsOnly`, `EditInstanceOnly`, `VisibleAnywhere`로 차례로 바꿔 빌드하고, 레벨의 `BP_FloatingActor`와 블루프린트 에디터의 **클래스 디폴트**에서 **Float Speed** 칸이 어떻게 달라지는지 확인한 뒤 `EditAnywhere`로 되돌린다.
 3. `FloatSpeed`에 `meta = (ClampMin = "0.0", ClampMax = "200.0")`을 더하고, 디테일 패널에 `-5`를 넣으면 `0`으로 바뀌는지 확인한다.
 4. `SetSpeeds`(`BlueprintCallable`), `GetTotalSpeed`(`BlueprintPure`), `OnSpeedsChanged`(`BlueprintImplementableEvent`)를 선언하고 앞의 둘을 `.cpp`에 구현한다.
-5. 에디터를 끄고 빌드한 뒤 `BP_FloatingActor`의 이벤트 그래프에서 **Event BeginPlay → Set Speeds(50, 90)**, **Event On Speeds Changed → Print String(Get Total Speed)**를 연결하고, 플레이해 `140.0`이 출력되는지 확인한다.
+5. 에디터를 끄고 빌드한 뒤 `BP_FloatingActor`의 이벤트 그래프에서 **Event BeginPlay → Set Speeds(50, 90)**, **Event OnSpeedsChanged → Print String(Get Total Speed)**를 연결하고, 플레이해 `140.0`이 출력되는지 확인한다.
 6. `PatrolPoints`(`TArray<FVector>`)를 추가하고 디테일 패널에서 `+`로 원소를 넣어 본다.
 7. `BeginPlay`에 `TArray`, `TMap`, `TSet` 예제 코드를 넣고, 중단점을 찍어 `Total`이 `60`, `RifleAmmo`가 `30`인지 확인한다.
 8. 생성자에 `check(VisualMesh != nullptr);`를, `BeginPlay`에 `ensureMsgf`와 `if (ensure(...))`를 넣는다. **Event BeginPlay → Set Speeds** 연결을 잠시 끊고 **Float Speed**를 `0`으로 바꿔 플레이해 Visual Studio가 멈추는지와 출력 로그의 기록을 확인한 뒤 값을 되돌린다.
