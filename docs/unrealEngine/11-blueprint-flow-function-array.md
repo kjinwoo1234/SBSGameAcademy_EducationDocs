@@ -73,7 +73,7 @@ Chapter 14에서 만들 게임은 "탄약이 `0`보다 클 때만 발사"합니�
 7. **False**에 `Print String`을 연결하고 `Set Score`의 출력 핀을 **In String**에 연결한다.
 8. 컴파일하고 플레이한 뒤 `E`를 다섯 번 누른다.
 
-<!-- 그림 필요: 11-branch-score-graph.png — 번호 1 E 키 이벤트, 2 Set Score, 3 >= 노드, 4 Branch의 True/False 두 갈래를 표시 -->
+![1 E 키 이벤트, 2 Set Score, 3 >= 노드, 4 Branch의 True/False 두 갈래](./img/11-branch-score-graph.png)
 
 #### 노드 해석
 
@@ -161,7 +161,7 @@ Branch는 다음에 **실행할 노드**를, Select는 내보낼 **값**을 고�
 7. `AddScore`의 **Passed**를 `Branch`의 **Condition**에 연결하고, True에 `Print String`(`통과`)을 연결한다.
 8. `Q` 키도 같은 `AddScore` 노드를 쓰되 **Amount**에 `2`를 적는다.
 
-<!-- 그림 필요: 11-function-addscore.png — 번호 1 함수 목록의 AddScore, 2 입구 노드의 Amount 입력, 3 Return Node의 Passed 출력, 4 디테일 패널의 입력·출력 칸을 표시 -->
+![1 함수 목록의 AddScore, 2 입구 노드의 Amount 입력, 3 Return Node의 Passed 출력, 4 디테일 패널의 입력·출력 칸](./img/11-function-addscore.png)
 
 #### 노드 해석
 
@@ -176,7 +176,7 @@ Branch는 다음에 **실행할 노드**를, Select는 내보낼 **값**을 고�
 
 #### 순수 함수
 
-함수를 선택하고 디테일 패널의 **순수**에 체크하면 실행 핀이 없는 초록색 노드가 됩니다. 이런 함수를 **순수 함수**(Pure Function)라고 합니다. `Get Actor Location`처럼 값을 계산해 돌려주기만 하는 함수에 씁니다. 순수 함수는 실행 선 없이 **출력 핀을 누군가 읽을 때** 실행되고, 출력 핀을 두 노드에 연결하면 두 번 실행됩니다.
+함수를 선택하고 디테일 패널의 **퓨어**에 체크하면 실행 핀이 없는 초록색 노드가 됩니다. 이런 함수를 **순수 함수**(Pure Function)라고 합니다. `Get Actor Location`처럼 값을 계산해 돌려주기만 하는 함수에 씁니다. 순수 함수는 실행 선 없이 **출력 핀을 누군가 읽을 때** 실행되고, 출력 핀을 두 노드에 연결하면 두 번 실행됩니다.
 
 `AddScore`는 `Score`를 바꾸므로 순수 함수로 만들면 안 됩니다. 언제 몇 번 실행될지 실행 선으로 정할 수 없어 점수가 엉뚱하게 오릅니다.
 
@@ -206,7 +206,7 @@ Branch는 다음에 **실행할 노드**를, Select는 내보낼 **값**을 고�
 2. 디테일 패널에서 변수 타입 오른쪽의 아이콘을 눌러 **배열**을 고른다. 변수 목록의 아이콘이 격자 모양으로 바뀐다.
 3. 컴파일한 뒤 디테일 패널의 **기본값**에서 `+`를 세 번 눌러 `Red`, `Green`, `Blue`를 적는다.
 
-<!-- 그림 필요: 11-array-variable.png — 번호 1 변수 타입 옆 컨테이너 아이콘, 2 배열 선택, 3 기본값의 원소 세 칸을 표시 -->
+![1 변수 타입 옆 컨테이너 아이콘, 2 배열 선택, 3 기본값의 원소 세 칸](./img/11-array-variable.png)
 
 배열 핀에서 선을 끌어 검색하면 배열 전용 노드가 나옵니다.
 
@@ -286,7 +286,7 @@ On Component End Overlap (Trigger)   ──▶ Cast To BP_Patrol ──▶ Remov
 10. `Set IsHit` 뒤에 `Lamp`의 `Set Visibility`(**New Visibility** 체크)를 연결한다.
 11. 컴파일하고 레벨에 `BP_Target`을 다섯 개 흩어 놓는다.
 
-<!-- 그림 필요: 11-target-overlap-graph.png — 번호 1 On Component Begin Overlap (Trigger), 2 Other Actor == Get Player Pawn, 3 NOT IsHit, 4 AND와 Branch, 5 Set IsHit과 Set Visibility를 표시 -->
+![1 On Component Begin Overlap (Trigger), 2 Other Actor == Get Player Pawn, 3 NOT IsHit, 4 AND와 Branch, 5 Set IsHit과 Set Visibility](./img/11-target-overlap-graph.png)
 
 #### 노드 해석
 
@@ -298,7 +298,7 @@ On Component End Overlap (Trigger)   ──▶ Cast To BP_Patrol ──▶ Remov
 
 12. 액터를 부모로 `BP_TargetDoor`를 만든다. **추가 → 큐브**를 붙여 이름을 `Door`로 바꾸고, Chapter 10의 `BP_AutoDoor`처럼 **위치** `0, 0, 150`, **스케일** `0.2, 2, 3`으로 한다.
 13. 변수 `Targets`를 만든다. **변수 타입** 검색칸에 `BP_Target`을 적어 **BP Target → 오브젝트 레퍼런스**를 고르고, 컨테이너 아이콘에서 **배열**을 고른다. **인스턴스 편집가능**에 체크한다.
-14. 함수 `CountHitTargets`를 만든다. 출력 `HitCount`(**인티저**)를 추가하고 **순수**에 체크한다.
+14. 함수 `CountHitTargets`를 만든다. 출력 `HitCount`(**인티저**)를 추가하고 **퓨어**에 체크한다.
 15. 함수 안에 로컬 변수 `Count`(**인티저**)를 만든다.
 16. 입구 노드 뒤에 `For Each Loop`를 연결하고 **Array**에 `Targets`를 연결한다.
 17. **Loop Body**에 `Branch`를 연결하고, **Array Element**에서 `Get IsHit`을 꺼내 **Condition**에 연결한다.
