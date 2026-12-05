@@ -162,7 +162,7 @@ void UMyAnimInstance::PlayAttackMontage()
 2. 우클릭해 `slot`을 검색하고 **Slot 'DefaultSlot'** 노드를 만든다.
 3. 스테이트 머신 → 슬롯 → `Output Pose` 순서로 연결하고 컴파일한다.
 
-<!-- 그림 필요: 22-slot-node.png — 애님 그래프: 스테이트 머신 → Slot 'DefaultSlot' → Output Pose 순서로 연결된 노드 -->
+![스테이트 머신, Slot 'DefaultSlot', Output Pose가 순서대로 연결된 ABP_MyAnim 애님 그래프](./img/22-slot-node.png)
 
 #### 노드 해석
 
