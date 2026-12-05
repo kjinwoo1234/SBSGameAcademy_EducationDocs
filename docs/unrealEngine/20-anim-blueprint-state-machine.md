@@ -39,7 +39,7 @@ Chapter 19의 템플릿 캐릭터는 서 있으면 숨 쉬는 동작을, 움직�
 
 애니메이션 블루프린트는 그냥 만들어도 되지만, 이 과정은 Part 04부터 C++로 게임을 만듭니다. Chapter 22에서는 공격 몽타주를 재생하는 함수를, 20-12에서는 매 프레임 속도를 계산하는 코드를 C++ 애님 인스턴스에 넣습니다. Chapter 19에서 `BP_ThirdPersonCharacter`의 부모가 C++ 캐릭터였던 것처럼, 애니메이션 블루프린트도 부모를 C++ 클래스로 두면 블루프린트와 C++이 같은 변수를 함께 쓸 수 있습니다. 그래서 부모가 될 C++ 클래스를 먼저 만듭니다.
 
-1. **툴 → 새로운 C++ 클래스**에서 **모든 클래스**를 펼쳐 `AnimInstance`를 찾아 부모로 고른다.
+1. **툴 → 새로운 C++ 클래스**에서 **모든 클래스** 탭을 눌러 `AnimInstance`를 찾아 부모로 고른다.
 2. 이름을 `MyAnimInstance`로 짓고 **클래스 생성**을 누른다.
 3. 에디터를 닫고 Visual Studio에서 빌드한 뒤 다시 연다. 새 C++ 클래스를 추가했으므로 Chapter 15에서 권장한 대로 라이브 코딩이 아니라 에디터를 끄고 빌드한다.
 
@@ -50,43 +50,43 @@ C++ 클래스 이름은 `UMyAnimInstance`로 만들어집니다. 에디터와 �
 4. 콘텐츠 브라우저의 빈 곳을 우클릭해 **애니메이션 → 애니메이션 블루프린트**를 누른다.
 5. 스켈레톤 선택 창에서 템플릿 캐릭터의 스켈레톤 `SK_Mannequin`을 고른다. 부모 클래스를 고르는 칸이 함께 보이면 `MyAnimInstance`를 고른다.
 6. 이름을 `ABP_MyAnim`으로 짓고 연다.
-7. 위쪽 **클래스 세팅**을 누르고 디테일 패널의 **부모 클래스**가 `MyAnimInstance`인지 확인한다. `AnimInstance`로 되어 있으면 `MyAnimInstance`로 바꾼다.
+7. 에디터 오른쪽 위의 **부모 클래스**가 `My Anim Instance`인지 확인한다. 에디터는 클래스 이름을 단어마다 띄워 보여 준다. `Anim Instance`로 되어 있으면 위쪽 **클래스 세팅**을 누르고 디테일 패널의 **부모 클래스**를 `MyAnimInstance`로 바꾼다.
 
-<!-- 그림 필요: 20-anim-blueprint-editor.png — 애니메이션 블루프린트 에디터: 왼쪽 프리뷰, 가운데 애님 그래프의 Output Pose 노드, 오른쪽 아래 애셋 브라우저 -->
+![애니메이션 블루프린트 에디터: 왼쪽 위 프리뷰, 왼쪽 아래 내 블루프린트, 가운데 AnimGraph 탭의 Output Pose 노드, 오른쪽 위 디테일, 오른쪽 아래 에셋 브라우저](./img/20-anim-blueprint-editor.png)
 
-애니메이션 블루프린트 에디터는 Chapter 08의 블루프린트 에디터에 프리뷰와 애셋 브라우저가 더해진 모양입니다.
+애니메이션 블루프린트 에디터는 Chapter 08의 블루프린트 에디터에 프리뷰와 에셋 브라우저가 더해진 모양입니다.
 
 | 구역 | 위치(기본 배치) | 하는 일 |
 |---|---|---|
 | 프리뷰 뷰포트 | 왼쪽 위 | 컴파일한 결과를 캐릭터가 바로 재생해 보여 준다 |
 | 내 블루프린트 | 왼쪽 아래 | 그래프 목록과 변수를 관리한다 |
-| 그래프 | 가운데 | **애님 그래프** 탭과 **이벤트 그래프** 탭을 오간다 |
-| 디테일 / 애님 프리뷰 에디터 | 오른쪽 위 | 선택한 노드의 설정 / 프리뷰에서 변수 값을 임시로 바꿔 본다 |
-| 애셋 브라우저 | 오른쪽 아래 | 이 스켈레톤으로 재생할 수 있는 애니메이션 목록 |
+| 그래프 | 가운데 | **AnimGraph** 탭과 **이벤트 그래프** 탭을 오간다 |
+| 디테일 | 오른쪽 위 | 선택한 노드의 설정 |
+| 애님 프리뷰 에디터 / 에셋 브라우저 | 오른쪽 아래 | 프리뷰에서 변수 값을 임시로 바꿔 본다 / 이 스켈레톤으로 재생할 수 있는 애니메이션 목록 |
 
-클래스 세팅에서 부모 클래스가 `MyAnimInstance`로 보이면 성공입니다. 목록에 `MyAnimInstance`가 없다면 빌드가 끝나기 전에 에디터를 열었거나 빌드가 실패한 것입니다. 에디터를 닫고 Visual Studio의 출력 창에서 오류를 확인한 뒤 다시 빌드합니다.
+부모 클래스가 `My Anim Instance`로 보이면 성공입니다. 목록에 `MyAnimInstance`가 없다면 빌드가 끝나기 전에 에디터를 열었거나 빌드가 실패한 것입니다. 에디터를 닫고 Visual Studio의 출력 창에서 오류를 확인한 뒤 다시 빌드합니다.
 
 ### 20-3 애니메이션 하나 재생하기
 
 새로 만든 애니메이션 블루프린트는 아무 동작도 재생하지 않습니다. 스테이트 머신으로 넘어가기 전에, 동작 하나를 재생해 캐릭터에 붙기까지의 길이 제대로 이어지는지부터 확인합니다. 길이 한 번 확인되면 이후에 동작이 안 나올 때 애님 그래프 안쪽만 의심하면 됩니다.
 
-애니메이션 블루프린트 에디터의 **애님 그래프** 탭에는 **Output Pose** 노드가 하나 있습니다. 이 노드의 **Result** 핀에 연결된 포즈가 최종적으로 캐릭터에 적용됩니다.
+애니메이션 블루프린트 에디터의 **AnimGraph** 탭에는 **Output Pose** 노드가 하나 있습니다. 이 노드의 **Result** 핀에 연결된 포즈가 최종적으로 캐릭터에 적용됩니다.
 
-1. 에디터 오른쪽 아래 **애셋 브라우저**에서 앞으로 달리는 시퀀스를 찾는다. 이름은 엔진 버전에 따라 `MM_Run_Fwd`, `MF_Run_Fwd` 등으로 다르다.
+1. 에디터 오른쪽 아래 **에셋 브라우저**에서 앞으로 달리는 시퀀스를 찾는다. 5.8 템플릿에서는 `MF_Unarmed_Jog_Fwd`이고, 엔진 버전에 따라 `MM_Run_Fwd` 등으로 이름이 다르다.
 2. 시퀀스를 애님 그래프로 끌어다 놓는다.
 3. 생긴 노드의 출력 핀을 `Output Pose`의 `Result`에 연결한다.
 4. 컴파일한다. 왼쪽 프리뷰의 캐릭터가 달린다.
 
 #### 노드 해석
 
-- 끌어다 놓은 노드는 **Play MM_Run_Fwd**처럼 이름이 붙은 **시퀀스 플레이어**(Sequence Player) 노드입니다. 시퀀스를 시간에 따라 재생해 매 프레임 포즈 하나를 내보냅니다.
+- 끌어다 놓은 노드는 시퀀스 이름 아래에 **Sequence Player**라고 적힌 **시퀀스 플레이어** 노드입니다. 시퀀스를 시간에 따라 재생해 매 프레임 포즈 하나를 내보냅니다.
 - 노드 사이를 잇는 사람 모양 핀은 실행 순서가 아니라 포즈가 흐르는 길입니다. 이벤트 그래프의 흰 실행 핀과 다릅니다.
 - `Output Pose`에 아무것도 연결하지 않으면 캐릭터는 팔을 벌린 기본 자세(T 포즈 또는 A 포즈)로 굳습니다. 동작이 안 나올 때 가장 먼저 볼 곳입니다.
 
 캐릭터에 적용합니다.
 
 5. `BP_ThirdPersonCharacter`를 열고 컴포넌트 탭에서 **메시**를 선택한다.
-6. 디테일 패널의 **애니메이션 → 애니메이션 모드**가 **애니메이션 블루프린트 사용**인지 확인한다.
+6. 디테일 패널의 **애니메이션 → 애니메이션 모드**가 **Use Animation Blueprint**인지 확인한다.
 7. 같은 항목의 **애님 클래스**를 `ABP_MyAnim`으로 바꾼다. 템플릿이 만든 애니메이션 블루프린트가 지정되어 있었다면 그 자리를 바꾸는 것이다.
 8. 컴파일하고 저장한 뒤 플레이한다.
 
@@ -94,7 +94,7 @@ C++ 클래스 이름은 `UMyAnimInstance`로 만들어집니다. 에디터와 �
 
 | 증상 | 원인 | 고치는 법 |
 |---|---|---|
-| 애셋 브라우저에 원하는 시퀀스가 없다 | 시퀀스의 스켈레톤이 `ABP_MyAnim`의 스켈레톤과 다르다 | 같은 스켈레톤용 시퀀스를 쓰거나 Chapter 21의 리타기팅으로 변환한다 |
+| 에셋 브라우저에 원하는 시퀀스가 없다 | 시퀀스의 스켈레톤이 `ABP_MyAnim`의 스켈레톤과 다르다 | 같은 스켈레톤용 시퀀스를 쓰거나 Chapter 21의 리타기팅으로 변환한다 |
 | 프리뷰에서는 달리는데 플레이하면 그대로다 | 메시의 애님 클래스를 바꾸지 않았거나 `BP_ThirdPersonCharacter`를 저장하지 않았다 | 5~8번을 다시 확인한다 |
 | 한 번 달리고 멈춘다 | 시퀀스 노드의 애니메이션 루프가 꺼져 있다 | 노드를 선택하고 애니메이션 루프에 체크한다 |
 
@@ -107,32 +107,32 @@ C++ 클래스 이름은 `UMyAnimInstance`로 만들어집니다. 에디터와 �
 | 용어 | 영문 | 의미 |
 |---|---|---|
 | 스테이트 | State | 상황 하나. 스테이트마다 내보낼 포즈가 정해져 있다 |
-| Entry | Entry | 스테이트 머신이 처음 시작하는 지점. 화살표 하나로 첫 스테이트를 가리킨다 |
+| 엔트리 | Entry | 스테이트 머신이 처음 시작하는 지점. 화살표 하나로 첫 스테이트를 가리킨다 |
 | 트랜지션 | Transition | 한 스테이트에서 다른 스테이트로 넘어가는 화살표. 방향이 있다 |
 | 트랜지션 룰 | Transition Rule | 화살표를 넘어가도 되는 조건. 참이면 넘어간다 |
 
 만드는 순서입니다.
 
 1. 애님 그래프에서 기존 시퀀스 노드를 지운다.
-2. 우클릭해 **State Machine**을 검색해 만든다.
+2. 우클릭해 **스테이트 머신**을 검색하고 **스테이트 머신 추가**를 고른다. `New State Machine`이라는 노드가 생긴다.
 3. 스테이트 머신 노드를 `Output Pose`의 `Result`에 연결한다.
 4. 스테이트 머신 노드를 더블클릭해 안으로 들어간다.
-5. `Entry`에서 선을 끌어 빈 곳에 놓고 **스테이트 추가**를 고른다. 이름을 `Idle`로 짓는다.
+5. `엔트리`에서 선을 끌어 빈 곳에 놓고 **스테이트 추가**를 고른다. 이름을 `Idle`로 짓는다.
 6. `Idle`의 테두리에서 선을 끌어 스테이트를 하나 더 만들고 이름을 `Run`으로 짓는다.
 7. `Run`의 테두리에서 `Idle`로 선을 끌어 반대 방향 화살표도 만든다.
-8. `Idle`을 더블클릭해 들어가서 멈춤 시퀀스를 `Output Animation Pose`에 연결한다. 시퀀스 이름은 `MM_Idle` 등이다.
+8. `Idle`을 더블클릭해 들어가서 멈춤 시퀀스를 `Output Animation Pose`에 연결하고 애니메이션 루프에 체크한다. 5.8 템플릿의 멈춤 시퀀스는 `MM_Idle`이다.
 9. `Run`에도 같은 방법으로 달리기 시퀀스를 연결하고 애니메이션 루프에 체크한다.
 
-<!-- 그림 필요: 20-state-machine-idle-run.png — 스테이트 머신 그래프: Entry → Idle ⇄ Run 두 스테이트와 양방향 트랜지션 화살표 -->
+![스테이트 머신 그래프: 엔트리에서 Idle로, Idle과 Run 사이의 양방향 화살표, 아래 컴파일러 결과 창의 경고 두 줄](./img/20-state-machine-idle-run.png)
 
 #### 노드 해석
 
 - 스테이트 머신 노드는 안에 그래프를 품은 상자입니다. 바깥 애님 그래프에서는 포즈 하나를 내보내는 노드로 보이고, 더블클릭하면 스테이트와 화살표가 있는 안쪽 그래프가 열립니다. 이름은 노드를 선택하고 F2를 눌러 `MainStates`처럼 바꿀 수 있습니다.
 - 스테이트 안에도 그래프가 하나씩 있고, 끝에 `Output Animation Pose` 노드가 있습니다. 애님 그래프의 `Output Pose`와 같은 역할을 스테이트 하나 안에서 합니다.
-- `Entry`에서 나가는 화살표는 조건이 없습니다. 스테이트 머신이 처음 켜질 때 무조건 그 스테이트에서 시작합니다. 그래서 가장 자주 머무는 `Idle`을 첫 스테이트로 둡니다.
+- `엔트리`에서 나가는 화살표는 조건이 없습니다. 스테이트 머신이 처음 켜질 때 무조건 그 스테이트에서 시작합니다. 그래서 가장 자주 머무는 `Idle`을 첫 스테이트로 둡니다.
 - 7번에서 반대 방향 화살표를 그리지 않으면 `Run`에 들어간 뒤 다시는 `Idle`로 돌아오지 못합니다. 화살표는 한쪽 방향만 뜻합니다.
 
-컴파일하면 프리뷰에서 `Idle` 스테이트가 강조되어 보입니다. 스테이트 머신은 Entry에서 시작해 지금 스테이트를 정하고, 그 스테이트 안에 연결된 포즈를 애님 그래프로 내보냅니다. 아직 트랜지션 룰이 비어 있어서 `Run`으로 넘어가지 못합니다. 컴파일 결과 창에 "이 트랜지션은 절대 넘어가지 않는다"는 뜻의 경고가 나오는 것도 룰이 비어 있기 때문입니다.
+컴파일하면 프리뷰에서 `Idle` 스테이트가 강조되어 보입니다. 스테이트 머신은 엔트리에서 시작해 지금 스테이트를 정하고, 그 스테이트 안에 연결된 포즈를 애님 그래프로 내보냅니다. 아직 트랜지션 룰이 비어 있어서 `Run`으로 넘어가지 못합니다. 아래 **컴파일러 결과** 창에 `Idle -> Run will never be taken`, 곧 "이 트랜지션은 절대 넘어가지 않는다"는 경고가 나오는 것도 룰이 비어 있기 때문입니다.
 
 ### 20-5 캐릭터 무브먼트 가져오기
 
@@ -141,19 +141,19 @@ C++ 클래스 이름은 `UMyAnimInstance`로 만들어집니다. 에디터와 �
 애니메이션 블루프린트의 **이벤트 그래프** 탭으로 갑니다.
 
 1. 내 블루프린트 탭에서 변수를 추가하고 이름을 `MovementComponent`로 짓는다. 변수 타입은 **캐릭터 무브먼트 컴포넌트**의 **오브젝트 레퍼런스**로 한다.
-2. 그래프에서 우클릭해 **Event Blueprint Initialize Animation** 이벤트를 만든다.
+2. 그래프에서 우클릭해 **Event BlueprintInitializeAnimation** 이벤트를 만든다.
 3. `Get Owning Actor` 노드를 만든다.
 4. 그 출력을 `Cast To Character` 노드에 연결하고, 이벤트의 실행 핀도 연결한다.
-5. 캐스트 노드의 **As Character** 핀에서 `Character Movement`를 꺼낸다.
+5. 캐스트 노드의 **As캐릭터** 핀에서 `Character Movement`를 꺼낸다.
 6. `Set MovementComponent` 노드에 연결한다.
 
-<!-- 그림 필요: 20-anim-event-graph-movement.png — 애니메이션 블루프린트 이벤트 그래프: Event Blueprint Initialize Animation → Get Owning Actor → Cast To Character → Character Movement → Set MovementComponent -->
+![애니메이션 블루프린트 이벤트 그래프: Event BlueprintInitializeAnimation에서 Cast To Character와 SET으로 실행이 이어지고, Get Owning Actor가 캐스트의 Object로, As캐릭터에서 꺼낸 Character Movement가 SET의 Movement Component로 들어간다](./img/20-anim-event-graph-movement.png)
 
 #### 노드 해석
 
 | 노드 | 역할 |
 |---|---|
-| Event Blueprint Initialize Animation | 애님 인스턴스가 만들어질 때 한 번 실행된다 |
+| Event BlueprintInitializeAnimation | 애님 인스턴스가 만들어질 때 한 번 실행된다 |
 | Get Owning Actor | 이 애니메이션 블루프린트를 쓰고 있는 액터를 가져온다 |
 | Cast To Character | 그 액터가 캐릭터인지 확인하고 캐릭터로 바꿔 다룬다 |
 | Character Movement | 캐릭터가 가진 캐릭터 무브먼트 컴포넌트를 꺼낸다 |
@@ -163,12 +163,12 @@ C++ 클래스 이름은 `UMyAnimInstance`로 만들어집니다. 에디터와 �
 - 캐스트는 Chapter 10에서 오버랩한 액터가 `BP_Patrol`인지 확인할 때 쓴 노드와 같습니다. 여기서는 바꿀 타입이 모든 캐릭터의 부모인 `Character`라서 `BP_ThirdPersonCharacter`든 다른 캐릭터든 모두 통과합니다. 특정 캐릭터 블루프린트로 캐스트하면 그 캐릭터 말고는 이 애니메이션 블루프린트를 쓸 수 없게 됩니다.
 - 애니메이션 블루프린트 에디터의 프리뷰 캐릭터는 진짜 캐릭터가 아니라 미리보기용 액터라서 캐스트가 실패합니다. 그래서 프리뷰에서는 `MovementComponent`가 비어 있습니다. 비어 있는 변수를 읽으면 생기는 문제는 20-9에서 막습니다.
 
-애니메이션 블루프린트의 이벤트는 엔진이 정해진 때에 불러 주는 함수입니다. C++에서 가상 함수를 재정의하는 것과 같습니다. 매 프레임 실행되는 **Event Blueprint Update Animation**도 있으며, 매 프레임 바뀌는 값을 변수에 담을 때 씁니다. 액터 블루프린트의 `Event BeginPlay`와 `Event Tick`에 해당한다고 보면 됩니다.
+애니메이션 블루프린트의 이벤트는 엔진이 정해진 때에 불러 주는 함수입니다. C++에서 가상 함수를 재정의하는 것과 같습니다. 매 프레임 실행되는 **Event BlueprintUpdateAnimation**도 있으며, 매 프레임 바뀌는 값을 변수에 담을 때 씁니다. 액터 블루프린트의 `Event BeginPlay`와 `Event Tick`에 해당한다고 보면 됩니다.
 
 | 애니메이션 블루프린트 이벤트 | 액터 블루프린트에서 비슷한 것 | C++ 가상 함수 |
 |---|---|---|
-| Event Blueprint Initialize Animation | Event BeginPlay | `NativeInitializeAnimation` |
-| Event Blueprint Update Animation | Event Tick | `NativeUpdateAnimation` |
+| Event BlueprintInitializeAnimation | Event BeginPlay | `NativeInitializeAnimation` |
+| Event BlueprintUpdateAnimation | Event Tick | `NativeUpdateAnimation` |
 
 ### 20-6 트랜지션 룰
 
@@ -177,7 +177,7 @@ C++ 클래스 이름은 `UMyAnimInstance`로 만들어집니다. 에디터와 �
 1. 스테이트 머신으로 돌아가 `Idle`에서 `Run`으로 가는 화살표의 동그란 아이콘을 더블클릭한다.
 2. 안에 `Result` 노드가 하나 있다. **Can Enter Transition** 핀에 참이 전달되면 넘어간다.
 3. `Get MovementComponent`를 만들고 그 핀에서 `Velocity`를 꺼낸다.
-4. `Velocity`를 `Is Nearly Zero (Vector)` 노드에 연결한다.
+4. `Velocity`를 `Vector Is Nearly Zero` 노드에 연결한다.
 5. 그 결과를 `NOT Boolean` 노드에 연결하고 `Result`에 연결한다.
 
 **Velocity**는 캐릭터가 지금 움직이는 방향과 빠르기를 담은 벡터입니다. **Is Nearly Zero**는 벡터의 크기가 거의 `0`이면 참을 돌려줍니다. 정확히 `0`인지 비교하지 않고 **Tolerance**에 적힌 오차 범위 안이면 `0`으로 봅니다.
@@ -186,7 +186,7 @@ C++ 클래스 이름은 `UMyAnimInstance`로 만들어집니다. 에디터와 �
 
 6. `Run`에서 `Idle`로 가는 화살표에는 같은 노드를 만들되 NOT 없이 `Is Nearly Zero`를 바로 `Result`에 연결한다.
 
-<!-- 그림 필요: 20-transition-rule-is-moving.png — 1 Get MovementComponent, 2 Velocity, 3 Is Nearly Zero (Vector), 4 NOT Boolean, 5 Result의 Can Enter Transition 핀을 표시 -->
+![1 Movement Component 변수, 2 Velocity, 3 Vector Is Nearly Zero, 4 NOT, 5 Result의 Can Enter Transition 핀](./img/20-transition-rule-is-moving.png)
 
 #### 노드 해석
 
@@ -199,9 +199,9 @@ C++ 클래스 이름은 `UMyAnimInstance`로 만들어집니다. 에디터와 �
 | `Idle` → `Run` | 움직이고 있다 | `Velocity` → `Is Nearly Zero` → `NOT` → `Result` |
 | `Run` → `Idle` | 멈춰 있다 | `Velocity` → `Is Nearly Zero` → `Result` |
 
-컴파일하고 플레이합니다. 가만히 있으면 서 있는 동작, 움직이면 달리는 동작이 재생되면 성공입니다. 동작이 바뀔 때 툭 끊기지 않고 부드럽게 넘어가는 것은 화살표마다 섞는 시간이 있기 때문입니다. 화살표를 선택하면 디테일 패널의 **블렌드 세팅**에서 **지속 시간**(Duration)을 볼 수 있고, 기본값은 `0.2`초입니다. `0`으로 바꾸면 동작이 순간적으로 바뀝니다.
+컴파일하고 플레이합니다. 가만히 있으면 서 있는 동작, 움직이면 달리는 동작이 재생되면 성공입니다. 동작이 바뀔 때 툭 끊기지 않고 부드럽게 넘어가는 것은 화살표마다 섞는 시간이 있기 때문입니다. 화살표를 선택하면 디테일 패널의 **블렌드 세팅**에서 **경과시간**(Duration)을 볼 수 있고, 기본값은 `0.2`초입니다. `0`으로 바꾸면 동작이 순간적으로 바뀝니다.
 
-프리뷰에서 직접 확인하고 싶다면 오른쪽 위 **애님 프리뷰 에디터** 탭을 씁니다. 다만 지금은 `MovementComponent`가 프리뷰에서 비어 있어(20-5) 값을 바꿔 볼 수 없습니다. 20-9에서 참·거짓 변수를 만든 뒤에는 그 탭에서 체크박스를 눌러 스테이트가 바뀌는 것을 볼 수 있습니다.
+프리뷰에서 직접 확인하고 싶다면 오른쪽 아래 **애님 프리뷰 에디터** 탭을 씁니다. 다만 지금은 `MovementComponent`가 프리뷰에서 비어 있어(20-5) 값을 바꿔 볼 수 없습니다. 20-9에서 참·거짓 변수를 만든 뒤에는 그 탭에서 체크박스를 눌러 스테이트가 바뀌는 것을 볼 수 있습니다.
 
 ### 20-7 컨듀잇
 
@@ -214,7 +214,7 @@ C++ 클래스 이름은 `UMyAnimInstance`로 만들어집니다. 에디터와 �
 3. `Idle`에서 `IsMoving`으로, `IsMoving`에서 `Run`으로 화살표를 잇는다.
 4. `IsMoving`으로 들어가고 나가는 화살표의 트랜지션 룰은 `Result`의 체크박스에 체크해 항상 참으로 둔다.
 
-<!-- 그림 필요: 20-conduit.png — Idle → IsMoving 컨듀잇 → Run 으로 연결된 스테이트 머신 그래프 -->
+![Idle에서 IsMoving 컨듀잇을 거쳐 Run으로 가는 화살표와 Run에서 Idle로 돌아오는 화살표](./img/20-conduit.png)
 
 조건 검사는 컨듀잇이 하므로 앞뒤 화살표에는 조건을 따로 넣지 않습니다. 그래프만 봐도 "움직이면 달리기로 간다"는 것이 읽힙니다. 컴파일하고 플레이해 20-6과 똑같이 동작하면 성공입니다.
 
@@ -257,10 +257,10 @@ C++ 클래스 이름은 `UMyAnimInstance`로 만들어집니다. 에디터와 �
 - `Velocity`에는 위아래 속도도 들어 있습니다. 제자리에서 점프하면 옆으로 움직이지 않는데도 "움직인다"로 판단해 공중에서 달리기 동작이 나옵니다.
 - 프리뷰에서는 `MovementComponent`가 비어 있어(20-5) 값을 꺼낼 수 없습니다. 레벨에 캐릭터가 아닌 액터로 마네킹을 놓고 이 애니메이션 블루프린트를 써도 마찬가지입니다.
 
-그래서 계산은 이벤트 그래프의 `Event Blueprint Update Animation`에서 매 프레임 한 번만 하고, 결과를 변수에 담아 둡니다. 트랜지션 룰과 컨듀잇은 변수만 읽습니다. 20-1의 역할 분담 그대로, 애님 인스턴스(이벤트 그래프)가 계기판을 채우고 애님 그래프가 계기판을 읽는 구조입니다.
+그래서 계산은 이벤트 그래프의 `Event BlueprintUpdateAnimation`에서 매 프레임 한 번만 하고, 결과를 변수에 담아 둡니다. 트랜지션 룰과 컨듀잇은 변수만 읽습니다. 20-1의 역할 분담 그대로, 애님 인스턴스(이벤트 그래프)가 계기판을 채우고 애님 그래프가 계기판을 읽는 구조입니다.
 
 1. 내 블루프린트 탭에서 변수 세 개를 추가한다. `Speed`는 **Float**, `bIsMoving`과 `bIsFalling`은 **Boolean** 타입으로 한다.
-2. 이벤트 그래프에 `Event Blueprint Update Animation`이 이미 놓여 있으면 그것을 쓰고, 없으면 우클릭해 만든다.
+2. 이벤트 그래프에 `Event BlueprintUpdateAnimation`이 이미 놓여 있으면 그것을 쓰고, 없으면 우클릭해 만든다.
 3. `Get MovementComponent`를 놓고 출력 핀을 끌어 `Is Valid` 노드(물음표 아이콘, 실행 핀이 있는 것)를 만든다. 이벤트의 실행 핀을 `Is Valid`의 실행 입력에 연결한다.
 4. `MovementComponent`에서 `Velocity`를 꺼내 `Vector Length XY` 노드에 연결하고, 그 결과로 `Set Speed`를 만든다. `Is Valid`의 **Is Valid** 실행 출력을 `Set Speed`에 연결한다.
 5. `Set Speed`의 출력 값을 `>` 노드(Greater)의 위쪽 입력에 연결하고 아래쪽에 `3.0`을 적는다. 결과로 `Set bIsMoving`을 만들어 `Set Speed` 뒤에 실행 핀을 잇는다.
@@ -269,7 +269,7 @@ C++ 클래스 이름은 `UMyAnimInstance`로 만들어집니다. 에디터와 �
 8. `Run` → `Idle` 화살표의 노드를 지우고 `Get bIsMoving` → `NOT Boolean` → `Result`로 바꾼다.
 9. 컴파일한다.
 
-<!-- 그림 필요: 20-anim-event-graph-update.png — 1 Event Blueprint Update Animation, 2 Is Valid, 3 Vector Length XY → Set Speed, 4 > 3.0 → Set bIsMoving, 5 Is Falling → Set bIsFalling 을 표시 -->
+![1 Event BlueprintUpdateAnimation, 2 Is Valid, 3 Vector Length XY에서 SET Speed로, 4 3.0과 비교하는 > 노드에서 SET Is Moving으로, 5 Is Falling에서 SET Is Falling으로](./img/20-anim-event-graph-update.png)
 
 #### 노드 해석
 
@@ -283,7 +283,7 @@ C++ 클래스 이름은 `UMyAnimInstance`로 만들어집니다. 에디터와 �
 - `Vector Length XY`는 벡터의 Z(위아래)를 무시하고 바닥과 나란한 길이만 구합니다. 제자리 점프의 위아래 속도가 `Speed`에 섞이지 않습니다. 단위는 언리얼의 거리 단위인 cm/초이므로, `MaxWalkSpeed`가 `500`이면 최고 속도로 달릴 때 `Speed`는 `500` 근처입니다.
 - 기준값 `3.0`은 "거의 멈춤"을 뜻하는 작은 여유입니다. 캐릭터가 멈출 때 속도는 `0`으로 바로 떨어지지 않고 잠깐 아주 작은 값을 거칩니다. 기준을 `0`으로 두면 그 순간에 `Run`과 `Idle` 사이에서 머뭇거립니다.
 - `Is Falling`은 캐릭터 무브먼트가 공중 상태(점프 중이거나 떨어지는 중)이면 참입니다. 땅을 걷는 중이면 거짓입니다.
-- 계산을 변수에 담아 두면 오른쪽 위 **애님 프리뷰 에디터** 탭에서 변수 값을 직접 바꿔 볼 수 있습니다. 프리뷰에서는 `Is Valid`가 실패해 값이 덮어써지지 않으므로, 여기서 `bIsMoving`에 체크하면 프리뷰 캐릭터가 `Run`으로 넘어갑니다.
+- 계산을 변수에 담아 두면 오른쪽 아래 **애님 프리뷰 에디터** 탭에서 변수 값을 직접 바꿔 볼 수 있습니다. 프리뷰에서는 `Is Valid`가 실패해 값이 덮어써지지 않으므로, 여기서 `bIsMoving`에 체크하면 프리뷰 캐릭터가 `Run`으로 넘어갑니다.
 
 플레이해서 20-6과 똑같이 멈춤과 달리기가 바뀌고, 애님 프리뷰 에디터에서 `bIsMoving`을 껐다 켰을 때 프리뷰의 동작이 바뀌면 성공입니다.
 
@@ -295,10 +295,10 @@ C++ 클래스 이름은 `UMyAnimInstance`로 만들어집니다. 에디터와 �
 
 블렌드 스페이스를 만듭니다.
 
-1. 콘텐츠 브라우저를 우클릭해 **애니메이션 → 블렌드 스페이스 1D**를 누른다. 엔진 버전에 따라 **애니메이션 → 레거시** 아래에 있다. 둘 다 없으면 **블렌드 스페이스**를 만들고 가로 축만 쓴다.
+1. 콘텐츠 브라우저를 우클릭해 **애니메이션 → 레거시 → 블렌드 스페이스 1D**를 누른다. 엔진 버전에 따라 **애니메이션** 바로 아래에 있다. 둘 다 없으면 **블렌드 스페이스**를 만들고 가로 축만 쓴다.
 2. 스켈레톤으로 `SK_Mannequin`을 고르고, 이름을 `BS_IdleWalkRun`으로 지어 연다.
-3. 왼쪽 **애셋 디테일** 패널의 **축 세팅**에서 가로 축을 아래 표대로 바꾼다.
-4. 오른쪽 아래 애셋 브라우저에서 멈춤, 걷기, 달리기 시퀀스를 아래쪽 그리드에 끌어다 아래 표의 위치에 놓는다. 이름은 엔진 버전에 따라 다르다.
+3. 왼쪽 **에셋 디테일** 패널의 **Axis Settings** 묶음에서 **가로 축**을 아래 표대로 바꾼다.
+4. 오른쪽 아래 에셋 브라우저에서 멈춤, 걷기, 달리기 시퀀스를 아래쪽 그리드에 끌어다 아래 표의 위치에 놓는다. 이름은 엔진 버전에 따라 다르다.
 5. 저장한다.
 
 | 축 설정 칸 | 값 | 이유 |
@@ -308,27 +308,27 @@ C++ 클래스 이름은 `UMyAnimInstance`로 만들어집니다. 에디터와 �
 | 최대 축 값 | `500` | Chapter 19의 `MaxWalkSpeed` |
 | 그리드 분할 | `5` | 눈금이 `100` 간격이 되어 샘플을 정확한 자리에 놓기 쉽다 |
 
-| 샘플 | 시퀀스(예) | `Speed` 위치 |
+| 샘플 | 5.8 템플릿 시퀀스 | `Speed` 위치 |
 |---|---|---|
 | 멈춤 | `MM_Idle` | `0` |
-| 걷기 | `MM_Walk_Fwd` | `200` |
-| 달리기 | `MM_Run_Fwd` | `500` |
+| 걷기 | `MF_Unarmed_Walk_Fwd` | `200` |
+| 달리기 | `MF_Unarmed_Jog_Fwd` | `500` |
 
-<!-- 그림 필요: 20-blend-space-idle-walk-run.png — 1 축 세팅의 가로 축 이름·최소·최대 값, 2 그리드 위 0·200·500 자리의 샘플 세 개, 3 미리보기 뷰포트를 표시 -->
+![1 가로 축의 이름·최소 축 값·최대 축 값·그리드 분할, 2 200 자리의 걷기 샘플과 양 끝 0·500의 멈춤·달리기 샘플, 3 미리보기 뷰포트](./img/20-blend-space-idle-walk-run.png)
 
 샘플을 놓은 그리드 위로 마우스를 옮기면 그 값에서 섞인 동작이 뷰포트에 미리 보입니다. 걷기 샘플을 놓을 때 `200`이 걷기 시퀀스의 실제 발걸음 속도와 가까울수록 발 미끄러짐이 줄어듭니다. 시퀀스마다 원래 이동 속도가 다르므로, 미끄러짐이 보이면 걷기 샘플의 위치를 `150`~`250` 사이에서 옮겨 맞춥니다.
 
 이제 `Idle`과 `Run` 두 스테이트를 블렌드 스페이스 하나를 쓰는 스테이트로 합칩니다.
 
 6. `ABP_MyAnim`의 스테이트 머신에서 `Idle`, `Run`, 컨듀잇 `IsMoving`을 모두 선택해 지운다.
-7. `Entry`에서 선을 끌어 스테이트를 추가하고 이름을 `Locomotion`으로 짓는다.
-8. `Locomotion`을 더블클릭해 들어가 애셋 브라우저에서 `BS_IdleWalkRun`을 끌어다 놓고 `Output Animation Pose`에 연결한다.
+7. `엔트리`에서 선을 끌어 스테이트를 추가하고 이름을 `Locomotion`으로 짓는다.
+8. `Locomotion`을 더블클릭해 들어가 에셋 브라우저에서 `BS_IdleWalkRun`을 끌어다 놓고 `Output Animation Pose`에 연결한다.
 9. `Get Speed`를 놓고 블렌드 스페이스 노드의 **Speed** 핀에 연결한다.
 10. 컴파일한다.
 
 #### 노드 해석
 
-- 끌어다 놓은 노드는 **블렌드 스페이스 플레이어**(Blend Space Player)입니다. 입력 핀 이름이 3번에서 정한 축 이름 `Speed`입니다. 축 이름을 바꾸면 핀 이름도 바뀝니다.
+- 끌어다 놓은 노드는 에셋 이름 아래에 **Blendspace Player**라고 적힌 **블렌드 스페이스 플레이어**입니다. 입력 핀 이름이 3번에서 정한 축 이름 `Speed`입니다. 축 이름을 바꾸면 핀 이름도 바뀝니다.
 - 블렌드 스페이스 노드는 스스로 반복 재생합니다. 시퀀스 노드처럼 루프를 따로 켤 필요가 없습니다.
 - `Speed`가 축 범위를 넘으면 범위 끝 값으로 잘립니다. `600`이 들어와도 `500`일 때의 동작이 나옵니다.
 - `Idle`과 `Run`을 합쳤으므로 `bIsMoving`은 지금 쓰는 곳이 없습니다. 지우지 않고 남겨 두면 다른 동작의 조건으로 다시 쓸 수 있고, 20-12에서 C++로 옮길 때도 함께 옮깁니다.
@@ -367,15 +367,15 @@ C++ 클래스 이름은 `UMyAnimInstance`로 만들어집니다. 에디터와 �
 | `FallLoop` → `Land` | 땅에 닿았다 | `Get bIsFalling` → `NOT Boolean` → `Result` |
 | `Land` → `Locomotion` | 착지 동작이 거의 끝났다 | `Time Remaining (ratio) (MM_Land)` → `<` `0.1` → `Result` |
 
-<!-- 그림 필요: 20-state-machine-jump.png — 1 Locomotion, 2 JumpStart, 3 FallLoop, 4 Land, 5 JumpStart → Land 화살표를 표시 -->
+![1 Locomotion, 2 JumpStart, 3 FallLoop, 4 Land, 5 JumpStart에서 Land로 가는 화살표](./img/20-state-machine-jump.png)
 
 #### 노드 해석
 
 - `Time Remaining (ratio)` 노드는 트랜지션 룰 안에서 우클릭해 검색하면 출발 스테이트에서 재생 중인 시퀀스 이름이 붙어 나옵니다. 남은 재생 시간을 `0`~`1` 비율로 돌려주므로 `0.1`보다 작다는 것은 "마지막 10%에 들어섰다"는 뜻입니다. 동작이 완전히 끝나기 조금 전에 넘어가면 트랜지션의 섞는 시간 동안 두 동작이 자연스럽게 이어집니다.
-- 같은 일을 하는 지름길로, 화살표를 선택하고 디테일 패널의 **Automatic Rule Based on Sequence Player in State**에 체크하는 방법도 있습니다. 출발 스테이트의 시퀀스가 끝날 때쯤 저절로 넘어가므로 룰 그래프를 비워 둬도 됩니다.
+- 같은 일을 하는 지름길로, 화살표를 선택하고 디테일 패널의 **자동 규칙 기반 트랜지션** 묶음에서 **스테이트의 시퀀스 플레이어에 따른 자동 규칙**에 체크하는 방법도 있습니다. 출발 스테이트의 시퀀스가 끝날 때쯤 저절로 넘어가므로 룰 그래프를 비워 둬도 됩니다.
 - `JumpStart`와 `Land`의 루프를 꺼 두는 이유는 남은 시간 비율이 의미를 가지려면 동작에 끝이 있어야 하기 때문입니다. 루프를 켜 두면 끝에 닿는 순간 처음으로 되돌아가, 넘어가는 동안 뛰어오르는 동작이 한 번 더 비칩니다.
 - 3번의 `JumpStart` → `Land` 화살표가 없으면 계단 끝처럼 낮은 곳에서 뛰어 금방 착지할 때 문제가 생깁니다. 이미 땅에 서 있는데 `JumpStart`가 끝날 때까지 기다렸다가 `FallLoop`를 거쳐 `Land`로 가므로, 착지 동작이 늦게 나옵니다.
-- 화살표가 한 스테이트에서 여러 개 나갈 때는 화살표의 **우선순위**(Priority Order) 값이 작은 쪽을 먼저 검사합니다. `JumpStart`에서 나가는 두 화살표는 동시에 참이 되는 일이 거의 없어 기본값 그대로 둬도 됩니다.
+- 화살표가 한 스테이트에서 여러 개 나갈 때는 디테일 패널 **트랜지션** 묶음의 **우선권 순서**(Priority Order) 값이 작은 쪽을 먼저 검사합니다. `JumpStart`에서 나가는 두 화살표는 동시에 참이 되는 일이 거의 없어 기본값 그대로 둬도 됩니다.
 
 플레이하면서 `ABP_MyAnim` 창을 옆에 띄워 두고, 툴바의 디버그 대상 목록에서 플레이 중인 캐릭터를 고르면 지금 스테이트가 강조되어 보입니다. 스페이스 바를 눌렀을 때 `Locomotion` → `JumpStart` → `FallLoop` → `Land` → `Locomotion` 순서로 강조가 옮겨 가면 성공입니다.
 
@@ -387,7 +387,7 @@ C++ 클래스 이름은 `UMyAnimInstance`로 만들어집니다. 에디터와 �
 
 부모 클래스에 변수를 만들고 블루프린트 변수를 지우는 순서로 옮깁니다. 같은 이름의 변수가 부모(C++)와 자식(블루프린트)에 함께 있으면 이름이 겹쳐 문제가 생기므로, 블루프린트 쪽을 먼저 지웁니다.
 
-1. `ABP_MyAnim`의 이벤트 그래프에서 `Event Blueprint Initialize Animation`과 `Event Blueprint Update Animation` 뒤에 연결한 노드를 모두 지운다. 이벤트 노드 자체는 남겨 둬도 된다.
+1. `ABP_MyAnim`의 이벤트 그래프에서 `Event BlueprintInitializeAnimation`과 `Event BlueprintUpdateAnimation` 뒤에 연결한 노드를 모두 지운다. 이벤트 노드 자체는 남겨 둬도 된다.
 2. 내 블루프린트 탭에서 변수 `MovementComponent`, `Speed`, `bIsMoving`, `bIsFalling`을 지운다. 쓰는 곳이 있다는 확인 창이 나오면 그대로 지운다.
 3. 저장하고 에디터를 닫는다.
 4. Visual Studio에서 `MyAnimInstance.h`와 `MyAnimInstance.cpp`를 아래처럼 고친다.
@@ -496,11 +496,11 @@ void UMyAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 3. 애님 그래프에 달리기 시퀀스 하나를 `Output Pose`에 연결하고 루프를 켠다.
 4. `BP_ThirdPersonCharacter`의 메시에서 애님 클래스를 `ABP_MyAnim`으로 바꾸고, 플레이해 달리기 동작이 반복되는지 확인한다.
 5. 시퀀스 노드를 지우고 스테이트 머신을 만들어 `Output Pose`에 연결한다. 안에 `Idle`과 `Run`을 만들고 양방향 화살표를 긋는다.
-6. 이벤트 그래프의 `Event Blueprint Initialize Animation`에서 `Get Owning Actor` → `Cast To Character` → `Character Movement`로 `MovementComponent` 변수를 채운다.
+6. 이벤트 그래프의 `Event BlueprintInitializeAnimation`에서 `Get Owning Actor` → `Cast To Character` → `Character Movement`로 `MovementComponent` 변수를 채운다.
 7. 두 화살표의 트랜지션 룰을 `Velocity` → `Is Nearly Zero`(와 `NOT`)로 채우고 플레이해 멈춤과 달리기가 바뀌는지 확인한다.
 8. `Idle` → `Run` 조건을 컨듀잇 `IsMoving`으로 옮기고 원래 화살표를 지운다.
 9. 연습용 `Dead` 스테이트와 에일리어스를 만들어 `Idle`·`Run`에서 `Dead`로 가는 화살표를 하나로 그려 본 뒤 지운다.
-10. `Speed`, `bIsMoving`, `bIsFalling` 변수를 만들고 `Event Blueprint Update Animation`에서 `Is Valid` 검사 뒤 매 프레임 계산한다. 룰과 컨듀잇이 변수만 읽게 바꾸고, 애님 프리뷰 에디터에서 `bIsMoving`을 바꿔 확인한다.
+10. `Speed`, `bIsMoving`, `bIsFalling` 변수를 만들고 `Event BlueprintUpdateAnimation`에서 `Is Valid` 검사 뒤 매 프레임 계산한다. 룰과 컨듀잇이 변수만 읽게 바꾸고, 애님 프리뷰 에디터에서 `bIsMoving`을 바꿔 확인한다.
 11. `BS_IdleWalkRun`을 만들고 가로 축 `Speed` `0`~`500`에 멈춤 `0`, 걷기 `200`, 달리기 `500` 샘플을 놓는다.
 12. `Idle`, `Run`, `IsMoving`을 지우고 `Locomotion` 스테이트 하나에 `BS_IdleWalkRun`을 넣어 `Speed`를 연결한다.
 13. `JumpStart`, `FallLoop`, `Land` 스테이트와 다섯 개 화살표를 20-11의 표대로 만들고, 플레이 중 디버그 대상을 골라 스테이트가 차례로 강조되는지 본다.
