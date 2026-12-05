@@ -219,7 +219,7 @@ void AMyCharacter::Fire()
 4. Chapter 23처럼 레벨에 `BP_ThirdPersonCharacter`를 하나 놓아 과녁으로 쓴다.
 5. 플레이해서 과녁을 조준하고 오른쪽 버튼을 누른다.
 
-<!-- 그림 필요: 28-hitscan-debug-line.png — 번호 1 과녁에 닿은 초록 선, 2 허공으로 나간 빨간 선, 3 출력 로그의 체력 감소 줄을 표시 -->
+![히트스캔 디버그 선: 1 과녁 캐릭터에서 끝난 초록 선, 2 벽 너머로 뻗은 빨간 선, 3 출력 로그의 took damage 20.000000, Health = 80.000000 줄](./img/28-hitscan-debug-line.png)
 
 과녁을 맞히면 초록 선이 과녁 표면에서 끝나고, 출력 로그에 Chapter 24의 `took damage 20.000000, Health = 80.000000` 줄이 찍히면 성공입니다. 다섯 번 맞히면 과녁이 사라집니다.
 
@@ -372,9 +372,9 @@ void AMyProjectile::OnHit(UPrimitiveComponent* HitComponent, AActor* OtherActor,
 9. 엔진의 `Sphere`는 지름 100cm에 피벗이 중심이므로, `Mesh`의 **스케일**을 `0.2`로 줄여 지름 20cm로 만들면 `Collision` 구체(반지름 10cm) 크기에 맞는다.
 10. 컴파일하고 저장한다.
 
-<!-- 그림 필요: 28-projectile-components.png — BP_MyProjectile 블루프린트의 컴포넌트 계층: Collision 아래 Mesh, 그리고 Movement 컴포넌트 -->
+![BP_MyProjectile 컴포넌트 패널의 Collision 아래 Mesh와 가로줄 아래 Movement](./img/28-projectile-components.png)
 
-컴포넌트 탭에서 `Collision` 아래 `Mesh`가 붙어 있고, 가로줄 아래에 `Movement`가 보이면 성공입니다. 뷰포트에서 흰 구체 크기와 콜리전 선이 거의 겹쳐야 합니다.
+컴포넌트 탭에서 `Collision` 아래 `Mesh`가 붙어 있고, 가로줄 아래에 `Movement`가 보이면 성공입니다. C++로 만든 컴포넌트는 `Collision (Collision)`처럼 변수 이름이 괄호로 함께 보이고, 오른쪽에 `C++에서 편집` 링크가 붙습니다. 뷰포트에서 흰 구체 크기와 콜리전 선이 거의 겹쳐야 합니다.
 
 ### 28-6 발사체 스폰
 
