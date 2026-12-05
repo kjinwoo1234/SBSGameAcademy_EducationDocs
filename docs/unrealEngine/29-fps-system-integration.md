@@ -272,18 +272,18 @@ void AMyCharacter::HandleHitFlash(AActor* DamagedActor, float Damage, const UDam
 
 1. `WBP_HealthBar`를 열고 그래프 탭으로 간다.
 2. 오류가 난 `Bind Event to On Health Changed` 노드를 지운다. 커스텀 이벤트는 남긴다.
-3. **Event Construct** 뒤 캐릭터 캐스트 결과 핀에서 `Get Health Component`를 꺼낸다.
-4. `Get Health Component`의 결과 핀에서 `Bind Event to On Health Changed`를 꺼낸다.
+3. **Event Construct** 뒤 캐릭터 캐스트 결과 핀에서 `Health Component` 변수를 꺼낸다.
+4. `Health Component`의 결과 핀에서 `Bind Event to On Health Changed`를 꺼낸다.
 5. 남겨 둔 커스텀 이벤트의 빨간 델리게이트 핀을 새 노드의 **Event** 핀에 연결한다.
 6. 캐스트의 실행 핀을 새 `Bind Event` 노드에 연결한다.
-7. Chapter 25의 25-8에서 처음 값을 넣으려고 캐릭터에서 꺼낸 `Health`, `Max Health` 노드도 오류가 나 있다. 둘을 지우고, 3번의 `Get Health Component` 결과에서 `Get Current Health`와 `Get Max Health`를 꺼내 `HandleHealthChanged` 호출 노드의 **Current**와 **Max**에 연결한 뒤 **컴파일**을 누른다.
+7. Chapter 25의 25-8에서 처음 값을 넣으려고 캐릭터에서 꺼낸 `Health`, `Max Health` 노드도 오류가 나 있다. 둘을 지우고, 3번의 `Health Component` 결과에서 `Get Current Health`와 `Get Max Health`를 꺼내 `Handle Health Changed` 호출 노드의 **Current**와 **Max**에 연결한 뒤 **컴파일**을 누른다.
 
-<!-- 그림 필요: 29-widget-bind-health-component.png — 1 캐스트 결과에서 꺼낸 Get Health Component, 2 그 결과에 연결한 Bind Event to On Health Changed, 3 Event 핀에 이어진 커스텀 이벤트 를 표시 -->
+![Event Construct에서 캐스트 결과의 Health Component로 On Health Changed에 HandleHealthChanged를 등록하는 그래프: 1 Health Component, 2 Bind Event to On Health Changed, 3 HandleHealthChanged 커스텀 이벤트](./img/29-widget-bind-health-component.png)
 
 #### 노드 해석
 
 - 캐스트까지는 Chapter 25와 같습니다. 화면을 가진 플레이어의 폰을 캐릭터 클래스로 바꿔야 그 안의 컴포넌트를 꺼낼 수 있습니다.
-- `Get Health Component`는 C++에 만든 `GetHealthComponent` 함수가 아니라 `BlueprintReadOnly`로 공개한 `HealthComponent` 변수를 읽는 노드입니다.
+- `Health Component` 노드는 C++에 만든 `GetHealthComponent` 함수가 아니라 `BlueprintReadOnly`로 공개한 `HealthComponent` 변수를 읽는 노드입니다.
 - 델리게이트 이름과 매개변수 모양이 Chapter 25와 같아서 기존 커스텀 이벤트를 그대로 이어 붙일 수 있습니다. 이벤트 안의 `Current ÷ Max → Set Percent`는 고치지 않습니다.
 
 플레이해서 Chapter 25에서 임시로 넣은 자기 데미지 키로 피해를 받았을 때 체력바가 줄어들면 성공입니다. 근접 공격(피해 `50`)으로 적을 두 번 맞히면 Chapter 24처럼 적이 사라지고 점수가 올라야 합니다.
@@ -421,7 +421,7 @@ Chapter 26의 적은 플레이어를 보면 쫓아오기만 하고 공격하지 
 8. `BT_Enemy`의 `Chase Player` 시퀀스 아래, 기존 `Move To`의 오른쪽에 `BTT_AttackTarget`을 놓는다. **Target Key**를 `EnemyActor`로 고른다.
 9. 그 오른쪽에 `Wait`를 놓고 **대기 시간**을 `1`로 한다.
 
-<!-- 그림 필요: 29-bt-chase-attack.png — 1 Chase Player 시퀀스, 2 Move To, 3 BTT_AttackTarget, 4 Wait 1초 를 표시 -->
+![BT_Enemy의 Chase Player 시퀀스 아래 Move To, BTT_AttackTarget, Wait를 둔 비헤이비어 트리: 1 Chase Player, 2 Move To, 3 BTT_AttackTarget, 4 Wait 1초](./img/29-bt-chase-attack.png)
 
 #### 노드 해석
 
@@ -445,7 +445,7 @@ Chapter 26의 적은 플레이어를 보면 쫓아오기만 하고 공격하지 
 | 처치 | 짧은 효과음 | `AMyGameMode::OnCharacterDead` | Could |
 | 승리·패배 | 결과 화면, 입력 정지 | 29-8의 결과 화면 | Must |
 
-<!-- 그림 필요: 29-muzzle-impact-fx.png — 1 명중 지점에서 바깥쪽으로 튄 불꽃 이펙트, 2 화면 가운데 조준점 을 표시 -->
+![1인칭 화면에서 상자를 맞힌 자리에서 불꽃이 튀는 모습: 1 명중 지점에서 바깥쪽으로 튄 불꽃, 2 화면 가운데 조준점](./img/29-muzzle-impact-fx.png)
 
 **나이아가라**(Niagara)는 언리얼의 파티클 이펙트 시스템입니다. 불꽃, 연기, 먼지처럼 작은 입자 여러 개로 이루어진 효과를 만들고 재생합니다. C++에서 나이아가라 함수를 쓰려면 모듈을 추가해야 합니다. Chapter 25에서 `"UMG"`를 추가한 것과 같은 방법입니다.
 
