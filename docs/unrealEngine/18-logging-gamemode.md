@@ -108,12 +108,12 @@ if (GEngine != nullptr)
 출력 로그에서 경고와 오류만 보는 방법입니다.
 
 1. 출력 로그 창의 **필터** 버튼을 누른다.
-2. 상세도 목록에서 **메시지** 체크를 끄고 **경고**와 **오류**만 남긴다.
+2. **상세 정보** 묶음의 **메시지** 줄에서 **없음**을 누른다. **경고**와 **오류** 줄은 **필터링됨** 그대로 둔다.
 3. 플레이해서 노란 줄과 빨간 줄만 남는지 확인한다.
 
-목록에서 `LogTemp: Warning` 줄만 남으면 성공입니다. 확인이 끝나면 다시 모두 체크해 둡니다. 필터를 켜 둔 것을 잊으면 "로그가 안 찍힌다"고 착각하기 쉽습니다.
+목록에서 `LogTemp: Warning` 줄만 남으면 성공입니다. 확인이 끝나면 **메시지** 줄을 다시 **필터링됨**으로 돌려 둡니다. 필터를 켜 둔 것을 잊으면 "로그가 안 찍힌다"고 착각하기 쉽습니다.
 
-<!-- 그림 필요: 18-output-log-filter.png — 번호 1 필터 버튼, 2 상세도 체크 목록, 3 남은 Warning 줄을 표시 -->
+![1 출력 로그의 필터 버튼, 2 메시지 줄을 없음으로 바꾼 상세 정보 묶음, 3 남은 LogTemp Warning 세 줄](./img/18-output-log-filter.png)
 
 ### 18-3 프로젝트 전용 카테고리 만들기
 
@@ -220,7 +220,7 @@ Chapter 12의 12-4에서 본 것처럼 **게임모드**(Game Mode)는 레벨에 
 
 월드 세팅의 **선택된 게임 모드**를 펼치면 게임모드가 지정하는 클래스 목록이 보입니다. Chapter 12의 12-4에서는 이 칸들을 `BP_PracticeGameMode`의 디테일 패널 드롭다운으로 골랐습니다. C++에서는 이 칸 하나하나가 `AGameModeBase`의 변수입니다.
 
-<!-- 그림 필요: 18-gamemode-classes.png — 월드 세팅의 게임 모드 항목. 번호 1 게임모드 오버라이드, 2 디폴트 폰 클래스, 3 HUD 클래스, 4 플레이어 컨트롤러 클래스, 5 게임 스테이트 클래스, 6 플레이어 스테이트 클래스, 7 관전자 클래스를 표시 (img/README.md 목록에는 있으나 파일이 없음) -->
+![1 게임 모드 오버라이드, 2 디폴트 폰 클래스, 3 HUD 클래스, 4 플레이어 컨트롤러 클래스, 5 게임 스테이트 클래스, 6 플레이어 스테이트 클래스, 7 관전자 클래스](./img/18-gamemode-classes.png)
 
 | 월드 세팅 칸 | C++ 변수 | 변수의 자료형 |
 |---|---|---|
@@ -336,14 +336,14 @@ void AMyGameMode::PostLogin(APlayerController* NewPlayer)
 
 | 위치 | 적용 범위 |
 |---|---|
-| **편집 → 프로젝트 세팅 → 맵 & 모드 → 기본 게임모드** | 프로젝트의 모든 레벨 |
-| **월드 세팅 → 게임모드 오버라이드** | 지금 연 레벨만 |
+| **편집 → 프로젝트 세팅 → 맵 & 모드 → 기본 게임 모드** | 프로젝트의 모든 레벨 |
+| **월드 세팅 → 게임 모드 오버라이드** | 지금 연 레벨만 |
 
 월드 세팅에 값이 있으면 그 레벨에서는 프로젝트 세팅의 값보다 우선합니다. 연습 중에는 레벨 하나에만 적용하는 월드 세팅을 씁니다.
 
 1. Chapter 15에서 만든 `L_Practice` 레벨을 연다.
 2. 메뉴 바에서 **창 → 월드 세팅**을 누른다.
-3. **게임 모드** 항목의 **게임모드 오버라이드** 드롭다운에서 `MyGameMode`를 고른다.
+3. **게임 모드** 항목의 **게임 모드 오버라이드** 드롭다운에서 `MyGameMode`를 고른다.
 4. **선택된 게임 모드**를 펼쳐 디폴트 폰 클래스가 `DefaultPawn`, 플레이어 컨트롤러 클래스가 `MyPlayerController`인지 확인한다. 두 칸은 회색으로 잠겨 있다.
 5. 플레이한다.
 
@@ -354,7 +354,7 @@ void AMyGameMode::PostLogin(APlayerController* NewPlayer)
 자주 하는 실수입니다.
 
 - **드롭다운에 `MyGameMode`가 없음**: 빌드가 실패했거나 에디터를 다시 열지 않은 경우입니다. Visual Studio의 오류 목록을 확인하고 다시 빌드합니다.
-- **폰이 여전히 예전 것**: 게임모드 오버라이드를 다른 레벨에 지정한 경우입니다. 지금 연 레벨의 월드 세팅인지 확인합니다.
+- **폰이 여전히 예전 것**: 게임 모드 오버라이드를 다른 레벨에 지정한 경우입니다. 지금 연 레벨의 월드 세팅인지 확인합니다.
 
 ### 18-8 입장 순서를 로그로 확인하기
 
@@ -442,7 +442,7 @@ if (PawnClassFinder.Succeeded())
 1. 콘텐츠 브라우저의 `C++ 클래스/Practice` 폴더에서 `MyGameMode`를 우클릭하고 **MyGameMode 기반 블루프린트 클래스 생성**을 누른다.
 2. 경로를 `Blueprints`로, 이름을 `BP_MyGameMode`로 짓는다.
 3. `BP_MyGameMode`를 열고 **클래스 디폴트**를 누른다. **디테일** 패널의 **디폴트 폰 클래스**를 `SpectatorPawn`으로 바꾸고 컴파일·저장한다.
-4. 월드 세팅의 **게임모드 오버라이드**를 `BP_MyGameMode`로 바꾼다.
+4. 월드 세팅의 **게임 모드 오버라이드**를 `BP_MyGameMode`로 바꾼다.
 5. 플레이해 `PostLogin End` 로그에 `SpectatorPawn_0`처럼 다른 폰 이름이 찍히는지 확인한다.
 
 이번에는 월드 세팅의 **선택된 게임 모드** 칸이 잠겨 있지 않아 드롭다운으로 바로 바꿀 수도 있습니다. 블루프린트 게임모드라서 에디터에서 기본값을 고칠 수 있기 때문입니다. 3번의 값은 C++ 생성자에서 정한 값을 덮어씁니다. `PostLogin`의 로그는 그대로 찍히므로, 규칙(C++)과 클래스 선택(블루프린트)이 나뉘어 있다는 것을 확인할 수 있습니다.
@@ -467,7 +467,7 @@ Chapter 19의 3인칭 템플릿 게임모드는 방법 1을 씁니다. 이 과�
 7. **툴 → 새로운 C++ 클래스**로 `MyGameMode`(Game Mode Base)와 `MyPlayerController`(Player Controller)를 만든다.
 8. `MyPlayerController`에 `PostInitializeComponents`와 `OnPossess`를 재정의해 `PLOG`를 넣는다.
 9. `MyGameMode` 생성자에서 `DefaultPawnClass`를 `ADefaultPawn::StaticClass()`, `PlayerControllerClass`를 `AMyPlayerController::StaticClass()`로 정하고, `PostLogin` 앞뒤에 `PLOG`를 넣는다.
-10. 에디터를 끄고 빌드한 뒤, `L_Practice` 레벨의 월드 세팅에서 게임모드 오버라이드를 `MyGameMode`로 정한다.
+10. 에디터를 끄고 빌드한 뒤, `L_Practice` 레벨의 월드 세팅에서 게임 모드 오버라이드를 `MyGameMode`로 정한다.
 11. 플레이해 `PostInitializeComponents` → `PostLogin Begin` → `Possess` → `PostLogin End` 순서로 찍히는지 확인한다.
 12. `DefaultPawn`을 부모로 `BP_MyPawn`을 만들어 최대 속도를 `300`으로 낮추고, `FClassFinder`로 디폴트 폰을 `BP_MyPawn`으로 바꿔 느리게 날아다니는지와 `BP_MyPawn_C_0` 로그를 확인한다.
 13. `MyGameMode`를 부모로 `BP_MyGameMode`를 만들어 디폴트 폰 클래스를 `SpectatorPawn`으로 바꾸고, 월드 세팅에 지정해 `PostLogin End`의 폰 이름이 달라지는지 확인한다.
