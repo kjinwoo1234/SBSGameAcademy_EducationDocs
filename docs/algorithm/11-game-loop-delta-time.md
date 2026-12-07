@@ -421,52 +421,150 @@ class Program
 ----------------------------------------
              @
 ----------------------------------------
-speed=10칸/초  deltaTime=16.4ms
+speed=10칸/초  deltaTime=31.2ms
 ```
 
 **코드 해석**
 - 루프 안이 입력, 시간 재기, 갱신, 그리기 네 부분입니다. 11-1의 세 단계 사이에 11-3의 델타 타임 계산이 끼었습니다.
 - `x += dir * speed * deltaTime;`에서 `dir`이 `1`이면 오른쪽, `-1`이면 왼쪽입니다. 오른쪽 끝까지 약 4초 걸리고, `W`를 두 번 눌러 `speed`가 `20`이 되면 약 2초로 줄어듭니다.
 - `float deltaTime = (float)(now - lastTime);`은 `double`인 시간 차이를 `float`로 캐스트합니다. 위치 `x`와 `speed`가 `float`이기 때문입니다.
-- `Thread.Sleep(FrameMs)`는 11-6처럼 남은 시간을 계산하지 않고 매번 16밀리초를 쉬는 단순한 고정 프레임입니다. 이 정도로도 1초에 약 60번 그리고, 움직임은 델타 타임이 맞춰 주므로 속도가 일정합니다.
-- 상태 줄의 `deltaTime * 1000`은 초를 밀리초로 바꿔 보여 줍니다. 대개 `16`이 아니라 그보다 조금 큰 값이 찍힙니다.
+- `Thread.Sleep(FrameMs)`는 11-6처럼 남은 시간을 계산하지 않고 매번 16밀리초를 쉬는 단순한 고정 프레임입니다. 11-6에서 본 대로 `Sleep`은 정확하지 않아서, Windows에서는 `Sleep(16)`이 30밀리초 가까이 걸리기도 합니다. 그래서 1초에 그리는 횟수는 PC에 따라 30번에서 60번 사이입니다. 그래도 움직임은 델타 타임이 맞춰 주므로 속도가 일정합니다.
+- 상태 줄의 `deltaTime * 1000`은 초를 밀리초로 바꿔 보여 줍니다. `16`보다 큰 값이 찍히고, 위 화면처럼 `31` 안팎이 찍히는 PC도 있습니다.
 
 > **Unity에서는** 게임 루프를 엔진이 대신 돌립니다. 여러분이 쓰는 `Update` 메서드가 이 장 루프의 "갱신" 칸이고, 매 프레임 한 번씩 불립니다. 델타 타임은 `Time.deltaTime`으로 이미 계산되어 있어서 `transform.position += direction * speed * Time.deltaTime;`처럼 씁니다. 프레임 수를 맞추고 싶으면 `Application.targetFrameRate = 60;`을 쓰고, 물리 계산처럼 정확히 같은 간격이 필요한 일은 고정 간격으로 불리는 `FixedUpdate`에 둡니다.
 
-이 장에서는 게임 루프, 기다리지 않는 입력, 델타 타임, 고정 프레임까지입니다. 다음 장에서는 적 여러 마리와 예약된 행동처럼 "여러 개를 순서대로 관리하는" 일을 `List`와 `Queue`로 다룹니다.
+## 연습문제
 
-### 연습문제
+### 1. 2초 동안 간 거리
 
-**문제 1**
-- 문제: 11-5의 `MoveOneSecond`를 고쳐, 30 FPS에서 속도 `4`칸/초로 **2초** 동안 움직인 거리를 출력하세요.
-- 입력: 없음
-- 출력:
-  ```text
-  30 FPS, 2초: x=8.00
-  ```
-- 조건: 반복 횟수는 `fps * 초`로 계산하고, 이동은 `speed * deltaTime`으로 합니다.
+11-5의 `MoveOneSecond`를 고쳐, 30 FPS에서 속도 `4`칸/초로 **2초** 동안 움직인 거리를 출력하세요. 반복 횟수는 `fps * 초`로 계산하고, 이동은 `speed * deltaTime`으로 합니다.
 
-**문제 2**
-- 문제: 키를 누르지 않아도 줄어드는 10초 타이머를 만드세요. 화면 맨 위에 남은 시간을 표시하고, `Space`를 누르면 3초가 늘어나며, 0초가 되면 `시간 종료`를 출력하고 끝냅니다.
-- 입력: `Space` 키. 콘솔 창을 클릭해 둔 뒤 누릅니다.
-- 출력: 실행 중 `남은 시간: 7.4초`처럼 한 줄이 계속 바뀌고, 끝나면
-  ```text
-  시간 종료
-  ```
-- 조건: `Console.KeyAvailable`, `Stopwatch`의 델타 타임, `Thread.Sleep(16)`을 씁니다. 남은 시간은 `remaining -= deltaTime;`으로 줄입니다.
+```text
+30 FPS, 2초: x=8.00
+```
 
-**문제 3**
-- 문제: 11-7의 코드에서 `x += dir * speed * deltaTime;`을 `x += dir * 0.2f;`로 바꾼 뒤, `FrameMs`를 `16`과 `100`으로 각각 실행해 오른쪽 끝까지 걸리는 시간을 비교하세요. 다시 델타 타임 방식으로 되돌려 같은 비교를 하세요.
-- 입력: 없음. 시작하자마자 손을 떼고 지켜봅니다.
-- 출력: 네 경우의 대략적인 시간을 적은 표. 예: `0.2f 방식, 16ms: 약 4초`
-- 조건: 휴대폰 초시계 정도로 재면 충분합니다.
+<details><summary>정답</summary>
 
-### 정답 포인트
+```csharp
+using System;
 
-- 문제 1: `int frames = fps * seconds;`, `float deltaTime = 1f / fps;`로 두고 `frames`번 `x += speed * deltaTime;`. `4 × 2 = 8`칸입니다.
-- 문제 2: 11-7의 뼈대에서 위치 대신 `float remaining = 10f;`를 두고, 입력에서 `key == ConsoleKey.Spacebar`이면 `remaining += 3f;`, 갱신에서 `remaining -= deltaTime;`, `remaining <= 0`이면 `running = false;`. 그리기는 `{remaining:F1}`
-- 문제 3: `0.2f` 방식은 `FrameMs`가 `100`일 때 몇 배나 느려지고, 델타 타임 방식은 두 경우 모두 약 4초로 같습니다. 100밀리초 쪽은 움직임이 뚝뚝 끊겨 보이지만 도착 시간은 같습니다.
-- 공통: 루프는 입력, 시간 재기, 갱신, 그리기 순서로 쓰고, 움직임은 항상 `속도 × deltaTime`으로 계산합니다.
+class Program
+{
+    static float Move(int fps, float speed, int seconds)
+    {
+        float deltaTime = 1f / fps;
+        int frames = fps * seconds;
+        float x = 0;
+        for (int frame = 0; frame < frames; frame++)
+        {
+            x += speed * deltaTime;
+        }
+        return x;
+    }
+
+    static void Main()
+    {
+        Console.WriteLine($"30 FPS, 2초: x={Move(30, 4f, 2):F2}");
+    }
+}
+```
+
+```text
+30 FPS, 2초: x=8.00
+```
+
+한 프레임에 `4 × (1 / 30)`칸씩 `30 × 2 = 60`번 가므로 `4 × 2 = 8`칸입니다.
+
+</details>
+
+### 2. 줄어드는 타이머
+
+키를 누르지 않아도 줄어드는 10초 타이머를 만드세요. 화면 맨 위에 남은 시간을 표시하고, `Space`를 누르면 3초가 늘어나며, 0초가 되면 `시간 종료`를 출력하고 끝냅니다. 콘솔 창을 클릭해 둔 뒤 누릅니다. `Console.KeyAvailable`, `Stopwatch`의 델타 타임, `Thread.Sleep(16)`을 쓰고, 남은 시간은 `remaining -= deltaTime;`으로 줄입니다.
+
+실행 중에는 `남은 시간: 7.4초`처럼 한 줄이 계속 바뀌고, 끝나면 아래가 출력됩니다.
+
+```text
+남은 시간: 0.0초
+시간 종료
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+using System.Diagnostics;
+using System.Threading;
+
+class Program
+{
+    static void Main()
+    {
+        Console.CursorVisible = false;
+        Console.Clear();
+        float remaining = 10f;
+        bool running = true;
+
+        Stopwatch stopwatch = Stopwatch.StartNew();
+        double lastTime = stopwatch.Elapsed.TotalSeconds;
+
+        while (running)
+        {
+            // 1. 입력
+            if (Console.KeyAvailable)
+            {
+                ConsoleKey key = Console.ReadKey(true).Key;
+                if (key == ConsoleKey.Spacebar) { remaining += 3f; }
+            }
+
+            // 2. 시간 재기
+            double now = stopwatch.Elapsed.TotalSeconds;
+            float deltaTime = (float)(now - lastTime);
+            lastTime = now;
+
+            // 3. 갱신
+            remaining -= deltaTime;
+            if (remaining <= 0)
+            {
+                remaining = 0;
+                running = false;
+            }
+
+            // 4. 그리기
+            Console.SetCursorPosition(0, 0);
+            Console.Write($"남은 시간: {remaining:F1}초    ");
+
+            Thread.Sleep(16);
+        }
+
+        Console.SetCursorPosition(0, 2);
+        Console.WriteLine("시간 종료");
+        Console.CursorVisible = true;
+    }
+}
+```
+
+11-7의 뼈대에서 위치 대신 `remaining`을 두었습니다. `ConsoleKey.Spacebar`는 C# Chapter 24에서 본 `Space` 키 이름입니다. `remaining`이 `0`보다 작아지면 `0`으로 맞춰 `-0.0초`처럼 찍히지 않게 합니다.
+
+</details>
+
+### 3. 두 방식 비교 실험
+
+11-7의 코드에서 `x += dir * speed * deltaTime;`을 `x += dir * 0.2f;`로 바꾼 뒤, `FrameMs`를 `16`과 `100`으로 각각 실행해 오른쪽 끝까지 걸리는 시간을 비교하세요. 다시 델타 타임 방식으로 되돌려 같은 비교를 하세요. 시작하자마자 손을 떼고 지켜보고, 휴대폰 초시계 정도로 재면 충분합니다. 네 경우의 대략적인 시간을 표로 적습니다.
+
+```text
+0.2f 방식, 16ms: 약 6초
+```
+
+<details><summary>정답</summary>
+
+| 방식 | `FrameMs` 16 | `FrameMs` 100 |
+|---|---|---|
+| `x += dir * 0.2f;` | 약 3초에서 6초 | 약 20초 |
+| `x += dir * speed * deltaTime;` | 약 4초 | 약 4초 |
+
+`0.2f` 방식은 39칸을 가는 데 `39 / 0.2 = 195`프레임이 필요하므로 걸리는 시간이 `195 × 한 프레임 시간`입니다. 16밀리초 쪽은 PC의 `Sleep` 정확도에 따라 3초에서 6초쯤 걸리고, 100밀리초 쪽은 20초 가까이 걸려 몇 배나 느려집니다. 델타 타임 방식은 `39 / 10`이므로 두 경우 모두 약 4초입니다. 100밀리초 쪽은 움직임이 뚝뚝 끊겨 보이지만 도착 시간은 같습니다.
+
+</details>
 
 ---
 
