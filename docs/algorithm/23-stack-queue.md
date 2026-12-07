@@ -9,7 +9,7 @@
 
 ### 23-1 배열로 스택 만들기
 
-C# Chapter 25에서 `Stack<T>`는 나중에 넣은 값이 먼저 나오고, `Queue<T>`는 먼저 넣은 값이 먼저 나온다고 배웠습니다. Chapter 12와 20에서도 이 둘을 여러 번 썼습니다. 이 장에서는 두 자료구조를 **배열로 직접** 만들어 안에서 무슨 일이 일어나는지 확인합니다. 원리를 알면 빈 스택에서 `Pop`하면 왜 오류가 나는지, 큐가 왜 빠른지 설명할 수 있습니다.
+C# Chapter 25에서 `Stack<T>`는 나중에 넣은 값이 먼저 나오고, `Queue<T>`는 먼저 넣은 값이 먼저 나온다고 배웠습니다. Chapter 12와 20에서도 이 둘을 여러 번 썼습니다. 두 자료구조를 **배열로 직접** 만들어 보면 안에서 무슨 일이 일어나는지 보입니다. 원리를 알면 빈 스택에서 `Pop`하면 왜 오류가 나는지, 큐가 왜 빠른지 설명할 수 있습니다.
 
 스택은 접시 더미입니다. 접시는 맨 위에만 올리고 맨 위에서만 꺼냅니다. 배열로 만들 때는 칸을 넉넉히 만들어 두고, 지금 접시가 몇 장인지를 `count`에 적어 둡니다. 그러면 맨 위 접시는 언제나 `items[count - 1]` 칸에 있습니다. 값을 맨 위에 올리는 **Push**는 `items[count]`에 넣고 `count`를 1 늘립니다. 맨 위 값을 꺼내는 **Pop**은 `count`를 1 줄이고 그 칸의 값을 돌려줍니다. 꺼내지 않고 맨 위 값만 보는 것은 **Peek**입니다.
 
@@ -504,49 +504,270 @@ Z: 되돌림 (4, 1)
 | 스택 | 나중에 넣은 것 먼저 | 끝에서만 넣고 빼므로 `count` 하나면 됨 | 되돌리기, 괄호 검사, 플러드 필 |
 | 큐 | 먼저 넣은 것 먼저 | `head`와 `% 칸 수`로 원형 배열 | 행동 예약, 입력 버퍼, BFS |
 
-> **Unity에서는** 에디터의 `Ctrl+Z`가 바로 되돌리기 스택입니다. 게임 쪽에서는 퍼즐 게임의 되돌리기 버튼을 이 장처럼 `Stack`으로 만들고, 격투 게임의 커맨드 입력이나 대화창에 차례로 띄울 메시지는 `Queue`로 처리합니다. 둘 다 Unity용 C#에 그대로 있는 `Stack<T>`, `Queue<T>`를 쓰면 됩니다.
+> **Unity에서는** 에디터의 `Ctrl+Z`가 바로 되돌리기 스택입니다. 게임 쪽에서는 퍼즐 게임의 되돌리기 버튼을 23-6처럼 `Stack`으로 만들고, 격투 게임의 커맨드 입력이나 대화창에 차례로 띄울 메시지는 `Queue`로 처리합니다. 둘 다 Unity용 C#에 그대로 있는 `Stack<T>`, `Queue<T>`를 쓰면 됩니다.
 
-이 장에서는 배열로 만든 스택과 원형 큐, 괄호 검사와 되돌리기까지입니다. 배열 없이 값마다 "다음 값이 어디 있는지"를 들고 이어지는 연결 리스트는 다음 장에서 만듭니다.
+## 연습문제
 
-### 연습문제
+### 1. 문자열 뒤집기
 
-**문제 1**
-- 문제: 문자열을 `Stack<char>`에 한 글자씩 넣었다가 모두 꺼내 거꾸로 뒤집으세요.
-- 입력: 없음. `"STAGE"`
-- 출력: `EGATS`
-- 조건: `foreach`로 `Push`, `while (stack.Count > 0)`으로 `Pop`
+문자열 `"STAGE"`를 `Stack<char>`에 한 글자씩 넣었다가 모두 꺼내 거꾸로 뒤집으세요. `foreach`로 `Push`하고, `while (stack.Count > 0)`으로 `Pop`합니다.
 
-**문제 2**
-- 문제: 23-4의 `IntQueue`를 그대로 쓰고, 칸이 3개인 큐로 아래 순서를 실행하세요. `1, 2, 3` 넣기 → 하나 꺼내기 → `4` 넣기 → `5` 넣기 시도 → 남은 값 모두 꺼내기.
-- 입력: 없음
-- 출력:
-  ```text
-  꺼냄: 1
-  큐가 가득 찼습니다
-  2 3 4
-  ```
-- 조건: `5`를 넣을 때 난 예외는 `try-catch`로 메시지만 출력. 마지막 꺼내기는 `while (queue.Count() > 0)` 사용
+```text
+EGATS
+```
 
-**문제 3**
-- 문제: 23-6에 **다시 하기**를 추가하세요. `Y` 명령은 방금 되돌린 이동을 다시 합니다. 되돌릴 때 현재 위치를 `redo` 스택에 넣고, `Y`를 하면 `redo`에서 꺼낸 위치로 가면서 현재 위치를 `history`에 넣습니다. 새로 이동하면 `redo`를 비웁니다.
-- 입력: 없음. 명령 `"RRZZYY"`
-- 출력:
-  ```text
-  R: 이동 (2, 1)
-  R: 이동 (3, 1)
-  Z: 되돌림 (2, 1)
-  Z: 되돌림 (1, 1)
-  Y: 다시 (2, 1)
-  Y: 다시 (3, 1)
-  ```
-- 조건: `Stack<Cell> redo`를 하나 더 두고, 새 이동 때 스택을 모두 비우는 `redo.Clear();`를 부를 것
+<details><summary>정답</summary>
 
-### 정답 포인트
+```csharp
+using System;
+using System.Collections.Generic;
 
-- 문제 1: 꺼낸 글자를 `string result = "";`에 `result += stack.Pop();`으로 이어 붙인다
-- 문제 2: `new IntQueue(3)`. 칸이 3개이므로 `1` 하나를 꺼낸 뒤 `4`까지는 들어가고 `5`에서 가득 찬다
-- 문제 3: `Z`에서 `redo.Push(player); player = history.Pop();`, `Y`에서 `history.Push(player); player = redo.Pop();`. 둘 다 꺼내기 전에 `Count == 0` 검사
-- 공통: 스택은 `count` 하나로 끝에서만, 큐는 `head`와 `%`로 고리처럼 돈다. "최근 것부터 취소"는 스택, "온 순서대로 처리"는 큐
+class Program
+{
+    static void Main()
+    {
+        Stack<char> stack = new Stack<char>();
+        foreach (char c in "STAGE")
+        {
+            stack.Push(c);
+        }
+
+        string result = "";
+        while (stack.Count > 0)
+        {
+            result += stack.Pop();
+        }
+        Console.WriteLine(result);
+    }
+}
+```
+
+꺼낸 글자를 `string result = "";`에 `result += stack.Pop();`으로 이어 붙입니다. 마지막에 넣은 `E`가 먼저 나오므로 거꾸로 된 문자열이 됩니다.
+
+</details>
+
+### 2. 가득 찬 원형 큐
+
+23-4의 `IntQueue`를 그대로 쓰고, 칸이 3개인 큐로 아래 순서를 실행하세요. `1, 2, 3` 넣기 → 하나 꺼내기 → `4` 넣기 → `5` 넣기 시도 → 남은 값 모두 꺼내기. `5`를 넣을 때 난 예외는 `try-catch`로 메시지만 출력하고, 마지막 꺼내기는 `while (queue.Count() > 0)`을 씁니다.
+
+```text
+꺼냄: 1
+큐가 가득 찼습니다
+2 3 4
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+class IntQueue
+{
+    int[] items;
+    int head;
+    int count;
+
+    public IntQueue(int capacity)
+    {
+        items = new int[capacity];
+        head = 0;
+        count = 0;
+    }
+
+    public int Count()
+    {
+        return count;
+    }
+
+    public void Enqueue(int value)
+    {
+        if (count == items.Length)
+        {
+            throw new Exception("큐가 가득 찼습니다");
+        }
+        int tail = (head + count) % items.Length;
+        items[tail] = value;
+        count++;
+    }
+
+    public int Dequeue()
+    {
+        if (count == 0)
+        {
+            throw new Exception("큐가 비었습니다");
+        }
+        int value = items[head];
+        head = (head + 1) % items.Length;
+        count--;
+        return value;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        IntQueue queue = new IntQueue(3);
+        queue.Enqueue(1);
+        queue.Enqueue(2);
+        queue.Enqueue(3);
+        Console.WriteLine($"꺼냄: {queue.Dequeue()}");
+        queue.Enqueue(4);
+
+        try
+        {
+            queue.Enqueue(5);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+
+        while (queue.Count() > 0)
+        {
+            Console.Write($"{queue.Dequeue()} ");
+        }
+        Console.WriteLine();
+    }
+}
+```
+
+칸이 3개이므로 `1`을 꺼낸 뒤 `4`는 `(1 + 2) % 3`인 0번 칸에 들어가고, `5`에서는 `count`가 3이라 가득 찹니다.
+
+</details>
+
+### 3. 다시 하기
+
+23-6에 **다시 하기**를 추가하세요. `Y` 명령은 방금 되돌린 이동을 다시 합니다. 되돌릴 때 현재 위치를 `redo` 스택에 넣고, `Y`를 하면 `redo`에서 꺼낸 위치로 가면서 현재 위치를 `history`에 넣습니다. 새로 이동하면 `redo`를 비웁니다. `Stack<Cell> redo`를 하나 더 두고, 새 이동 때 스택을 모두 비우는 `redo.Clear();`를 부릅니다. 명령은 `"RRZZYY"`입니다.
+
+```text
+R: 이동 (2, 1)
+R: 이동 (3, 1)
+Z: 되돌림 (2, 1)
+Z: 되돌림 (1, 1)
+Y: 다시 (2, 1)
+Y: 다시 (3, 1)
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+struct Cell
+{
+    public int X;
+    public int Y;
+
+    public Cell(int x, int y)
+    {
+        X = x;
+        Y = y;
+    }
+
+    public override string ToString()
+    {
+        return $"({X}, {Y})";
+    }
+}
+
+class Program
+{
+    static bool IsWalkable(char[,] map, int x, int y)
+    {
+        if (x < 0 || y < 0 || y >= map.GetLength(0) || x >= map.GetLength(1))
+        {
+            return false;
+        }
+        if (map[y, x] == '#')
+        {
+            return false;
+        }
+        return true;
+    }
+
+    static char[,] LoadMap(string[] lines)
+    {
+        char[,] map = new char[lines.Length, lines[0].Length];
+        for (int y = 0; y < lines.Length; y++)
+        {
+            for (int x = 0; x < lines[0].Length; x++)
+            {
+                map[y, x] = lines[y][x];
+            }
+        }
+        return map;
+    }
+
+    static void Main()
+    {
+        string[] lines =
+        {
+            "#######",
+            "#.....#",
+            "#..#..#",
+            "#.....#",
+            "#######"
+        };
+        char[,] map = LoadMap(lines);
+        Cell player = new Cell(1, 1);
+        Stack<Cell> history = new Stack<Cell>();
+        Stack<Cell> redo = new Stack<Cell>();
+
+        foreach (char command in "RRZZYY")
+        {
+            if (command == 'Z')
+            {
+                if (history.Count == 0)
+                {
+                    Console.WriteLine($"Z: 되돌릴 기록 없음 {player}");
+                    continue;
+                }
+                redo.Push(player);
+                player = history.Pop();
+                Console.WriteLine($"Z: 되돌림 {player}");
+                continue;
+            }
+
+            if (command == 'Y')
+            {
+                if (redo.Count == 0)
+                {
+                    Console.WriteLine($"Y: 다시 할 기록 없음 {player}");
+                    continue;
+                }
+                history.Push(player);
+                player = redo.Pop();
+                Console.WriteLine($"Y: 다시 {player}");
+                continue;
+            }
+
+            int nx = player.X;
+            int ny = player.Y;
+            if (command == 'R') nx++;
+            if (command == 'L') nx--;
+            if (command == 'D') ny++;
+            if (command == 'U') ny--;
+
+            if (!IsWalkable(map, nx, ny))
+            {
+                Console.WriteLine($"{command}: 막힘 {player}");
+                continue;
+            }
+
+            history.Push(player);
+            redo.Clear();
+            player = new Cell(nx, ny);
+            Console.WriteLine($"{command}: 이동 {player}");
+        }
+    }
+}
+```
+
+`Z`에서는 `redo.Push(player); player = history.Pop();`, `Y`에서는 `history.Push(player); player = redo.Pop();`을 합니다. 둘 다 꺼내기 전에 `Count == 0`을 검사합니다.
+
+</details>
 
 ---
 
