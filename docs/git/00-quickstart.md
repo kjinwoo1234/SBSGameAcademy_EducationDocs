@@ -47,8 +47,6 @@ SourceTree는 내 PC에 설치된 Git을 대신 실행해 주는 화면입니다
 2. 받은 설치 파일을 실행하고 **Next**를 눌러 진행합니다. 대부분의 화면은 기본값 그대로 둡니다.
 3. **Adjusting the name of the initial branch in new repositories** 화면에서는 **Override the default branch name for new repositories**를 고르고 칸에 `main`을 적습니다. 새 저장소의 첫 **브랜치** 이름을 GitHub와 같은 `main`으로 맞추는 설정입니다. 브랜치는 Chapter 2, 3에서 자세히 배웁니다. 지금은 “기록이 쌓이는 줄의 이름”이라고만 알아 두면 됩니다.
 
-<!-- 그림 필요: 00-git-install-branch-name.png — 1 Override the default branch name for new repositories 선택, 2 main 입력 칸을 표시 -->
-
 4. 나머지 화면은 **Next**로 넘기고 **Install**을 누릅니다. 설치가 끝나면 **Finish**를 누릅니다.
 
 #### SourceTree 설치
