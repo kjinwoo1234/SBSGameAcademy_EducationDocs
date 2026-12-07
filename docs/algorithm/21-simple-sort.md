@@ -11,7 +11,7 @@
 
 게임이 끝나면 점수가 높은 순서로 랭킹을 보여 줍니다. 턴제 전투에서는 속도가 빠른 캐릭터부터 행동하고, 인벤토리에는 "이름순 정리" 버튼이 있습니다. 모두 값을 정해진 기준에 따라 **순서대로 다시 늘어놓는** 일이고, 이것을 **정렬**이라고 합니다. 작은 값부터 늘어놓으면 **오름차순**, 큰 값부터 늘어놓으면 **내림차순**입니다.
 
-C#에는 정렬 메서드가 이미 들어 있고, 다음 장에서 그것을 씁니다. 이 장에서는 정렬 안에서 무슨 일이 일어나는지 이해하려고 정렬을 직접 만듭니다. 세 정렬 모두 바탕이 되는 동작은 하나입니다. 배열의 **두 칸 값을 맞바꾸기**입니다.
+C#에는 정렬 메서드가 이미 들어 있고, Chapter 22에서 그것을 씁니다. 여기서는 정렬 안에서 무슨 일이 일어나는지 이해하려고 정렬을 직접 만듭니다. 세 정렬 모두 바탕이 되는 동작은 하나입니다. 배열의 **두 칸 값을 맞바꾸기**입니다.
 
 `a[i] = a[j]; a[j] = a[i];`처럼 바로 대입하면 첫 줄에서 `a[i]`의 원래 값이 지워져 두 칸이 같은 값이 됩니다. 컵 두 개의 음료를 바꿀 때 빈 컵이 하나 더 필요한 것처럼, 원래 값을 잠깐 담아 둘 변수 `temp`를 씁니다. 아래를 실행해 두 칸이 맞바뀌는지 확인해 보세요.
 
@@ -57,7 +57,7 @@ class Program
 **코드 해석**
 - `temp`에 `a[i]`를 먼저 담아 두었기 때문에 `a[i] = a[j];`로 덮어써도 원래 값을 잃지 않습니다.
 - 배열을 메서드에 넘기면 메서드 안에서 바꾼 칸이 `Main`의 `scores`에도 그대로 보입니다. 정수 변수를 넘길 때와 다른 점입니다.
-- `Print`는 이 장의 모든 예제에서 배열 상태를 찍는 데 씁니다.
+- `Print`는 21-2부터 21-4까지의 예제에서 배열 상태를 찍는 데 다시 씁니다.
 
 ### 21-2 버블 정렬
 
@@ -369,7 +369,7 @@ class Program
 
 ### 21-6 세 정렬 비교와 랭킹 만들기
 
-21-5의 결과를 표로 정리합니다. 세 정렬 모두 칸 수가 2배가 되면 비교가 약 4배로 늘어나는 O(n²)입니다. 칸이 1만 개이면 약 5천만 번을 비교하므로, 큰 데이터에는 다음 장의 `List.Sort`처럼 더 빠른 방법을 씁니다.
+21-5의 결과를 표로 정리합니다. 세 정렬 모두 칸 수가 2배가 되면 비교가 약 4배로 늘어나는 O(n²)입니다. 칸이 1만 개이면 약 5천만 번을 비교하므로, 큰 데이터에는 Chapter 22의 `List.Sort`처럼 더 빠른 방법을 씁니다.
 
 | 정렬 | 생각 | 비교 횟수 | 이미 거의 정렬된 경우 | 이럴 때 |
 |---|---|---|---|---|
@@ -450,40 +450,181 @@ class Program
 - 21-4와 달라진 곳은 비교식 `entries[j].Score < key.Score` 하나입니다. 왼쪽 사람 점수가 더 **낮으면** 밀어서 높은 점수가 앞으로 옵니다.
 - 서연과 하은은 둘 다 1250점입니다. `<`는 같은 점수에서 거짓이므로 밀지 않아, 먼저 있던 서연이 위에 남습니다.
 
-> **Unity에서는** 랭킹 UI나 아이템 목록을 정렬할 때 보통 직접 만든 정렬 대신 다음 장의 `List.Sort`를 씁니다. 그래도 이 장의 감각은 그대로 쓰입니다. 매 프레임 "가까운 적 순서"로 목록을 다시 정렬하는 게임은 지난 프레임과 순서가 거의 같으므로 삽입 정렬이 특히 빠르고, 정렬을 매 프레임 할지 필요할 때만 할지도 비교 횟수로 판단합니다.
+> **Unity에서는** 랭킹 UI나 아이템 목록을 정렬할 때 보통 직접 만든 정렬 대신 Chapter 22의 `List.Sort`를 씁니다. 그래도 정렬을 직접 만들며 익힌 감각은 그대로 쓰입니다. 매 프레임 "가까운 적 순서"로 목록을 다시 정렬하는 게임은 지난 프레임과 순서가 거의 같으므로 삽입 정렬이 특히 빠르고, 정렬을 매 프레임 할지 필요할 때만 할지도 비교 횟수로 판단합니다.
 
-이 장에서는 버블·선택·삽입 정렬의 원리와 비교 횟수까지입니다. 정렬된 배열에서 값을 빠르게 찾는 이진 탐색과 C#이 제공하는 `List.Sort`는 다음 장에서 배웁니다.
+## 연습문제
 
-### 연습문제
+### 1. 맞바꾸기가 없으면 멈추는 버블 정렬
 
-**문제 1**
-- 문제: 버블 정렬에서 한 패스 동안 맞바꾸기가 한 번도 없으면 이미 정렬된 것이므로 멈추도록 고치고, 비교 횟수를 출력하세요.
-- 입력: 없음. `{ 2, 1, 3, 4, 5 }`와 `{ 1, 2, 3, 4, 5 }`
-- 출력:
-  ```text
-  1 2 3 4 5 / 비교 7번
-  1 2 3 4 5 / 비교 4번
-  ```
-- 조건: 패스마다 `bool swapped = false;`로 시작하고, 맞바꾸면 `true`. 패스가 끝났을 때 `false`이면 `break`
+버블 정렬에서 한 패스 동안 맞바꾸기가 한 번도 없으면 이미 정렬된 것이므로 멈추도록 고치고, 비교 횟수를 출력하세요. 배열은 코드에 `{ 2, 1, 3, 4, 5 }`와 `{ 1, 2, 3, 4, 5 }`로 둡니다. 패스마다 `bool swapped = false;`로 시작하고, 맞바꾸면 `true`로 바꿉니다. 패스가 끝났을 때 `false`이면 `break`로 멈춥니다.
 
-**문제 2**
-- 문제: 선택 정렬을 고쳐 **내림차순**으로 정렬하세요. 남은 칸 중 가장 큰 값을 골라 앞자리로 보냅니다.
-- 입력: 없음. `{ 5, 3, 8, 1, 4 }`
-- 출력: `8 5 4 3 1`
-- 조건: 변수 이름을 `maxIndex`로 바꾸고 비교식 방향을 바꿀 것
+```text
+1 2 3 4 5 / 비교 7번
+1 2 3 4 5 / 비교 4번
+```
 
-**문제 3**
-- 문제: 무기 이름 배열을 **글자 수가 적은 순서**로 삽입 정렬하세요. 글자 수가 같으면 원래 순서를 지켜야 합니다.
-- 입력: 없음. `{ "sword", "bow", "axe", "shield", "dagger" }`
-- 출력: `bow axe sword shield dagger`
-- 조건: `string[]`과 `.Length`로 비교. 비교식에 `>=`를 쓰면 같은 길이의 순서가 뒤집히는지도 확인해 볼 것
+<details><summary>정답</summary>
 
-### 정답 포인트
+```csharp
+using System;
 
-- 문제 1: 바깥 `for` 안 맨 앞에 `bool swapped = false;`, `Swap` 뒤에 `swapped = true;`, 안쪽 `for`가 끝난 뒤 `if (!swapped) break;`. 첫 배열은 패스 1에서 4번, 패스 2에서 3번 비교하고 멈춘다
-- 문제 2: `if (a[i] > a[maxIndex]) maxIndex = i;` 후 `Swap(a, k, maxIndex);`
-- 문제 3: `while (j >= 0 && words[j].Length > key.Length)`. `>`이면 같은 길이에서 멈추므로 `bow`가 `axe`보다 앞에 남는 안정 정렬이 된다
-- 공통: 세 정렬은 모두 "비교 → 바꾸거나 밀기"의 반복이다. 오름차순과 내림차순은 비교식 방향 하나로 바뀐다
+class Program
+{
+    static void Swap(int[] a, int i, int j)
+    {
+        int temp = a[i];
+        a[i] = a[j];
+        a[j] = temp;
+    }
+
+    static int BubbleSort(int[] a)
+    {
+        int compares = 0;
+        for (int pass = 0; pass < a.Length - 1; pass++)
+        {
+            bool swapped = false;
+            for (int i = 0; i < a.Length - 1 - pass; i++)
+            {
+                compares++;
+                if (a[i] > a[i + 1])
+                {
+                    Swap(a, i, i + 1);
+                    swapped = true;
+                }
+            }
+            if (!swapped)
+            {
+                break;
+            }
+        }
+        return compares;
+    }
+
+    static void Run(int[] a)
+    {
+        int compares = BubbleSort(a);
+        foreach (int v in a)
+        {
+            Console.Write(v + " ");
+        }
+        Console.WriteLine($"/ 비교 {compares}번");
+    }
+
+    static void Main()
+    {
+        Run(new int[] { 2, 1, 3, 4, 5 });
+        Run(new int[] { 1, 2, 3, 4, 5 });
+    }
+}
+```
+
+첫 배열은 패스 1에서 4번 비교하며 2와 1을 맞바꾸고, 패스 2에서 3번 비교하는 동안 맞바꾸기가 없어 멈춥니다. 이미 정렬된 배열은 패스 1의 4번 비교만에 멈춥니다.
+
+</details>
+
+### 2. 내림차순 선택 정렬
+
+선택 정렬을 고쳐 **내림차순**으로 정렬하세요. 남은 칸 중 가장 큰 값을 골라 앞자리로 보냅니다. 배열은 코드에 `{ 5, 3, 8, 1, 4 }`로 둡니다. 변수 이름을 `maxIndex`로 바꾸고 비교식 방향을 바꿉니다.
+
+```text
+8 5 4 3 1 
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+class Program
+{
+    static void Swap(int[] a, int i, int j)
+    {
+        int temp = a[i];
+        a[i] = a[j];
+        a[j] = temp;
+    }
+
+    static void SelectionSortDescending(int[] a)
+    {
+        int n = a.Length;
+        for (int k = 0; k < n - 1; k++)
+        {
+            int maxIndex = k;
+            for (int i = k + 1; i < n; i++)
+            {
+                if (a[i] > a[maxIndex])
+                {
+                    maxIndex = i;
+                }
+            }
+            Swap(a, k, maxIndex);
+        }
+    }
+
+    static void Main()
+    {
+        int[] scores = { 5, 3, 8, 1, 4 };
+        SelectionSortDescending(scores);
+        foreach (int v in scores)
+        {
+            Console.Write(v + " ");
+        }
+        Console.WriteLine();
+    }
+}
+```
+
+21-3에서 바뀐 곳은 `a[i] > a[maxIndex]` 비교식 하나입니다. 오름차순과 내림차순은 비교식 방향 하나로 바뀝니다.
+
+</details>
+
+### 3. 글자 수 순서로 무기 이름 정렬
+
+무기 이름 배열을 **글자 수가 적은 순서**로 삽입 정렬하세요. 글자 수가 같으면 원래 순서를 지켜야 합니다. 배열은 코드에 `{ "sword", "bow", "axe", "shield", "dagger" }`로 둡니다. `string[]`과 `.Length`로 비교합니다. 비교식에 `>=`를 쓰면 같은 길이의 순서가 뒤집히는지도 확인해 보세요.
+
+```text
+bow axe sword shield dagger 
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+class Program
+{
+    static void SortByLength(string[] words)
+    {
+        for (int i = 1; i < words.Length; i++)
+        {
+            string key = words[i];
+            int j = i - 1;
+
+            while (j >= 0 && words[j].Length > key.Length)
+            {
+                words[j + 1] = words[j];
+                j--;
+            }
+            words[j + 1] = key;
+        }
+    }
+
+    static void Main()
+    {
+        string[] words = { "sword", "bow", "axe", "shield", "dagger" };
+        SortByLength(words);
+        foreach (string w in words)
+        {
+            Console.Write(w + " ");
+        }
+        Console.WriteLine();
+    }
+}
+```
+
+`>`이면 같은 길이에서 멈추므로 `bow`가 `axe`보다 앞에 남는 안정 정렬이 됩니다. `>=`로 바꾸면 같은 길이에서도 밀기 때문에 `axe bow sword dagger shield`가 되어 같은 길이끼리 순서가 뒤집힙니다.
+
+</details>
 
 ---
 
