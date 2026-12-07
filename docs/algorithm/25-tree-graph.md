@@ -489,38 +489,223 @@ Chapter 13의 격자 BFS와 Chapter 20의 플러드 필도 사실 그래프 탐�
 
 > **Unity에서는** Hierarchy 창의 부모·자식 오브젝트가 트리입니다. 25-1의 `PrintTree`처럼 `transform.childCount`와 `transform.GetChild(i)`로 재귀를 돌면 깊이에 상관없이 모든 자식을 찾을 수 있습니다. 길 찾기 시스템인 **NavMesh**는 걸을 수 있는 바닥을 작은 다각형으로 나누고, 서로 붙은 다각형을 간선으로 잇는 그래프를 만듭니다. 그 위에서 Chapter 17의 A*로 길을 찾습니다.
 
-이 장에서는 트리 용어와 이진 트리 세 순회, 그래프와 인접 리스트, 재귀 DFS와 `Queue` BFS까지입니다. 이것으로 게임 알고리즘과 문제 해결 과정을 마칩니다. 여기서 만든 재귀, 정렬, 탐색, 스택·큐·리스트·트리·그래프는 유니티 과정에서 C# 컬렉션과 엔진 기능 뒤에 숨어 계속 쓰입니다.
+재귀, 정렬, 탐색, 스택·큐·리스트·트리·그래프는 유니티 과정에서 C# 컬렉션과 엔진 기능 뒤에 숨어 계속 쓰입니다.
 
-### 연습문제
+## 연습문제
 
-**문제 1**
-- 문제: 25-1의 스킬 트리에서 **잎 노드**, 곧 자식이 없는 스킬만 한 줄에 출력하세요.
-- 입력: 없음
-- 출력: `내려찍기 방패 부수기 회오리 베기`
-- 조건: `static void PrintLeaves(SkillNode node)` 재귀. `node.Children.Count == 0`이면 이름을 출력
+### 1. 잎 노드만 출력하기
 
-**문제 2**
-- 문제: 25-2의 이진 트리에서 노드 개수와 **높이**를 구하세요. 높이는 루트에서 가장 깊은 잎까지 지나는 노드 수입니다. 빈 트리의 높이는 0입니다.
-- 입력: 없음
-- 출력:
-  ```text
-  노드 개수: 6
-  높이: 3
-  ```
-- 조건: `CountNodes(node)`는 `null`이면 0, 아니면 `1 + 왼쪽 개수 + 오른쪽 개수`. `Height(node)`는 `null`이면 0, 아니면 `1 + 왼쪽과 오른쪽 높이 중 큰 값`
+25-1의 스킬 트리에서 **잎 노드**, 곧 자식이 없는 스킬만 한 줄에 출력하세요. `static void PrintLeaves(SkillNode node)`를 재귀로 만들고, `node.Children.Count == 0`이면 이름을 출력합니다. 입력은 없습니다.
 
-**문제 3**
-- 문제: 25-6의 BFS에 Chapter 13처럼 **부모 배열**을 더해, 입구에서 보스방까지 가장 짧은 길을 방 이름으로 출력하세요.
-- 입력: 없음
-- 출력: `입구 → 복도 → 연못 → 보스방`
-- 조건: `int[] parent`를 두고 `dist[next]`를 정할 때 `parent[next] = room;`. 보스방에서 `parent`를 따라 입구까지 거슬러 올라간 뒤 순서를 뒤집어 출력
+```text
+내려찍기 방패 부수기 회오리 베기 
+```
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 문제 1: `if (node.Children.Count == 0) { Console.Write(node.Name + " "); return; } foreach (SkillNode child in node.Children) PrintLeaves(child);`
-- 문제 2: `if (node == null) return 0; int l = Height(node.Left); int r = Height(node.Right); if (l > r) return 1 + l; return 1 + r;`
-- 문제 3: `List<int> path`에 `for (int r = 5; r != -1; r = parent[r]) path.Add(r);` 후 `path.Reverse();`. `parent`는 처음에 모두 `-1`로 채운다
-- 공통: 트리는 "나와 자식"으로 재귀, 그래프는 방문 표시를 남기며 이웃으로 퍼진다. 가장 짧은 길이 필요하면 BFS
+잎이면 이름을 찍고 돌아오고, 잎이 아니면 자식마다 `PrintLeaves`를 부릅니다. `SkillNode` 클래스와 트리를 만드는 코드는 25-1과 같습니다.
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+class SkillNode
+{
+    public string Name;
+    public List<SkillNode> Children = new List<SkillNode>();
+
+    public SkillNode(string name)
+    {
+        Name = name;
+    }
+}
+
+class Program
+{
+    static void PrintLeaves(SkillNode node)
+    {
+        if (node.Children.Count == 0)
+        {
+            Console.Write(node.Name + " ");
+            return;
+        }
+        foreach (SkillNode child in node.Children)
+        {
+            PrintLeaves(child);
+        }
+    }
+
+    static void Main()
+    {
+        SkillNode root = new SkillNode("기본 공격");
+        SkillNode smash = new SkillNode("강타");
+        SkillNode combo = new SkillNode("연속 베기");
+
+        root.Children.Add(smash);
+        root.Children.Add(combo);
+        smash.Children.Add(new SkillNode("내려찍기"));
+        smash.Children.Add(new SkillNode("방패 부수기"));
+        combo.Children.Add(new SkillNode("회오리 베기"));
+
+        PrintLeaves(root);
+        Console.WriteLine();
+    }
+}
+```
+
+</details>
+
+### 2. 노드 개수와 높이
+
+25-2의 이진 트리에서 노드 개수와 **높이**를 구하세요. 높이는 루트에서 가장 깊은 잎까지 지나는 노드 수입니다. 빈 트리의 높이는 0입니다. `CountNodes(node)`는 `null`이면 0, 아니면 `1 + 왼쪽 개수 + 오른쪽 개수`를 돌려줍니다. `Height(node)`는 `null`이면 0, 아니면 `1 + 왼쪽과 오른쪽 높이 중 큰 값`을 돌려줍니다. 입력은 없습니다.
+
+```text
+노드 개수: 6
+높이: 3
+```
+
+<details><summary>정답</summary>
+
+두 메서드 모두 `null`일 때 0을 돌려주는 것이 종료 조건입니다. 8에서 3을 거쳐 1이나 6까지 지나는 노드가 3개이므로 높이는 3입니다.
+
+```csharp
+using System;
+
+class TreeNode
+{
+    public int Value;
+    public TreeNode Left;
+    public TreeNode Right;
+
+    public TreeNode(int value)
+    {
+        Value = value;
+    }
+}
+
+class Program
+{
+    static int CountNodes(TreeNode node)
+    {
+        if (node == null) return 0;
+        return 1 + CountNodes(node.Left) + CountNodes(node.Right);
+    }
+
+    static int Height(TreeNode node)
+    {
+        if (node == null) return 0;
+        int left = Height(node.Left);
+        int right = Height(node.Right);
+        if (left > right) return 1 + left;
+        return 1 + right;
+    }
+
+    static void Main()
+    {
+        TreeNode root = new TreeNode(8);
+        root.Left = new TreeNode(3);
+        root.Right = new TreeNode(10);
+        root.Left.Left = new TreeNode(1);
+        root.Left.Right = new TreeNode(6);
+        root.Right.Right = new TreeNode(14);
+
+        Console.WriteLine($"노드 개수: {CountNodes(root)}");
+        Console.WriteLine($"높이: {Height(root)}");
+    }
+}
+```
+
+</details>
+
+### 3. 보스방까지 가장 짧은 길
+
+25-6의 BFS에 Chapter 13처럼 **부모 배열**을 더해, 입구에서 보스방까지 가장 짧은 길을 방 이름으로 출력하세요. `int[] parent`를 두고 `dist[next]`를 정할 때 `parent[next] = room;`을 함께 적습니다. 보스방에서 `parent`를 따라 입구까지 거슬러 올라간 뒤 순서를 뒤집어 출력합니다. 입력은 없습니다.
+
+```text
+입구 → 복도 → 연못 → 보스방
+```
+
+<details><summary>정답</summary>
+
+`parent`는 처음에 모두 `-1`로 채웁니다. 입구는 부모가 없어 `-1`로 남으므로, 보스방 `5`에서 `parent`를 따라가다 `-1`을 만나면 멈춥니다. 모은 길은 보스방부터 거꾸로 쌓였으므로 `Reverse()`로 뒤집습니다. 보스방까지는 연못을 거치는 길과 보물방을 거치는 길이 모두 통로 3개이고, 큐에 먼저 들어간 복도 쪽 길이 나옵니다.
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static string[] names = { "입구", "복도", "창고", "연못", "보물방", "보스방" };
+
+    static void AddEdge(List<int>[] graph, int a, int b)
+    {
+        graph[a].Add(b);
+        graph[b].Add(a);
+    }
+
+    static void Bfs(List<int>[] graph, int start, int[] parent)
+    {
+        int[] dist = new int[graph.Length];
+        for (int i = 0; i < dist.Length; i++)
+        {
+            dist[i] = -1;
+            parent[i] = -1;
+        }
+
+        Queue<int> queue = new Queue<int>();
+        dist[start] = 0;
+        queue.Enqueue(start);
+
+        while (queue.Count > 0)
+        {
+            int room = queue.Dequeue();
+            foreach (int next in graph[room])
+            {
+                if (dist[next] == -1)
+                {
+                    dist[next] = dist[room] + 1;
+                    parent[next] = room;
+                    queue.Enqueue(next);
+                }
+            }
+        }
+    }
+
+    static void Main()
+    {
+        List<int>[] graph = new List<int>[names.Length];
+        for (int i = 0; i < graph.Length; i++)
+        {
+            graph[i] = new List<int>();
+        }
+        AddEdge(graph, 0, 1);
+        AddEdge(graph, 0, 2);
+        AddEdge(graph, 1, 3);
+        AddEdge(graph, 2, 4);
+        AddEdge(graph, 3, 5);
+        AddEdge(graph, 4, 5);
+
+        int[] parent = new int[names.Length];
+        Bfs(graph, 0, parent);
+
+        List<int> path = new List<int>();
+        for (int r = 5; r != -1; r = parent[r])
+        {
+            path.Add(r);
+        }
+        path.Reverse();
+
+        for (int i = 0; i < path.Count; i++)
+        {
+            if (i > 0) Console.Write(" → ");
+            Console.Write(names[path[i]]);
+        }
+        Console.WriteLine();
+    }
+}
+```
+
+</details>
 
 ---
 
