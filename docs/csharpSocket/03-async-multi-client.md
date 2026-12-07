@@ -91,7 +91,7 @@ class Program
 
 해결 아이디어는 03-1의 점원과 같습니다. 문 앞에서 손님을 받는 일과, 테이블마다 주문을 받는 일을 **나눕니다.** `Main`은 접속을 받기만 하고, 한 손님과 주고받는 일은 `HandleClientAsync`라는 `async Task` 메서드에 맡깁니다. 그리고 그 메서드를 **기다리지 않고** 바로 다음 손님을 받으러 돌아갑니다.
 
-`HandleClientAsync(client, id)`를 부르면 메서드는 첫 `await`까지 실행한 뒤 `Task`를 돌려주고 빠져나옵니다. 그 `Task`를 `await`하면 03-2처럼 끝날 때까지 기다리게 되므로, **`_ = HandleClientAsync(client, id);`**로 받아서 버립니다. `_`는 "돌려받은 값을 쓰지 않겠다"고 밝히는 자리입니다. 그냥 `HandleClientAsync(client, id);`라고 써도 실행은 되지만, Visual Studio가 "이 호출을 기다리지 않습니다"라는 경고를 냅니다. `_ =`는 일부러 안 기다린다는 뜻을 분명히 해 그 경고를 없앱니다.
+`HandleClientAsync(client, id)`를 부르면 메서드는 첫 `await`까지 실행한 뒤 `Task`를 돌려주고 빠져나옵니다. 그 `Task`를 `await`하면 03-2처럼 끝날 때까지 기다리게 되므로, **`_ = HandleClientAsync(client, id);`**로 받아서 버립니다. `_`는 "돌려받은 값을 쓰지 않겠다"고 밝히는 자리입니다. 그냥 `HandleClientAsync(client, id);`라고 써도 실행은 되지만, C# Chapter 20에서 본 경고 CS4014 "이 호출이 대기되지 않으므로..."가 나옵니다. `_ =`는 일부러 안 기다린다는 뜻을 분명히 해 그 경고를 없앱니다.
 
 `EchoServer`를 아래로 바꾸고, 클라이언트를 세 개 띄워 번갈아 입력해 보세요.
 
@@ -172,7 +172,7 @@ class Program
 
 이 서버를 켜고 클라이언트 하나를 띄워 한 줄 주고받은 뒤, 빈 줄 대신 **클라이언트 창의 X 버튼**으로 닫아 보세요. 서버 창에는 `[1] 받음: ...`까지만 있고 `[1] 연결 끊김`이 **나오지 않습니다.**
 
-정상적으로 끝낼 때는 클라이언트가 "이제 닫겠다"는 신호를 보내고 서버의 `ReadLineAsync()`가 `null`을 받습니다. 그런데 프로그램이 갑자기 꺼지면 운영체제가 연결을 강제로 끊고, 서버의 `ReadLineAsync()`는 `null` 대신 **`IOException`** 예외를 던집니다. 문제는 이 예외를 아무도 받지 않는다는 점입니다. `_ =`로 버린 `Task` 안에서 난 예외는 조용히 사라지고, 그 아래 "연결 끊김" 줄도, 연결을 닫는 일도 건너뜁니다. 서버가 꺼지지는 않지만, 끊어진 손님을 끊어졌다고 알지 못합니다.
+정상적으로 끝낼 때는 클라이언트가 "이제 닫겠다"는 신호를 보내고 서버의 `ReadLineAsync()`가 `null`을 받습니다. 그런데 프로그램이 갑자기 꺼지면 운영체제가 연결을 강제로 끊고, 서버의 `ReadLineAsync()`는 `null` 대신 **`IOException`** 예외를 던집니다. 문제는 이 예외를 아무도 받지 않는다는 점입니다. `_ =`로 버린 `Task` 안에서 난 예외는 조용히 사라지고, 그 아래 "연결 끊김" 줄을 건너뜁니다. `using (client)`는 C# Chapter 21에서 본 것처럼 예외가 나도 연결을 닫아 주지만, 서버는 아무것도 출력하지 않으므로 손님이 끊어졌다는 것을 알 수 없습니다. 서버가 꺼지지는 않습니다.
 
 C# Chapter 14의 `try`·`catch`·`finally`로 고칩니다. 주고받는 반복을 `try`에 두고, `catch (IOException)`으로 갑작스러운 끊김을 받고, `finally`에서 연결을 닫습니다. `finally`는 정상으로 끝나든 예외로 끝나든 늘 실행되므로 정리할 일을 두기에 알맞습니다. `HandleClientAsync`만 아래로 바꿔 보세요.
 
@@ -230,7 +230,7 @@ static async Task HandleClientAsync(TcpClient client, int id)
 | 끊긴 방법 | 서버의 `ReadLineAsync()` | 처리할 곳 |
 |---|---|---|
 | 상대가 연결을 닫음 (빈 줄로 종료) | `null`을 돌려준다 | `if (line == null) break;` |
-| 상대 프로그램이 갑자기 꺼짐 (X 버튼, 강제 종료, 선 뽑힘) | `IOException`을 던진다 | `catch (IOException)` |
+| 상대 프로그램이 갑자기 꺼짐 (X 버튼, 강제 종료) | `IOException`을 던진다 | `catch (IOException)` |
 | 둘 다 | 끝나고 나면 | `finally`에서 정리 |
 
 ### 03-5 여러 일꾼이 한 값을 고칠 때
@@ -277,7 +277,7 @@ class Program
 ```
 
 **코드 해석**
-- `Task.Run(AddMany)`는 `AddMany`를 스레드 풀의 일꾼에게 맡깁니다. 넷이 동시에 돌고, C# Chapter 28의 `Task.WhenAll`로 모두 끝나기를 기다립니다.
+- `Task.Run(AddMany)`는 `AddMany`를 스레드 풀의 일꾼에게 맡깁니다. 메서드 이름만 넘기는 모양은 C# Chapter 22의 델리게이트와 같고, `Task.Run(() => AddMany())`와 같은 뜻입니다. 넷이 동시에 돌고, C# Chapter 28의 `Task.WhenAll`로 모두 끝나기를 기다립니다.
 - `count++`는 한 줄이지만 컴퓨터 안에서는 "값을 읽는다 → 1 더한다 → 써 넣는다" 세 걸음입니다. 일꾼 둘이 동시에 `5`를 읽고, 둘 다 `6`을 써 넣으면 두 번 늘렸는데 한 번만 늘어난 셈이 됩니다.
 
 | 순간 | 일꾼 1 | 일꾼 2 | `count` |
@@ -441,26 +441,44 @@ class Program
 - `Add`와 `Count` 읽기를 한 `lock` 안에 두었습니다. 넣은 직후 다른 일꾼이 끼어들어 수를 바꾸기 전에 그때의 수를 `count`에 담아 둡니다.
 - `Console.WriteLine`은 `lock` 밖에 두었습니다. 열쇠는 **꼭 필요한 동안만** 쥐고 빨리 돌려줘야 다른 일꾼이 오래 기다리지 않습니다.
 - `finally`의 `Remove`는 정상 종료와 갑작스러운 종료 모두에서 실행됩니다. 03-4에서 `finally`를 만들어 둔 덕분에, 어떻게 끊기든 목록에서 빠집니다.
-- 지금 목록은 "몇 명인지" 세는 데만 씁니다. 다음 장에서는 이 목록으로 **모두에게 말을 전하는** 채팅 서버를 만듭니다.
+- 지금 목록은 "몇 명인지" 세는 데만 씁니다. 받은 말을 이 목록의 모두에게 전하는 채팅 서버는 Chapter 04에서 만듭니다.
 
-이 장에서는 비동기 `Accept`/`Read`, 접속마다 `Task` 하나, 끊김 처리, `lock`으로 지키는 공유 목록까지입니다. 받은 말을 다른 사람에게 전하는 일은 다음 장에서 합니다.
+## 연습문제
 
-### 연습문제
+### 1. 손님 번호 붙여 돌려주기
 
-**문제 1**
-- 문제: 03-3 서버를 고쳐, `에코: ` 대신 그 손님의 번호를 `[번호]` 모양으로 앞에 붙여 돌려주게 하세요.
+03-3 서버를 고쳐, `에코: ` 대신 그 손님의 번호를 `[번호]` 모양으로 앞에 붙여 돌려주게 하세요.
+
 - 입력: 2번 클라이언트가 `hi`를 보낸다
 - 출력: 2번 클라이언트 창에 `[2] hi`
 - 조건: `HandleClientAsync`의 `WriteLineAsync` 한 줄만 고칠 것
 
-**문제 2**
-- 문제: 03-5의 lock 없는 프로그램을 세 번 실행해 실제 값을 적고, `lock`을 넣은 프로그램을 세 번 실행해 실제 값을 적으세요. 그리고 차이가 나는 이유를 한 줄로 쓰세요.
+<details><summary>정답</summary>
+
+```csharp
+await writer.WriteLineAsync($"[{id}] {line}");
+```
+
+</details>
+
+### 2. lock 유무 결과 비교
+
+03-5의 lock 없는 프로그램을 세 번 실행해 실제 값을 적고, `lock`을 넣은 프로그램을 세 번 실행해 실제 값을 적으세요. 그리고 차이가 나는 이유를 한 줄로 쓰세요.
+
 - 입력: 없음
 - 출력: 여섯 개의 숫자와 이유 한 줄
 - 조건: 이유에 "읽기 → 더하기 → 쓰기"가 겹친다는 내용을 넣을 것
 
-**문제 3**
-- 문제: 03-6 서버에 지금까지 받은 줄의 **총 개수**를 세는 `static int totalLines`를 더하고, 줄을 받을 때마다 `[전체 N줄]`을 함께 출력하세요.
+<details><summary>정답</summary>
+
+lock 없음은 매번 값이 다르고 400000보다 작습니다. lock 있음은 늘 400000입니다. 여러 일꾼의 "읽기 → 더하기 → 쓰기"가 겹치면 한쪽이 쓴 값을 다른 쪽이 덮어쓰기 때문입니다.
+
+</details>
+
+### 3. 전체 줄 수 세기
+
+03-6 서버에 지금까지 받은 줄의 **총 개수**를 세는 `static int totalLines`를 더하고, 줄을 받을 때마다 `[전체 N줄]`을 함께 출력하세요.
+
 - 입력: 클라이언트 둘이 번갈아 `a`, `b`, `c`를 보낸다
 - 출력: 서버 창 예
   ```text
@@ -470,11 +488,21 @@ class Program
   ```
 - 조건: 여러 `HandleClientAsync`가 함께 고치는 값이므로 `lock`으로 지킬 것. 열쇠는 `clientsLock`을 써도 되고 새로 만들어도 된다
 
-### 정답 포인트
-- 문제 1: `await writer.WriteLineAsync($"[{id}] {line}");`
-- 문제 2: lock 없음은 매번 다르고 400000보다 작다. lock 있음은 늘 400000. 여러 일꾼의 "읽기 → 더하기 → 쓰기"가 겹치면 한쪽이 쓴 값을 다른 쪽이 덮어쓴다
-- 문제 3: `int total; lock (clientsLock) { totalLines++; total = totalLines; }` 뒤에 `Console.WriteLine($"[{id}] 받음: {line} [전체 {total}줄]");`
-- 공통: `Main`은 받기만 하고 손님마다 `_ = HandleClientAsync(...)`, 끊김은 `null`과 `IOException` 둘 다, 함께 쓰는 값은 같은 열쇠의 `lock`
+<details><summary>정답</summary>
+
+```csharp
+int total;
+lock (clientsLock)
+{
+    totalLines++;
+    total = totalLines;
+}
+Console.WriteLine($"[{id}] 받음: {line} [전체 {total}줄]");
+```
+
+공통으로 지킬 점은 다음과 같습니다. `Main`은 받기만 하고 손님마다 `_ = HandleClientAsync(...)`로 넘깁니다. 끊김은 `null`과 `IOException` 둘 다 처리합니다. 함께 쓰는 값은 같은 열쇠의 `lock`으로 지킵니다.
+
+</details>
 
 ---
 

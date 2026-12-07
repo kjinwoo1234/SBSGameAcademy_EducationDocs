@@ -199,7 +199,7 @@ class Program
 **코드 해석**
 - `client.GetStream()`은 이 연결의 스트림 하나를 돌려줍니다. 읽기와 쓰기를 **같은 스트림**으로 합니다. 전화기 한 대로 말하고 듣는 것과 같습니다.
 - `writer.WriteLine("안녕, 서버")`는 글자 뒤에 줄바꿈까지 붙여 보냅니다. 받는 쪽 `reader.ReadLine()`은 줄바꿈이 올 때까지 기다렸다가 그 앞까지를 한 줄로 돌려줍니다. 줄바꿈이 "한 줄이 끝났다"는 표시라는 점은 Chapter 05에서 다시 중요해집니다.
-- `string? line`의 `?`는 C# Chapter 26에서 배운 "null일 수 있음" 표시입니다. 상대가 연결을 닫으면 `ReadLine()`이 줄 대신 `null`을 돌려주기 때문입니다. Visual Studio 콘솔 앱은 이 검사를 처음부터 켜 두므로, `?`를 빼면 노란 경고 밑줄이 생깁니다.
+- `string? line`의 `?`는 C# Chapter 26에서 배운 "null일 수 있음" 표시입니다. 상대가 연결을 닫으면 `ReadLine()`이 줄 대신 `null`을 돌려주기 때문입니다. Visual Studio 콘솔 앱은 이 검사를 처음부터 켜 두므로, `?`를 빼면 초록 물결선과 함께 CS8600 경고가 생깁니다.
 - `AutoFlush = true`를 빼고 실행해 보세요. 클라이언트의 한 줄이 버퍼에 머물러 서버가 받지 못하고, 둘 다 `ReadLine()`에서 서로를 기다리며 멈춥니다.
 
 ### 02-5 계속 주고받는 에코
@@ -323,7 +323,7 @@ class Program
 - 서버의 바깥 `while (true)`는 끝나지 않습니다. 서버를 끄려면 창을 닫습니다.
 - 클라이언트의 `input == null || input == ""`는 C# Chapter 04의 "또는" 연산자로 두 경우를 함께 검사합니다. `input == ""`는 아무것도 치지 않고 Enter만 누른 경우입니다.
 
-클라이언트는 이 장에서는 반드시 **빈 줄로** 끝내세요. 클라이언트 창을 X로 닫아 버리면 서버에 예외가 나서 서버도 꺼질 수 있습니다. 이것은 다음 장에서 고칩니다.
+클라이언트는 반드시 **빈 줄로** 끝내세요. 클라이언트 창을 X로 닫아 버리면 서버의 `ReadLine()`이 `IOException` 예외를 던져 서버도 꺼집니다. 이 끊김을 처리하는 방법은 Chapter 03에서 다룹니다.
 
 ### 02-6 동기 서버는 한 명만 상대한다
 
@@ -363,41 +363,121 @@ B는 "접속했습니다"까지는 나오지만 `second`의 답이 오지 않습
 | 이 장의 동기 서버 | `AcceptTcpClient`, `ReadLine`에서 프로그램 전체가 멈춘다 | 한 명 |
 | 다음 장의 async 서버 | 기다리는 일을 맡겨 두고 다른 손님을 받는다 | 여러 명 |
 
-이 장에서는 `TcpListener`, `TcpClient`, 스트림으로 한 줄씩 주고받는 동기 에코 서버까지입니다. 여러 명을 동시에 받는 서버는 다음 장에서 C# Chapter 20의 `async`/`await`로 만듭니다.
+여러 명을 동시에 받는 서버는 Chapter 03에서 C# Chapter 20의 `async`/`await`로 만듭니다.
 
-### 연습문제
+## 연습문제
 
-**문제 1**
-- 문제: 02-4의 서버와 클라이언트를 고쳐, 서버가 받은 줄을 **두 번 이어 붙여** 돌려주게 하세요.
+### 1. 두 번 이어 붙인 에코
+
+02-4의 서버를 고쳐, 받은 줄을 **두 번 이어 붙여** 돌려주게 하세요. 클라이언트는 고치지 않고, 서버 쪽 `WriteLine` 한 줄만 고칩니다.
+
 - 입력: 클라이언트가 `야호`를 보낸다
 - 출력: 클라이언트 창에 `서버 답: 야호야호`
-- 조건: 서버 쪽 `WriteLine` 한 줄만 고칠 것
 
-**문제 2**
-- 문제: 02-5 에코 서버가 손님마다 번호를 붙여 출력하게 하세요. 첫 손님은 1번, 그다음 손님은 2번입니다.
+<details><summary>정답</summary>
+
+02-4 서버의 `writer.WriteLine($"에코: {line}");` 줄을 아래로 바꿉니다.
+
+```csharp
+writer.WriteLine($"{line}{line}");
+```
+
+`writer.WriteLine(line + line);`처럼 문자열 `+`로 이어 붙여도 같습니다.
+
+</details>
+
+### 2. 손님 번호 붙이기
+
+02-5 에코 서버가 손님마다 번호를 붙여 출력하게 하세요. 첫 손님은 1번, 그다음 손님은 2번입니다. `int` 변수 하나를 바깥 `while` 앞에 두고 접속마다 1 늘립니다. "접속을 기다립니다..." 줄은 지웁니다.
+
 - 입력: 클라이언트를 두 번 차례로 실행해 각각 `a`, `b`를 보내고 빈 줄로 끝낸다
 - 출력: 서버 창
-  ```text
-  1번 손님 접속
-  1번 받음: a
-  1번 손님 연결 끊김
-  2번 손님 접속
-  2번 받음: b
-  2번 손님 연결 끊김
-  ```
-- 조건: `int` 변수 하나를 바깥 `while` 앞에 두고 접속마다 1 늘릴 것. "접속을 기다립니다..." 줄은 지워도 된다
 
-**문제 3**
-- 문제: 서버를 켜지 않고 02-5 클라이언트를 실행하면 프로그램이 예외로 꺼집니다. `try-catch`로 감싸 안내 문구를 출력하고 끝나게 하세요.
+```text
+에코 서버 시작 (포트 7777)
+1번 손님 접속
+1번 받음: a
+1번 손님 연결 끊김
+2번 손님 접속
+2번 받음: b
+2번 손님 연결 끊김
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+using System.IO;
+using System.Net;
+using System.Net.Sockets;
+
+class Program
+{
+    static void Main()
+    {
+        TcpListener listener = new TcpListener(IPAddress.Loopback, 7777);
+        listener.Start();
+        Console.WriteLine("에코 서버 시작 (포트 7777)");
+
+        int number = 0;
+        while (true)
+        {
+            using (TcpClient client = listener.AcceptTcpClient())
+            {
+                number++;
+                Console.WriteLine($"{number}번 손님 접속");
+                NetworkStream stream = client.GetStream();
+                StreamReader reader = new StreamReader(stream);
+                StreamWriter writer = new StreamWriter(stream);
+                writer.AutoFlush = true;
+
+                while (true)
+                {
+                    string? line = reader.ReadLine();
+                    if (line == null)
+                    {
+                        break;
+                    }
+                    Console.WriteLine($"{number}번 받음: {line}");
+                    writer.WriteLine($"에코: {line}");
+                }
+            }
+            Console.WriteLine($"{number}번 손님 연결 끊김");
+        }
+    }
+}
+```
+
+`number`를 바깥 `while` 안에 두면 접속마다 0으로 다시 만들어져 늘 1번이 됩니다. 그래서 반복 앞에 둡니다.
+
+</details>
+
+### 3. 서버가 없을 때 안내하기
+
+서버를 켜지 않고 02-5 클라이언트를 실행하면 프로그램이 `SocketException` 예외로 꺼집니다. C# Chapter 14의 `try`, `catch`로 `client.Connect` 줄을 감싸고 `catch (SocketException)`으로 잡아, 안내 문구를 출력하고 끝나게 하세요.
+
 - 입력: 서버 없이 클라이언트 실행
 - 출력: `서버에 접속할 수 없습니다. 서버를 먼저 켰는지 확인하세요.`
-- 조건: `client.Connect` 줄을 `try`에 두고 `catch (SocketException)`으로 잡을 것
 
-### 정답 포인트
-- 문제 1: `writer.WriteLine(line + line);` 또는 `writer.WriteLine($"{line}{line}");`
-- 문제 2: `int number = 0;`을 바깥 반복 앞에 두고, `AcceptTcpClient()` 직후 `number++;`, 출력은 `$"{number}번 받음: {line}"`
-- 문제 3: `try { client.Connect("127.0.0.1", 7777); } catch (SocketException) { Console.WriteLine("서버에 접속할 수 없습니다. 서버를 먼저 켰는지 확인하세요."); return; }`
-- 공통: 서버 먼저, `GetStream()` 위에 `StreamReader`/`StreamWriter`, `AutoFlush = true`, `ReadLine()`이 `null`이면 상대가 떠난 것
+<details><summary>정답</summary>
+
+02-5 클라이언트의 `client.Connect("127.0.0.1", 7777);` 줄을 아래로 바꿉니다.
+
+```csharp
+try
+{
+    client.Connect("127.0.0.1", 7777);
+}
+catch (SocketException)
+{
+    Console.WriteLine("서버에 접속할 수 없습니다. 서버를 먼저 켰는지 확인하세요.");
+    return;
+}
+```
+
+`return`으로 `Main`을 바로 끝내므로 아래의 주고받는 반복은 실행되지 않습니다. `using` 블록 안에서 `return`해도 `client`는 닫힙니다.
+
+</details>
 
 ---
 

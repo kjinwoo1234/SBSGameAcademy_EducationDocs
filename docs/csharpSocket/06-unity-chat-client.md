@@ -8,7 +8,7 @@
 
 ## 본문
 
-이 장은 Chapter 05의 `ChatServer`에 접속하는 클라이언트를 콘솔 대신 유니티 화면으로 만듭니다. 서버는 **한 줄도 고치지 않습니다.** 규칙표만 지키면 어떤 클라이언트든 대화에 낄 수 있다는 것을 직접 확인하는 장입니다. 유니티 쪽 내용은 2D 과정을 마친 상태를 기준으로 합니다.
+Chapter 05의 `ChatServer`에 접속하는 클라이언트를 콘솔 대신 유니티 화면으로 만듭니다. 서버는 **한 줄도 고치지 않습니다.** 규칙표만 지키면 어떤 클라이언트든 대화에 낄 수 있습니다. 유니티 쪽 내용은 2D 과정을 마친 상태를 기준으로 합니다.
 
 ### 06-1 새 프로젝트 ChatClient
 
@@ -20,7 +20,7 @@ Unity Hub에서 2D 과정 Chapter 01과 같은 방법으로 **Universal 2D** 템
 2. 2D 과정 Chapter 29-2, 29-3처럼 `Galmuri11.ttf`와 `LICENSE.txt`를 `Assets/ThirdParty/Galmuri`에 넣고 `Galmuri11 Pixel` 폰트 에셋을 만든다.
 3. **Edit > Project Settings > TextMesh Pro > Settings**의 **Default Font Asset**에 `Galmuri11 Pixel`을 넣는다. 이렇게 해 두면 이제부터 만드는 글자, 입력창, 버튼이 모두 한글을 보여 준다.
 
-마지막으로 **Edit > Project Settings > Player > Resolution and Presentation**의 **Run In Background**에 체크되어 있는지 확인합니다. 이 칸이 꺼져 있으면, 콘솔 창에 글자를 치느라 유니티 에디터에서 포커스가 빠진 동안 게임이 멈춰 **받은 줄이 화면에 붙지 않습니다.** 서버 창, 콘솔 클라이언트 창, 유니티를 번갈아 쓰는 이 장에서는 꼭 켜 둡니다.
+마지막으로 **Edit > Project Settings > Player > Resolution and Presentation**의 **Run In Background**에 체크되어 있는지 확인합니다. 이 칸이 꺼져 있으면, 콘솔 창에 글자를 치느라 유니티 에디터에서 포커스가 빠진 동안 게임이 멈춰 **받은 줄이 화면에 붙지 않습니다.** 서버 창, 콘솔 클라이언트 창, 유니티를 번갈아 쓸 때는 꼭 켜 둡니다.
 
 ![Project Settings의 Player 화면: 1 Resolution and Presentation 접기 메뉴, 2 Run In Background 체크 상자에 체크된 모습](./img/06-run-in-background.png)
 
@@ -34,7 +34,7 @@ Unity Hub에서 2D 과정 Chapter 01과 같은 방법으로 **Universal 2D** 템
 | └ `ChatScroll` | + > UI (Canvas) > Scroll View | Rect Transform 늘림(stretch), Left 40, Right 40, Top 40, Bottom 140 |
 | └ `MessageInput` | + > UI (Canvas) > Input Field - TextMeshPro | 아래쪽 가로 늘림, Left 40, Right 260, Pos Y 80, Height 80 |
 | └ `SendButton` | + > UI (Canvas) > Button - TextMeshPro | 오른쪽 아래 고정, Width 200, Height 80, 자식 글자는 `보내기` |
-| `Chat` | + > Create Empty | 06-6에서 스크립트 세 개를 붙인다 |
+| `Chat` | + > Create Empty | 06-7에서 스크립트 세 개를 붙인다 |
 
 `ChatScroll`의 **Scroll Rect** 컴포넌트에서 **Horizontal**의 체크를 끄고, **Movement Type**을 `Clamped`로 바꿉니다. 대화는 위아래로만 움직이면 되고, Clamped는 끝에서 튕기지 않고 멈춥니다. 자식 중 `Scrollbar Horizontal` 오브젝트는 지웁니다.
 
@@ -50,7 +50,7 @@ Unity Hub에서 2D 과정 Chapter 01과 같은 방법으로 **Universal 2D** 템
 
 **Vertical Layout Group**은 자식들을 위에서 아래로 차례로 쌓아 주는 컴포넌트이고, **Content Size Fitter**는 자기 크기를 안에 든 것의 크기에 맞춰 늘리는 컴포넌트입니다. 둘을 함께 쓰면 줄을 붙일 때마다 목록이 아래로 자랍니다.
 
-대화 한 줄로 쓸 프리팹도 만듭니다. `Content` 아래에 **+ > UI (Canvas) > Text - TextMeshPro**로 `MessageLine`을 만들고, Font Size를 36으로 둡니다. 그리고 TextMeshPro 컴포넌트의 **Extra Settings**를 펼쳐 **Rich Text**의 체크를 끕니다. Rich Text는 `<color=red>` 같은 표시를 글자 꾸미기로 해석하는 기능인데, 채팅에서는 다른 사람이 보낸 글에 그런 표시를 넣어 화면을 망가뜨릴 수 있습니다. 남이 보낸 글자는 **글자 그대로** 보여 줍니다. 다 됐으면 `MessageLine`을 Project 창의 `Prefabs` 폴더로 끌어 프리팹으로 만들고, Hierarchy의 것은 지웁니다.
+대화 한 줄로 쓸 프리팹도 만듭니다. `Content` 아래에 **+ > UI (Canvas) > Text - TextMeshPro**로 `MessageLine`을 만들고, Font Size를 36으로 둡니다. 그리고 TextMeshPro 컴포넌트의 **Extra Settings**를 펼쳐 **Rich Text**의 체크를 끕니다. Rich Text는 `<color=red>` 같은 표시를 글자 꾸미기로 해석하는 기능인데, 채팅에서는 다른 사람이 보낸 글에 그런 표시를 넣어 화면을 망가뜨릴 수 있습니다. 남이 보낸 글자는 **글자 그대로** 보여 줍니다. 다 됐으면 Project 창에 `Assets/Prefabs` 폴더를 만들고, `MessageLine`을 그 폴더로 끌어 프리팹으로 만든 뒤, Hierarchy의 것은 지웁니다.
 
 `MessageInput`의 **TMP_Input Field** 컴포넌트에서 **Character Limit**를 200으로 둡니다. 자식 `Placeholder`의 글자는 `메시지 또는 /nick 이름`으로 바꿉니다. Line Type은 기본값 `Single Line`을 그대로 둡니다. 한 줄 입력창이라 Enter가 줄바꿈 대신 "다 썼다"는 뜻이 되므로, Chapter 05-8의 "메시지 안에 줄바꿈 금지" 약속이 저절로 지켜집니다.
 
@@ -299,7 +299,7 @@ namespace Chat
 - `async Awaitable<bool> ConnectAsync()`: C# Chapter 33-3의 `Awaitable<T>`로 접속 성공 여부를 돌려줍니다. 안에서 `await`한 `client.ConnectAsync`는 `Task`지만, 유니티는 `await` 뒤를 **메인 스레드로 돌려서** 이어 줍니다. 그래서 접속 뒤의 줄들은 메인 스레드에서 실행됩니다.
 - `catch (Exception)`: 서버가 꺼져 있으면 Chapter 02-3의 `SocketException`이, 접속하는 도중 Play를 멈추면 다른 예외가 납니다. 어느 쪽이든 "접속 못 함"이므로 하나로 받아 `false`를 돌려줍니다.
 - `_ = Task.Run(() => ReceiveLoop(reader))`: 받기 반복을 다른 스레드에 맡기고 기다리지 않습니다. Chapter 03-3의 `_ =`과 같은 뜻입니다. 다른 스레드라서 동기 `ReadLine()`으로 마음 놓고 기다립니다.
-- `ReceiveLoop`: 줄을 받으면 우편함에 넣기만 합니다. 연결이 끝나면 규칙표 모양의 `INFO|` 줄을 하나 넣어, 화면에 "끊어졌다"는 알림이 뜨게 합니다. 이 메서드 안에는 `Debug.Log`를 빼고는 어떤 유니티 기능도 쓰지 않습니다.
+- `ReceiveLoop`: 줄을 받으면 우편함에 넣기만 합니다. 연결이 끝나면 규칙표 모양의 `INFO|` 줄을 하나 넣어, 화면에 "끊어졌다"는 알림이 뜨게 합니다. 이 메서드 안에서는 어떤 유니티 기능도 쓰지 않습니다.
 - `TryReceive`: 메인 스레드가 부르는 꺼내기 창구입니다. 우편함 자체는 `private`으로 숨겨 두었습니다.
 - `Send`: 메인 스레드에서만 부릅니다. 한 줄 쓰기는 거의 바로 끝나므로 기다리지 않는 동기 `WriteLine`을 씁니다. 실패하면 `ERROR|` 줄을 우편함에 넣어 화면에 알립니다.
 - `OnDestroy`: **연결을 닫는 곳**입니다. Play를 멈추면 씬의 오브젝트가 모두 파괴되며 `OnDestroy`가 불립니다. 연결을 닫으면 다른 스레드에서 기다리던 `ReadLine()`이 예외로 깨어나 받기 반복도 끝납니다. 이 줄이 없으면 Play를 멈춘 뒤에도 연결과 받기 스레드가 살아 있어, 서버는 그 사람이 아직 접속해 있다고 여기고 퇴장 알림도 보내지 않습니다.
@@ -501,37 +501,55 @@ Play를 멈추자마자 콘솔 창에 퇴장 알림이 뜨면 06-5의 `OnDestroy
 |---|---|---|
 | 한글이 네모로 보인다 | Default Font Asset이 기본 폰트 | 06-1의 3번 |
 | 콘솔에서 친 말이 유니티에 늦게 붙는다 | Run In Background가 꺼져 있다 | 06-1의 Run In Background |
-| `[오류]`가 아니라 `UnityException ... main thread`가 콘솔에 뜬다 | `ReceiveLoop` 안에서 유니티 기능을 불렀다 | 우편함에 넣기만 하고 `Update`에서 꺼낸다 |
+| 받은 줄이 하나도 붙지 않고, Console에 아무것도 뜨지 않거나 `UnityException ... main thread`가 뜬다 | `ReceiveLoop` 안에서 유니티 기능을 불렀다. 예외가 다른 스레드에서 나서 그 스레드만 조용히 끝난다 | 우편함에 넣기만 하고 `Update`에서 꺼낸다 |
 | Play를 멈춰도 서버에 퇴장 알림이 없다 | `OnDestroy`에서 연결을 닫지 않았다 | 06-5의 `OnDestroy` |
 | 목록이 맨 아래로 내려가지 않는다 | Content Size Fitter가 없거나 Vertical Fit이 Unconstrained | 06-2의 `Content` 표 |
 
-이 장에서는 uGUI 채팅 화면, 다른 스레드의 받기와 `ConcurrentQueue`, 메인 스레드의 `Update`에서 꺼내 보여 주기, 종료 시 연결 닫기까지입니다. 지금까지는 서버가 채팅만 중계했습니다. 게임이라면 "누가 정답을 정하는가"라는 문제가 생깁니다. 다음 장에서 서버, 호스트, P2P 구조를 비교합니다.
+## 연습문제
 
-### 연습문제
+### 1. /clear 명령으로 목록 비우기
 
-**문제 1**
-- 문제: 유니티 입력창에서 `/clear`를 보내면 서버에 보내지 않고 대화 목록만 비우게 하세요.
+유니티 입력창에서 `/clear`를 보내면 서버에 보내지 않고 대화 목록만 비우게 하세요.
+
 - 입력: 대화가 몇 줄 쌓인 상태에서 `/clear`
 - 출력: 대화 목록이 비고, 서버 창에는 아무 줄도 찍히지 않는다
 - 조건: `ChatLog`에 `public void Clear()`를 더해 큐에서 하나씩 꺼내 `Destroy`할 것. `ChatWindow.Submit`에서 `ToProtocol`보다 먼저 `/clear`를 검사할 것
 
-**문제 2**
-- 문제: 접속에 성공하기 전에는 보내기 버튼과 입력창을 누를 수 없게 하세요.
+<details><summary>정답</summary>
+
+`ChatLog`에 `public void Clear() { while (lines.Count > 0) Destroy(lines.Dequeue().gameObject); }`를 더합니다. `Submit`에서 `if (text == "/clear") { log.Clear(); return; }`를 `ToProtocol` 앞에 둡니다.
+
+</details>
+
+### 2. 접속 전 보내기 막기
+
+접속에 성공하기 전에는 보내기 버튼과 입력창을 누를 수 없게 하세요.
+
 - 입력: 서버를 켜지 않고 Play
 - 출력: 버튼이 회색으로 눌리지 않고, 접속 실패 줄만 보인다. 서버를 켜고 다시 Play하면 버튼이 눌린다
 - 조건: 2D 과정 Chapter 31의 Interactable을 코드로 쓸 것. `Start` 처음에 `sendButton.interactable = false;`, `input.interactable = false;`, 접속 성공 뒤 둘 다 `true`
 
-**문제 3**
-- 문제: 친구가 이 코드를 "더 간단하게" 고친다며 `ReceiveLoop`의 `inbox.Enqueue(line);`을 `GetComponent<ChatWindow>().Show(line);`으로 바꾸려 합니다. 무슨 일이 생기는지, 왜 지금 구조가 필요한지 두 줄로 설명하세요.
+<details><summary>정답</summary>
+
+`Start` 첫 줄에서 둘의 `interactable`을 `false`로 두고, `connected`가 `true`가 된 뒤 `true`로 바꿉니다.
+
+</details>
+
+### 3. Show를 직접 부르면 생기는 일
+
+친구가 이 코드를 "더 간단하게" 고친다며 `ChatWindow`의 `Show`를 `public`으로 바꾸고, `ReceiveLoop`의 `inbox.Enqueue(line);`을 `GetComponent<ChatWindow>().Show(line);`으로 바꾸려 합니다. 무슨 일이 생기는지, 왜 지금 구조가 필요한지 두 줄로 설명하세요.
+
 - 입력: 없음
 - 출력: 두 줄
 - 조건: "메인 스레드"와 "우편함(ConcurrentQueue)"이라는 말을 넣을 것
 
-### 정답 포인트
-- 문제 1: `public void Clear() { while (lines.Count > 0) Destroy(lines.Dequeue().gameObject); }`. `Submit`에서 `if (text == "/clear") { log.Clear(); return; }`를 `ToProtocol` 앞에 둔다
-- 문제 2: `Start` 첫 줄에서 둘의 `interactable`을 `false`로 두고, `connected`가 `true`인 뒤 `true`로 바꾼다
-- 문제 3: `ReceiveLoop`는 `Task.Run`이 맡긴 다른 스레드라서 `GetComponent`나 `Instantiate` 같은 유니티 기능을 부르면 메인 스레드에서만 부를 수 있다는 `UnityException`이 난다. 그래서 받는 스레드는 우편함(`ConcurrentQueue`)에 넣기만 하고, 메인 스레드의 `Update`가 꺼내 화면에 붙인다
-- 공통: 받기는 다른 스레드, 유니티 기능은 메인 스레드, 둘 사이는 `ConcurrentQueue`. 서버와 같은 규칙표로 보내고 해석하며, `OnDestroy`에서 연결을 닫는다
+<details><summary>정답</summary>
+
+`ReceiveLoop`는 `Task.Run`이 맡긴 다른 스레드라서 `GetComponent`나 `Instantiate` 같은 유니티 기능을 부르면 메인 스레드에서만 부를 수 있다는 `UnityException`이 납니다. 그래서 받는 스레드는 우편함(`ConcurrentQueue`)에 넣기만 하고, 메인 스레드의 `Update`가 꺼내 화면에 붙입니다.
+
+정리하면 받기는 다른 스레드, 유니티 기능은 메인 스레드, 둘 사이는 `ConcurrentQueue`입니다. 서버와 같은 규칙표로 보내고 해석하며, `OnDestroy`에서 연결을 닫습니다.
+
+</details>
 
 ---
 
