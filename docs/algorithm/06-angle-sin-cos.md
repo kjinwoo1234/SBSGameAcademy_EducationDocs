@@ -328,7 +328,7 @@ class Program
 
 마지막으로 원을 눈으로 확인합니다. Chapter 03처럼 `char[,]` 격자를 공백으로 채우고, 0°부터 355°까지 5°마다 원 위의 점을 계산해 그 칸에 `*`를 찍은 뒤 격자를 출력합니다.
 
-칸 좌표는 정수여야 하므로 계산한 실수를 가장 가까운 정수로 만들어야 합니다. **`Math.Round(값)`**은 소수 첫째 자리에서 반올림한 수를 돌려주고, 앞에 `(int)`를 붙여 정수로 바꿉니다. 두 가지를 더 고려합니다. 콘솔은 y가 **아래로** 커지므로, 위로 가는 sin 값은 중심 y에서 **빼야** 합니다. 그리고 콘솔 글자 한 칸은 가로보다 세로가 약 두 배 길어서, x 쪽 반지름을 두 배로 늘려야 둥글게 보입니다.
+칸 좌표는 정수여야 하므로 계산한 실수를 가장 가까운 정수로 만들어야 합니다. **`Math.Round(값)`**은 값에 가장 가까운 정수를 `double`로 돌려주고, 앞에 `(int)`를 붙여 정수로 바꿉니다. 두 가지를 더 고려합니다. 콘솔은 y가 **아래로** 커지므로, 위로 가는 sin 값은 중심 y에서 **빼야** 합니다. 그리고 콘솔 글자 한 칸은 가로보다 세로가 약 두 배 길어서, x 쪽 반지름을 두 배로 늘려야 둥글게 보입니다.
 
 이번 예제는 `Vec2` 없이 혼자 실행됩니다. 새 프로젝트에 넣고 실행해 보세요.
 
@@ -401,44 +401,163 @@ class Program
 
 > **Unity에서는** `Mathf.Cos`, `Mathf.Sin`, `Mathf.Atan2`가 이 장의 `Math` 메서드와 같은 일을 `float`로 합니다. 도와 라디안을 바꾸는 곱셈 값은 `Mathf.Deg2Rad`, `Mathf.Rad2Deg`에 들어 있어 `각도 * Mathf.Deg2Rad`처럼 씁니다. Inspector의 Rotation 칸은 도 단위라서, 화면에서 보는 각도와 삼각 함수에 넣는 각도의 단위가 다르다는 점을 늘 기억해야 합니다. Inspector에 `-4.371139e-08` 같은 값이 보이면 06-2의 아주 작은 오차이니 0으로 읽으면 됩니다.
 
-이 장에서는 도와 라디안, 단위원, `FromAngle`로 각도를 방향으로, 원운동, `Atan2`로 방향을 각도로, 콘솔 원 그리기까지입니다. 한 위치에서 다른 위치로 부드럽게 옮겨 가는 보간은 다음 장에서 다룹니다.
+## 연습문제
 
-### 연습문제
+### 1. 도와 라디안 왕복
 
-**문제 1**
-- 문제: 06-1의 `DegToRad`, `RadToDeg`를 써서 30°, 120°, 270°를 라디안으로 바꾸고, 바꾼 값을 다시 도로 되돌려 출력하세요.
-- 입력: 없음
-- 출력:
-  ```text
-  30도 -> 0.5236 라디안 -> 30도
-  120도 -> 2.0944 라디안 -> 120도
-  270도 -> 4.7124 라디안 -> 270도
-  ```
-- 조건: 라디안은 `:F4`, 되돌린 도는 `:F0`으로 출력. `:F0`은 소수점 없이 반올림
+06-1의 `DegToRad`, `RadToDeg`를 써서 30°, 120°, 270°를 라디안으로 바꾸고, 바꾼 값을 다시 도로 되돌려 출력하세요. 라디안은 `:F4`, 되돌린 도는 `:F0`으로 출력합니다. `:F0`은 소수점 없이 반올림합니다.
 
-**문제 2**
-- 문제: 06-3을 바꿔 보스가 정면 90°를 기준으로 좌우 30°씩, 즉 60°, 90°, 120° 세 방향으로 부채꼴 총알을 쏘게 하세요. 속도는 `4`입니다.
-- 입력: 없음
-- 출력:
-  ```text
-  60도: 1초 뒤 (2.00, 3.46)
-  90도: 1초 뒤 (-0.00, 4.00)
-  120도: 1초 뒤 (-2.00, 3.46)
-  ```
-- 조건: 가운데 각도와 벌어지는 각도를 변수로 두고, `for`로 `가운데 - 30`부터 `가운데 + 30`까지 30씩 늘릴 것
+```text
+30도 -> 0.5236 라디안 -> 30도
+120도 -> 2.0944 라디안 -> 120도
+270도 -> 4.7124 라디안 -> 270도
+```
 
-**문제 3**
-- 문제: 06-6의 원 그리기에서 0°, 90°, 180°, 270° 네 점에만 `*` 대신 `0`, `1`, `2`, `3`을 찍어, 각도가 화면 어디에 오는지 확인하세요.
-- 입력: 없음
-- 출력: 원의 오른쪽 끝에 `0`, 위쪽 끝에 `1`, 왼쪽 끝에 `2`, 아래쪽 끝에 `3`이 보입니다.
-- 조건: `char[] marks = { '0', '1', '2', '3' };`를 두고, 반복 안에서 `degrees % 90 == 0`이면 `marks[degrees / 90]`을 찍을 것
+<details><summary>정답</summary>
 
-### 정답 포인트
+```csharp
+using System;
 
-- 문제 1: `float r = DegToRad(d); Console.WriteLine($"{d}도 -> {r:F4} 라디안 -> {RadToDeg(r):F0}도");`
-- 문제 2: `float center = 90; float spread = 30; for (float a = center - spread; a <= center + spread; a += spread) { … Vec2.FromAngle(a) * 4 … }`. 90°의 `-0.00`은 0이다
-- 문제 3: `char mark = '*'; if (degrees % 90 == 0) { mark = marks[degrees / 90]; } canvas[y, x] = mark;`. 콘솔은 y를 뒤집었으므로 90°가 위쪽에 온다
-- 공통: 삼각 함수에는 **라디안**, 사람에게 보여 줄 때는 **도**. `Atan2`는 **y가 먼저**
+class Program
+{
+    static float DegToRad(float degrees)
+    {
+        return degrees * (float)Math.PI / 180;
+    }
+
+    static float RadToDeg(float radians)
+    {
+        return radians * 180 / (float)Math.PI;
+    }
+
+    static void Main()
+    {
+        float[] degrees = { 30, 120, 270 };
+        foreach (float d in degrees)
+        {
+            float r = DegToRad(d);
+            Console.WriteLine($"{d}도 -> {r:F4} 라디안 -> {RadToDeg(r):F0}도");
+        }
+    }
+}
+```
+
+라디안으로 바꾼 값을 `r`에 두고, `RadToDeg(r)`로 되돌립니다. 삼각 함수에는 라디안을 넣고, 사람에게 보여 줄 때는 도로 바꿉니다.
+
+</details>
+
+### 2. 부채꼴 총알
+
+06-3을 바꿔 보스가 정면 90°를 기준으로 좌우 30°씩, 즉 60°, 90°, 120° 세 방향으로 부채꼴 총알을 쏘게 하세요. 속도는 `4`입니다. 가운데 각도와 벌어지는 각도를 변수로 두고, `for`로 `가운데 - 30`부터 `가운데 + 30`까지 30씩 늘립니다.
+
+```text
+60도: 1초 뒤 (2.00, 3.46)
+90도: 1초 뒤 (-0.00, 4.00)
+120도: 1초 뒤 (-2.00, 3.46)
+```
+
+<details><summary>정답</summary>
+
+06-2의 `Vec2`는 그대로 두고 `class Program`만 아래로 바꿉니다.
+
+```csharp
+class Program
+{
+    static void Main()
+    {
+        Vec2 boss = new Vec2(0, 0);
+        float bulletSpeed = 4;
+        float center = 90;
+        float spread = 30;
+
+        for (float angle = center - spread; angle <= center + spread; angle += spread)
+        {
+            Vec2 velocity = Vec2.FromAngle(angle) * bulletSpeed;
+            Vec2 after1s = boss + velocity;
+            Console.WriteLine($"{angle}도: 1초 뒤 {after1s}");
+        }
+    }
+}
+```
+
+`spread`를 `15`로 바꾸면 75°, 90°, 105°처럼 더 좁은 부채꼴이 됩니다. 90°의 `-0.00`은 0입니다.
+
+</details>
+
+### 3. 각도 위치 표시
+
+06-6의 원 그리기에서 0°, 90°, 180°, 270° 네 점에만 `*` 대신 `0`, `1`, `2`, `3`을 찍어, 각도가 화면 어디에 오는지 확인하세요. `char[] marks = { '0', '1', '2', '3' };`를 두고, 반복 안에서 `degrees % 90 == 0`이면 `marks[degrees / 90]`을 찍습니다.
+
+```text
+          ****1****
+      ****         ****
+     **               **
+   **                   **
+  **                     **
+  *                       *
+  2           +           0
+  *                       *
+  **                     **
+   **                   **
+     **               **
+      ****         ****
+          ****3****
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int width = 29;
+        int height = 13;
+        char[,] canvas = new char[height, width];
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                canvas[y, x] = ' ';
+            }
+        }
+
+        int cx = 14;
+        int cy = 6;
+        double radius = 6;
+        char[] marks = { '0', '1', '2', '3' };
+
+        for (int degrees = 0; degrees < 360; degrees += 5)
+        {
+            double radians = degrees * Math.PI / 180;
+            int x = (int)Math.Round(cx + Math.Cos(radians) * radius * 2);
+            int y = (int)Math.Round(cy - Math.Sin(radians) * radius);
+            char mark = '*';
+            if (degrees % 90 == 0)
+            {
+                mark = marks[degrees / 90];
+            }
+            canvas[y, x] = mark;
+        }
+        canvas[cy, cx] = '+';
+
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                Console.Write(canvas[y, x]);
+            }
+            Console.WriteLine();
+        }
+    }
+}
+```
+
+원의 오른쪽 끝에 `0`, 위쪽 끝에 `1`, 왼쪽 끝에 `2`, 아래쪽 끝에 `3`이 찍힙니다. 콘솔은 y를 뒤집어 계산했으므로 90°가 위쪽에 옵니다.
+
+</details>
 
 ---
 
