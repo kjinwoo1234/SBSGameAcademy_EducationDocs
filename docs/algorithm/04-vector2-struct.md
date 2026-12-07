@@ -76,11 +76,11 @@ class Program
 
 ```text
   y
-  5 |         E (5, 5)
-  4 |        ^
-  3 |       /
-  2 |      /   enemy - player = (3, 4)
-  1 |    P (2, 1)
+  5 |              E (5, 5)
+  4 |            ^
+  3 |          /
+  2 |       /     enemy - player = (3, 4)
+  1 |     P (2, 1)
   0 +------------------ x
     0  1  2  3  4  5
 ```
@@ -194,12 +194,12 @@ class Program
     |    /  | 4
     |   /   |
   0 +------------ x
-    0     3
+    0       3
 ```
 
 직각삼각형에서는 **빗변의 제곱 = 한 변의 제곱 + 다른 변의 제곱**이 성립합니다. 이것을 **피타고라스 정리**라고 합니다. `3 × 3 + 4 × 4 = 25`이므로 빗변은 제곱해서 25가 되는 수, 즉 `5`입니다. 제곱해서 어떤 수가 되는 값을 그 수의 **제곱근**이라 하고, C#에서는 **`Math.Sqrt(값)`**으로 구합니다. 괄호 안에 수를 넣으면 제곱근을 `double`로 돌려줍니다. `Vec2`는 `float`를 쓰므로 C# 과정 Chapter 04의 형 변환 `(float)`을 앞에 붙입니다.
 
-크기가 `1.4142135…`처럼 길게 나오면 읽기 어렵습니다. Chapter 02에서 쓴 `{값:F2}`로 소수 둘째 자리까지만 보여 줍니다. `Vec2`의 `ToString` 위에 `Length` 메서드를 추가하고, 세 벡터의 크기를 실행해 확인해 보세요.
+크기가 `1.4142135…`처럼 길게 나오면 읽기 어렵습니다. Chapter 02에서 쓴 `:F3`처럼 `{값:F2}`라고 쓰면 소수 둘째 자리까지만 보여 줍니다. `Vec2`의 `ToString` 위에 `Length` 메서드를 추가하고, 세 벡터의 크기를 실행해 확인해 보세요.
 
 ```csharp
     public float Length()
@@ -352,7 +352,7 @@ class Program
 - 정규화한 대각선에 속도 `2`를 곱하면 한 번에 정확히 `2.00`만큼 갑니다. 이제 어느 방향이든 같은 빠르기입니다.
 - `(enemy - player).Normalized() * speed`가 "적 쪽으로 속도만큼"의 기본 모양입니다. 한 걸음마다 정확히 `2`씩 다가갑니다.
 
-이번 장에서 쓰는 네 가지 계산을 모아 보면 다음과 같습니다.
+지금까지 만든 네 가지 계산을 모아 보면 다음과 같습니다.
 
 | 계산 | 코드 | 결과의 뜻 |
 |---|---|---|
@@ -417,51 +417,128 @@ class Program
 
 > **Unity에서는** 이 장의 `Vec2`가 **`Vector2`**, 3D에서는 z가 하나 더 붙은 **`Vector3`**입니다. 둘 다 `struct`이고 `+`, `-`, `* float`가 이미 정의되어 있습니다. `Length()`는 `magnitude`, `Normalized()`는 `normalized`, `Distance`는 `Vector2.Distance(a, b)`, 0벡터는 `Vector2.zero`라는 이름입니다. Unity의 `normalized`도 크기가 0에 아주 가까우면 0벡터를 돌려주도록 이 장과 같은 검사가 들어 있습니다.
 
-이 장에서는 `Vec2`의 덧셈·뺄셈·배수, 크기, 거리, 정규화와 0벡터 처리까지입니다. 두 벡터가 같은 쪽을 보는지 판정하는 내적은 다음 장에서 `Vec2`에 덧붙입니다.
+## 연습문제
 
-### 연습문제
+### 1. 미끄러지며 이동하기
 
-**문제 1**
-- 문제: 플레이어가 `(1, 2)`에서 시작해 이동량 `(0.5f, 1)`로 4번 움직입니다. 매번 위치를 출력하세요.
-- 입력: 없음
-- 출력:
-  ```text
-  1번: (1.5, 3)
-  2번: (2, 4)
-  3번: (2.5, 5)
-  4번: (3, 6)
-  ```
-- 조건: `operator +`를 쓰고, `for` 안에서 `pos = pos + move;`
+플레이어가 `(1, 2)`에서 시작해 이동량 `(0.5f, 1)`로 4번 움직입니다. 매번 위치를 출력하세요. `operator +`를 쓰고, `for` 안에서 `pos = pos + move;`로 위치를 바꿉니다.
 
-**문제 2**
-- 문제: 보물 `(7, 9)`와 플레이어 `(1, 1)` 사이 거리를 출력하고, 거리가 `5` 이하면 `보물 감지`, 아니면 `감지 실패`를 출력하세요. 그다음 플레이어를 `(4, 5)`로 옮겨 한 번 더 판정합니다.
-- 입력: 없음
-- 출력:
-  ```text
-  거리 10.00, 감지 실패
-  거리 5.00, 보물 감지
-  ```
-- 조건: `Vec2.Distance` 사용, `:F2`로 출력
+```text
+1번: (1.5, 3)
+2번: (2, 4)
+3번: (2.5, 5)
+4번: (3, 6)
+```
 
-**문제 3**
-- 문제: 적이 `(0, 0)`에서 플레이어 `(6, 8)`를 향해 속도 `2.5`로 한 걸음씩 다가갑니다. 적 위치가 플레이어와의 거리 `0.1` 이하가 될 때까지 반복하며 걸음마다 위치를 출력하세요. 마지막에 걸음 수를 출력합니다.
-- 입력: 없음
-- 출력:
-  ```text
-  1걸음: (1.5, 2)
-  2걸음: (3, 4)
-  3걸음: (4.5, 6)
-  4걸음: (6, 8)
-  4걸음 만에 도착
-  ```
-- 조건: 매 걸음 `(player - enemy).Normalized() * speed`를 새로 계산해 더할 것. 0벡터 검사가 들어간 `Normalized` 사용
+<details><summary>정답</summary>
 
-### 정답 포인트
+04-7까지 만든 `Vec2`는 그대로 두고 `class Program`만 아래로 바꿉니다.
 
-- 문제 1: `Vec2 pos = new Vec2(1, 2); Vec2 move = new Vec2(0.5f, 1); for (int i = 1; i <= 4; i++) { pos = pos + move; Console.WriteLine($"{i}번: {pos}"); }`
-- 문제 2: `float d = Vec2.Distance(player, treasure); if (d <= 5) …`. 첫 거리는 `(6, 8)`의 크기 `10`, 둘째는 `(3, 4)`의 크기 `5`
-- 문제 3: `while (Vec2.Distance(enemy, player) > 0.1f) { enemy = enemy + (player - enemy).Normalized() * speed; steps++; … }`. 거리 10을 2.5씩 가므로 4걸음
-- 공통: 방향은 **도착점 - 출발점**, 속도를 곱하기 전에 **정규화**, 정규화 전에 **0 검사**
+```csharp
+class Program
+{
+    static void Main()
+    {
+        Vec2 pos = new Vec2(1, 2);
+        Vec2 move = new Vec2(0.5f, 1);
+
+        for (int i = 1; i <= 4; i++)
+        {
+            pos = pos + move;
+            Console.WriteLine($"{i}번: {pos}");
+        }
+    }
+}
+```
+
+x에는 `0.5`, y에는 `1`이 매번 더해집니다.
+
+</details>
+
+### 2. 보물 감지
+
+보물 `(7, 9)`와 플레이어 `(1, 1)` 사이 거리를 출력하고, 거리가 `5` 이하면 `보물 감지`, 아니면 `감지 실패`를 출력하세요. 그다음 플레이어를 `(4, 5)`로 옮겨 한 번 더 판정합니다. `Vec2.Distance`를 쓰고, 거리는 `:F2`로 출력합니다.
+
+```text
+거리 10.00, 감지 실패
+거리 5.00, 보물 감지
+```
+
+<details><summary>정답</summary>
+
+04-7까지 만든 `Vec2`는 그대로 두고 `class Program`만 아래로 바꿉니다.
+
+```csharp
+class Program
+{
+    static void Check(Vec2 player, Vec2 treasure)
+    {
+        float d = Vec2.Distance(player, treasure);
+        if (d <= 5)
+        {
+            Console.WriteLine($"거리 {d:F2}, 보물 감지");
+        }
+        else
+        {
+            Console.WriteLine($"거리 {d:F2}, 감지 실패");
+        }
+    }
+
+    static void Main()
+    {
+        Vec2 treasure = new Vec2(7, 9);
+
+        Check(new Vec2(1, 1), treasure);
+        Check(new Vec2(4, 5), treasure);
+    }
+}
+```
+
+첫 거리는 `(6, 8)`의 크기 `10`, 둘째 거리는 `(3, 4)`의 크기 `5`입니다. `<=`로 비교하므로 `5.00`은 감지됩니다.
+
+</details>
+
+### 3. 다가오는 적
+
+적이 `(0, 0)`에서 플레이어 `(6, 8)`를 향해 속도 `2.5`로 한 걸음씩 다가갑니다. 적 위치가 플레이어와의 거리 `0.1` 이하가 될 때까지 반복하며 걸음마다 위치를 출력하세요. 마지막에 걸음 수를 출력합니다. 매 걸음 `(player - enemy).Normalized() * speed`를 새로 계산해 더하고, 0벡터 검사가 들어간 `Normalized`를 씁니다.
+
+```text
+1걸음: (1.5, 2)
+2걸음: (3, 4)
+3걸음: (4.5, 6)
+4걸음: (6, 8)
+4걸음 만에 도착
+```
+
+<details><summary>정답</summary>
+
+04-7까지 만든 `Vec2`는 그대로 두고 `class Program`만 아래로 바꿉니다.
+
+```csharp
+class Program
+{
+    static void Main()
+    {
+        Vec2 player = new Vec2(6, 8);
+        Vec2 enemy = new Vec2(0, 0);
+        float speed = 2.5f;
+        int steps = 0;
+
+        while (Vec2.Distance(enemy, player) > 0.1f)
+        {
+            enemy = enemy + (player - enemy).Normalized() * speed;
+            steps++;
+            Console.WriteLine($"{steps}걸음: {enemy}");
+        }
+
+        Console.WriteLine($"{steps}걸음 만에 도착");
+    }
+}
+```
+
+방향은 **도착점 - 출발점**인 `player - enemy`이고, 속도를 곱하기 전에 정규화합니다. 거리 `10`을 `2.5`씩 가므로 4걸음 만에 도착합니다.
+
+</details>
 
 ---
 
