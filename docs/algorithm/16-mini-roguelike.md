@@ -9,7 +9,7 @@
 
 ### 16-1 만들 게임과 코드 구성
 
-이 장은 이틀에 걸친 종합 실습입니다. 지금까지 장마다 따로 만든 것을 한 게임으로 합칩니다. 들어갈 때마다 모양이 바뀌는 던전을 내려가며 적을 물리치고 금화를 모아, 3층 계단까지 내려가면 탈출하는 게임입니다. 이런 게임을 처음 유행시킨 옛 게임의 이름을 따서 **로그라이크**라고 부릅니다.
+지금까지 장마다 따로 만든 것을 한 게임으로 합칩니다. 들어갈 때마다 모양이 바뀌는 던전을 내려가며 적을 물리치고 금화를 모아, 3층 계단까지 내려가면 탈출하는 게임입니다. 이런 게임을 처음 유행시킨 옛 게임의 이름을 따서 **로그라이크**라고 부릅니다.
 
 먼저 규칙을 표로 정합니다. Chapter 10에서 전이표를 먼저 적었던 것처럼, 규칙을 먼저 적어 두면 코드를 쓰다가 길을 잃지 않습니다.
 
@@ -63,38 +63,6 @@ class Enemy
         State = MonsterState.Patrol;
     }
 }
-
-class Program
-{
-    // 규칙 숫자
-    const int Width = 40;
-    const int Height = 14;
-    const float FloorRatio = 0.4f;
-    const int LastFloor = 3;
-    const int MaxHp = 20;
-    const int PlayerDamage = 3;
-    const int EnemyHp = 5;
-    const int EnemyDamage = 2;
-    const int DetectRange = 6;
-    const int LoseRange = 10;
-    const int SafeDistance = 6;
-
-    static int[] DirX = { 0, 0, -1, 1 };
-    static int[] DirY = { -1, 1, 0, 0 };
-
-    static string[] DropNames = { "없음", "금화", "물약" };
-    static int[] DropWeights = { 5, 3, 2 };
-
-    // 게임 상태
-    static Random random;
-    static char[,] dungeon;
-    static Cell player;
-    static List<Enemy> enemies;
-    static int hp;
-    static int gold;
-    static int floor;
-    static string message;
-    static bool cleared;
 ```
 
 이어서 `class Program`을 열고 규칙 숫자와 게임 상태를 적습니다. 이 아래에 다음 소절의 메서드들을 차례로 넣어 갑니다.
@@ -1090,14 +1058,14 @@ class Program
 **예상 출력** — 3층 계단에 닿아 탈출한 뒤의 마지막 두 줄. HP와 금화는 플레이에 따라 다름
 
 ```text
-3층  HP 6/20  금화 0  적 3
+3층  HP 12/20  금화 0  적 4
 3층을 모두 내려가 탈출했습니다!  모은 금화 0
 ```
 
 **코드 해석**
 - 파일 맨 위부터 `Cell`, `MonsterState`, `Enemy`, 그리고 `Program`입니다. `Program` 안은 규칙 숫자, 게임 상태, 앞 장에서 가져온 메서드, 이 장에서 만든 메서드, `Main` 순서입니다.
 - 실행 흐름은 `Main` → `NewFloor` → 반복 안에서 `Draw` → `PlayerTurn` → `EnemyTurn`입니다. 다른 메서드는 모두 이 넷 중 하나가 부릅니다.
-- 시드 `2026`에서 계단까지 가장 짧은 길로만 가며 길을 막는 적만 때리면, 위처럼 HP 6으로 간신히 탈출합니다. 물약과 금화를 챙기며 적을 하나씩 끌어내 싸우면 더 여유 있게 내려갈 수 있습니다.
+- 위 출력은 시드 `2026`에서 층마다 계단까지 가장 짧은 길로만 가며 길을 막는 적만 때린 한 예입니다. 길이가 같은 길이 여럿이면 어느 길을 고르느냐에 따라 HP와 남은 적 수가 달라집니다. 물약과 금화를 챙기며 적을 하나씩 끌어내 싸우면 더 여유 있게 내려갈 수 있습니다.
 
 | 문제 | 확인할 곳 |
 |---|---|
@@ -1127,34 +1095,143 @@ class Program
 
 > **Unity에서는** 이 장의 구조가 거의 그대로 옮겨 갑니다. 게임 상태 필드는 `GameManager` 같은 `MonoBehaviour`의 필드가 되고, `Draw`는 Tilemap과 스프라이트가 대신합니다. 턴제라면 키 입력이 들어온 프레임에만 `PlayerTurn`과 `EnemyTurn`을 부르면 됩니다. 적의 상태 머신은 적 프리팹에 붙인 스크립트의 `enum` 필드가 되고, 거리 지도 대신 `NavMeshAgent`를 쓸 수도 있습니다.
 
-이 장에서는 Chapter 03부터 15까지의 메서드를 모아 로그라이크 한 편을 완성하고, 확장 아이디어로 고칠 곳을 찾는 연습까지 했습니다. BFS는 한 걸음의 비용이 모두 같을 때만 최단 경로를 보장합니다. 늪처럼 지나가기 힘든 칸이 생기면 어떻게 해야 하는지는 다음 장에서 A*로 미리 봅니다.
+BFS는 한 걸음의 비용이 모두 같을 때만 최단 경로를 보장합니다. 늪처럼 지나가기 힘든 칸이 있는 맵의 길 찾기는 Chapter 17의 A*에서 봅니다.
 
-### 연습문제
+## 연습문제
 
-**문제 1**
-- 문제: 규칙 숫자만 바꿔 난이도를 "쉬움"으로 만드세요. 최대 HP 30, 플레이어 공격 5, 적 감지 거리 4로 바꿉니다.
-- 입력: 방향키 또는 `WASD`
-- 출력: 첫 화면 상태 줄이 `1층  HP 30/30  금화 0  적 3`
-- 조건: `const` 줄 세 개만 고치고, 메서드는 고치지 않습니다.
+### 1. 쉬운 난이도
 
-**문제 2**
-- 문제: 적이 쓰러질 때마다 화면 아래에 쓰러뜨린 적의 수를 보여 주세요. 게임이 끝나면 마지막 줄에 `쓰러뜨린 적 ?마리`도 출력합니다.
-- 입력: 방향키 또는 `WASD`
-- 출력: 상태 줄이 `1층  HP 18/20  금화 10  적 2  처치 1`처럼 바뀌고, 끝에 `쓰러뜨린 적 5마리`
-- 조건: 게임 상태 필드 `kills`를 하나 더하고, `AttackEnemy`, `Draw`, `Main` 세 곳만 고칩니다.
+규칙 숫자만 바꿔 난이도를 "쉬움"으로 만드세요. 최대 HP 30, 플레이어 공격 5, 적 감지 거리 4로 바꿉니다. 입력은 방향키 또는 `WASD`입니다. `const` 줄 세 개만 고치고, 메서드는 고치지 않습니다. 첫 화면의 상태 줄은 아래와 같아야 합니다.
 
-**문제 3**
-- 문제: 16-8의 "계단을 가장 먼 곳에"를 구현하세요.
-- 입력: 방향키 또는 `WASD`. 시드 `2026`
-- 출력: 1층 첫 화면에서 계단 `>`가 `@`에서 가장 먼 바닥 칸에 그려짐
-- 조건: `NewFloor`에서 플레이어를 놓은 바로 뒤에 `DistanceFromPlayer()`를 부르고, `freeCells` 중 거리가 가장 큰 칸의 인덱스를 찾아 `RemoveAt`한 뒤 그 칸에 `'>'`를 적습니다. 원래의 `PlaceRandom(dungeon, freeCells, '>', random);` 줄은 지웁니다.
+```text
+1층  HP 30/30  금화 0  적 3
+```
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 문제 1: `const int MaxHp = 30;`, `const int PlayerDamage = 5;`, `const int DetectRange = 4;`. 공격이 5면 적을 한 번에 쓰러뜨려 반격을 받지 않습니다. 숫자를 `const`로 모아 둔 덕분에 코드는 고칠 필요가 없습니다.
-- 문제 2: `static int kills;`를 더하고, `Main`의 시작에서 `kills = 0;`, `AttackEnemy`에서 `enemies.RemoveAt(index);` 다음에 `kills++;`, `Draw`의 상태 줄 끝에 `처치 {kills}`, `Main`의 마지막 출력 뒤에 `Console.WriteLine($"쓰러뜨린 적 {kills}마리");`
-- 문제 3: Chapter 15 연습문제 3과 같습니다. `int[,] dist = DistanceFromPlayer();`를 플레이어 배치 바로 뒤로 옮기고, `best` 인덱스를 찾아 `Cell stairs = freeCells[best]; freeCells.RemoveAt(best); dungeon[stairs.Y, stairs.X] = '>';`. 이 `dist`를 그대로 적 배치의 가까운 칸 빼기에도 씁니다.
-- 공통: 고칠 규칙이 생기면 메서드 지도에서 담당 메서드를 먼저 찾고, 숫자는 `const`로, 게임 전체가 쓰는 값은 `static` 필드로 둡니다.
+16-7 전체 코드의 규칙 숫자에서 세 줄만 바꿉니다.
+
+```csharp
+    const int MaxHp = 30;
+    const int PlayerDamage = 5;
+    const int DetectRange = 4;
+```
+
+공격이 5면 HP 5인 적을 한 번에 쓰러뜨려 반격을 받지 않습니다. 숫자를 `const`로 모아 둔 덕분에 메서드는 고칠 필요가 없습니다.
+
+</details>
+
+### 2. 처치 수 세기
+
+적이 쓰러질 때마다 화면 아래 상태 줄에 쓰러뜨린 적의 수를 보여 주세요. 게임이 끝나면 마지막 줄에 `쓰러뜨린 적 ?마리`도 출력합니다. 입력은 방향키 또는 `WASD`입니다. 게임 상태 필드 `kills`를 하나 더하고, `AttackEnemy`, `Draw`, `Main` 세 곳만 고칩니다. 3층 계단으로 탈출하면 마지막 세 줄은 아래처럼 나옵니다. 숫자는 플레이에 따라 다릅니다.
+
+```text
+3층  HP 12/20  금화 0  적 4  처치 3
+3층을 모두 내려가 탈출했습니다!  모은 금화 0
+쓰러뜨린 적 3마리
+```
+
+<details><summary>정답</summary>
+
+16-7 전체 코드에서 아래 다섯 곳을 고칩니다.
+
+```csharp
+    // 게임 상태 맨 아래에 추가
+    static int kills;
+
+    // Main: cleared = false; 다음 줄에 추가
+        kills = 0;
+
+    // AttackEnemy: enemies.RemoveAt(index); 다음 줄에 추가
+        kills++;
+
+    // Draw: 상태 줄을 바꿈
+        Console.WriteLine($"{floor}층  HP {hp}/{MaxHp}  금화 {gold}  적 {enemies.Count}  처치 {kills}      ");
+
+    // Main: 마지막 결과 출력 다음 줄에 추가
+        Console.WriteLine($"쓰러뜨린 적 {kills}마리");
+```
+
+`kills`는 층이 바뀌어도 이어져야 하므로 `NewFloor`가 아니라 `Main`에서 한 번만 `0`으로 정합니다.
+
+</details>
+
+### 3. 계단을 가장 먼 곳에
+
+16-8의 "계단을 가장 먼 곳에"를 구현하세요. 입력은 방향키 또는 `WASD`, 시드는 `2026`입니다. `NewFloor`에서 플레이어를 놓은 바로 뒤에 `DistanceFromPlayer()`를 부르고, `freeCells` 중 거리가 가장 큰 칸의 인덱스를 찾아 `RemoveAt`한 뒤 그 칸에 `'>'`를 적습니다. 원래의 `PlaceRandom(dungeon, freeCells, '>', random);` 줄은 지웁니다. 1층 첫 화면에서 계단 `>`가 `@`에서 가장 먼 바닥 칸에 그려져야 합니다.
+
+```text
+########################################
+#####>.....#######.........#.E.#########
+#####.$.......##...E...........#########
+####.............##..$.....###.#########
+####....##.##....##....##...##.....#####
+#####.#.####..E....##...##..#####..#####
+#############...........##..#..##..#####
+#############.##........###.......######
+##################...######.......######
+################.....#######....########
+################..$..####.....##########
+##############......#####..@..##########
+#############..$#..########...##########
+########################################
+1층  HP 20/20  금화 0  적 3
+1층에 내려왔다
+```
+
+<details><summary>정답</summary>
+
+`NewFloor`를 아래로 바꿉니다.
+
+```csharp
+    static void NewFloor()
+    {
+        dungeon = GenerateDungeon(Width, Height, FloorRatio, random);
+        List<Cell> freeCells = FloorCells(dungeon);
+
+        player = TakeRandom(freeCells, random);
+        int[,] dist = DistanceFromPlayer();
+        int best = 0;
+        for (int i = 1; i < freeCells.Count; i++)
+        {
+            Cell c = freeCells[i];
+            Cell b = freeCells[best];
+            if (dist[c.Y, c.X] > dist[b.Y, b.X])
+            {
+                best = i;
+            }
+        }
+        Cell stairs = freeCells[best];
+        freeCells.RemoveAt(best);
+        dungeon[stairs.Y, stairs.X] = '>';
+
+        for (int i = 0; i < 4; i++)
+        {
+            PlaceRandom(dungeon, freeCells, '$', random);
+        }
+
+        for (int i = freeCells.Count - 1; i >= 0; i--)
+        {
+            Cell c = freeCells[i];
+            if (dist[c.Y, c.X] < SafeDistance)
+            {
+                freeCells.RemoveAt(i);
+            }
+        }
+
+        enemies = new List<Enemy>();
+        int enemyCount = 2 + floor;
+        for (int i = 0; i < enemyCount && freeCells.Count > 0; i++)
+        {
+            enemies.Add(new Enemy(TakeRandom(freeCells, random), EnemyHp));
+        }
+        message = $"{floor}층에 내려왔다";
+    }
+```
+
+Chapter 15 연습문제의 "가장 먼 칸 찾기"와 같은 방법입니다. 금화는 벽이 아니므로 금화를 놓기 전에 만든 `dist`를 적 배치의 가까운 칸 빼기에도 그대로 씁니다. 계단을 뽑을 때 `random`을 한 번 덜 쓰므로 금화와 적의 자리는 원래 게임과 달라집니다.
+
+</details>
 
 ---
 
