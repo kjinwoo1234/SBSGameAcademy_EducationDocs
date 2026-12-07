@@ -445,4 +445,6 @@ README에 들어갈 기본 항목은 2D 과정 Chapter 35, 3D 과정 Chapter 24-
 
 ---
 
+[<< 이전 문서](./06-server-authoritative-attack.md) / [다음 문서 >>](./08-relay-session.md)
+
 [상위 문서로 돌아가기](./README.md)

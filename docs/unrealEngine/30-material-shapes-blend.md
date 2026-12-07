@@ -536,4 +536,6 @@ Chapter 06에서는 마스크 하나를 `Lerp`의 Alpha에 넣어 두 영역에 
 
 ---
 
+[<< 이전 문서](./29-fps-system-integration.md) / ...
+
 [상위 문서로 돌아가기](./README.md)

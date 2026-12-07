@@ -253,6 +253,6 @@ public void AnimEvent(AnimationEvent animationEvent)
 
 ---
 
-[다음 문서: Chapter 12 상태 머신과 구르기](./12-state-machine-roll.md)
+[<< 이전 문서](./10-locomotion-blend-tree.md) / [다음 문서 >>](./12-state-machine-roll.md)
 
 [상위 문서로 돌아가기](./README.md)

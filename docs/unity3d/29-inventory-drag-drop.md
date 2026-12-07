@@ -754,4 +754,6 @@ public void HideTooltip() => tooltip.Hide();
 
 ---
 
+[<< 이전 문서](./28-stamina-cooldown-hud.md) / ...
+
 [상위 문서로 돌아가기](./README.md)

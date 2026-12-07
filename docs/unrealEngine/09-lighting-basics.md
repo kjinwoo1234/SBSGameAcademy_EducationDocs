@@ -325,6 +325,6 @@ Chapter 02의 라이팅 빌드가 라이트매스로 굽는 작업입니다. 언
 
 ---
 
-[다음 문서: Chapter 10 블루프린트 인터랙션 기초](./10-blueprint-interaction.md)
+[<< 이전 문서](./08-blueprint-first-actor.md) / [다음 문서 >>](./10-blueprint-interaction.md)
 
 [상위 문서로 돌아가기](./README.md)

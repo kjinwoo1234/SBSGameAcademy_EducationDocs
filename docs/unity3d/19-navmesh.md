@@ -190,6 +190,6 @@ Chapter 16의 밀 수 있는 상자는 NavMesh를 구울 때 빼 두었습니다
 
 ---
 
-[다음 문서: Chapter 20 적 AI: 시야, 순찰, 추격](./20-enemy-ai.md)
+[<< 이전 문서](./18-aim-projectile.md) / [다음 문서 >>](./20-enemy-ai.md)
 
 [상위 문서로 돌아가기](./README.md)

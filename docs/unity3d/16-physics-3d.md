@@ -265,6 +265,6 @@ namespace Lantern.Level
 
 ---
 
-[다음 문서: Chapter 17 근접 공격과 무기](./17-melee-weapon.md)
+[<< 이전 문서](./15-post-processing.md) / [다음 문서 >>](./17-melee-weapon.md)
 
 [상위 문서로 돌아가기](./README.md)

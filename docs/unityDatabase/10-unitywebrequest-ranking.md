@@ -521,4 +521,6 @@ namespace Lantern.Ranking
 
 ---
 
+[<< 이전 문서](./09-web-api-server.md) / [다음 문서 >>](./11-lantern-save-load.md)
+
 [상위 문서로 돌아가기](./README.md)

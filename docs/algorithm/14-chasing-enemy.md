@@ -767,4 +767,6 @@ Chapter 13-6까지의 코드에서 `Cell`, `DirX`, `DirY`, `LoadMap`, `IsWalkabl
 
 ---
 
+[<< 이전 문서](./13-bfs-shortest-path.md) / [다음 문서 >>](./15-random-walk-dungeon.md)
+
 [상위 문서로 돌아가기](./README.md)

@@ -308,6 +308,6 @@ namespace Lantern.Player
 
 ---
 
-[다음 문서: Chapter 09 휴머노이드 리그와 아바타](./09-humanoid-avatar.md)
+[<< 이전 문서](./07-camera-relative-move.md) / [다음 문서 >>](./09-humanoid-avatar.md)
 
 [상위 문서로 돌아가기](./README.md)

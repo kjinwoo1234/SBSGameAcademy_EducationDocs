@@ -217,6 +217,6 @@ Transform의 Scale X를 -1로 바꿔도 좌우가 뒤집히지만, 회전으로 
 
 ---
 
-[다음 문서: Chapter 07 물리와 충돌](./07-physics-collision.md)
+[<< 이전 문서](./05-import-assets-sprite.md) / [다음 문서 >>](./07-physics-collision.md)
 
 [상위 문서로 돌아가기](./README.md)

@@ -747,6 +747,6 @@ void AMyCharacter::AttackEndComboState()
 
 ---
 
-[다음 문서: Chapter 23 충돌 설정과 공격 판정](./23-collision-damage-trace.md)
+[<< 이전 문서](./21-mixamo-retargeting.md) / [다음 문서 >>](./23-collision-damage-trace.md)
 
 [상위 문서로 돌아가기](./README.md)

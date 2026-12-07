@@ -103,4 +103,6 @@
 
 ---
 
+[<< 이전 문서](./14-branch-comparison-fork-team-pr.md) / [다음 문서 >>](./16-github-milestones.md)
+
 [상위 문서로 돌아가기](./README.md)

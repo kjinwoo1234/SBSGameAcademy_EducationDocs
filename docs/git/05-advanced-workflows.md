@@ -180,8 +180,10 @@ Dropped refs/stash@{0} ...
 
 1. 공유 이력에서는 **revert 우선**이다. amend/reset/rebase는 로컬·개인 브랜치에서 연습한다.
 2. stash pop 충돌은 병합 충돌과 같이 작업 트리에 마커가 남는다. 해결 후 스테이징한다.
-3. `--hard`와 force push는 영향 범위가 크므로 백업 포인터와 연습 저장소에서만 확인한다.
+3. `--amend`는 커밋을 새로 만들어 해시가 바뀐다. 백업 브랜치는 이전 해시를 그대로 가리키므로 되돌아갈 수 있고, 공유 `main`에는 force push하지 않는다.
 
 ---
+
+[<< 이전 문서](./04-multi-remote.md) / [다음 문서 >>](./06-github-features.md)
 
 [상위 문서로 돌아가기](./README.md)

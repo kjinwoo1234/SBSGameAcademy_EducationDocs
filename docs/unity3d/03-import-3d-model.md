@@ -137,6 +137,6 @@
 
 ---
 
-[다음 문서: Chapter 04 3D 회전과 방향](./04-rotation-direction.md)
+[<< 이전 문서](./02-mesh-material.md) / [다음 문서 >>](./04-rotation-direction.md)
 
 [상위 문서로 돌아가기](./README.md)

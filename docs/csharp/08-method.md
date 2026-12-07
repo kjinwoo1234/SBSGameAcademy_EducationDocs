@@ -2716,4 +2716,6 @@ class Program
 
 ---
 
+[<< 이전 문서](./07-array.md) / [다음 문서 >>](./09-class-object.md)
+
 [상위 문서로 돌아가기](./README.md)

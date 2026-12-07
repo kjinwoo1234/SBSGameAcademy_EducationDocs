@@ -155,4 +155,6 @@ GitHub Flow는 보통 `develop` 같은 중간 기본 브랜치 없이 `main`과 
 
 ---
 
+[<< 이전 문서](./10-branch-strategy-overview.md) / [다음 문서 >>](./12-gitlab-flow.md)
+
 [상위 문서로 돌아가기](./README.md)

@@ -234,6 +234,6 @@ Chapter 14, 15, 18을 마치면 씬에 빛, 화면 효과, 화면 UI가 생깁�
 
 ---
 
-[다음 문서: Chapter 26 Shader Graph와 피격 플래시](./26-shader-graph-hit-flash.md)
+[<< 이전 문서](./24-optimization-build.md) / [다음 문서 >>](./26-shader-graph-hit-flash.md)
 
 [상위 문서로 돌아가기](./README.md)

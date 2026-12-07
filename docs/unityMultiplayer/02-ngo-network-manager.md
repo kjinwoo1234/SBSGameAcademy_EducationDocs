@@ -302,6 +302,6 @@ ClientConnected: Client 0
 
 ---
 
-[다음 문서: Chapter 03 NetworkObject와 NetworkTransform](./03-network-object-transform.md)
+[<< 이전 문서](./01-network-topology.md) / [다음 문서 >>](./03-network-object-transform.md)
 
 [상위 문서로 돌아가기](./README.md)

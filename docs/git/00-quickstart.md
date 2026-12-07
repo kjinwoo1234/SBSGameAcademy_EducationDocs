@@ -189,4 +189,6 @@ Already up to date.
 
 ---
 
+... / [다음 문서 >>](./01-gui-environment.md)
+
 [상위 문서로 돌아가기](./README.md)

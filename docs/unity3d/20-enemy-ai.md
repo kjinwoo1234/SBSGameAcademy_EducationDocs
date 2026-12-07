@@ -755,6 +755,6 @@ namespace Lantern.Player
 
 ---
 
-[다음 문서: Chapter 21 보스: 돌 골렘](./21-boss-golem.md)
+[<< 이전 문서](./19-navmesh.md) / [다음 문서 >>](./21-boss-golem.md)
 
 [상위 문서로 돌아가기](./README.md)

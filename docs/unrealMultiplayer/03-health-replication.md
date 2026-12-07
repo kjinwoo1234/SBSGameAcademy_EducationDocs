@@ -528,6 +528,6 @@ void ADamageVolume::OnBeginOverlap(UPrimitiveComponent* OverlappedComponent, AAc
 
 ---
 
-[다음 문서: Chapter 04 전투 리플리케이션](./04-combat-replication.md)
+[<< 이전 문서](./02-online-subsystem-session.md) / [다음 문서 >>](./04-combat-replication.md)
 
 [상위 문서로 돌아가기](./README.md)

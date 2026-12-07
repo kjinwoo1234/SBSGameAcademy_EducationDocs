@@ -161,6 +161,6 @@ Terrain 오브젝트에는 **Terrain Collider**가 처음부터 붙어 있어서
 
 ---
 
-[다음 문서: Chapter 14 라이팅과 그림자](./14-lighting-shadow.md)
+[<< 이전 문서](./12-state-machine-roll.md) / [다음 문서 >>](./14-lighting-shadow.md)
 
 [상위 문서로 돌아가기](./README.md)

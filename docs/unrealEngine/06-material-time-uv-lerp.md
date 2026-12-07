@@ -479,6 +479,6 @@ Alpha `1.5`: `10 + (50 - 10) × 1.5 = 10 + 60 = 70`. `Lerp`는 Alpha를 `0`~`1`�
 
 ---
 
-[다음 문서: Chapter 07 워터 시스템](./07-water-system.md)
+[<< 이전 문서](./05-material-number-color.md) / [다음 문서 >>](./07-water-system.md)
 
 [상위 문서로 돌아가기](./README.md)

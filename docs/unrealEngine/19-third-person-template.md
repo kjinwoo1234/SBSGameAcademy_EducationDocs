@@ -723,6 +723,6 @@ void AMyCharacter::Look(const FInputActionValue& Value)
 
 ---
 
-[다음 문서: Chapter 20 애니메이션 블루프린트와 스테이트 머신](./20-anim-blueprint-state-machine.md)
+[<< 이전 문서](./18-logging-gamemode.md) / [다음 문서 >>](./20-anim-blueprint-state-machine.md)
 
 [상위 문서로 돌아가기](./README.md)

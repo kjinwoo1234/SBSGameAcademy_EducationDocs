@@ -170,4 +170,6 @@ v1.0.0
 
 ---
 
+[<< 이전 문서](./07-cli-overview.md) / [다음 문서 >>](./09-git-internals.md)
+
 [상위 문서로 돌아가기](./README.md)

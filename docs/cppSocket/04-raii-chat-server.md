@@ -421,6 +421,6 @@ Chapter 01-3의 표에서 TCP는 "이어진 물줄기"라고 했습니다. TCP�
 
 ---
 
-[다음 문서: Chapter 05 메시지 경계와 패킷](./05-packet-protocol.md)
+[<< 이전 문서](./03-select-multi-client.md) / [다음 문서 >>](./05-packet-protocol.md)
 
 [상위 문서로 돌아가기](./README.md)

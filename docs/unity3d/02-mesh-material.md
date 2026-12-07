@@ -143,6 +143,6 @@ Plane은 10미터나 되는데 돌 그림 한 장이 그 위에 크게 늘어나
 
 ---
 
-[다음 문서: Chapter 03 3D 모델 가져오기](./03-import-3d-model.md)
+[<< 이전 문서](./01-3d-project-scene-view.md) / [다음 문서 >>](./03-import-3d-model.md)
 
 [상위 문서로 돌아가기](./README.md)

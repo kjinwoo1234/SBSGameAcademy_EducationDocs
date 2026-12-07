@@ -504,6 +504,6 @@ public sealed class DamageLogger : MonoBehaviour
 
 ---
 
-[다음 문서: Chapter 18 조준과 투사체](./18-aim-projectile.md)
+[<< 이전 문서](./16-physics-3d.md) / [다음 문서 >>](./18-aim-projectile.md)
 
 [상위 문서로 돌아가기](./README.md)

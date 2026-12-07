@@ -355,6 +355,6 @@ Chapter 03에서는 호수 자리를 붓으로 직접 팠습니다. 그런데 �
 
 ---
 
-[다음 문서: Chapter 08 블루프린트 첫 액터](./08-blueprint-first-actor.md)
+[<< 이전 문서](./06-material-time-uv-lerp.md) / [다음 문서 >>](./08-blueprint-first-actor.md)
 
 [상위 문서로 돌아가기](./README.md)

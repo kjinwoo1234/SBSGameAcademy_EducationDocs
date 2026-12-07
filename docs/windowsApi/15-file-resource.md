@@ -88,4 +88,6 @@ DeleteDC(hdcMem);
 
 ---
 
+[<< 이전 문서](./14-window-userdata.md) / [다음 문서 >>](./16-toward-directx.md)
+
 [상위 문서로 돌아가기](./README.md)

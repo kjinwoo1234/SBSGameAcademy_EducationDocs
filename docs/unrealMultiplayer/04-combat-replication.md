@@ -633,6 +633,6 @@ PIE의 두 창은 한 컴퓨터 안에서 통신하므로 지연이 거의 0입�
 
 ---
 
-[다음 문서: Chapter 05 네트워크 역할·권한](./05-network-roles.md)
+[<< 이전 문서](./03-health-replication.md) / [다음 문서 >>](./05-network-roles.md)
 
 [상위 문서로 돌아가기](./README.md)

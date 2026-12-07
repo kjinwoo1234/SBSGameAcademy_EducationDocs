@@ -558,6 +558,6 @@ Fab에서 받은 통 모양 소품으로 탑을 쌓고 피직스 시뮬레이트
 
 ---
 
-[다음 문서: Chapter 15 언리얼 C++ 첫걸음 — 부유하는 큐브](./15-cpp-floating-actor.md)
+[<< 이전 문서](./13-blueprint-communication.md) / [다음 문서 >>](./15-cpp-floating-actor.md)
 
 [상위 문서로 돌아가기](./README.md)

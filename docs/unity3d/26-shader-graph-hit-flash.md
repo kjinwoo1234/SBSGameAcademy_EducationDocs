@@ -347,6 +347,6 @@ Chapter 20에서 해골을 만들 때도 해골 머티리얼의 Shader를 `SG_Hi
 
 ---
 
-[다음 문서: Chapter 27 3D 파티클로 타격·폭발 이펙트](./27-3d-particle-effects.md)
+[<< 이전 문서](./25-urp-rendering-overview.md) / [다음 문서 >>](./27-3d-particle-effects.md)
 
 [상위 문서로 돌아가기](./README.md)

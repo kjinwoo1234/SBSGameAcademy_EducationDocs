@@ -1772,4 +1772,6 @@ class Program
 
 ---
 
+[<< 이전 문서](./09-class-object.md) / [다음 문서 >>](./11-static.md)
+
 [상위 문서로 돌아가기](./README.md)

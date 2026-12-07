@@ -571,6 +571,6 @@ Chapter 23에서 `Attack` 트레이스 채널의 기본 반응을 무시로 정�
 
 ---
 
-[다음 문서: Chapter 29 FPS 기획과 시스템 통합](./29-fps-system-integration.md)
+[<< 이전 문서](./27-navigation.md) / [다음 문서 >>](./29-fps-system-integration.md)
 
 [상위 문서로 돌아가기](./README.md)

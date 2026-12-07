@@ -572,6 +572,6 @@ Chapter 19처럼 `MaxWalkSpeed`를 `1000`으로 올렸습니다. `BS_IdleWalkRun
 
 ---
 
-[다음 문서: Chapter 21 Mixamo와 애니메이션 리타기팅](./21-mixamo-retargeting.md)
+[<< 이전 문서](./19-third-person-template.md) / [다음 문서 >>](./21-mixamo-retargeting.md)
 
 [상위 문서로 돌아가기](./README.md)

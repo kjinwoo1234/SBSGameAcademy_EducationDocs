@@ -227,6 +227,6 @@ Chapter 15의 Local Volume처럼 **귀의 위치**로 판단합니다. 귀는 �
 
 ---
 
-[다음 문서: Chapter 24 최적화와 빌드](./24-optimization-build.md)
+[<< 이전 문서](./22-world-space-ui.md) / [다음 문서 >>](./24-optimization-build.md)
 
 [상위 문서로 돌아가기](./README.md)

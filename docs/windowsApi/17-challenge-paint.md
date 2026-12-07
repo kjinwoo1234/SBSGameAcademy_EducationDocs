@@ -85,4 +85,6 @@ case WM_LBUTTONUP:
 
 ---
 
+[<< 이전 문서](./16-toward-directx.md) / [다음 문서 >>](./18-challenge-breakout.md)
+
 [상위 문서로 돌아가기](./README.md)

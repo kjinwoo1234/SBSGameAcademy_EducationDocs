@@ -351,6 +351,6 @@ Chapter 13에서는 컨트롤러, 폰, 레벨에 놓인 액터가 서로를 찾�
 
 ---
 
-[다음 문서: Chapter 13 블루프린트 통신](./13-blueprint-communication.md)
+[<< 이전 문서](./11-blueprint-flow-function-array.md) / [다음 문서 >>](./13-blueprint-communication.md)
 
 [상위 문서로 돌아가기](./README.md)

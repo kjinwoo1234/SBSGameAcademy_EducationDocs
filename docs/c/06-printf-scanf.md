@@ -2040,4 +2040,6 @@ int main(void)
 
 ---
 
+[<< 이전 문서](./05-constants-types.md) / [다음 문서 >>](./07-condition-branch.md)
+
 [상위 문서로 돌아가기](./README.md)

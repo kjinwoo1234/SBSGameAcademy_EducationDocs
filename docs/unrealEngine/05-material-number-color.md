@@ -388,6 +388,6 @@ H가 `0.7`인 색의 보색을 구합니다. `Add`로 `0.5`를 더한 값과 `Fr
 
 ---
 
-[다음 문서: Chapter 06 머티리얼 — 시간·UV·보간](./06-material-time-uv-lerp.md)
+[<< 이전 문서](./04-material-landscape-paint.md) / [다음 문서 >>](./06-material-time-uv-lerp.md)
 
 [상위 문서로 돌아가기](./README.md)

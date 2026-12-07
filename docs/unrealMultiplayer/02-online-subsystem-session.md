@@ -743,6 +743,6 @@ NetConnectionClassName="OnlineSubsystemSteam.SteamNetConnection"
 
 ---
 
-[다음 문서: Chapter 03 체력 리플리케이션](./03-health-replication.md)
+[<< 이전 문서](./01-multiplayer-basics.md) / [다음 문서 >>](./03-health-replication.md)
 
 [상위 문서로 돌아가기](./README.md)

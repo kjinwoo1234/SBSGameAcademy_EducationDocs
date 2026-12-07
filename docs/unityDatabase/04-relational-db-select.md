@@ -313,4 +313,6 @@ SELECT name, level FROM characters WHERE job != '마법사' ORDER BY level LIMIT
 
 ---
 
+[<< 이전 문서](./03-data-table-csv.md) / [다음 문서 >>](./05-insert-update-delete.md)
+
 [상위 문서로 돌아가기](./README.md)

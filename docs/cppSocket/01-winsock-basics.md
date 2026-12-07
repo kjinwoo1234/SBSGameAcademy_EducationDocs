@@ -245,6 +245,6 @@ Winsock 함수가 실패하면 대부분 `SOCKET_ERROR`(-1)나 `INVALID_SOCKET`�
 
 ---
 
-[다음 문서: Chapter 02 TCP 에코 서버와 클라이언트](./02-tcp-echo.md)
+... / [다음 문서 >>](./02-tcp-echo.md)
 
 [상위 문서로 돌아가기](./README.md)

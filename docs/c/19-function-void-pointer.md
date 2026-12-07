@@ -3176,4 +3176,6 @@ int main(int argc, char *argv[])
 
 ---
 
+[<< 이전 문서](./18-array-pointer-relationship.md) / [다음 문서 >>](./20-character-string-functions.md)
+
 [상위 문서로 돌아가기](./README.md)

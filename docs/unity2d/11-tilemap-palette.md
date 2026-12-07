@@ -108,6 +108,6 @@
 
 ---
 
-[다음 문서: Chapter 12 그리기 순서와 레벨 꾸미기](./12-sorting-decoration.md)
+[<< 이전 문서](./10-scriptable-object.md) / [다음 문서 >>](./12-sorting-decoration.md)
 
 [상위 문서로 돌아가기](./README.md)

@@ -378,6 +378,6 @@ Part 05가 끝났습니다. 모험가는 이제 칼과 화염구로 싸울 수 �
 
 ---
 
-[다음 문서: Chapter 19 NavMesh로 길 찾기](./19-navmesh.md)
+[<< 이전 문서](./17-melee-weapon.md) / [다음 문서 >>](./19-navmesh.md)
 
 [상위 문서로 돌아가기](./README.md)

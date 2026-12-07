@@ -2486,4 +2486,6 @@ int main(void)
 
 ---
 
+[<< 이전 문서](./02-program-structure.md) / [다음 문서 >>](./04-data-representation.md)
+
 [상위 문서로 돌아가기](./README.md)

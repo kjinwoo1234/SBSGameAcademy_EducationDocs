@@ -304,6 +304,6 @@ namespace Bastion.Player
 
 ---
 
-[다음 문서: Chapter 21 프리팹과 첫 번째 적](./21-prefab-first-enemy.md)
+[<< 이전 문서](./19-health-damage.md) / [다음 문서 >>](./21-prefab-first-enemy.md)
 
 [상위 문서로 돌아가기](./README.md)

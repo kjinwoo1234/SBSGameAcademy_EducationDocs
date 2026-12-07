@@ -1369,4 +1369,6 @@ public class BossPatternAsync : MonoBehaviour
 
 ---
 
+[<< 이전 문서](./32-ienumerator-yield.md) / ...
+
 [상위 문서로 돌아가기](./README.md)

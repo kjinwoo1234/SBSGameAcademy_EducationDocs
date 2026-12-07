@@ -114,4 +114,6 @@ case WM_DESTROY:
 
 ---
 
+[<< 이전 문서](./11-challenge-calculator.md) / [다음 문서 >>](./13-challenge-bounce.md)
+
 [상위 문서로 돌아가기](./README.md)

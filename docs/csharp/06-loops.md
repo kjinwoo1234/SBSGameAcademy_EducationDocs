@@ -2031,5 +2031,6 @@ class Program
 
 ---
 
-[상위 문서로 돌아가기](./README.md)
+[<< 이전 문서](./05-condition-branch.md) / [다음 문서 >>](./07-array.md)
 
+[상위 문서로 돌아가기](./README.md)

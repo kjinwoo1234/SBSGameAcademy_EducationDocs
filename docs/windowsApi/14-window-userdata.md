@@ -97,4 +97,6 @@ C++에서 `WndProc`을 멤버 함수처럼 쓰려면, 정적 `WndProc`이 `GWLP_
 
 ---
 
+[<< 이전 문서](./13-challenge-bounce.md) / [다음 문서 >>](./15-file-resource.md)
+
 [상위 문서로 돌아가기](./README.md)

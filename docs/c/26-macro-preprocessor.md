@@ -2735,4 +2735,6 @@ int main(void)
 
 ---
 
+[<< 이전 문서](./25-memory-dynamic-allocation.md) / [다음 문서 >>](./27-file-split-header-design.md)
+
 [상위 문서로 돌아가기](./README.md)

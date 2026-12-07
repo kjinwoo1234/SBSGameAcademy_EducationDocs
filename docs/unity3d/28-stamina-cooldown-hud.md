@@ -463,6 +463,6 @@ namespace Lantern.UI
 
 ---
 
-[다음 문서: Chapter 29 인벤토리와 드래그 앤 드롭](./29-inventory-drag-drop.md)
+[<< 이전 문서](./27-3d-particle-effects.md) / [다음 문서 >>](./29-inventory-drag-drop.md)
 
 [상위 문서로 돌아가기](./README.md)

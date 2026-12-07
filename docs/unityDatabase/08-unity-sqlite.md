@@ -526,4 +526,6 @@ namespace Lantern.Save
 
 ---
 
+[<< 이전 문서](./07-table-design.md) / [다음 문서 >>](./09-web-api-server.md)
+
 [상위 문서로 돌아가기](./README.md)

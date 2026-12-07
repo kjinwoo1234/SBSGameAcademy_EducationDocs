@@ -610,4 +610,6 @@ EaseInCubic은 EaseIn보다 앞부분이 더 오래 느리고, 끝에서 더 급
 
 ---
 
+[<< 이전 문서](./06-angle-sin-cos.md) / [다음 문서 >>](./08-collision-check.md)
+
 [상위 문서로 돌아가기](./README.md)

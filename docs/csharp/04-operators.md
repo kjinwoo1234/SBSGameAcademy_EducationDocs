@@ -1731,4 +1731,6 @@ class Program
 
 ---
 
+[<< 이전 문서](./03-input.md) / [다음 문서 >>](./05-condition-branch.md)
+
 [상위 문서로 돌아가기](./README.md)

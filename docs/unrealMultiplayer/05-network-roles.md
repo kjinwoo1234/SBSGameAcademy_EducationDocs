@@ -527,6 +527,6 @@ GameMode->RegisterCharacter(this);
 
 ---
 
-[다음 문서: Chapter 06 캐릭터·이동 리플리케이션](./06-character-movement-replication.md)
+[<< 이전 문서](./04-combat-replication.md) / [다음 문서 >>](./06-character-movement-replication.md)
 
 [상위 문서로 돌아가기](./README.md)

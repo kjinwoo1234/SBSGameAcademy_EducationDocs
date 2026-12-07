@@ -679,6 +679,6 @@ void AMyPlayerState::AddKillScore()
 
 ---
 
-[다음 문서: Chapter 08 서버 모델·게임 플로우](./08-server-model-gameflow.md)
+[<< 이전 문서](./06-character-movement-replication.md) / [다음 문서 >>](./08-server-model-gameflow.md)
 
 [상위 문서로 돌아가기](./README.md)

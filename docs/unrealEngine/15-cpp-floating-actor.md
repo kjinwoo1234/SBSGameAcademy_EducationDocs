@@ -545,6 +545,6 @@ Visual Studio 코드 창의 빨간 밑줄과 **오류 목록** 창은 **IntelliS
 
 ---
 
-[다음 문서: Chapter 16 리플렉션·이름 규칙·컨테이너·어서트](./16-reflection-containers-assert.md)
+[<< 이전 문서](./14-practice-warehouse-wrecker.md) / [다음 문서 >>](./16-reflection-containers-assert.md)
 
 [상위 문서로 돌아가기](./README.md)

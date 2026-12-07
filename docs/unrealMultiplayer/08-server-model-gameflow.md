@@ -725,4 +725,6 @@ Client RPC가 알맞습니다. 쓰러진 사람의 컨트롤러에서 `Client_Sh
 
 ---
 
+[<< 이전 문서](./07-network-ui-score.md) / ...
+
 [상위 문서로 돌아가기](./README.md)

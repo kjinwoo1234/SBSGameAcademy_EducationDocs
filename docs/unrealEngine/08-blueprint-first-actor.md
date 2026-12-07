@@ -425,6 +425,6 @@ Delta Seconds는 1 ÷ 120 ≈ 0.0083초이므로 한 프레임에 약 0.75도(0.
 
 ---
 
-[다음 문서: Chapter 09 라이팅 기초](./09-lighting-basics.md)
+[<< 이전 문서](./07-water-system.md) / [다음 문서 >>](./09-lighting-basics.md)
 
 [상위 문서로 돌아가기](./README.md)

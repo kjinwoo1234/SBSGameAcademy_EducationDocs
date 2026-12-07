@@ -2446,4 +2446,6 @@ BossGoblin.Cry
 
 ---
 
+[<< 이전 문서](./12-inheritance.md) / [다음 문서 >>](./14-exception-handling.md)
+
 [상위 문서로 돌아가기](./README.md)

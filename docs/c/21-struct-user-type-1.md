@@ -2633,4 +2633,6 @@ int main(void)
 
 ---
 
+[<< 이전 문서](./20-character-string-functions.md) / [다음 문서 >>](./22-struct-user-type-2.md)
+
 [상위 문서로 돌아가기](./README.md)

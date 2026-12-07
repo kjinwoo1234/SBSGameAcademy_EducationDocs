@@ -424,6 +424,6 @@ using Unity.Netcode.Components;
 
 ---
 
-[다음 문서: Chapter 07 멀티플레이 미니게임 완성](./07-multiplayer-minigame.md)
+[<< 이전 문서](./05-network-variable.md) / [다음 문서 >>](./07-multiplayer-minigame.md)
 
 [상위 문서로 돌아가기](./README.md)

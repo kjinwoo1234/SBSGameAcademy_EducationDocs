@@ -246,6 +246,6 @@ namespace Lantern.UI
 
 ---
 
-[다음 문서: Chapter 23 3D 사운드와 오디오 믹서](./23-3d-sound-mixer.md)
+[<< 이전 문서](./21-boss-golem.md) / [다음 문서 >>](./23-3d-sound-mixer.md)
 
 [상위 문서로 돌아가기](./README.md)

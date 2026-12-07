@@ -690,6 +690,6 @@ namespace Lantern.Enemies
 
 ---
 
-[다음 문서: Chapter 22 월드 공간 UI](./22-world-space-ui.md)
+[<< 이전 문서](./20-enemy-ai.md) / [다음 문서 >>](./22-world-space-ui.md)
 
 [상위 문서로 돌아가기](./README.md)

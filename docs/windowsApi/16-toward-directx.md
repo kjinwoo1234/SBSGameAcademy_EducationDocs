@@ -91,4 +91,6 @@ Win32를 더 연습하고 싶다면:
 
 ---
 
+[<< 이전 문서](./15-file-resource.md) / [다음 문서 >>](./17-challenge-paint.md)
+
 [상위 문서로 돌아가기](./README.md)

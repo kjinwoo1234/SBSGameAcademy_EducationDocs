@@ -338,6 +338,6 @@ Chapter 02에서는 큐브를 납작하게 눌러 바닥으로 썼습니다. 방
 
 ---
 
-[다음 문서: Chapter 04 머티리얼 첫걸음과 랜드스케이프 페인트](./04-material-landscape-paint.md)
+[<< 이전 문서](./02-level-design.md) / [다음 문서 >>](./04-material-landscape-paint.md)
 
 [상위 문서로 돌아가기](./README.md)

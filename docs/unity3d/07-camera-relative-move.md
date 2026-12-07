@@ -192,6 +192,6 @@ void Face(Vector3 direction)
 
 ---
 
-[다음 문서: Chapter 08 점프와 경사로](./08-jump-slope.md)
+[<< 이전 문서](./06-third-person-camera.md) / [다음 문서 >>](./08-jump-slope.md)
 
 [상위 문서로 돌아가기](./README.md)

@@ -300,6 +300,6 @@ Scene 뷰에서 멀리 날아가는 바람에 `Cube (2)`가 어디 있는지 모
 
 ---
 
-[다음 문서: Chapter 02 메시와 머티리얼](./02-mesh-material.md)
+... / [다음 문서 >>](./02-mesh-material.md)
 
 [상위 문서로 돌아가기](./README.md)

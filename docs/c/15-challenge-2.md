@@ -2689,4 +2689,6 @@ int main(void)
 
 ---
 
+[<< 이전 문서](./14-pointer-function.md) / [다음 문서 >>](./16-multi-dimensional-array.md)
+
 [상위 문서로 돌아가기](./README.md)

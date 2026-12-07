@@ -564,6 +564,6 @@ if (int32* Found = AmmoByWeapon.Find(WeaponName))
 
 ---
 
-[다음 문서: Chapter 17 액터와 컴포넌트](./17-actor-component.md)
+[<< 이전 문서](./15-cpp-floating-actor.md) / [다음 문서 >>](./17-actor-component.md)
 
 [상위 문서로 돌아가기](./README.md)

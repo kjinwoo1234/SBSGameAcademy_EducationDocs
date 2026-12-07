@@ -1912,4 +1912,6 @@ class Program
 
 ---
 
+[<< 이전 문서](./20-async-await.md) / [다음 문서 >>](./22-delegate.md)
+
 [상위 문서로 돌아가기](./README.md)

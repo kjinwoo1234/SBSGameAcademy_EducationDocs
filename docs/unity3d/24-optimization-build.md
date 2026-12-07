@@ -291,6 +291,6 @@ README에 들어갈 항목은 2D 과정 Chapter 35-7과 같습니다. 3D 게임�
 
 ---
 
-[다음 문서: Chapter 25 URP 구조와 렌더링 순서](./25-urp-rendering-overview.md)
+[<< 이전 문서](./23-3d-sound-mixer.md) / [다음 문서 >>](./25-urp-rendering-overview.md)
 
 [상위 문서로 돌아가기](./README.md)

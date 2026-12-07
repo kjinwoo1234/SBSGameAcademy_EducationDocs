@@ -3175,4 +3175,6 @@ scores --> [ scores[0] ] --> [90][80][70][100]   counts[0] = 4
 
 ---
 
+[<< 이전 문서](./24-file-io.md) / [다음 문서 >>](./26-macro-preprocessor.md)
+
 [상위 문서로 돌아가기](./README.md)

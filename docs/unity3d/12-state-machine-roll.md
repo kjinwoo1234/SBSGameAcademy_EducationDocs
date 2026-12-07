@@ -483,6 +483,6 @@ Part 03이 끝났습니다. 모험가는 이제 걷고, 뛰고, 구르며, 동�
 
 ---
 
-[다음 문서: Chapter 13 Terrain으로 지형 만들기](./13-terrain.md)
+[<< 이전 문서](./11-root-motion-animation-event.md) / [다음 문서 >>](./13-terrain.md)
 
 [상위 문서로 돌아가기](./README.md)

@@ -273,6 +273,6 @@ Chapter 20의 화살과 Chapter 21의 골렘 바위는 모두 `Fireball` 프리�
 
 ---
 
-[다음 문서: Chapter 28 스태미나와 쿨다운 HUD](./28-stamina-cooldown-hud.md)
+[<< 이전 문서](./26-shader-graph-hit-flash.md) / [다음 문서 >>](./28-stamina-cooldown-hud.md)
 
 [상위 문서로 돌아가기](./README.md)

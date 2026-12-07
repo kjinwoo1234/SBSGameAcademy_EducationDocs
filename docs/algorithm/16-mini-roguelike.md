@@ -1235,4 +1235,6 @@ Chapter 15 연습문제의 "가장 먼 칸 찾기"와 같은 방법입니다. �
 
 ---
 
+[<< 이전 문서](./15-random-walk-dungeon.md) / [다음 문서 >>](./17-astar-preview.md)
+
 [상위 문서로 돌아가기](./README.md)

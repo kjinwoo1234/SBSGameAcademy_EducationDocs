@@ -169,6 +169,6 @@ Bastion — 크레딧
 
 ---
 
-[다음 문서: Chapter 36 Android 빌드와 터치 조작](./36-android-build.md)
+[<< 이전 문서](./34-playmode-test.md) / [다음 문서 >>](./36-android-build.md)
 
 [상위 문서로 돌아가기](./README.md)

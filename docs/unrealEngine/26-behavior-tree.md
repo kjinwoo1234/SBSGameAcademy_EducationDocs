@@ -580,6 +580,6 @@ Bool 키에서 `Is Set`은 "값이 참이다", `Is Not Set`은 "값이 거짓이
 
 ---
 
-[다음 문서: Chapter 27 내비게이션](./27-navigation.md)
+[<< 이전 문서](./25-umg-widget-ui.md) / [다음 문서 >>](./27-navigation.md)
 
 [상위 문서로 돌아가기](./README.md)

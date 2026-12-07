@@ -124,4 +124,6 @@ HEAD는 새로 만든 브랜치 쪽에 있다.
 
 ---
 
+[<< 이전 문서](./01-gui-environment.md) / [다음 문서 >>](./03-collaboration-sourcetree.md)
+
 [상위 문서로 돌아가기](./README.md)

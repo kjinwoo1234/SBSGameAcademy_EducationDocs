@@ -239,6 +239,6 @@ Inspector의 Character Controller에는 크기 말고도 걷기에 관한 설정
 
 ---
 
-[다음 문서: Chapter 06 3인칭 카메라](./06-third-person-camera.md)
+[<< 이전 문서](./04-rotation-direction.md) / [다음 문서 >>](./06-third-person-camera.md)
 
 [상위 문서로 돌아가기](./README.md)

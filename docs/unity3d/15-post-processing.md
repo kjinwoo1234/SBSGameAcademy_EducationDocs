@@ -147,6 +147,6 @@ Part 04가 끝났습니다. 이제 걸어 다니고 싶은 숲이 생겼습니�
 
 ---
 
-[다음 문서: Chapter 16 3D 물리와 판정](./16-physics-3d.md)
+[<< 이전 문서](./14-lighting-shadow.md) / [다음 문서 >>](./16-physics-3d.md)
 
 [상위 문서로 돌아가기](./README.md)

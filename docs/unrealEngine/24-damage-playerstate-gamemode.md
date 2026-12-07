@@ -748,6 +748,6 @@ if (GameMode != nullptr)
 
 ---
 
-[다음 문서: Chapter 25 UMG로 UI 만들기](./25-umg-widget-ui.md)
+[<< 이전 문서](./23-collision-damage-trace.md) / [다음 문서 >>](./25-umg-widget-ui.md)
 
 [상위 문서로 돌아가기](./README.md)

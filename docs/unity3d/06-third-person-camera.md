@@ -182,6 +182,6 @@ namespace Lantern.Core
 
 ---
 
-[다음 문서: Chapter 07 카메라 기준 이동과 회전](./07-camera-relative-move.md)
+[<< 이전 문서](./05-character-controller.md) / [다음 문서 >>](./07-camera-relative-move.md)
 
 [상위 문서로 돌아가기](./README.md)

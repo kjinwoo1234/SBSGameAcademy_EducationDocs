@@ -303,6 +303,6 @@ Mixamo 캐릭터의 IK 릭에서 `Hips`를 리타깃 루트로 설정해야 하�
 
 ---
 
-[다음 문서: Chapter 22 애니메이션 몽타주·델리게이트·노티파이](./22-anim-montage-notify.md)
+[<< 이전 문서](./20-anim-blueprint-state-machine.md) / [다음 문서 >>](./22-anim-montage-notify.md)
 
 [상위 문서로 돌아가기](./README.md)

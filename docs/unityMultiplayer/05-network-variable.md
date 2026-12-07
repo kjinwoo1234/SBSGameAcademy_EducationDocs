@@ -322,6 +322,6 @@ NetworkVariable로 화면을 그릴 때는 이 두 가지를 늘 함께 둡니�
 
 ---
 
-[다음 문서: Chapter 06 서버가 판정하는 공격](./06-server-authoritative-attack.md)
+[<< 이전 문서](./04-rpc.md) / [다음 문서 >>](./06-server-authoritative-attack.md)
 
 [상위 문서로 돌아가기](./README.md)

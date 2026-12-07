@@ -402,6 +402,6 @@ On Component End Overlap은 공 하나가 나갈 때마다 실행되므로, 다�
 
 ---
 
-[다음 문서: Chapter 11 흐름 제어·함수·배열](./11-blueprint-flow-function-array.md)
+[<< 이전 문서](./09-lighting-basics.md) / [다음 문서 >>](./11-blueprint-flow-function-array.md)
 
 [상위 문서로 돌아가기](./README.md)

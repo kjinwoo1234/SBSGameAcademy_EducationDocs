@@ -183,6 +183,6 @@ public class LookAtTarget : MonoBehaviour
 
 ---
 
-[다음 문서: Chapter 05 Character Controller로 걷기](./05-character-controller.md)
+[<< 이전 문서](./03-import-3d-model.md) / [다음 문서 >>](./05-character-controller.md)
 
 [상위 문서로 돌아가기](./README.md)

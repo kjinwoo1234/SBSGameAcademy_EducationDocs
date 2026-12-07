@@ -3672,4 +3672,6 @@ int main(void)
 
 ---
 
+[<< 이전 문서](./23-challenge-3.md) / [다음 문서 >>](./25-memory-dynamic-allocation.md)
+
 [상위 문서로 돌아가기](./README.md)

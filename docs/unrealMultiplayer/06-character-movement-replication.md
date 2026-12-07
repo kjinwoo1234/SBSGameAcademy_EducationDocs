@@ -537,6 +537,6 @@ void AMyCharacter::Server_Dash_Implementation()
 
 ---
 
-[다음 문서: Chapter 07 네트워크 UI·점수](./07-network-ui-score.md)
+[<< 이전 문서](./05-network-roles.md) / [다음 문서 >>](./07-network-ui-score.md)
 
 [상위 문서로 돌아가기](./README.md)

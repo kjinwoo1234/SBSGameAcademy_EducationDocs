@@ -2320,4 +2320,6 @@ class Program
 
 ---
 
+[<< 이전 문서](./08-method.md) / [다음 문서 >>](./10-property.md)
+
 [상위 문서로 돌아가기](./README.md)

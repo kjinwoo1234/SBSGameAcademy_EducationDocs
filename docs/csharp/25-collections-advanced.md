@@ -2176,4 +2176,6 @@ class Program
 
 ---
 
+[<< 이전 문서](./24-console-game-snake-tetris.md) / [다음 문서 >>](./26-null-safety.md)
+
 [상위 문서로 돌아가기](./README.md)

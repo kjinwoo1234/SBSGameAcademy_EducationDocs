@@ -144,6 +144,6 @@ Animator는 `Player`가 아니라 `Visual`에 붙어 있다는 점을 기억하�
 
 ---
 
-[다음 문서: Chapter 10 이동 블렌드 트리](./10-locomotion-blend-tree.md)
+[<< 이전 문서](./08-jump-slope.md) / [다음 문서 >>](./10-locomotion-blend-tree.md)
 
 [상위 문서로 돌아가기](./README.md)

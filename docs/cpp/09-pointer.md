@@ -3405,4 +3405,6 @@ int main()
 
 ---
 
+[<< 이전 문서](./08-function.md) / [다음 문서 >>](./10-dynamic-memory.md)
+
 [상위 문서로 돌아가기](./README.md)

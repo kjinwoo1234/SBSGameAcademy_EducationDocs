@@ -2878,4 +2878,6 @@ int main(void)
 
 ---
 
+[<< 이전 문서](./10-functions.md) / [다음 문서 >>](./12-pointer-basics.md)
+
 [상위 문서로 돌아가기](./README.md)

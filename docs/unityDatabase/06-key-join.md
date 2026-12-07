@@ -310,4 +310,6 @@ ORDER BY g.id;
 
 ---
 
+[<< 이전 문서](./05-insert-update-delete.md) / [다음 문서 >>](./07-table-design.md)
+
 [상위 문서로 돌아가기](./README.md)

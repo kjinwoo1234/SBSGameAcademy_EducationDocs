@@ -442,6 +442,6 @@ namespace NetArena.Player
 
 ---
 
-[다음 문서: Chapter 05 NetworkVariable로 체력 동기화](./05-network-variable.md)
+[<< 이전 문서](./03-network-object-transform.md) / [다음 문서 >>](./05-network-variable.md)
 
 [상위 문서로 돌아가기](./README.md)

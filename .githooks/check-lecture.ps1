@@ -1,6 +1,7 @@
 ﻿# 개편한 챕터 검사: 연습문제 0~5개(### 문제, 난이도 구분 없음)와 정답, 메타 문구, 이미지 경로.
 # 12/3 이전에 개편한 장의 25개(쉬움 15, 보통 7, 어려움 3)·10개(5, 3, 2) 형식도 통과시킨다.
-# 대상: 인자로 준 파일, 없으면 이번 커밋에 스테이징된 docs/**/NN-*.md 중 첫 줄 아래에 '## 연습문제'가 있는 챕터.
+# 하단 링크: 모든 챕터가 README 목차 순서대로 '<< 이전 문서 / 다음 문서 >>'(없는 쪽은 ...)와 상위 문서 링크로 끝나야 한다.
+# 대상: 인자로 준 파일, 없으면 이번 커밋에 스테이징된 docs/**/NN-*.md. 연습문제 검사는 '## 연습문제'가 있는 챕터만.
 # 사용: powershell -NoProfile -File .githooks/check-lecture.ps1 [파일 ...]
 param([string[]]$Files)
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
@@ -12,9 +13,20 @@ $meta = @('이 장에서는', '이번 장에서는', '이 챕터에서는', '앞
 $fail = 0
 foreach ($f in $Files) {
   $text = [IO.File]::ReadAllText($f, [Text.Encoding]::UTF8)
-  if ($text -notmatch '(?m)^## 연습문제') { continue }
   $name = Split-Path $f -Leaf
   $err = @()
+  $order = @([regex]::Matches([IO.File]::ReadAllText((Join-Path (Split-Path $f) 'README.md'), [Text.Encoding]::UTF8), '\]\(\./(\d\d-[^)#]+\.md)\)') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique)
+  $i = [array]::IndexOf($order, $name)
+  if ($i -lt 0) { $err += "README 목차에 없음" } else {
+    $prev = if ($i -gt 0) { "[<< 이전 문서](./$($order[$i-1]))" } else { '...' }
+    $next = if ($i -lt $order.Count - 1) { "[다음 문서 >>](./$($order[$i+1]))" } else { '...' }
+    $want = "---`n`n$prev / $next`n`n[상위 문서로 돌아가기](./README.md)"
+    if (-not ($text -replace "`r`n", "`n").TrimEnd().EndsWith($want)) { $err += "하단 링크가 '$prev / $next'와 상위 문서 링크가 아님" }
+  }
+  if ($text -notmatch '(?m)^## 연습문제') {
+    if ($err.Count) { $fail++; Write-Output "[실패] $name"; $err | ForEach-Object { Write-Output "  - $_" } }
+    continue
+  }
   $ex = $text.Substring($text.IndexOf('## 연습문제'))
   $q = ([regex]::Matches($ex, '(?m)^#### ')).Count
   if ($q -eq 0) {

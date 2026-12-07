@@ -545,6 +545,6 @@ UI가 많아질수록 델리게이트 방식이 유리합니다. 다만 바인�
 
 ---
 
-[다음 문서: Chapter 26 비헤이비어 트리](./26-behavior-tree.md)
+[<< 이전 문서](./24-damage-playerstate-gamemode.md) / [다음 문서 >>](./26-behavior-tree.md)
 
 [상위 문서로 돌아가기](./README.md)

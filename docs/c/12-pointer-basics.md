@@ -2123,4 +2123,6 @@ int main(void)
 
 ---
 
+[<< 이전 문서](./11-challenge-1.md) / [다음 문서 >>](./13-pointer-array.md)
+
 [상위 문서로 돌아가기](./README.md)

@@ -95,4 +95,6 @@ case WM_PAINT:
 
 ---
 
+[<< 이전 문서](./07-paint-gdi.md) / [다음 문서 >>](./09-mouse-input.md)
+
 [상위 문서로 돌아가기](./README.md)

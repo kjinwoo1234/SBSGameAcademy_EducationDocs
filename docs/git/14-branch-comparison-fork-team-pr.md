@@ -79,4 +79,6 @@
 
 ---
 
+[<< 이전 문서](./13-git-flow.md) / [다음 문서 >>](./15-github-issues.md)
+
 [상위 문서로 돌아가기](./README.md)

@@ -127,6 +127,6 @@ void StickToGround()
 
 ---
 
-[다음 문서: Chapter 14 카메라](./14-camera.md)
+[<< 이전 문서](./12-sorting-decoration.md) / [다음 문서 >>](./14-camera.md)
 
 [상위 문서로 돌아가기](./README.md)

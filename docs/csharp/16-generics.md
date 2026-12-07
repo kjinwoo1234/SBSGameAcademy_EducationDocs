@@ -1847,4 +1847,6 @@ class Program
 
 ---
 
+[<< 이전 문서](./15-file-io.md) / [다음 문서 >>](./17-lambda.md)
+
 [상위 문서로 돌아가기](./README.md)

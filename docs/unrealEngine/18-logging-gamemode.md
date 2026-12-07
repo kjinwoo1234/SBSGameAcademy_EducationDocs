@@ -544,6 +544,6 @@ void AMyGameMode::PostLogin(APlayerController* NewPlayer)
 
 ---
 
-[다음 문서: Chapter 19 3인칭 템플릿 분석](./19-third-person-template.md)
+[<< 이전 문서](./17-actor-component.md) / [다음 문서 >>](./19-third-person-template.md)
 
 [상위 문서로 돌아가기](./README.md)

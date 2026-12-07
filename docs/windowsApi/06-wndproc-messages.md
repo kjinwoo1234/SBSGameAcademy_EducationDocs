@@ -135,4 +135,6 @@ case WM_KEYDOWN:
 
 ---
 
+[<< 이전 문서](./05-message-loop.md) / [다음 문서 >>](./07-paint-gdi.md)
+
 [상위 문서로 돌아가기](./README.md)

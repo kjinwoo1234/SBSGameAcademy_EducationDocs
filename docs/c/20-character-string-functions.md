@@ -2896,4 +2896,6 @@ int main(void)
 
 ---
 
+[<< 이전 문서](./19-function-void-pointer.md) / [다음 문서 >>](./21-struct-user-type-1.md)
+
 [상위 문서로 돌아가기](./README.md)

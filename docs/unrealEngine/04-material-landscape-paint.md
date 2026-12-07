@@ -409,6 +409,6 @@ Chapter 05에서는 지금까지 순서대로 연결한 노드들이 실제로 �
 
 ---
 
-[다음 문서: Chapter 05 머티리얼 — 수와 색](./05-material-number-color.md)
+[<< 이전 문서](./03-landscape.md) / [다음 문서 >>](./05-material-number-color.md)
 
 [상위 문서로 돌아가기](./README.md)

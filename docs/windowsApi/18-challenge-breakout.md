@@ -84,4 +84,6 @@ Brick bricks[5][8];
 
 ---
 
+[<< 이전 문서](./17-challenge-paint.md) / ...
+
 [상위 문서로 돌아가기](./README.md)

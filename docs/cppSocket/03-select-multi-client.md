@@ -228,6 +228,6 @@ IOCP와 epoll은 이 과정의 범위를 넘지만, 생각은 `select`와 같습
 
 ---
 
-[다음 문서: Chapter 04 RAII로 감싸기와 채팅 서버](./04-raii-chat-server.md)
+[<< 이전 문서](./02-tcp-echo.md) / [다음 문서 >>](./04-raii-chat-server.md)
 
 [상위 문서로 돌아가기](./README.md)

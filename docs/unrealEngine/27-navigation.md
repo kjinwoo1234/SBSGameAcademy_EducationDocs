@@ -423,7 +423,6 @@ Null은 "길 없음", Obstacle은 "비싼 길"입니다.
 
 ---
 
-[다음 문서: Chapter 28 발사체와 히트스캔](./28-projectile-hitscan.md)
+[<< 이전 문서](./26-behavior-tree.md) / [다음 문서 >>](./28-projectile-hitscan.md)
 
 [상위 문서로 돌아가기](./README.md)
-

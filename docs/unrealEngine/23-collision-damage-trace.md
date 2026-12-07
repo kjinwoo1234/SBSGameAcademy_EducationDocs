@@ -501,6 +501,6 @@ void AMyCharacter::AttackCheck()
 
 ---
 
-[다음 문서: Chapter 24 데미지와 게임 규칙](./24-damage-playerstate-gamemode.md)
+[<< 이전 문서](./22-anim-montage-notify.md) / [다음 문서 >>](./24-damage-playerstate-gamemode.md)
 
 [상위 문서로 돌아가기](./README.md)

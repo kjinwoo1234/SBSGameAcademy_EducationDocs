@@ -384,6 +384,6 @@ Chapter 14에서는 레벨 블루프린트와 레퍼런스, 스폰을 이용해 
 
 ---
 
-[다음 문서: Chapter 14 실습 — 창고 부수기 게임](./14-practice-warehouse-wrecker.md)
+[<< 이전 문서](./12-gameplay-framework.md) / [다음 문서 >>](./14-practice-warehouse-wrecker.md)
 
 [상위 문서로 돌아가기](./README.md)

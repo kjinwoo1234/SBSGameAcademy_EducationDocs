@@ -3420,4 +3420,6 @@ Visual Studio에서 실행하면 `save.txt`는 프로젝트 폴더에 생기고,
 
 ---
 
+[<< 이전 문서](./26-macro-preprocessor.md) / [다음 문서 >>](./28-console-text-rpg.md)
+
 [상위 문서로 돌아가기](./README.md)

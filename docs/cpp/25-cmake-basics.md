@@ -2631,4 +2631,6 @@ C:\cpp\combat\build-ninja-release\battle.exe
 
 ---
 
+[<< 이전 문서](./24-namespace-header-design.md) / [다음 문서 >>](./26-debug-test-basics.md)
+
 [상위 문서로 돌아가기](./README.md)

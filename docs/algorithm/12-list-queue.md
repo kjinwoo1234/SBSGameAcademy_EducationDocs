@@ -677,4 +677,6 @@ class Program
 
 ---
 
+[<< 이전 문서](./11-game-loop-delta-time.md) / [다음 문서 >>](./13-bfs-shortest-path.md)
+
 [상위 문서로 돌아가기](./README.md)

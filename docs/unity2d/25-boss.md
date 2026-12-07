@@ -230,6 +230,6 @@ namespace Bastion.Boss
 
 ---
 
-[다음 문서: Chapter 26 함정과 체크포인트](./26-trap-checkpoint.md)
+[<< 이전 문서](./24-particle-telegraph.md) / [다음 문서 >>](./26-trap-checkpoint.md)
 
 [상위 문서로 돌아가기](./README.md)

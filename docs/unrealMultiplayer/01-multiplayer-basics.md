@@ -515,6 +515,6 @@ Chapter 04를 미리 따라 해 발사를 Server RPC로 옮겼습니다. 호스�
 
 ---
 
-[다음 문서: Chapter 02 온라인 서브시스템과 세션](./02-online-subsystem-session.md)
+... / [다음 문서 >>](./02-online-subsystem-session.md)
 
 [상위 문서로 돌아가기](./README.md)

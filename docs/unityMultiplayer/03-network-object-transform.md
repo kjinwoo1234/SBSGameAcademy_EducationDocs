@@ -340,6 +340,6 @@ NetArena는 플레이어 이동에 `Owner`를 씁니다. 움직임이 바로 반
 
 ---
 
-[다음 문서: Chapter 04 RPC로 요청 보내기](./04-rpc.md)
+[<< 이전 문서](./02-ngo-network-manager.md) / [다음 문서 >>](./04-rpc.md)
 
 [상위 문서로 돌아가기](./README.md)

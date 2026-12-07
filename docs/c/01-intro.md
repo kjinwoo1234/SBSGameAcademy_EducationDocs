@@ -598,4 +598,6 @@ C로 만든 게임을 Windows와 Mac에서 모두 실행되게 하고 싶습니�
 
 ---
 
+... / [다음 문서 >>](./02-program-structure.md)
+
 [상위 문서로 돌아가기](./README.md)

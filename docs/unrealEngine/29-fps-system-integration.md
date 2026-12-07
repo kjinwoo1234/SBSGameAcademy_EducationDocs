@@ -819,4 +819,6 @@ Chapter 23에서 만든 `MyCharacter` 오브젝트 채널의 기본 반응이 �
 
 ---
 
+[<< 이전 문서](./28-projectile-hitscan.md) / [다음 문서 >>](./30-material-shapes-blend.md)
+
 [상위 문서로 돌아가기](./README.md)

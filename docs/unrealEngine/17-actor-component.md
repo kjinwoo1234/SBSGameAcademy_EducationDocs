@@ -619,6 +619,6 @@ void AMyActor::BeginPlay()
 
 ---
 
-[다음 문서: Chapter 18 로깅과 게임모드](./18-logging-gamemode.md)
+[<< 이전 문서](./16-reflection-containers-assert.md) / [다음 문서 >>](./18-logging-gamemode.md)
 
 [상위 문서로 돌아가기](./README.md)

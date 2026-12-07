@@ -4062,4 +4062,6 @@ int main()
 
 ---
 
+[<< 이전 문서](./13-inheritance.md) / [다음 문서 >>](./15-abstract-interface.md)
+
 [상위 문서로 돌아가기](./README.md)

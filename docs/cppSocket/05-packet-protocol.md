@@ -518,6 +518,6 @@ Chapter 04-6처럼 서버의 받는 배열을 `char buffer[4];`로 줄여 다시
 
 ---
 
-[다음 문서: Chapter 06 UDP로 위치 주고받기](./06-udp-position.md)
+[<< 이전 문서](./04-raii-chat-server.md) / [다음 문서 >>](./06-udp-position.md)
 
 [상위 문서로 돌아가기](./README.md)

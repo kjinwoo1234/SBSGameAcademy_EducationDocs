@@ -100,4 +100,6 @@ Rectangle(hdc, paddleX, paddleY, paddleX + paddleW, paddleY + 12);
 
 ---
 
+[<< 이전 문서](./12-timer.md) / [다음 문서 >>](./14-window-userdata.md)
+
 [상위 문서로 돌아가기](./README.md)

@@ -215,6 +215,6 @@ if (input.JumpPressed && CanJump())
 
 ---
 
-[다음 문서: Chapter 11 루트 모션과 애니메이션 이벤트](./11-root-motion-animation-event.md)
+[<< 이전 문서](./09-humanoid-avatar.md) / [다음 문서 >>](./11-root-motion-animation-event.md)
 
 [상위 문서로 돌아가기](./README.md)

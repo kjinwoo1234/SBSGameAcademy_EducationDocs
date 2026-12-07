@@ -166,6 +166,6 @@ Chapter 02의 금속 공은 주변을 비췄습니다. 그런데 기본으로는
 
 ---
 
-[다음 문서: Chapter 15 포스트 프로세싱과 분위기](./15-post-processing.md)
+[<< 이전 문서](./13-terrain.md) / [다음 문서 >>](./15-post-processing.md)
 
 [상위 문서로 돌아가기](./README.md)

@@ -2920,4 +2920,6 @@ int main(void)
 
 ---
 
+[<< 이전 문서](./15-challenge-2.md) / [다음 문서 >>](./17-pointer-to-pointer.md)
+
 [상위 문서로 돌아가기](./README.md)

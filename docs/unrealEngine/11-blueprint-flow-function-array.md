@@ -395,6 +395,6 @@ Chapter 12에서는 지금까지 "날아다니는 작은 구체"로만 불렀던
 
 ---
 
-[다음 문서: Chapter 12 게임 프레임워크 — 게임모드·폰·컨트롤러](./12-gameplay-framework.md)
+[<< 이전 문서](./10-blueprint-interaction.md) / [다음 문서 >>](./12-gameplay-framework.md)
 
 [상위 문서로 돌아가기](./README.md)

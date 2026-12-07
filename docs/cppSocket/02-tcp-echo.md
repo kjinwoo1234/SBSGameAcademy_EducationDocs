@@ -299,6 +299,6 @@ B는 "접속했습니다"까지 나오지만 답이 오지 않습니다. 이제 
 
 ---
 
-[다음 문서: Chapter 03 select로 여러 접속 받기](./03-select-multi-client.md)
+[<< 이전 문서](./01-winsock-basics.md) / [다음 문서 >>](./03-select-multi-client.md)
 
 [상위 문서로 돌아가기](./README.md)
