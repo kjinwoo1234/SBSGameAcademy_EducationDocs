@@ -24,11 +24,11 @@
 | 거리 | 클라이언트가 계산 | 서버가 아는 위치로 계산 |
 | 연타 | 막을 수 없다 | 서버가 쿨다운으로 막는다 |
 
-NetArena는 지금까지 이 원칙을 지켜 왔습니다. 04장의 인사는 서버가 쿨다운을 검사했고, 05장의 체력은 서버만 쓸 수 있습니다. 이 장의 공격도 같은 모양으로 만듭니다.
+NetArena는 지금까지 이 원칙을 지켜 왔습니다. 04장의 인사는 서버가 쿨다운을 검사했고, 05장의 체력은 서버만 쓸 수 있습니다. 공격도 같은 모양으로 만듭니다.
 
 ### 06-2 공격 입력과 요청
 
-`ArenaControls`의 `Gameplay`에 `Attack` 액션을 더합니다. Action Type은 **Button**, 바인딩은 `Left Button [Mouse]`입니다. 저장한 뒤 `PlayerInputReader`에 04-4의 점프와 똑같은 모양으로 네 줄을 더합니다.
+`ArenaControls`의 `Gameplay`에 `Attack` 액션을 더합니다. Action Type은 **Button**, 바인딩은 `Left Button [Mouse]`입니다. 저장한 뒤 `PlayerInputReader`에 04-4의 점프와 똑같은 모양으로 필드와 이벤트, 구독 두 줄과 해제 한 줄, 함수 하나를 더합니다.
 
 ```csharp
         [SerializeField] InputActionReference attackAction;
@@ -248,6 +248,7 @@ namespace NetArena.Player
 2. 1번 캐릭터가 두 창 모두에서 사라지고 체력바도 함께 사라지는지 본다.
 3. 클라이언트 창에서 WASD와 클릭을 눌러 본다. 쓰러진 캐릭터가 움직이지 않고, 호스트의 체력도 줄지 않는다.
 4. 호스트 창에서 1번 캐릭터가 서 있던 자리를 향해 다시 클릭한다. 콜라이더가 꺼져 있어 아무 일도 없다.
+
 #### 코드 해석
 
 - `NetworkVariable<bool> isDead`: 쓰러짐도 서버가 정하는 값입니다. 쓰기 권한은 처음 값 `Server` 그대로입니다.
@@ -332,7 +333,7 @@ using Unity.Netcode.Components;
 #### 코드 해석
 
 - `StartCoroutine(RespawnAfterDelay())`: 서버에서만 불리는 `TakeDamage` 안에서 시작하므로 기다리는 일도 서버만 합니다. 부활 시각은 서버가 정합니다.
-- `Respawn`은 `public`입니다. 다음 장에서 경기를 새로 시작할 때 모두를 한꺼번에 부활시키는 데 씁니다. 그때를 위해 `StopAllCoroutines()`로 아직 돌고 있던 부활 대기를 멈추고, 두 번 부활하지 않게 합니다.
+- `Respawn`은 `public`입니다. Chapter 07에서 경기를 새로 시작할 때 모두를 한꺼번에 부활시키는 데 씁니다. 그때를 위해 `StopAllCoroutines()`로 아직 돌고 있던 부활 대기를 멈추고, 두 번 부활하지 않게 합니다.
 - `TeleportRpc(...)`: 서버가 부르면 이 캐릭터의 주인 컴퓨터에서 실행됩니다. 주인이 호스트 자신이면 그 자리에서 실행됩니다. `InvokePermission = RpcInvokePermission.Server`로 서버만 부를 수 있게 해, 클라이언트가 마음대로 순간이동 부탁을 만들지 못하게 합니다.
 - `networkTransform.Teleport(위치, 회전, 크기)`: 권한을 가진 쪽에서만 부를 수 있는 함수입니다. 주인 컴퓨터는 권한이 있으므로 부를 수 있습니다. 그냥 `transform.position`을 바꾸면 다른 화면에서 캐릭터가 경기장을 가로질러 미끄러져 가는데, `Teleport`는 "중간을 채우지 말고 바로 옮겨라"라고 함께 알려 줍니다. 세 칸 모두 넣어야 하므로 크기는 지금 크기를 그대로 넣습니다.
 - `using Unity.Netcode.Components;`: `NetworkTransform`이 들어 있는 이름입니다.
@@ -343,7 +344,7 @@ using Unity.Netcode.Components;
 
 1. **3D Object > Sphere**를 만들어 `SwingEffect`로 짓고, Scale을 (1.6, 1.6, 1.6)으로 둔다. 판정 공의 반지름 0.8에 맞춘 지름이다.
 2. **Sphere Collider를 지운다.** 연출이 판정에 걸리면 안 된다.
-3. 흰 머티리얼 `M_Swing`을 만들어 입힌다. 3D 과정 Chapter 02에서 본 **Surface Type** 칸을 `Opaque`에서 `Transparent`로 바꾸고, 새로 생긴 **Blending Mode**는 `Alpha`로 둔다. Base Map 색의 A 값을 80쯤으로 낮추면 뒤가 비치는 반투명 공이 된다.
+3. 흰 머티리얼 `M_Swing`을 만들어 입힌다. 3D 과정 Chapter 25의 유리 머티리얼처럼 **Surface Type** 칸을 `Opaque`에서 `Transparent`로 바꾸고, 새로 생긴 **Blending Mode**는 `Alpha`로 둔다. Base Map 색의 A 값을 80쯤으로 낮추면 뒤가 비치는 반투명 공이 된다.
 4. `_NetArena/Prefabs`로 끌어 프리팹을 만들고 씬에서 지운다. **Network Object는 붙이지 않는다.**
 
 `PlayerAttack`에 칸 하나와 RPC 하나를 더하고, `AttackRpc` 끝에서 부릅니다.
@@ -399,28 +400,49 @@ using Unity.Netcode.Components;
 5. `SwingEffect` 프리팹과 `PlaySwingRpc`를 넣는다. 클라이언트가 공격해도, 호스트가 공격해도 두 창 모두에 같은 자리에서 연출이 보이는지 확인한다.
 6. 한 명이 쓰러져 있는 동안 세 번째 플레이어를 들여보내, 그 캐릭터가 보이지 않는지 확인한다.
 
-이 장에서는 공격, 쓰러짐, 부활을 서버가 정하게 만들었습니다. 다음 장에서는 서버가 시작과 끝을 정하는 제한 시간 라운드를 만들어 NetArena를 완성합니다.
+## 연습문제
 
-### 연습문제
+### 1. 위험한 공격 RPC
 
-1. 문제: 아래 공격 RPC가 위험한 이유 두 가지를 쓰세요.
-   - 입력: `[Rpc(SendTo.Server)] void HitRpc(ulong targetClientId, int amount)` — 서버는 받은 대로 그 사람의 체력을 `amount`만큼 깎는다
-   - 출력: 고친 클라이언트가 할 수 있는 나쁜 일 두 가지
-   - 조건: 없음
-2. 문제: 부활할 때 `TeleportRpc` 대신 서버에서 `transform.position = 시작 자리;`를 적으면 어떻게 되는지 쓰세요.
-   - 입력: Network Transform의 Authority Mode는 `Owner`
-   - 출력: 주인 화면과 다른 화면에서 보이는 결과
-   - 조건: 없음
-3. 문제: 공격력이 다른 무기를 들게 하려고 합니다. 무기 공격력 값을 어디에 두고 누가 정해야 하는지 쓰세요.
-   - 입력: 무기는 25, 40 두 가지
-   - 출력: 값을 담을 곳, 쓰기 권한, `AttackRpc`에서 쓰는 방법
-   - 조건: 클라이언트가 공격력을 바꾸는 치트를 막을 것
+아래 공격 RPC가 위험한 이유 두 가지를 쓰세요.
 
-### 정답 포인트
+- 입력: `[Rpc(SendTo.Server)] void HitRpc(ulong targetClientId, int amount)` — 서버는 받은 대로 그 사람의 체력을 `amount`만큼 깎는다
+- 출력: 고친 클라이언트가 할 수 있는 나쁜 일 두 가지
+- 조건: 없음
 
-1. 거리를 검사하지 않으므로 경기장 어디서든 아무나 때릴 수 있다. 피해량을 클라이언트가 정하므로 1000을 보내 한 번에 쓰러뜨릴 수 있다. 쿨다운도 없어 연타를 막지 못한다.
-2. 서버의 사본만 잠깐 옮겨졌다가 주인이 보낸 위치로 곧 되돌아간다. 주인 화면에서 캐릭터는 쓰러진 자리에 그대로 있다. 소유자 권한에서는 위치를 주인에게 부탁해야 한다.
-3. `PlayerAttack`에 `NetworkVariable<int>` 무기 공격력을 두고 쓰기 권한은 `Server`로 둔다. 무기를 바꾸는 것도 서버에 요청해 서버가 값을 바꾸고, `AttackRpc`는 인자 없이 그 값으로 `TakeDamage`를 부른다.
+<details><summary>정답</summary>
+
+거리를 검사하지 않으므로 경기장 어디서든 아무나 때릴 수 있습니다. 피해량을 클라이언트가 정하므로 1000을 보내 한 번에 쓰러뜨릴 수 있습니다. 쿨다운도 없어 연타를 막지 못합니다.
+
+</details>
+
+### 2. 서버에서 위치 직접 옮기기
+
+부활할 때 `TeleportRpc` 대신 서버에서 `transform.position = 시작 자리;`를 적으면 어떻게 되는지 쓰세요.
+
+- 입력: Network Transform의 Authority Mode는 `Owner`
+- 출력: 주인 화면과 다른 화면에서 보이는 결과
+- 조건: 없음
+
+<details><summary>정답</summary>
+
+서버의 사본만 잠깐 옮겨졌다가 주인이 보낸 위치로 곧 되돌아갑니다. 주인 화면에서 캐릭터는 쓰러진 자리에 그대로 있습니다. 소유자 권한에서는 위치를 주인에게 부탁해야 합니다.
+
+</details>
+
+### 3. 무기별 공격력 두기
+
+공격력이 다른 무기를 들게 하려고 합니다. 무기 공격력 값을 어디에 두고 누가 정해야 하는지 쓰세요.
+
+- 입력: 무기는 25, 40 두 가지
+- 출력: 값을 담을 곳, 쓰기 권한, `AttackRpc`에서 쓰는 방법
+- 조건: 클라이언트가 공격력을 바꾸는 치트를 막을 것
+
+<details><summary>정답</summary>
+
+`PlayerAttack`에 `NetworkVariable<int>` 무기 공격력을 두고 쓰기 권한은 `Server`로 둡니다. 무기를 바꾸는 것도 서버에 요청해 서버가 값을 바꾸고, `AttackRpc`는 인자 없이 그 값으로 `TakeDamage`를 부릅니다.
+
+</details>
 
 ---
 

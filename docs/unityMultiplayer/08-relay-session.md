@@ -185,8 +185,7 @@ namespace NetArena.UI
             if (code.Length == 0)
                 return;
 
-            startPanel.SetActive(false);
-            statusLabel.text = "Joining...";
+            ShowStartPanel(false, "Joining...");
             try
             {
                 session = await MultiplayerService.Instance.JoinSessionByCodeAsync(code);
@@ -240,7 +239,8 @@ namespace NetArena.UI
 - `.WithRelayNetwork()`: 이 세션의 연결을 Relay로 하겠다는 뜻입니다. 이 한 줄 덕분에 Relay 자리 잡기와 Unity Transport 설정이 자동으로 됩니다.
 - `CreateSessionAsync(options)`: 세션을 만들고 나를 호스트로 만듭니다. NGO 호스트도 이 안에서 시작되므로 `StartHost()`를 따로 부르지 않습니다.
 - `session.Code`: Lobby가 정해 준 참가 코드입니다. 화면 왼쪽 위에 보여 주어 친구에게 불러 줄 수 있게 합니다.
-- `codeInput.text.Trim().ToUpper()`: 입력 칸의 앞뒤 빈칸을 지우고 대문자로 바꿉니다. 코드를 불러 줄 때 대소문자를 섞어 적는 실수를 막습니다. C# 과정의 `string` 함수입니다.
+- `codeInput.text.Trim().ToUpper()`: 입력 칸의 앞뒤 빈칸을 지우고 대문자로 바꿉니다. 코드를 불러 줄 때 대소문자를 섞어 적는 실수를 막습니다. C# 과정 Chapter 03의 `Trim`과 `ToUpper`입니다.
+- `ShowStartPanel(false, "Joining...")`: 기다리기 전에 시작 화면을 숨기고 Leave 버튼을 보여 줍니다. `ClientConnected` 알림은 상태 글자만 바꾸므로, 여기서 Leave 버튼을 켜 두지 않으면 참가한 쪽은 나갈 버튼이 없습니다.
 - `JoinSessionByCodeAsync(code)`: 코드로 세션을 찾아 들어갑니다. NGO 클라이언트도 이 안에서 시작되므로 `StartClient()`를 부르지 않습니다. 접속이 끝나면 02-5처럼 `ClientConnected` 알림이 와서 상태 글자가 `Client 1`로 바뀝니다.
 - `session.LeaveAsync()`: 세션에서 나가고 Relay 연결을 정리합니다. 호스트가 나가면 다른 사람도 끊깁니다. 그 뒤에도 NGO가 켜져 있으면 `Shutdown()`으로 끕니다. Host, Client 버튼으로 시작했을 때는 `session`이 `null`이라 02-5처럼 `Shutdown()`만 합니다.
 - `OnConnectionEvent`의 `session = null;`: 호스트가 나가 끊긴 클라이언트는 세션에도 더는 없으므로 비워 둡니다.
@@ -275,7 +275,7 @@ ClientConnected: Client 1
 
 ### 08-7 친구와 한 판
 
-빌드는 07-6과 같습니다. 다른 점은 Address를 고칠 필요가 없다는 것입니다. Relay가 주소를 대신 찾아 주므로, Unity Transport의 Address와 Allow Remote Connections?는 처음 값 그대로 둡니다. 방화벽 허용도 묻지 않습니다. 내 PC가 바깥에서 오는 접속을 받는 것이 아니라 Relay로 나가는 연결만 만들기 때문입니다.
+빌드는 07-6과 같습니다. 다른 점은 Address를 고칠 필요가 없다는 것입니다. 세션으로 접속하면 Relay가 연결할 곳을 대신 정해 Unity Transport에 넣어 주므로, 07-6에서 바꾼 Address와 Allow Remote Connections?는 쓰이지 않습니다. 그대로 두어도 되고, 같은 공유기에서 Host, Client 버튼으로 시험할 때는 그 값이 그대로 쓰입니다. 방화벽 허용도 묻지 않습니다. 내 PC가 바깥에서 오는 접속을 받는 것이 아니라 Relay로 나가는 연결만 만들기 때문입니다.
 
 1. Windows로 빌드하고 `BackUpThisFolder` 폴더를 뺀 나머지를 압축해 친구에게 보낸다.
 2. 내가 빌드나 에디터에서 **Create**를 누르고, 화면의 참가 코드를 메신저로 친구에게 보낸다.

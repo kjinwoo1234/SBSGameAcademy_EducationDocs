@@ -11,9 +11,9 @@
 
 ### 04-1 위치로는 알 수 없는 일
 
-지난 장에서 위치는 NetworkTransform이 맞춰 주었습니다. 그런데 게임에는 위치로 드러나지 않는 일도 많습니다. 캐릭터가 머리 위에 "Hi!"를 띄우는 인사, 공격 버튼을 누른 순간, 효과음 한 번. 이런 일은 "지금 일어났다"는 사실을 다른 컴퓨터에 알려야 합니다.
+Chapter 03에서 위치는 NetworkTransform이 맞춰 주었습니다. 그런데 게임에는 위치로 드러나지 않는 일도 많습니다. 캐릭터가 머리 위에 "Hi!"를 띄우는 인사, 공격 버튼을 누른 순간, 효과음 한 번. 이런 일은 "지금 일어났다"는 사실을 다른 컴퓨터에 알려야 합니다.
 
-C# 소켓 과정 Chapter 05의 채팅 서버에서는 `/w 이름|내용` 같은 명령 문자열을 정하고, 받은 쪽이 `Split`으로 잘라 무슨 일을 할지 골랐습니다. 명령이 늘어날수록 문자열 규칙과 `switch`가 길어졌습니다.
+C# 소켓 과정 Chapter 05의 채팅 서버에서는 `WHISPER|영희|내일 보자` 같은 규칙표의 줄을 정하고, 받은 쪽이 `Split`으로 잘라 `switch`로 무슨 일을 할지 골랐습니다. 명령이 늘어날수록 문자열 규칙과 `switch`가 길어졌습니다.
 
 NGO는 이것을 **함수 호출**처럼 쓰게 해 줍니다. 내 컴퓨터에서 함수를 부르면, 그 함수가 **다른 컴퓨터에서** 실행됩니다. 인자도 함께 갑니다. 이것을 **원격 호출**, 영어로 **RPC**(Remote Procedure Call)라고 합니다. 명령 문자열을 만들고 자르는 일은 NGO가 대신합니다.
 
@@ -67,7 +67,7 @@ namespace NetArena.Player
 #### 코드 해석
 
 - `Keyboard.current.tKey.wasPressedThisFrame`: 3D 과정 Chapter 16의 시험용 키 입력과 같습니다. 이 프레임에 T가 눌렸는지 묻습니다.
-- `[Rpc(SendTo.Server)]`: C# 과정 Chapter 31의 **특성**(Attribute)입니다. 함수 위에 붙여 "이 함수는 서버에서 실행된다"고 표시합니다. 괄호 안 `SendTo.Server`가 받는 쪽입니다.
+- `[Rpc(SendTo.Server)]`: C# 과정 Chapter 31의 **어트리뷰트**(Attribute)입니다. 이 과정에서는 우리말로 **특성**이라고 부릅니다. 함수 위에 붙여 "이 함수는 서버에서 실행된다"고 표시합니다. 괄호 안 `SendTo.Server`가 받는 쪽입니다.
 - `HelloRpc(Time.frameCount)`: 평범한 함수 호출처럼 부릅니다. NGO가 함수 번호와 인자를 묶어 서버로 보내고, 서버에서 몸통을 실행합니다. 부른 쪽에서는 몸통이 실행되지 않고, 결과를 기다리지도 않고 바로 다음 줄로 갑니다.
 - `RpcParams rpcParams = default`: 마지막 인자로 두면 NGO가 받는 쪽에서 정보를 채워 줍니다. 보낼 때는 적지 않아도 됩니다.
 - `rpcParams.Receive.SenderClientId`: 이 RPC를 보낸 사람의 클라이언트 번호입니다. 서버는 이것으로 누가 요청했는지 압니다.
@@ -102,13 +102,13 @@ RPC는 특성 하나만 붙이면 되지만, 지켜야 할 규칙이 있습니�
 
 ### 04-4 입력 액션 더하기
 
-이 장에서는 인사와 점프를 만듭니다. `ArenaControls`에 액션 두 개를 더합니다.
+인사와 점프에 쓸 액션 두 개를 `ArenaControls`에 더합니다.
 
 1. `ArenaControls`를 열고 `Gameplay`에 `Jump` 액션을 만든다. Action Type은 **Button**, 바인딩은 `Space [Keyboard]`.
 2. `Emote` 액션을 만든다. Action Type은 **Button**, 바인딩은 `1 [Keyboard]`.
 3. **Save Asset**을 누른다.
 
-`PlayerInputReader`를 아래처럼 바꿉니다. 3D 과정 Chapter 05에서 Move만 읽던 것에, 버튼을 누른 순간을 알리는 이벤트 두 개가 더해졌습니다.
+`PlayerInputReader`를 아래처럼 바꿉니다. 03-4에서 Move만 읽던 것에, 버튼을 누른 순간을 알리는 이벤트 두 개가 더해졌습니다.
 
 ```csharp
 using System;
@@ -404,7 +404,7 @@ namespace NetArena.Player
 |---|---|
 | 걷기, 점프, 방향 | NetworkTransform이 위치와 회전으로 |
 | 인사 말풍선, 효과음, 이펙트 | RPC |
-| 체력, 점수처럼 계속 남는 값 | 다음 장의 NetworkVariable |
+| 체력, 점수처럼 계속 남는 값 | Chapter 05의 NetworkVariable |
 
 시험이 끝나면 `RpcTest`는 프리팹에서 떼어도 됩니다.
 
@@ -417,28 +417,48 @@ namespace NetArena.Player
 5. 두 RPC에 `InvokePermission`을 붙인다.
 6. `PlayerMovement`에 점프를 넣는다. 클라이언트 창에서 스페이스바를 눌러 호스트 창에도 점프가 보이는지 보고, 호스트 창에서 눌러 클라이언트 창에도 보이는지 본다. 호스트 에디터의 Inspector에서 클라이언트 캐릭터의 Position Y가 1보다 커졌다가 1로 돌아오는지도 확인한다.
 
-이 장에서는 일어난 일을 RPC로 알리는 데까지 했습니다. 체력처럼 계속 남아 있어야 하는 값을 맞추는 방법은 다음 장에서 다룹니다.
+## 연습문제
 
-### 연습문제
+### 1. RPC 함수의 규칙
 
-1. 문제: 아래 함수가 컴파일되지 않는 이유 두 가지를 쓰고 고치세요.
-   - 입력: `[Rpc(SendTo.Server)] int Shoot(Vector3 direction) { return 1; }`
-   - 출력: 이유 두 가지와 고친 함수의 첫 줄
-   - 조건: NetworkBehaviour 안에 있는 함수
-2. 문제: 점프할 때 발밑에 흰 먼지 이펙트를 모든 창에 띄우려고 합니다. 필요한 RPC 두 개의 특성과 이름, 각 함수가 하는 일을 쓰세요.
-   - 입력: 먼지 이펙트 프리팹 `dustPrefab`. 네트워크 프리팹이 아닌 평범한 프리팹
-   - 출력: 두 함수의 특성 한 줄과 함수 이름, 몸통에서 할 일 한 문장씩
-   - 조건: 서버가 너무 자주 띄우지 않는지 검사할 수 있어야 함
-3. 문제: 04-7을 하기 전의 `PlayerEmote`에서, 2번 클라이언트가 고친 코드로 1번 캐릭터의 `ShowEmoteRpc(0)`을 부르면 어떤 일이 생기는지, 04-7 이후에는 어떻게 되는지 쓰세요.
-   - 입력: 0번 호스트, 1번과 2번 클라이언트
-   - 출력: 고치기 전과 후의 결과
-   - 조건: 없음
+아래 함수가 컴파일되지 않는 이유 두 가지를 쓰고 고치세요.
 
-### 정답 포인트
+- 입력: `[Rpc(SendTo.Server)] int Shoot(Vector3 direction) { return 1; }`
+- 출력: 이유 두 가지와 고친 함수의 첫 줄
+- 조건: NetworkBehaviour 안에 있는 함수
 
-1. RPC는 값을 돌려줄 수 없어 `void`여야 하고, 이름이 `Rpc`로 끝나야 한다. `[Rpc(SendTo.Server)] void ShootRpc(Vector3 direction)`으로 고친다.
-2. `[Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] void RequestDustRpc()`는 서버에서 쿨다운을 검사하고 아래 RPC를 부른다. `[Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Server)] void PlayDustRpc(Vector3 position)`은 각 컴퓨터에서 `Instantiate(dustPrefab, position, Quaternion.identity)`로 이펙트를 만든다. 연출용 프리팹은 각자 만들면 되므로 `Spawn`하지 않는다.
-3. 고치기 전에는 서버의 쿨다운 검사를 건너뛰고 모든 창의 1번 캐릭터 머리 위에 `Hi!`가 뜬다. 고친 뒤에는 `ShowEmoteRpc`를 서버만 부를 수 있으므로 받는 쪽이 2번의 요청을 버리고 아무것도 뜨지 않는다.
+<details><summary>정답</summary>
+
+RPC는 값을 돌려줄 수 없어 `void`여야 하고, 이름이 `Rpc`로 끝나야 한다. `[Rpc(SendTo.Server)] void ShootRpc(Vector3 direction)`으로 고친다.
+
+</details>
+
+### 2. 점프 먼지 이펙트
+
+점프할 때 발밑에 흰 먼지 이펙트를 모든 창에 띄우려고 합니다. 필요한 RPC 두 개의 특성과 이름, 각 함수가 하는 일을 쓰세요.
+
+- 입력: 먼지 이펙트 프리팹 `dustPrefab`. 네트워크 프리팹이 아닌 평범한 프리팹
+- 출력: 두 함수의 특성 한 줄과 함수 이름, 몸통에서 할 일 한 문장씩
+- 조건: 서버가 너무 자주 띄우지 않는지 검사할 수 있어야 함
+
+<details><summary>정답</summary>
+
+`[Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)] void RequestDustRpc()`는 서버에서 쿨다운을 검사하고 아래 RPC를 부른다. `[Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Server)] void PlayDustRpc(Vector3 position)`은 각 컴퓨터에서 `Instantiate(dustPrefab, position, Quaternion.identity)`로 이펙트를 만든다. 연출용 프리팹은 각자 만들면 되므로 `Spawn`하지 않는다.
+
+</details>
+
+### 3. InvokePermission 전과 후
+
+04-7을 하기 전의 `PlayerEmote`에서, 2번 클라이언트가 고친 코드로 1번 캐릭터의 `ShowEmoteRpc(0)`을 부르면 어떤 일이 생기는지, 04-7 이후에는 어떻게 되는지 쓰세요.
+
+- 입력: 0번 호스트, 1번과 2번 클라이언트
+- 출력: 고치기 전과 후의 결과
+
+<details><summary>정답</summary>
+
+고치기 전에는 서버의 쿨다운 검사를 건너뛰고 모든 창의 1번 캐릭터 머리 위에 `Hi!`가 뜬다. 고친 뒤에는 `ShowEmoteRpc`를 서버만 부를 수 있으므로 받는 쪽이 2번의 요청을 버리고 아무것도 뜨지 않는다.
+
+</details>
 
 ---
 

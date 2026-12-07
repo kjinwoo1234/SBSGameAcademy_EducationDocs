@@ -49,7 +49,7 @@ NGO는 Chapter 01에서 비교한 구조 중 **서버 권한**과 **호스트**�
 
 ![Package Manager: 1 Unity Registry, 2 검색창의 Netcode for GameObjects, 3 버전 2.14.0, 4 Install 버튼](./img/02-install-ngo.png)
 
-이 자료는 Netcode for GameObjects **2.14.0**을 기준으로 씁니다. 설치하면 Unity Transport 패키지도 함께 들어옵니다. NGO가 Unity Transport 없이는 동작하지 않도록 정해 두었기 때문입니다. 설치가 끝나면 `Assets` 바로 아래에 `DefaultNetworkPrefabs`라는 파일이 생깁니다. 무엇인지는 02-4에서 봅니다.
+Netcode for GameObjects는 **2.14.0**을 씁니다. 설치하면 Unity Transport 패키지도 함께 들어옵니다. NGO가 Unity Transport 없이는 동작하지 않도록 정해 두었기 때문입니다. 설치가 끝나면 `Assets` 바로 아래에 `DefaultNetworkPrefabs`라는 파일이 생깁니다. 무엇인지는 02-4에서 봅니다.
 
 ### 02-3 NetworkManager와 Unity Transport
 
@@ -83,7 +83,7 @@ Network Manager 컴포넌트의 **Run In Background**는 켜 둡니다. 켜져 �
 4. Hierarchy의 `Player`는 지운다.
 5. `NetworkManager`를 고르고, 프리팹 `Player`를 **Default Player Prefab** 칸에 끌어다 놓는다.
 
-**Network Object**는 "이 오브젝트는 네트워크로 모두가 함께 가진다"는 표시입니다. 이것이 붙은 프리팹만 NGO가 다른 컴퓨터에도 만들어 줄 수 있습니다. 자세한 뜻은 다음 장에서 봅니다.
+**Network Object**는 "이 오브젝트는 네트워크로 모두가 함께 가진다"는 표시입니다. 이것이 붙은 프리팹만 NGO가 다른 컴퓨터에도 만들어 줄 수 있습니다. 자세한 뜻은 Chapter 03에서 다룹니다.
 
 씬에서 `Player`를 지우는 이유는, 플레이어 캐릭터는 누군가 접속할 때 NGO가 그 사람 몫으로 만들어 주기 때문입니다. 씬에 미리 하나 두면 주인이 없는 캡슐이 남습니다.
 
@@ -199,11 +199,11 @@ namespace NetArena.UI
 - `using Unity.Netcode;`: NGO의 기능을 씁니다. `NetworkManager`가 이 안에 있습니다.
 - `NetworkManager.Singleton`: 씬에 하나뿐인 NetworkManager를 어디서든 꺼내는 길입니다. NetworkManager가 켜질 때 스스로 여기에 자리 잡습니다. 그래서 `Awake`가 아니라 한 박자 늦은 `Start`에서 꺼냅니다.
 - `StartHost()`: 호스트로 시작합니다. 시작에 실패하면 `false`를 돌려주므로, 성공했을 때만 패널을 숨깁니다. 실패하면 Console에 이유가 찍힙니다.
-- `StartClient()`: 접속을 **시작**만 합니다. `true`가 나와도 아직 접속된 것은 아닙니다. 서버가 받아 주면 `ClientConnected` 알림이 오고, 서버가 없으면 몇 초 뒤 `ClientDisconnected` 알림이 옵니다.
+- `StartClient()`: 접속을 **시작**만 합니다. `true`가 나와도 아직 접속된 것은 아닙니다. 서버가 받아 주면 `ClientConnected` 알림이 오고, 서버가 없으면 접속을 계속 다시 시도하다가 포기할 때 `ClientDisconnected` 알림이 옵니다. Unity Transport의 처음 값은 **Connect Timeout MS** 1000(1초)마다 한 번씩 **Max Connect Attempts** 60번 시도하므로, 포기하기까지 1분쯤 걸립니다.
 - `Shutdown()`: 호스트, 클라이언트, 서버 무엇이든 끝냅니다. 호스트가 끝내면 접속한 클라이언트도 모두 끊깁니다.
 - `OnConnectionEvent`: 누가 접속하거나 끊길 때마다 불리는 이벤트입니다. C# 과정 Chapter 23의 `event`와 같아 `+=`로 구독하고, 오브젝트가 사라질 때 `-=`로 풉니다. 함수는 NetworkManager와 알림 내용 `ConnectionEventData`를 받습니다.
 - `data.EventType`: 무슨 일이 생겼는지 알려 주는 `enum`입니다. 서버에서는 누가 들어오고 나갈 때마다 `ClientConnected`, `ClientDisconnected`가 오고, 클라이언트에서는 **자기 자신**이 접속되거나 끊길 때 같은 이름이 옵니다. 다른 사람의 소식은 클라이언트에 `PeerConnected`, `PeerDisconnected`로 옵니다.
-- `data.ClientId`: 접속한 사람의 번호입니다. NGO는 접속한 사람마다 `ulong` 번호를 붙입니다. 서버이자 호스트 자신은 0, 그다음 들어온 사람부터 1, 2, 3입니다.
+- `data.ClientId`: 접속한 사람의 번호입니다. NGO는 접속한 사람마다 `ulong` 번호를 붙입니다. `ulong`은 0과 양수만 담는 64비트 정수 형식으로, `int`보다 훨씬 큰 수까지 담습니다. 서버이자 호스트 자신은 0, 그다음 들어온 사람부터 1, 2, 3입니다.
 - `!manager.IsServer`: 이 컴퓨터가 서버가 아니라 클라이언트일 때만 상태 글자를 바꾸고, 끊기면 시작 화면으로 돌아갑니다. 호스트에서는 다른 사람이 나가도 화면을 바꾸지 않습니다.
 
 `Canvas`에 `NetworkStartUI`를 붙이고 칸을 채웁니다. 실행해 **Host**를 누르면 버튼이 사라지고, 바닥 가운데에 캡슐 하나가 생기며 Console에 아래처럼 찍힙니다.
@@ -214,7 +214,7 @@ namespace NetArena.UI
 ClientConnected: Client 0
 ```
 
-호스트도 플레이어이므로 자기 자신이 0번 클라이언트로 접속한 것으로 칩니다. 이번에는 Leave를 누르고 **Client**를 눌러 봅니다. 서버가 없으므로 잠시 뒤 시작 화면으로 돌아옵니다.
+호스트도 플레이어이므로 자기 자신이 0번 클라이언트로 접속한 것으로 칩니다. 이번에는 Leave를 누르고 **Client**를 눌러 봅니다. 서버가 없으므로 1분쯤 접속을 시도하다가 시작 화면으로 돌아오고, 왼쪽 위에 `Disconnected`가 보입니다.
 
 ![호스트로 시작한 Game 뷰: 1 왼쪽 위 Host 글자, 2 오른쪽 위 Leave 버튼, 3 바닥 가운데의 캡슐, 4 Console의 ClientConnected: Client 0](./img/02-host-started.png)
 
@@ -277,28 +277,56 @@ ClientConnected: Client 0
 6. 창 모드로 빌드해 빌드를 호스트, 에디터를 클라이언트로 접속하고 두 창에 캡슐이 둘인지 본다.
 7. Multiplayer Play Mode로 같은 시험을 한 번 더 한다.
 
-이 장에서는 접속해서 캐릭터가 사람 수만큼 생기는 데까지 만들었습니다. 캐릭터가 누구 것인지 구분하고 움직임을 맞추는 일은 다음 장에서 합니다.
+지금은 접속한 사람 수만큼 캐릭터가 생기기만 하고, 누구 캐릭터인지 구분하거나 움직임을 맞추지는 않습니다. 이 일은 Chapter 03에서 다룹니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 호스트, 클라이언트, 서버로 시작했을 때 이 컴퓨터에 캐릭터가 생기는지와 그 이유를 쓰세요.
-   - 입력: 세 시작 함수 `StartHost`, `StartClient`, `StartServer`
-   - 출력: 각각 생긴다 또는 생기지 않는다, 이유 한 문장
-   - 조건: 없음
-2. 문제: 빌드한 게임을 호스트로 띄우고 에디터에서 Client를 눌렀더니 몇 초 뒤 시작 화면으로 돌아옵니다. 의심할 곳 두 가지를 쓰세요.
-   - 입력: 빌드 창은 Host 글자가 보이는 상태
-   - 출력: Unity Transport 칸과 방화벽 중 확인할 것
-   - 조건: 두 창 모두 같은 PC에서 실행
-3. 문제: 같은 공유기의 다른 PC에서 접속하려면 두 PC의 Unity Transport 칸을 각각 어떻게 바꿔야 하는지 쓰세요.
-   - 입력: 호스트 PC의 사설 IP가 `192.168.0.12`
-   - 출력: 호스트 PC의 Allow Remote Connections?, 클라이언트 PC의 Address
-   - 조건: Port는 둘 다 7777
+### 1. 시작 방법과 캐릭터
 
-### 정답 포인트
+호스트, 클라이언트, 서버로 시작했을 때 이 컴퓨터에 캐릭터가 생기는지와 그 이유를 쓰세요.
 
-1. 호스트는 서버이면서 플레이어라 생기고, 클라이언트는 접속한 플레이어라 생긴다. 서버는 판정만 하고 플레이어가 아니라 생기지 않는다.
-2. 두 창의 Address와 Port가 같은지, 특히 빌드한 뒤 Port를 바꾸지 않았는지 본다. 빌드가 오래된 코드나 설정으로 돌고 있지 않은지 보고, 방화벽 창에서 막지 않았는지 확인한다.
-3. 호스트 PC는 Allow Remote Connections?를 켜서 밖에서 오는 접속도 받는다. 클라이언트 PC는 Address를 `192.168.0.12`로 바꾼다. 다른 PC에서 오는 접속이므로 호스트 PC 방화벽에서 개인 네트워크를 허용해야 한다.
+- 입력: 세 시작 함수 `StartHost`, `StartClient`, `StartServer`
+- 출력: 각각 생긴다 또는 생기지 않는다, 이유 한 문장
+
+<details><summary>정답</summary>
+
+- `StartHost`: 생긴다. 호스트는 서버이면서 플레이어다.
+- `StartClient`: 생긴다. 클라이언트는 서버에 접속한 플레이어다.
+- `StartServer`: 생기지 않는다. 서버는 판정만 하고 플레이어가 아니다.
+
+</details>
+
+### 2. 접속이 안 될 때
+
+빌드한 게임을 호스트로 띄우고 에디터에서 Client를 눌렀더니, 한참 뒤 `Disconnected`가 보이며 시작 화면으로 돌아옵니다. 두 창 모두 같은 PC에서 실행했습니다. 의심할 곳 두 가지를 쓰세요.
+
+- 입력: 빌드 창은 Host 글자가 보이는 상태
+- 출력: 확인할 곳 두 가지
+
+<details><summary>정답</summary>
+
+1. Unity Transport의 Address와 Port: 에디터의 Address가 `127.0.0.1`인지, 두 창의 Port가 같은지 본다.
+2. 빌드 시점: 빌드한 뒤 Port나 코드를 바꿨다면 빌드는 예전 설정으로 돌고 있다. 다시 빌드한다.
+
+같은 PC 안의 `127.0.0.1` 접속은 방화벽이 막지 않으므로 방화벽은 원인이 아니다.
+
+</details>
+
+### 3. 다른 PC에서 접속하기
+
+같은 공유기의 다른 PC에서 접속하려면 두 PC의 Unity Transport 칸을 각각 어떻게 바꿔야 하는지 쓰세요.
+
+- 입력: 호스트 PC의 사설 IP가 `192.168.0.12`, Port는 둘 다 7777
+- 출력: 호스트 PC의 Allow Remote Connections?, 클라이언트 PC의 Address
+
+<details><summary>정답</summary>
+
+- 호스트 PC: Allow Remote Connections?를 켜서 다른 컴퓨터에서 오는 접속도 받는다.
+- 클라이언트 PC: Address를 `192.168.0.12`로 바꾼다.
+
+다른 PC에서 오는 접속이므로 호스트 PC 방화벽에서 개인 네트워크를 허용해야 한다.
+
+</details>
 
 ---
 

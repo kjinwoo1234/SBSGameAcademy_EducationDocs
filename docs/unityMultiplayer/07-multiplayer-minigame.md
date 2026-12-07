@@ -18,7 +18,7 @@
 - 시간이 다 되면 라운드가 끝나고, 점수가 가장 높은 사람이 이긴다. 결과 화면이 뜬다.
 - 호스트가 다시 Start를 누르면 점수를 0으로 되돌리고 새 라운드를 시작한다.
 
-라운드는 세 가지 상태를 오갑니다. 2D 과정에서 만든 상태 머신과 같은 생각입니다.
+라운드는 세 가지 상태를 오갑니다. 2D 과정 Chapter 17에서 만든 상태 머신과 같은 생각입니다.
 
 | 상태 | 화면 | 다음 상태로 가는 때 |
 |---|---|---|
@@ -383,7 +383,7 @@ namespace NetArena.UI
 | 다시 Start | 점수가 모두 0이 되고 새 라운드 |
 | 호스트 Leave | 다른 사람은 시작 화면으로 돌아간다 |
 
-모두 되면 빌드합니다. 빌드하기 전에 02-3처럼 `NetworkManager`의 Unity Transport에서 Allow Remote Connections?를 켜고, Address를 호스트가 될 내 PC의 사설 IP로 바꿉니다. 빌드한 게임에는 빌드한 순간의 값이 들어가므로 친구는 주소를 적을 필요가 없습니다. 2D 과정 Chapter 35처럼 Player Settings의 Product Name을 `NetArena`, Version을 `1.0`으로 두고 Windows로 빌드한 뒤, `BackUpThisFolder` 폴더를 뺀 나머지를 폴더째 압축해 친구에게 보냅니다. 친구가 처음 실행할 때 Windows가 낯선 프로그램이라는 경고를 띄울 수 있는데, 내가 보낸 파일이 맞으면 실행을 허락하게 안내합니다.
+모두 되면 빌드합니다. 빌드하기 전에 02-3처럼 `NetworkManager`의 Unity Transport에서 Allow Remote Connections?를 켜고, Address를 호스트가 될 내 PC의 사설 IP로 바꿉니다. 빌드한 게임에는 빌드한 순간의 값이 들어가므로 친구는 주소를 적을 필요가 없습니다. 2D 과정 Chapter 35처럼 Player Settings의 Product Name을 `NetArena`, Version을 `1.0`으로 두고 Windows로 빌드한 뒤, `NetArena_BackUpThisFolder_ButDontShipItWithYourGame` 폴더를 뺀 나머지를 폴더째 압축해 친구에게 보냅니다. 친구가 처음 실행할 때 Windows가 낯선 프로그램이라는 경고를 띄울 수 있는데, 내가 보낸 파일이 맞으면 실행을 허락하게 안내합니다.
 
 같은 공유기에 연결된 PC에서 내가 빌드나 에디터로 Host를 누르면, 친구가 Client를 눌러 들어옵니다. 방화벽이 물으면 내 PC에서 개인 네트워크를 허용합니다. 다른 PC와 하면 06-7의 지연이 같은 PC보다 조금 더 느껴집니다. 사거리나 쿨다운을 조금씩 바꿔 가며 손맛이 어떻게 달라지는지 비교해 봅니다.
 
@@ -420,28 +420,51 @@ README에 들어갈 기본 항목은 2D 과정 Chapter 35, 3D 과정 Chapter 24-
 7. Address를 내 사설 IP로 바꿔 빌드하고, 같은 공유기의 친구와 한 판을 끝까지 해 본다.
 8. README에 07-7의 표와 영상, 문제 해결 기록을 정리한다.
 
-이 장에서 NetArena를 끝까지 완성했습니다. 접속, 소유권, 위치 동기화, RPC, NetworkVariable, 서버 판정, 라운드까지 이 과정에서 다룬 것만으로 작은 온라인 대전 게임 하나가 돌아갑니다. 다른 집의 친구와 인터넷으로 함께 하는 방법은 Chapter 08에서 다룹니다.
+이것으로 NetArena가 완성됩니다. 접속, 소유권, 위치 동기화, RPC, NetworkVariable, 서버 판정, 라운드만으로 작은 온라인 대전 게임 하나가 돌아갑니다. 다른 집의 친구와 인터넷으로 함께 하는 방법은 Chapter 08에서 다룹니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 두 사람이 같은 점수로 끝나면 `DRAW`를 보여 주려고 합니다. `EndRound`와 `RoundUI`를 어떻게 바꿔야 하는지 쓰세요.
-   - 입력: 0번과 1번이 모두 3점
-   - 출력: `EndRound`에서 비긴 것을 알아내는 방법과 그 결과를 담을 곳, `RoundUI`에서 보여 주는 방법
-   - 조건: 비긴 것도 서버가 정할 것
-2. 문제: 남은 시간을 `NetworkVariable<float>`로 두고 `Update`에서 `timeLeft`를 그대로 넣으면 무엇이 달라지는지 쓰세요.
-   - 입력: 60초 라운드, 60프레임으로 도는 서버
-   - 출력: 네트워크로 나가는 양의 차이와 그 이유
-   - 조건: 화면에는 정수 초만 보여 준다
-3. 문제: Waiting 상태에서는 공격해도 피해가 들어가지 않게 하려고 합니다. 어느 스크립트의 어느 줄에 무엇을 더해야 하는지 쓰세요.
-   - 입력: `RoundManager.Instance`와 `State`를 쓸 수 있음
-   - 출력: 더할 검사 한 줄과 그 위치
-   - 조건: 클라이언트가 검사를 건너뛸 수 없어야 함
+### 1. 무승부 표시
 
-### 정답 포인트
+두 사람이 같은 점수로 끝나면 `DRAW`를 보여 주려고 합니다. `EndRound`와 `RoundUI`를 어떻게 바꿔야 하는지 쓰세요.
 
-1. `EndRound`에서 가장 높은 점수와 같은 점수를 가진 사람 수를 함께 센다. 둘 이상이면 `NetworkVariable<bool> isDraw`를 `true`로 둔다. `RoundUI`의 `Finished` 칸에서 `round.IsDraw`가 `true`이면 `DRAW`를 먼저 보여 준다.
-2. 값이 매 프레임 바뀌므로 1초에 60번 가까이 보내게 된다. 정수 초로 두면 값이 1초에 한 번만 바뀌어 1초에 한 번만 나간다. 화면에 필요한 만큼만 보낸다.
-3. `PlayerAttack`의 `AttackRpc` 맨 앞에 `if (RoundManager.Instance == null || RoundManager.Instance.State != RoundState.Playing) return;`을 더한다. `AttackRpc`는 서버에서 실행되므로 클라이언트가 건너뛸 수 없다. 파일 위에 `using NetArena.Game;`도 더한다.
+- 입력: 0번과 1번이 모두 3점
+- 출력: `EndRound`에서 비긴 것을 알아내는 방법과 그 결과를 담을 곳, `RoundUI`에서 보여 주는 방법
+- 조건: 비긴 것도 서버가 정할 것
+
+<details><summary>정답</summary>
+
+`EndRound`에서 가장 높은 점수와 같은 점수를 가진 사람 수를 함께 셉니다. `RoundManager`에 `NetworkVariable<bool> isDraw`와 읽기용 `public bool IsDraw => isDraw.Value;`를 더하고, 그 수가 둘 이상이면 `true`, 아니면 `false`로 둡니다. `RoundUI`의 `Finished` 칸에서 `round.IsDraw`가 `true`이면 `DRAW`를 먼저 보여 줍니다.
+
+</details>
+
+### 2. 남은 시간 동기화 양
+
+남은 시간을 `NetworkVariable<float>`로 두고 `Update`에서 `timeLeft`를 그대로 넣으면 무엇이 달라지는지 쓰세요.
+
+- 입력: 60초 라운드, 60프레임으로 도는 서버
+- 출력: 네트워크로 나가는 양의 차이와 그 이유
+- 조건: 화면에는 정수 초만 보여 준다
+
+<details><summary>정답</summary>
+
+값이 매 프레임 바뀌므로 1초에 60번 가까이 보내게 됩니다. 정수 초로 두면 값이 1초에 한 번만 바뀌어 1초에 한 번만 나갑니다. 화면에 필요한 만큼만 보냅니다.
+
+</details>
+
+### 3. 라운드 밖 공격 막기
+
+라운드 중이 아닐 때, 곧 Waiting과 Finished 상태에서는 공격해도 피해가 들어가지 않게 하려고 합니다. 어느 스크립트의 어느 줄에 무엇을 더해야 하는지 쓰세요.
+
+- 입력: `RoundManager.Instance`와 `State`를 쓸 수 있음
+- 출력: 더할 검사 한 줄과 그 위치
+- 조건: 클라이언트가 검사를 건너뛸 수 없어야 함
+
+<details><summary>정답</summary>
+
+`PlayerAttack`의 `AttackRpc` 맨 앞에 `if (RoundManager.Instance == null || RoundManager.Instance.State != RoundState.Playing) return;`을 더합니다. `AttackRpc`는 서버에서 실행되므로 클라이언트가 건너뛸 수 없습니다. 파일 위에 `using NetArena.Game;`도 더합니다.
+
+</details>
 
 ---
 
