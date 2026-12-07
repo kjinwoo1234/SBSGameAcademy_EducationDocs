@@ -105,7 +105,7 @@ Bastion — 크레딧
 
 ### 35-6 재배포 금지 에셋을 저장소에서 빼기
 
-포트폴리오를 공개 저장소(GitHub 등)에 올리면 누구나 파일을 받을 수 있습니다. **재배포 금지** 에셋(Fantasy Knight, Undead Executioner)을 그대로 올리면 라이선스를 어기게 됩니다. `.gitignore`에 그 폴더를 적어 저장소에서 뺍니다.
+포트폴리오를 공개 저장소(GitHub 등)에 올리면 누구나 파일을 받을 수 있습니다. **재배포 금지** 에셋(Fantasy Knight, Undead Executioner)을 그대로 올리면 라이선스를 어기게 됩니다. 프로젝트의 [`.gitignore`](../git/02-solo-sourcetree.md#ch2-3) 맨 아래에 두 폴더와 `.meta` 파일을 추가합니다.
 
 ```gitignore
 # Project: redistribution-restricted assets (download via README links)
@@ -117,13 +117,7 @@ Bastion — 크레딧
 
 주의할 점이 두 가지 있습니다.
 
-1. **이미 커밋한 파일은 `.gitignore`에 적어도 빠지지 않습니다.** `.gitignore`는 아직 추적하지 않는 파일에만 적용됩니다. 이미 올린 폴더는 아래 명령으로 추적을 끊은 뒤 커밋해야 합니다. 내 컴퓨터의 파일은 지워지지 않습니다.
-
-   ```bash
-   git rm -r --cached "Assets/ThirdParty/Undead executioner puppet"
-   ```
-
-   과거 커밋에는 파일이 그대로 남아 있으므로, 처음부터 올리지 않는 것이 가장 좋습니다. 저장소를 만들기 전에 `.gitignore`부터 정리하세요.
+1. 이미 두 폴더를 커밋했다면 `.gitignore`만으로는 빠지지 않습니다. SourceTree에서 두 폴더의 파일을 **추적 중지**하고 커밋합니다. 과거 커밋에는 파일이 남으므로, 공개 저장소를 만들기 전에 `.gitignore`부터 정리하세요.
 
 2. 그림을 빼면 저장소를 받은 사람의 프로젝트에서는 기사와 보스가 보이지 않습니다. README에 "에셋 이름과 만든 사람을 적고, 각자 받아 어느 폴더에 넣으면 된다"고 안내합니다. `.meta` 파일도 함께 빠지므로, 받은 사람이 넣으면 GUID가 새로 만들어져 애니메이션 연결이 끊어질 수 있다는 점도 적어 둡니다. 완성본은 프리팹과 애니메이션이 참조하는 `.meta`의 GUID를 맞추는 방법을 개발 문서에 정리해 두었습니다.
 
