@@ -205,7 +205,7 @@ namespace Lantern.Combat
 - `Renderer[]`: **Renderer**는 Mesh Renderer와 Chapter 09의 Skinned Mesh Renderer를 함께 부르는 이름입니다. 둘 다 이 칸에 넣을 수 있습니다.
 - `renderers[i].material`: 이 Renderer만 쓰는 **머티리얼 복사본**을 만들어 돌려줍니다. 처음 읽는 순간 복사가 일어나고, 그 뒤로 이 Renderer는 복사본을 씁니다. 그래서 이 모험가의 값을 바꿔도 같은 `knight` 머티리얼을 쓰는 다른 캐릭터는 번쩍이지 않습니다.
 - `OnDestroy`의 `Destroy(materials[i])`: 코드로 만든 복사본은 오브젝트가 사라져도 저절로 지워지지 않습니다. 직접 지워 메모리에 남지 않게 합니다.
-- `Mathf.MoveTowards(amount, 0f, Time.unscaledDeltaTime / duration)`: 1초에 `1 / duration`씩, 즉 0.15초 만에 1에서 0까지 내려갑니다. Chapter 12의 `Locomote`에서 속도를 맞출 때 쓴 함수입니다.
+- `Mathf.MoveTowards(amount, 0f, Time.unscaledDeltaTime / duration)`: 1초에 `1 / duration`씩, 즉 0.15초 만에 1에서 0까지 내려갑니다. Chapter 10에서 달리기 속도를 맞출 때 쓴 함수입니다.
 - `Time.unscaledDeltaTime`: 2D 과정 Chapter 20의 `WaitForSecondsRealtime`과 같은 이유로, 히트스톱으로 게임 시간을 멈춰도 번쩍임은 실제 시간대로 사라지게 합니다.
 - `if (amount <= 0f) return;`: 다 사라진 뒤에는 매 프레임 같은 값을 넣지 않습니다.
 
@@ -255,7 +255,7 @@ namespace Lantern.Combat
 | `renderer.material` | 이 Renderer 하나. 복사본을 만든다 | 복사본 메모리. 직접 지워야 한다 | 몇 개 안 되는 캐릭터의 피격 플래시 |
 | `MaterialPropertyBlock` | 이 Renderer 하나. 복사하지 않고 값만 덧붙인다 | 이 Renderer가 SRP Batcher 묶음에서 빠진다 | 같은 머티리얼을 쓰는 물체가 아주 많을 때 |
 
-**SRP Batcher**는 같은 셰이더를 쓰는 물체끼리 머티리얼 값을 그래픽 카드에 미리 올려 두고 이어서 그려, 그리기 준비 시간을 줄이는 URP의 기능입니다. Chapter 25의 Frame Debugger에서 본 `SRP Batch` 묶음이 이것이고, 자세한 효과는 Chapter 24에서 봅니다. `material` 복사본은 셰이더가 같으므로 이 묶음에 그대로 들어갑니다. Shader Graph로 만든 셰이더도 처음부터 SRP Batcher에 맞게 만들어집니다.
+**SRP Batcher**는 같은 셰이더를 쓰는 물체끼리 머티리얼 값을 그래픽 카드에 미리 올려 두고 이어서 그려, 그리기 준비 시간을 줄이는 URP의 기능입니다. Chapter 24에서 켜져 있는지 확인하고 Frame Debugger의 `SRP Batch` 묶음으로 본 바로 그 기능입니다. `material` 복사본은 셰이더가 같으므로 이 묶음에 그대로 들어갑니다. Shader Graph로 만든 셰이더도 처음부터 SRP Batcher에 맞게 만들어집니다.
 
 `MaterialPropertyBlock`은 머티리얼은 그대로 두고 "이 Renderer에서만 이 값으로 그려라"는 쪽지를 붙이는 방법입니다. 아래는 비교를 위해 읽기만 하는 코드입니다.
 
@@ -284,7 +284,7 @@ renderer.SetPropertyBlock(block);
 7. 실행해 `H`로 번쩍임을 확인하고, Duration을 0.05와 0.5로 바꿔 차이를 본 뒤 0.15로 되돌린다.
 8. Frame Debugger로 모험가가 `SRP Batch` 묶음 안에 그려지는지 확인한다.
 
-이 장에서는 Shader Graph로 셰이더를 만들고 스크립트로 값을 바꾸는 데까지입니다. 맞은 자리에서 불꽃이 튀는 이펙트는 Chapter 27에서 만듭니다.
+맞은 자리에서 불꽃이 튀는 이펙트는 Chapter 27에서 만듭니다.
 
 ### 26-11 Chapter 17을 마친 뒤 — 맞을 때 번쩍이기
 
@@ -324,26 +324,49 @@ void OnDamaged(DamageInfo _) => Flash();
 
 Chapter 20에서 해골을 만들 때도 해골 머티리얼의 Shader를 `SG_HitFlash`로 바꾸고 프리팹 루트에 `HitFlash`를 붙이면 같은 연출이 됩니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: `HitFlash`의 `Shader.PropertyToID("_FlashAmount")`를 `Shader.PropertyToID("Flash Amount")`로 바꾸면 어떻게 되는지 쓰세요.
-   - 입력: Shader Graph의 Flash Amount 프로퍼티는 Name `Flash Amount`, Reference `_FlashAmount`
-   - 출력: 화면에 보이는 결과와 이유
-   - 조건: 오류 메시지가 나오는지도 함께 쓴다
-2. 문제: 맞을 때 하얗게가 아니라 빨갛게 번쩍이게 하려면 무엇을 바꾸면 되는지 쓰세요.
-   - 입력: 없음
-   - 출력: 바꿀 곳과 값
-   - 조건: 코드와 Shader Graph는 고치지 않는다
-3. 문제: 해골 20마리가 같은 해골 머티리얼 하나를 쓸 때, `HitFlash`가 `renderers[i].material` 대신 `renderers[i].sharedMaterial`을 쓰면 어떤 일이 생기는지 쓰세요.
-   - 입력: 해골 한 마리만 맞았다
-   - 출력: 화면에 보이는 결과와 이유
-   - 조건: 26-9의 표를 근거로
+### 1. 프로퍼티 이름 잘못 쓰기
 
-### 정답 포인트
+`HitFlash`의 `Shader.PropertyToID("_FlashAmount")`를 `Shader.PropertyToID("Flash Amount")`로 바꾸면 어떻게 되는지 쓰세요.
 
-- 1번: 오류 없이 실행되지만 번쩍이지 않는다. 스크립트는 Name이 아니라 Reference로 칸을 찾는데, `Flash Amount`라는 Reference를 가진 칸이 없어서 `SetFloat`이 아무 칸도 바꾸지 못한다.
-- 2번: 머티리얼 Inspector의 **Flash Color**를 빨강으로 바꾼다. Lerp의 B와 Emission이 모두 Flash Color를 쓰므로 둘 다 빨강이 된다.
-- 3번: 맞은 한 마리만이 아니라 20마리가 모두 함께 번쩍인다. `sharedMaterial`은 그 머티리얼 파일 하나를 모두가 함께 쓰는 것이므로, 값을 바꾸면 같은 파일을 쓰는 모든 물체가 바뀐다. 에디터에서는 실행을 멈춘 뒤에도 파일에 바뀐 값이 남는다.
+- 입력: Shader Graph의 Flash Amount 프로퍼티는 Name `Flash Amount`, Reference `_FlashAmount`
+- 출력: 화면에 보이는 결과와 이유
+- 조건: 오류 메시지가 나오는지도 함께 쓴다
+
+<details><summary>정답</summary>
+
+오류 없이 실행되지만 번쩍이지 않습니다. 스크립트는 Name이 아니라 Reference로 칸을 찾는데, `Flash Amount`라는 Reference를 가진 칸이 없어서 `SetFloat`이 아무 칸도 바꾸지 못합니다.
+
+</details>
+
+### 2. 빨갛게 번쩍이게 하기
+
+맞을 때 하얗게가 아니라 빨갛게 번쩍이게 하려면 무엇을 바꾸면 되는지 쓰세요.
+
+- 입력: 없음
+- 출력: 바꿀 곳과 값
+- 조건: 코드와 Shader Graph는 고치지 않는다
+
+<details><summary>정답</summary>
+
+머티리얼 Inspector의 **Flash Color**를 빨강으로 바꿉니다. Lerp의 B와 Emission이 모두 Flash Color를 쓰므로 둘 다 빨강이 됩니다.
+
+</details>
+
+### 3. sharedMaterial 사용 결과
+
+해골 20마리가 같은 해골 머티리얼 하나를 쓸 때, `HitFlash`가 `renderers[i].material` 대신 `renderers[i].sharedMaterial`을 쓰면 어떤 일이 생기는지 쓰세요.
+
+- 입력: 해골 한 마리만 맞았다
+- 출력: 화면에 보이는 결과와 이유
+- 조건: 26-9의 표를 근거로
+
+<details><summary>정답</summary>
+
+맞은 한 마리만이 아니라 20마리가 모두 함께 번쩍입니다. `sharedMaterial`은 그 머티리얼 파일 하나를 모두가 함께 쓰는 것이므로, 값을 바꾸면 같은 파일을 쓰는 모든 물체가 바뀝니다. 에디터에서는 실행을 멈춘 뒤에도 파일에 바뀐 값이 남습니다. 또 `OnDestroy`의 `Destroy`가 복사본이 아닌 머티리얼 파일을 지우려 해서 Console에 오류가 납니다.
+
+</details>
 
 ---
 

@@ -66,7 +66,7 @@ namespace Lantern.Player
 - `GroundLayer`, `GroundCheckDistance`: 08-4의 바닥 법선 검사에 씁니다.
 - `SlideSpeed`: 08-6의 미끄러짐에 씁니다.
 
-`Assets/_Lantern`에 `Data` 폴더를 만들고 **Create > Lantern > Player Movement Data**로 `PlayerMovementData` 에셋을 만듭니다. 레이어도 하나 만듭니다. **Layer > Add Layer...** 에서 `Ground`를 만들고, 그레이박스의 바닥, 계단, 단을 모두 `Ground` 레이어로 바꿉니다. 에셋의 **Ground Layer**에서 `Ground`를 고릅니다. 바닥이 `Default` 레이어를 떠났으므로 `CM PlayerCamera`의 Deoccluder(Chapter 06)에서 **Collide Against**에 `Ground`도 체크합니다. 빠뜨리면 카메라가 바닥과 계단을 피하지 않고 파고듭니다.
+`Assets/_Lantern`에 `Data` 폴더를 만들고, 그 폴더를 우클릭해 **Create > Lantern > Player Movement Data**로 `PlayerMovementData` 에셋을 만듭니다. 레이어도 하나 만듭니다. Inspector 오른쪽 위 **Layer > Add Layer...** 에서 `Ground`를 만들고, 그레이박스의 바닥, 계단, 단을 모두 `Ground` 레이어로 바꿉니다. 에셋의 **Ground Layer**에서 `Ground`를 고릅니다. 바닥이 `Default` 레이어를 떠났으므로 `CM PlayerCamera`의 Deoccluder(Chapter 06)에서 **Collide Against**에 `Ground`도 체크합니다. 빠뜨리면 카메라가 바닥과 계단을 피하지 않고 파고듭니다.
 
 ### 08-3 점프 입력과 점프
 
@@ -110,14 +110,14 @@ bool TryGetGround(out RaycastHit hit)
 
 - `Physics.SphereCast(시작점, 반지름, 방향, out 결과, 거리, 레이어, 트리거 처리)`: 반지름이 정해진 공을 시작점에서 방향으로 밀어 보고, 처음 부딪힌 것을 `hit`에 담습니다. 부딪히면 `true`입니다.
 - `origin`: 캡슐 바닥의 둥근 부분과 같은 자리에 공을 둡니다. 발밑(`transform.position`)에서 반지름만큼 올리고, 시작부터 바닥에 파묻히지 않게 0.05미터 더 올립니다.
-- `out RaycastHit hit`: 부딪힌 결과가 여기에 담깁니다. `hit.normal`이 바닥의 법선, `hit.point`가 닿은 점입니다. `out`은 함수가 값을 돌려줄 칸을 하나 더 쓰는 표시입니다. 이 함수도 `bool`과 `hit` 두 가지를 돌려줍니다.
+- `out RaycastHit hit`: 부딪힌 결과가 여기에 담깁니다. `hit.normal`이 바닥의 법선, `hit.point`가 닿은 점입니다. `out`은 함수가 값을 돌려줄 칸을 하나 더 쓰는 표시로, C# 과정 Chapter 08-12에서 배운 `out` 매개변수입니다. 이 함수도 `bool`과 `hit` 두 가지를 돌려줍니다.
 - `QueryTriggerInteraction.Ignore`: 트리거(Chapter 16)는 바닥으로 치지 않습니다.
 
-바닥 각도는 `Vector3.Angle(hit.normal, Vector3.up)`으로 구합니다. 두 방향 사이의 각도를 도로 돌려주는 함수입니다.
+바닥 각도는 `Vector3.Angle(hit.normal, Vector3.up)`으로 구합니다. 두 방향 사이의 각도를 도 단위로 돌려주는 함수입니다. 평평한 바닥이면 0, 20도 경사로면 20이 나옵니다.
 
 ### 08-5 내리막에서 튀는 문제
 
-그레이박스에 경사로를 하나 만들어 봅니다. Cube를 Scale (2, 0.2, 6), Rotation x 20으로 두고 `Ground` 레이어로 둡니다. 08-7 전의 코드로 이 경사를 **내려가 보면** 모험가가 통통 튀며 내려옵니다.
+그레이박스에 경사로를 하나 만들어 봅니다. Cube를 Scale (2, 0.2, 6), Rotation x 20으로 두고 `Ground` 레이어로 둡니다. Chapter 07의 코드로 이 경사를 **내려가 보면** 모험가가 통통 튀며 내려옵니다.
 
 옆에서 보면 이유가 보입니다. 캐릭터는 앞으로(수평으로) 움직이는데 바닥은 아래로 기울어 있으니, 한 걸음 나갈 때마다 발이 바닥에서 떨어지고, 중력이 다시 끌어내릴 때까지 공중에 뜹니다. 공중에 뜨면 `isGrounded`가 `false`가 되어 점프도 안 되고, Chapter 10에서 붙일 애니메이션도 낙하 동작으로 바뀝니다.
 
@@ -141,6 +141,7 @@ Vector3 OnSlope(Vector3 horizontal, Vector3 groundNormal)
 #### 코드 해석
 
 - `Vector3.ProjectOnPlane(horizontal, groundNormal)`: 수평 속도를 경사면 위로 눕힙니다. 눕히면 길이가 조금 짧아집니다.
+- `magnitude`는 벡터의 길이이고, `normalized`는 방향은 그대로 두고 길이를 1로 맞춘 새 벡터입니다. Chapter 07의 `Normalize()`는 변수 자체를 바꾸고, `normalized`는 원래 변수를 두고 결과만 돌려준다는 점이 다릅니다.
 - `.normalized * speed`: 방향만 남기고 원래 빠르기를 다시 곱해, 경사에서 느려지지 않게 합니다.
 
 ### 08-6 가파른 경사에서 미끄러지기
@@ -293,18 +294,43 @@ namespace Lantern.Player
 
 이제 모험가는 걷고, 돌고, 뛰고, 비탈을 다닙니다. 하지만 미끄러지듯 움직이는 T자 자세 그대로입니다. 다음 장부터 사람 모양 캐릭터에 애니메이션을 입힙니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 점프 높이 2미터, 정점 시간 0.4초일 때 `Gravity`와 `JumpVelocity`를 계산하세요.
-   - 출력: 두 값, 소수 첫째 자리까지
-2. 문제: 08-7의 `UpdateGround`에서 `!rising &&`를 빼면 어떤 문제가 생기는지 쓰세요.
-   - 조건: 점프 버튼을 아주 빠르게 두 번 누를 때를 기준으로
-3. 문제: 2D 과정 Chapter 09의 **점프 버퍼**를 08-7에 넣으려면 무엇을 저장하고 어디서 확인해야 하는지 쓰세요.
-   - 출력: 추가할 변수 하나와 점프 조건이 어떻게 바뀌는지
+### 1. 점프 공식 계산
 
-### 정답 포인트
+점프 높이 2미터, 정점 시간 0.4초일 때 `Gravity`와 `JumpVelocity`를 계산하세요.
 
-- `Gravity` = 2 × 2 ÷ 0.16 = 25.0, `JumpVelocity` = 25 × 0.4 = 10.0. `!rising`을 빼면 점프 직후 발밑 바닥이 아직 SphereCast에 잡혀 서 있는 것으로 보고 `lastGroundedTime`이 다시 채워진다. 그래서 공중에서 두 번째 점프가 된다. 점프 버퍼는 `lastJumpPressedTime`에 누른 시각을 저장하고, `input.JumpPressed` 대신 `Time.time - lastJumpPressedTime <= 버퍼 시간`을 점프 조건으로 쓴 뒤 점프하면 그 값을 아주 옛날로 돌린다.
+- 출력: 두 값, 소수 첫째 자리까지
+
+<details><summary>정답</summary>
+
+`Gravity` = 2 × 2 ÷ 0.16 = 25.0, `JumpVelocity` = 25 × 0.4 = 10.0입니다.
+
+</details>
+
+### 2. rising 조건 제거
+
+08-7의 `UpdateGround`에서 `!rising &&`를 빼면 어떤 문제가 생기는지 쓰세요.
+
+- 조건: 점프 버튼을 아주 빠르게 두 번 누를 때를 기준으로
+
+<details><summary>정답</summary>
+
+`!rising`을 빼면 점프 직후 발밑 바닥이 아직 SphereCast에 잡혀 서 있는 것으로 보고 `lastGroundedTime`이 다시 채워집니다. 그래서 공중에서 두 번째 점프가 됩니다.
+
+</details>
+
+### 3. 점프 버퍼 추가
+
+2D 과정 Chapter 09의 **점프 버퍼**를 08-7에 넣으려면 무엇을 저장하고 어디서 확인해야 하는지 쓰세요.
+
+- 출력: 추가할 변수 하나와 점프 조건이 어떻게 바뀌는지
+
+<details><summary>정답</summary>
+
+점프 버퍼는 `lastJumpPressedTime`에 누른 시각을 저장하고, `input.JumpPressed` 대신 `Time.time - lastJumpPressedTime <= 버퍼 시간`을 점프 조건으로 쓴 뒤 점프하면 그 값을 아주 옛날로 돌립니다.
+
+</details>
 
 ---
 

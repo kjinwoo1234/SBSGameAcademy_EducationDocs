@@ -40,10 +40,11 @@ Hierarchy의 **+ > Light**에서 만듭니다.
 
 사원 가는 길가에 등불을 놓습니다.
 
-1. Chapter 03에서 만든 `Lantern_Post` 프리팹을 길가에 여러 개 놓는다.
-2. 하나를 골라 자식으로 **+ > Light > Point Light**를 만들고, 등불 불씨 높이에 둔다.
+1. Chapter 03에서 만든 `Lantern_Post` 프리팹을 길가에 하나 놓는다.
+2. Hierarchy에서 이 등불을 오른쪽 클릭하고 **Light > Point Light**를 골라 자식으로 만든 뒤, 횃불 불씨 높이인 약 2미터에 둔다.
 3. **Color**는 따뜻한 주황, **Intensity**는 3, **Range**는 6으로 둔다.
-4. 등불과 빛을 묶어 `LanternPost` 프리팹으로 만들고 길가의 다른 등불을 이 프리팹으로 바꾼다.
+4. 빛이 든 이 등불을 Project 창의 `_Lantern/Prefabs`로 끌어다 놓는다. 원래 프리팹과 따로 만들지 묻는 창이 뜨면 **Original Prefab**을 고르고, 새 프리팹 이름을 `LanternPost`로 바꾼다.
+5. `LanternPost` 프리팹을 길가에 여러 개 놓는다.
 
 Range를 너무 크게 하면 빛이 멀리 있는 언덕까지 닿아 비현실적이고 느려집니다. 빛이 꼭 필요한 곳까지만 닿게 합니다.
 
@@ -67,7 +68,7 @@ Range를 너무 크게 하면 빛이 멀리 있는 언덕까지 닿아 비현실
 빛을 구우려면 Unity가 "이 물체는 절대 움직이지 않는다"는 것을 알아야 합니다. 움직일 물체에 빛을 구워 두면 물체가 옮겨진 뒤에도 원래 자리에 밝기가 남아 이상해지기 때문입니다.
 
 1. 사원 기둥, 바위, 계단, 등불 모델처럼 움직이지 않는 물체를 모두 선택한다.
-2. Inspector 오른쪽 위 **Static** 체크 상자 옆 화살표를 누르고 **Contribute GI**를 켠다. 간단히 **Static** 체크 상자를 켜면 모든 항목이 한꺼번에 켜진다.
+2. Inspector 오른쪽 위 **Static** 체크 상자 옆 화살표를 누르고 **Contribute GI**를 켠다. 간단히 **Static** 체크 상자를 켜면 모든 항목이 한꺼번에 켜진다. **GI**(Global Illumination)는 14-4의 간접광까지 계산하는 빛 계산을 말하고, Contribute GI는 이 물체를 그 계산에 넣고 라이트맵을 받게 한다는 뜻이다.
 3. 플레이어, 적, 굴러갈 통처럼 움직일 것은 켜지 않는다.
 
 Terrain은 처음부터 Contribute GI가 켜져 있습니다.
@@ -96,9 +97,9 @@ Terrain은 처음부터 Contribute GI가 켜져 있습니다.
 **Scene 탭**은 빛 굽기 설정입니다.
 
 1. **Lighting Settings Asset** 칸 옆의 **New**를 눌러 설정 파일을 만들고 `Stage01_Lighting`으로 이름을 지어 `_Lantern/Scenes`로 옮긴다.
-2. **Mixed Lighting**의 **Baked Global Illumination**이 켜져 있는지, **Lighting Mode**가 `Shadowmask`인지 본다.
+2. **Mixed Lighting**의 **Baked Global Illumination**이 켜져 있는지, **Lighting Mode**가 `Shadowmask`인지 본다. Shadowmask는 Mixed 빛이 움직이지 않는 물체에 만드는 그림자를 따로 구워 두는 방식이라, 실시간 그림자가 그려지지 않는 먼 곳(14-9)에도 그림자가 남는다.
 3. **Lightmapping Settings**의 **Lightmapper**를 `Progressive GPU`로 둔다. 그래픽 카드로 계산해 빠르다. 오류가 나면 `Progressive CPU`로 바꾼다.
-4. 창 아래 **Generate Lighting**을 누른다. 오른쪽 아래에 진행 막대가 나오고, 끝나면 `Scenes/Stage01` 폴더에 라이트맵 그림이 생긴다.
+4. 창 아래 **Generate Lighting**을 누른다. 오른쪽 아래에 진행 막대가 나오고, 끝나면 씬 파일 옆 `_Lantern/Scenes/Stage01` 폴더에 라이트맵 그림이 생긴다.
 
 ![Lighting 창: 1 Environment 탭의 Skybox Material과 Sun Source, 2 Scene 탭의 Lighting Settings Asset, 3 Lighting Mode Shadowmask, 4 Lightmapper Progressive GPU, 5 Generate Lighting 버튼](./img/14-lighting-window.png)
 
@@ -150,19 +151,42 @@ Chapter 02의 금속 공은 주변을 비췄습니다. 그런데 기본으로는
 
 ![굽기를 마친 해 질 녘 숲길: 1 길게 깔린 햇빛과 그림자, 2 길가 등불이 비춘 따뜻한 바닥, 3 밝게 비춘 사원 입구, 4 등불 옆에서 주황빛을 받은 모험가](./img/14-dusk-forest.png)
 
-빛으로 시간은 정했지만 아직 공기가 맑고 색이 밋밋합니다. 다음 장에서 화면 전체에 안개와 색감을 입힙니다.
+빛으로 시간은 정했지만 아직 공기가 맑고 색이 밋밋합니다. 화면 전체에 안개와 색감을 입히는 방법은 Chapter 15에서 다룹니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 아래 빛의 종류와 Mode를 고르세요.
-   - 입력: 달빛, 벽에 고정된 횃불, 플레이어가 들고 다니는 등불
-   - 출력: 빛마다 종류와 Mode
-2. 문제: 빛을 구운 뒤 기둥을 옆으로 옮겼더니 원래 자리 바닥에 기둥 그림자가 남아 있습니다. 왜 그런지와 고치는 방법을 쓰세요.
-3. 문제: Light Probe를 길 가운데 한 줄로만 놓았더니, 등불 옆을 지날 때 모험가가 갑자기 밝아졌다 어두워집니다. 어떻게 고칠지 쓰세요.
+### 1. 빛의 종류와 Mode 고르기
 
-### 정답 포인트
+아래 빛의 종류와 Mode를 고르세요.
 
-- 달빛은 Directional, Mixed. 횃불은 Point, Baked(흔들리는 불빛을 내고 싶으면 Realtime). 들고 다니는 등불은 Point, Realtime. 그림자는 굽기 할 때 라이트맵에 저장되었으므로, 물체를 옮긴 뒤 Generate Lighting을 다시 눌러야 한다. 빛이 바뀌는 등불 둘레와 그늘 경계에 공을 더 촘촘히 두고, 높이도 두 줄로 놓아 캐릭터가 지나는 공간을 감싸게 한다.
+- 입력: 달빛, 벽에 고정된 횃불, 플레이어가 들고 다니는 등불
+- 출력: 빛마다 종류와 Mode
+
+<details><summary>정답</summary>
+
+달빛은 Directional, Mixed입니다. 벽에 고정된 횃불은 Point, Baked이고, 흔들리는 불빛을 내고 싶으면 Realtime입니다. 들고 다니는 등불은 Point, Realtime입니다.
+
+</details>
+
+### 2. 옮긴 기둥에 남은 그림자
+
+빛을 구운 뒤 기둥을 옆으로 옮겼더니 원래 자리 바닥에 기둥 그림자가 남아 있습니다. 왜 그런지와 고치는 방법을 쓰세요.
+
+<details><summary>정답</summary>
+
+그림자는 굽기 할 때 라이트맵에 저장되었으므로 기둥을 옮겨도 예전 그림자가 남습니다. 물체를 옮긴 뒤 Generate Lighting을 다시 눌러 새로 굽습니다.
+
+</details>
+
+### 3. 밝기가 튀는 Light Probe
+
+Light Probe를 길 가운데 한 줄로만 놓았더니, 등불 옆을 지날 때 모험가가 갑자기 밝아졌다 어두워집니다. 어떻게 고칠지 쓰세요.
+
+<details><summary>정답</summary>
+
+빛이 바뀌는 등불 둘레와 그늘 경계에 공을 더 촘촘히 두고, 높이도 두 줄로 놓아 캐릭터가 지나는 공간을 감쌉니다. 그런 다음 Generate Lighting을 다시 누릅니다.
+
+</details>
 
 ---
 

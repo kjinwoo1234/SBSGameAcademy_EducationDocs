@@ -23,7 +23,7 @@ Chapter 03에서 다른 곳에서 받은 머티리얼이 분홍색으로 보이�
 | URP (Universal Render Pipeline) | PC, 휴대폰, 게임기에서 두루 가볍게 돌아가는 방식. 이 과정에서 쓴다 |
 | HDRP (High Definition Render Pipeline) | 고사양 PC와 게임기용. 사진 같은 화면을 만들지만 무겁다 |
 
-Chapter 01에서 Universal 3D 템플릿을 골랐을 때 이미 URP가 켜졌습니다. 이 장에서는 URP가 어떤 설정 파일로 움직이는지, 그리고 한 프레임을 어떤 순서로 그리는지 들여다봅니다.
+Chapter 01에서 Universal 3D 템플릿을 골랐을 때 이미 URP가 켜졌습니다.
 
 ### 25-2 URP 설정 파일 세 가지
 
@@ -151,7 +151,7 @@ Project 창에서 `PC_Renderer`를 선택합니다. URP Asset이 "얼마나 곱�
 | `DrawTransparentObjects` | 6 반투명 | `GlassBox`가 생긴다 |
 | `UberPostProcess` | 7 후처리 | 카메라의 Post Processing이 켜져 있으면 보인다. Chapter 15에서 다룬다 |
 
-`DrawOpaqueObjects`를 펼쳐 보면 물체가 한 줄씩 나오는데, 묶음 이름에 `SRP Batch`가 붙어 있기도 합니다. 여러 물체를 한 번에 그린 묶음입니다. 이것은 Chapter 24에서 그리기 비용을 줄일 때 다시 봅니다. 이 장에서는 **순서**만 확인하면 됩니다.
+`DrawOpaqueObjects`를 펼쳐 보면 물체가 한 줄씩 나오는데, 묶음 이름에 `SRP Batch`가 붙어 있기도 합니다. 여러 물체를 한 번에 그린 묶음입니다. 이것은 Chapter 24에서 그리기 비용을 줄일 때 다시 봅니다.
 
 ### 25-8 Renderer Feature 맛보기: 벽 뒤의 실루엣
 
@@ -197,7 +197,7 @@ Project 창에서 `PC_Renderer`를 선택합니다. URP Asset이 "얼마나 곱�
 6. 실행해 벽 뒤에서 실루엣이 보이는지, 벽 앞에서는 원래 모습인지 확인한다.
 7. `GlassBox`는 연습이 끝나면 지운다.
 
-이 장에서는 URP 설정 파일의 관계와 한 프레임의 그리기 순서까지입니다. 셰이더를 직접 만들어 물체 겉면의 색 계산을 바꾸는 일은 Chapter 26에서 합니다.
+셰이더를 직접 만들어 물체 겉면의 색 계산을 바꾸는 일은 Chapter 26에서 다룹니다.
 
 ### 25-10 Chapter 18을 마친 뒤 — 다시 열어 보는 Frame Debugger
 
@@ -211,26 +211,37 @@ Chapter 14, 15, 18을 마치면 씬에 빛, 화면 효과, 화면 UI가 생깁�
 
 `UberPostProcess`를 고른 순간과 그 바로 앞을 번갈아 보며 Chapter 15의 효과가 화면 전체에 한꺼번에 입혀지는 것을 확인해 봅니다. Chapter 22에서는 화면 UI에도 화면 효과를 입히고 싶을 때 Canvas를 다른 방식으로 두는 법이 나오는데, 평소 `HUD`에 효과가 묻지 않는 이유가 바로 이 순서입니다. Chapter 21에서 바닥 예고를 그릴 때 더하는 Decal도 25-8과 같은 Renderer Feature입니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 아래 다섯 가지를 URP가 그리는 순서대로 늘어놓으세요.
-   - 입력: 반투명 연기, 하늘, 사원 기둥, 화면 효과(Bloom), 조준점 UI
-   - 출력: 다섯 가지를 그리는 순서
-   - 조건: 25-5의 순서를 따른다
-2. 문제: Frame Debugger에서 `DrawSkybox`를 골랐을 때 Game 뷰에 `GlassBox`가 보이지 않는 이유를 쓰세요.
-   - 입력: `GlassBox`는 `M_Glass`(Surface Type Transparent)를 입었다
-   - 출력: 이유 한두 문장
-   - 조건: 없음
-3. 문제: 25-8을 마친 뒤 `PC_Renderer`의 Opaque Layer Mask에 `Player`를 다시 켜고, Renderer Features 목록에서 `PlayerNormal` 항목 앞의 체크를 끄면 화면이 어떻게 달라지는지 쓰세요.
-   - 입력: `PlayerSilhouette`는 그대로 켜 둔다
-   - 출력: 달라지는 모습과 이유
-   - 조건: 모험가가 벽 앞에 서서 팔이 몸통 뒤로 넘어간 자세일 때를 기준으로
+### 1. 그리는 순서 맞추기
 
-### 정답 포인트
+반투명 연기, 하늘, 사원 기둥, 화면 효과(Bloom), 조준점 UI 다섯 가지를 25-5의 순서에 따라 URP가 그리는 순서대로 늘어놓으세요.
 
-- 1번: 사원 기둥 → 하늘 → 반투명 연기 → 화면 효과(Bloom) → 조준점 UI. 불투명, 하늘, 반투명, 후처리, UI 순서다.
-- 2번: 반투명 물체는 뒤의 색과 섞어야 하므로 불투명과 하늘을 다 그린 다음 `DrawTransparentObjects` 단계에서 그린다. `DrawSkybox`까지는 아직 그 단계가 오지 않았다.
-- 3번: 기본 불투명 단계가 모험가를 먼저 그려 모험가 자신의 깊이가 적힌다. 그러면 `PlayerSilhouette` 단계가 몸통 뒤로 넘어간 팔을 "가려졌다"고 보고 하늘색으로 칠하고, 그 위를 덮어 줄 `PlayerNormal`이 꺼져 있으므로 벽 앞에 서 있어도 몸통 위에 하늘색 팔이 남는다.
+<details><summary>정답</summary>
+
+사원 기둥 → 하늘 → 반투명 연기 → 화면 효과(Bloom) → 조준점 UI. 불투명, 하늘, 반투명, 후처리, UI 순서입니다.
+
+</details>
+
+### 2. DrawSkybox에서 GlassBox가 없는 이유
+
+`GlassBox`는 `M_Glass`(Surface Type `Transparent`)를 입었습니다. Frame Debugger에서 `DrawSkybox`를 골랐을 때 Game 뷰에 `GlassBox`가 보이지 않는 이유를 한두 문장으로 쓰세요.
+
+<details><summary>정답</summary>
+
+반투명 물체는 뒤의 색과 섞어야 하므로 불투명과 하늘을 다 그린 다음 `DrawTransparentObjects` 단계에서 그립니다. `DrawSkybox`까지는 아직 그 단계가 오지 않았습니다.
+
+</details>
+
+### 3. PlayerNormal을 끄면
+
+25-8을 마친 뒤 `PC_Renderer`의 Opaque Layer Mask에 `Player`를 다시 켜고, Renderer Features 목록에서 `PlayerNormal` 항목 앞의 체크를 끕니다. `PlayerSilhouette`는 그대로 켜 둡니다. 모험가가 벽 앞에 서서 팔이 몸통 뒤로 넘어간 자세일 때 화면이 어떻게 달라지는지와 그 이유를 쓰세요.
+
+<details><summary>정답</summary>
+
+기본 불투명 단계가 모험가를 먼저 그려 모험가 자신의 깊이가 적힙니다. 그러면 `PlayerSilhouette` 단계가 몸통 뒤로 넘어간 팔을 "가려졌다"고 보고 하늘색으로 칠합니다. 그 위를 덮어 줄 `PlayerNormal`이 꺼져 있으므로, 벽 앞에 서 있어도 몸통 위에 하늘색 팔이 남습니다.
+
+</details>
 
 ---
 

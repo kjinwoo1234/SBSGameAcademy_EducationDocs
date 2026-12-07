@@ -30,7 +30,7 @@ Chapter 10까지는 **코드가 캐릭터를 옮기고, 동작은 거기에 맞�
 
 미리보기 창에서 재생해 보면 `Walking_A`와 달리 캐릭터가 앞으로 굴러 나갔다가 원래 자리로 순간 이동해 돌아옵니다. 루트에 이동이 남아 있다는 표시입니다.
 
-`PlayerAnimator`에 `Roll` 트리거 파라미터와 `Roll` 상태를 만들고, `Locomotion → Roll`(조건 `Roll`, Has Exit Time 끔, Duration 0.05)과 `Roll → Locomotion`(조건 없음, Has Exit Time 켬, Exit Time 0.85, Duration 0.15) 전이를 만듭니다.
+`PlayerAnimator`에 `Roll` 트리거 파라미터를 만들고, `Dodge_Forward` 클립을 Animator 창에 끌어다 놓아 생긴 상태의 이름을 `Roll`로 바꿉니다. 그다음 `Locomotion → Roll`(조건 `Roll`, Has Exit Time 끔, Duration 0.05)과 `Roll → Locomotion`(조건 없음, Has Exit Time 켬, Exit Time 0.85, Duration 0.15) 전이를 만듭니다.
 
 ### 11-3 Apply Root Motion의 문제
 
@@ -91,6 +91,7 @@ namespace Lantern.Player
 - `animator.deltaPosition`: 이번 프레임에 루트가 움직인 거리입니다. 월드 기준 `Vector3`라서 캐릭터가 바라보는 쪽이 이미 반영되어 있습니다.
 - `rootDelta +=`: 바로 쓰지 않고 모아 둡니다. Animator는 `Update`가 모두 끝난 뒤에 계산되므로, `PlayerController`는 다음 프레임 `Update`에서 모인 값을 꺼내 씁니다. 한 프레임 늦지만 눈으로는 알 수 없습니다.
 - `ConsumeRootDelta`: 꺼내면서 비웁니다. 루트 모션을 쓰지 않는 동안에도 불러서 비워 둬야, 나중에 켰을 때 그동안 쌓인 값이 한꺼번에 튀어나오지 않습니다.
+- `event Action<string> EventFired`, `AnimEvent`: 애니메이션 이벤트가 `AnimEvent`를 부르면, 이벤트에 적힌 글자(`stringParameter`)를 `EventFired`로 알립니다. `Action<string>`은 C# 과정 Chapter 22, 23에서 배운 대로 문자열 하나를 받는 함수 모양입니다. 구독하는 쪽은 `"Footstep"` 같은 이름을 받아 무슨 순간인지 가립니다.
 
 ### 11-5 루트 이동을 Character Controller로
 
@@ -159,7 +160,7 @@ namespace Lantern.Player
 
         void Update()
         {
-            if (input.RollPressed && !player.UseRootMotion)
+            if (input.RollPressed && player.IsGrounded && !player.UseRootMotion)
             {
                 animator.SetTrigger("Roll");
                 player.UseRootMotion = true;
@@ -172,6 +173,8 @@ namespace Lantern.Player
     }
 }
 ```
+
+`player.IsGrounded`도 함께 봅니다. `Roll`로 가는 전이는 `Locomotion`에서만 나가므로, 공중에서 누르면 구르기는 시작되지 않고 루트 이동만 0이 되어 캐릭터가 허공에서 멈추기 때문입니다.
 
 Animator 칸에 `Visual`을 넣고 실행해 `Left Ctrl`을 눌러 봅니다. 모험가가 바라보는 쪽으로 굴러 나가고, 벽에 막히고, 끝나면 다시 조작할 수 있습니다. `Dodge_Forward`의 Bake Into Pose (XZ)를 잠시 켜고 다시 해 보면 제자리에서 구릅니다. 확인했으면 되돌립니다.
 
@@ -238,18 +241,41 @@ public void AnimEvent(AnimationEvent animationEvent)
 4. `Roll` 액션과 `RollPressed`를 만들고 `RootMotionTester`로 구르기를 시험한다. 벽을 향해 굴러 막히는지 확인한다.
 5. `Walking_A`와 `Running_A`에 `Footstep` 이벤트를 발마다 단다.
 6. `PlayerAnimation`에서 이벤트를 구독하고 Animator Relay 칸에 `Visual`을 넣어 Console에 찍히는지 보고, 11-7의 가중치 검사를 넣어 두 번 찍히는 것을 막는다.
-7. 확인이 끝나면 `RootMotionTester`를 떼고 스크립트 파일도 지운다. 구르기는 다음 장에서 다시 만든다.
+7. 확인이 끝나면 `RootMotionTester`를 떼고 스크립트 파일도 지운다. 구르기는 Chapter 12에서 상태 머신으로 다시 만든다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 아래 동작을 코드 이동과 루트 모션 중 무엇으로 움직일지 고르고 이유를 쓰세요.
-   - 입력: 달리기, 앞으로 크게 내딛는 대검 내려찍기, 사다리 오르기
-2. 문제: `PlayerController`에서 루트 모션을 쓰지 않을 때 `ConsumeRootDelta()`를 부르지 않으면 어떤 일이 생기는지 쓰세요.
-3. 문제: 이벤트의 Function 칸에 `AnimEvnet`처럼 이름을 잘못 적으면 어떻게 되는지, 어디서 알 수 있는지 쓰세요.
+### 1. 이동 방식 고르기
 
-### 정답 포인트
+아래 동작을 코드 이동과 루트 모션 중 무엇으로 움직일지 고르고 이유를 쓰세요.
 
-- 달리기는 조작에 바로 반응해야 하므로 코드 이동. 내려찍기는 동작의 내딛는 거리와 몸이 딱 맞아야 하므로 루트 모션. 사다리는 손발이 가로대에 맞아야 하므로 루트 모션이 어울린다. 부르지 않으면 걷는 동안 쌓인 루트 이동이 남아 있다가 `UseRootMotion`을 켜는 순간 한꺼번에 적용되어 캐릭터가 튀어 나간다. 이름이 틀리면 받을 함수를 찾지 못해 이벤트 순간마다 Console에 "has no receiver" 오류가 찍힌다.
+- 입력: 달리기, 앞으로 크게 내딛는 대검 내려찍기, 사다리 오르기
+
+<details><summary>정답</summary>
+
+달리기는 조작에 바로 반응해야 하므로 코드 이동입니다. 내려찍기는 동작의 내딛는 거리와 몸이 딱 맞아야 하므로 루트 모션입니다. 사다리는 손발이 가로대에 맞아야 하므로 루트 모션이 어울립니다.
+
+</details>
+
+### 2. ConsumeRootDelta 호출 생략
+
+`PlayerController`에서 루트 모션을 쓰지 않을 때 `ConsumeRootDelta()`를 부르지 않으면 어떤 일이 생기는지 쓰세요.
+
+<details><summary>정답</summary>
+
+부르지 않으면 걷는 동안 쌓인 루트 이동이 남아 있다가 `UseRootMotion`을 켜는 순간 한꺼번에 적용되어 캐릭터가 튀어 나갑니다.
+
+</details>
+
+### 3. 이벤트 함수 이름 오타
+
+이벤트의 Function 칸에 `AnimEvnet`처럼 이름을 잘못 적으면 어떻게 되는지, 어디서 알 수 있는지 쓰세요.
+
+<details><summary>정답</summary>
+
+이름이 틀리면 받을 함수를 찾지 못해 이벤트 순간마다 Console에 "has no receiver" 오류가 찍힙니다.
+
+</details>
 
 ---
 

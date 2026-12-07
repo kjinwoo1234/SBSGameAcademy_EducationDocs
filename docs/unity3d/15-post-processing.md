@@ -17,7 +17,7 @@ Chapter 14까지는 빛으로 물체를 어떻게 밝힐지 정했습니다. 그
 
 ### 15-2 Volume과 Volume Profile
 
-URP에서는 포스트 프로세싱을 **Volume**(볼륨) 컴포넌트로 정합니다. Chapter 01의 Standard (URP) 템플릿 씬에 이미 `Global Volume` 오브젝트가 들어 있습니다.
+URP에서는 포스트 프로세싱을 **Volume**(볼륨) 컴포넌트로 정합니다. Chapter 01에서 Outdoors (URP) 템플릿으로 만든 씬에는 이미 `Global Volume` 오브젝트가 들어 있습니다.
 
 | 이름 | 뜻 |
 |---|---|
@@ -63,7 +63,7 @@ ACES로 바꾸면 화면이 조금 어두워지고 대비가 커집니다. 이 �
 | Intensity | 번지는 세기 |
 | Scatter | 얼마나 넓게 번지는가 |
 
-등불 불씨만 번지게 하려면 불씨 머티리얼을 밝게 만들어야 합니다. Chapter 02의 머티리얼에서 **Emission**을 켜고, 색 칸을 눌러 **Intensity**를 2쯤으로 올리면 Threshold 1을 넘어서 번집니다. **Emission**은 빛을 받지 않아도 스스로 빛나는 색입니다.
+등불 불씨만 번지게 하려면 불씨 머티리얼을 밝게 만들어야 합니다. 이때 쓰는 것이 **Emission**입니다. Emission은 빛을 받지 않아도 스스로 빛나는 색입니다. 불씨 머티리얼의 Inspector(Chapter 02)에서 **Emission**을 켜고, 그 색 칸을 눌러 **Intensity**를 2쯤으로 올리면 Threshold 1을 넘어서 번집니다.
 
 ### 15-5 Color Adjustments와 Vignette
 
@@ -135,15 +135,37 @@ Local Volume은 **카메라의 위치**로 들어왔는지 판단합니다. 플�
 
 Part 04가 끝났습니다. 이제 걸어 다니고 싶은 숲이 생겼습니다. 다음 장부터 이 숲에서 싸웁니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: Bloom의 Threshold를 0으로 내리면 어떤 화면이 되는지, 왜 그런지 쓰세요.
-2. 문제: 사원 안 Local Volume에 들어갔는데 화면이 바뀌지 않습니다. 확인할 곳 두 가지를 쓰세요.
-3. 문제: 들고 다니는 등불의 Mode를 Baked로 두면 어떻게 되는지 쓰세요.
+### 1. Threshold 0의 화면
 
-### 정답 포인트
+Bloom의 Threshold를 0으로 내리면 어떤 화면이 되는지, 왜 그런지 쓰세요.
 
-- Threshold 0이면 모든 밝은 곳이 번져 화면 전체가 뿌옇게 빛난다. 번질 밝기의 기준을 없앴기 때문이다. Local Volume은 Box Collider가 사원을 덮는지와, 카메라 위치가 그 안에 들어가는지, Priority가 Global Volume보다 높은지 확인한다. Baked 빛은 굽기 때 원래 자리에만 밝기를 저장하므로, 모험가가 움직여도 등불 빛이 따라오지 않고 처음 서 있던 자리 바닥만 밝다.
+<details><summary>정답</summary>
+
+모든 밝은 곳이 번져 화면 전체가 뿌옇게 빛납니다. 번질 밝기의 기준을 없앴기 때문입니다.
+
+</details>
+
+### 2. Local Volume이 안 먹을 때
+
+사원 안 Local Volume에 들어갔는데 화면이 바뀌지 않습니다. 확인할 곳 세 가지를 쓰세요.
+
+<details><summary>정답</summary>
+
+Box Collider가 사원을 덮는지, 카메라 위치가 그 안에 들어가는지, Priority가 Global Volume보다 높은지 확인합니다.
+
+</details>
+
+### 3. Baked 등불
+
+들고 다니는 등불의 Mode를 Baked로 두면 어떻게 되는지 쓰세요.
+
+<details><summary>정답</summary>
+
+Baked 빛은 굽기 때 원래 자리에만 밝기를 저장하므로, 모험가가 움직여도 등불 빛이 따라오지 않고 처음 서 있던 자리 바닥만 밝습니다.
+
+</details>
 
 ---
 

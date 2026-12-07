@@ -17,7 +17,7 @@
 
 인벤토리는 처음부터 세 덩어리로 나눠 만듭니다.
 
-| 덩어리 | 하는 일 | 이 장의 이름 |
+| 덩어리 | 하는 일 | 클래스 이름 |
 |---|---|---|
 | 아이템 정보 | "작은 물약은 이름이 무엇이고, 한 칸에 몇 개까지 담기나" | `ItemData` 에셋 |
 | 가진 것 | "3번 칸에 작은 물약 2개" 같은 칸 12개 | `Inventory`, `InventorySlot` |
@@ -66,7 +66,7 @@ namespace Lantern.Items
 
 **Icon** 칸에는 화면에 보일 작은 그림이 필요합니다. `LanternAssets`의 KayKit 묶음에는 물약 병, 금화, 열쇠 3D 모델은 있지만 2D 아이콘 그림은 없습니다. Windows의 그림판으로 64×64 크기의 단색 사각형을 그려 대신합니다. 물약은 빨강, 금화는 노랑, 열쇠는 회색으로 칠해 `Icon_PotionSmall.png`처럼 PNG로 저장하고, `Assets/_Lantern/Textures/Items`에 넣은 뒤 **Texture Type**을 `Sprite (2D and UI)`로 바꿔 **Apply**합니다. 3D 프로젝트는 그림을 3D용 `Default`로 가져오므로 바꾸지 않으면 Icon 칸에 넣을 수 없습니다.
 
-물약을 마셔 체력을 채우는 것처럼 아이템을 **쓰는** 기능은 이 장에서 만들지 않습니다. 담고, 보고, 옮기는 것까지 합니다.
+물약을 마셔 체력을 채우는 것처럼 아이템을 **쓰는** 기능은 만들지 않고, 담고, 보고, 옮기는 것까지 만듭니다.
 
 ### 29-3 InventorySlot과 Inventory
 
@@ -311,7 +311,7 @@ namespace Lantern.Items
 3. 루트에 `ItemPickup`을 붙이고 Item에 `PotionSmall`, Count에 1을 넣는다.
 4. `Assets/_Lantern/Prefabs/Items`에 프리팹으로 저장한다. 금화는 `coin.fbx`와 `Coin`, Count 10으로, 열쇠는 `key.fbx`와 `TempleKey`로 같게 만든다.
 
-숲길에 물약 넷, 금화 둘, 열쇠 하나를 놓고 실행합니다. 물약에 닿으면 사라지고, 플레이 중에 `Player`의 Inventory를 펼쳐 보면 Slots의 숫자가 29-4의 표처럼 바뀝니다. 화면이 없어도 모델이 제대로 도는지 Inspector로 먼저 확인하는 것입니다.
+숲길에 물약 넷, 금화 둘, 열쇠 하나를 놓고 실행합니다. 물약에 닿으면 사라지고, 플레이 중에 `Player`의 Inventory를 펼쳐 보면 Slots의 숫자가 29-4에서 따라간 것처럼 바뀝니다. 화면이 없어도 모델이 제대로 도는지 Inspector로 먼저 확인하는 것입니다.
 
 ### 29-7 Grid Layout Group으로 칸 늘어놓기
 
@@ -514,7 +514,7 @@ namespace Lantern.UI
 
 ### 29-10 끌기 이벤트 받기
 
-UI 위에서 마우스를 누른 채 움직이는 것을 **드래그**(Drag)라고 합니다. 2D 과정 Chapter 31의 EventSystem은 버튼 클릭뿐 아니라 드래그도 UI에 알려 줍니다. 알림을 받으려면 정해진 **인터페이스**를 구현합니다. C# 과정에서 배운 인터페이스 그대로, "이 함수들을 가지고 있겠다"는 약속입니다.
+UI 위에서 마우스를 누른 채 움직이는 것을 **드래그**(Drag)라고 합니다. 2D 과정 Chapter 31의 EventSystem은 버튼 클릭뿐 아니라 드래그도 UI에 알려 줍니다. 알림을 받으려면 정해진 **인터페이스**를 구현합니다. C# 과정 Chapter 13에서 배운 인터페이스 그대로, "이 함수들을 가지고 있겠다"는 약속입니다.
 
 | 인터페이스 | 함수 | 불리는 때 |
 |---|---|---|
@@ -633,7 +633,7 @@ public void DropOn(int index)
 
 | 오브젝트 | Rect Transform | 내용 |
 |---|---|---|
-| `Tooltip` | 피벗 (0, 1), 360×150 | Image 검정 투명도 90%, Canvas Group(Blocks Raycasts 끔), ItemTooltip |
+| `Tooltip` | 피벗 (0, 1), 360×150 | Image 검정, Alpha 90%, Canvas Group(Blocks Raycasts 끔), ItemTooltip |
 | └ `Name` | 앵커 위로 늘림, 높이 44, 위 12 | Text - TextMeshPro, 금색, 크기 30 |
 | └ `Description` | stretch, 위 60 왼쪽·오른쪽·아래 16 | Text - TextMeshPro, 흰색, 크기 24, 자동 줄바꿈 |
 
@@ -724,33 +724,69 @@ public void HideTooltip() => tooltip.Hide();
 9. 칸을 끌어 빈 칸으로 옮기기, 다른 아이템과 맞바꾸기, 같은 물약끼리 합치기를 해 본다.
 10. 가방을 연 채 W와 왼쪽 버튼을 눌러 모험가가 움직이지 않는지, 닫으면 커서가 다시 숨고 카메라가 도는지 확인한다.
 
-이 장에서는 아이템을 줍고, 칸에 담고, 끌어 옮기는 것까지입니다. 가방에 든 것을 게임을 껐다 켜도 남게 저장하는 일은 유니티 데이터베이스 과정에서 이 `Inventory`의 `GetSlot`과 `SetSlot`으로 이어서 합니다.
+아이템은 줍고, 칸에 담고, 끌어 옮기는 것까지 만들었습니다. 가방에 든 것을 게임을 껐다 켜도 남게 저장하는 일은 유니티 데이터베이스 과정에서 이 `Inventory`의 `GetSlot`과 `SetSlot`으로 이어서 합니다.
 
-### 연습문제
+## 연습문제
 
-**문제 1**
-- 문제: 아래 상태에서 `Add(PotionSmall, 4)`를 부른 뒤 앞의 세 칸이 어떻게 되는지 쓰세요.
-- 입력: 0번 칸 작은 물약 3개, 나머지는 빈 칸. 작은 물약의 Max Stack은 5
-- 출력: 0번, 1번, 2번 칸의 내용과 `Add`가 돌려주는 값
-- 조건: 29-4의 두 `for`문 순서대로 따라갈 것
+### 1. Add 따라가기
 
-**문제 2**
-- 문제: 0번 칸의 작은 물약 2개를 끌어 1번 칸의 작은 물약 4개 위에 놓았을 때 두 칸이 어떻게 되는지 쓰세요.
-- 입력: `Swap(0, 1)`, Max Stack 5
-- 출력: 0번 칸과 1번 칸의 개수
-- 조건: 29-5의 합치는 갈래로 계산할 것
+0번 칸에 작은 물약 3개가 있고 나머지는 빈 칸입니다. 작은 물약의 Max Stack은 5입니다. `Add(PotionSmall, 4)`를 부른 뒤 0번, 1번, 2번 칸의 내용과 `Add`가 돌려주는 값을 쓰세요. 29-4의 두 `for`문 순서대로 따라갑니다.
 
-**문제 3**
-- 문제: 인벤토리를 여는 동안 게임 시간을 멈추려면 `InventoryScreen`의 어디에 무엇을 더하면 되는지 쓰고, 멈췄을 때 `DragIcon`이 마우스를 따라오는지도 쓰세요.
-- 입력: 없음
-- 출력: 고칠 함수 두 곳과 더할 줄, 아이콘이 따라오는지 여부와 이유
-- 조건: 2D 과정 Chapter 33의 `Time.timeScale`을 쓸 것
+<details><summary>정답</summary>
 
-### 정답 포인트
+첫 번째 `for`가 0번 칸에 2개를 더해 5로 채우고, 남은 2개를 두 번째 `for`가 1번 빈 칸에 넣습니다.
 
-- 문제 1: 첫 번째 `for`가 0번 칸에 2개를 더해 5로 채우고, 남은 2개를 두 번째 `for`가 1번 빈 칸에 넣는다. 0번 물약 5, 1번 물약 2, 2번 빈 칸, `true`.
-- 문제 2: 같은 아이템이라 1번에 들어갈 수 있는 5 - 4 = 1개만 옮긴다. 0번 칸 1개, 1번 칸 5개.
-- 문제 3: `Open`에 `Time.timeScale = 0f;`, `Close`에 `Time.timeScale = 1f;`를 더한다. 따라온다. EventSystem의 마우스 알림과 `OnDrag`는 게임 시간과 상관없이 매 프레임 들어오고, 아이콘 위치를 시간으로 계산하지 않기 때문이다.
+```text
+0번 물약 5, 1번 물약 2, 2번 빈 칸, Add는 true
+```
+
+</details>
+
+### 2. 같은 물약끼리 합치기
+
+0번 칸의 작은 물약 2개를 끌어 1번 칸의 작은 물약 4개 위에 놓았습니다. 그래서 `Swap(0, 1)`이 불립니다. Max Stack이 5일 때 0번 칸과 1번 칸의 개수를 쓰세요. 29-5의 합치는 갈래로 계산합니다.
+
+<details><summary>정답</summary>
+
+같은 아이템이라 1번에 들어갈 수 있는 5 - 4 = 1개만 옮깁니다.
+
+```text
+0번 칸 1개, 1번 칸 5개
+```
+
+</details>
+
+### 3. 가방을 여는 동안 시간 멈추기
+
+인벤토리를 여는 동안 게임 시간을 멈추려면 `InventoryScreen`의 어느 함수 두 곳에 무엇을 더하면 되는지 쓰세요. 2D 과정 Chapter 33의 `Time.timeScale`을 씁니다. 멈췄을 때 `DragIcon`이 마우스를 따라오는지와 그 이유도 쓰세요.
+
+<details><summary>정답</summary>
+
+`Open`에 `Time.timeScale = 0f;`, `Close`에 `Time.timeScale = 1f;`를 더합니다.
+
+```csharp
+void Open()
+{
+    panel.SetActive(true);
+    openAction.action.actionMap.Disable();
+    closeAction.action.actionMap.Enable();
+    cursorLock.enabled = false;
+    Time.timeScale = 0f;
+}
+
+void Close()
+{
+    panel.SetActive(false);
+    closeAction.action.actionMap.Disable();
+    openAction.action.actionMap.Enable();
+    cursorLock.enabled = true;
+    Time.timeScale = 1f;
+}
+```
+
+아이콘은 따라옵니다. EventSystem의 마우스 알림과 `OnDrag`는 게임 시간과 상관없이 매 프레임 들어오고, 아이콘 위치를 `Time.deltaTime` 같은 시간 값으로 계산하지 않기 때문입니다.
+
+</details>
 
 ---
 

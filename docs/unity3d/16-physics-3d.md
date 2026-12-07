@@ -69,7 +69,7 @@ Rigidbody의 칸은 2D 과정과 거의 같고, 3D에서 자주 만지는 것은
 |---|---|
 | Dynamic Friction | 미끄러지는 중의 마찰. 0이면 얼음 |
 | Static Friction | 멈춰 있다 움직이기 시작할 때의 마찰 |
-| Bounciness | 튀는 정도. 1이면 떨어진 높이만큼 다시 튄다 |
+| Bounciness | 튀는 정도. 0이면 튀지 않고 1에 가까울수록 높이 튄다. 부딪힌 두 표면의 값을 평균해 쓰므로, 바닥이 0이면 1로 두어도 떨어진 높이의 절반 정도까지만 튄다 |
 
 ### 16-5 Character Controller로 밀기
 
@@ -170,6 +170,7 @@ if (Physics.Raycast(origin, direction, out RaycastHit hit, maxDistance, layerMas
 | `out RaycastHit hit` | 맞은 정보. `hit.point`, `hit.normal`, `hit.collider`, `hit.distance` |
 | `maxDistance` | 이보다 멀리는 쏘지 않는다 |
 | `layerMask` | 이 레이어만 맞는다 |
+| `QueryTriggerInteraction.Ignore` | 트리거 콜라이더는 맞지 않은 것으로 친다. Chapter 08의 `SphereCast`에서 넘긴 값과 같다 |
 
 Chapter 08의 `SphereCast`는 광선 대신 공을 굴리는 Raycast였습니다. 얇은 광선은 좁은 틈을 빠져나가지만 공은 걸리므로, 캐릭터처럼 부피가 있는 것을 검사할 때 씁니다.
 
@@ -218,7 +219,7 @@ namespace Lantern.Level
 
 - `Physics.OverlapSphereNonAlloc(중심, 반지름, 결과 배열, 레이어)`: 공 안에 걸친 콜라이더를 결과 배열에 채우고 개수를 돌려줍니다. 2D 과정에서처럼 배열을 미리 만들어 재사용합니다. 이름의 `NonAlloc`이 "새 배열을 만들지 않는다"는 뜻입니다.
 - `attachedRigidbody`: 그 콜라이더가 속한 Rigidbody입니다. 콜라이더가 자식에 있어도 부모의 Rigidbody를 찾아 줍니다.
-- `AddExplosionForce(힘, 중심, 반지름, 위로 띄움, 방식)`: 중심에서 멀어지는 방향으로 힘을 줍니다. 가까울수록 세고, 네 번째 값만큼 위로도 띄워 날아가는 느낌을 냅니다.
+- `AddExplosionForce(힘, 중심, 반지름, 위로 띄움, 방식)`: 중심에서 멀어지는 방향으로 힘을 줍니다. 가까울수록 세고, 반지름 밖에 있는 것은 힘을 받지 않습니다. 네 번째 값은 폭발 중심을 그만큼 아래에 있는 것처럼 계산하게 해서, 힘이 위쪽으로 기울어 물체가 떠오르며 날아가게 합니다.
 - `ForceMode.Impulse`: 16-5의 밀기처럼 한 번에 주는 충격입니다. 생략하면 물리 한 스텝(0.02초) 동안만 미는 힘이 되어 무거운 통은 거의 움직이지 않습니다. 충격 150을 Mass 20인 통이 중심에서 받으면 속도가 150 ÷ 20 = 7.5 m/s 바뀝니다. Mass 1인 상자는 같은 충격에 훨씬 빠르게 날아가므로 `force`를 낮춰 가며 비교합니다.
 - `Keyboard.current.bKey.wasPressedThisFrame`: Input System으로 키보드의 B 키를 바로 묻습니다. 시험용이라 액션을 만들지 않았습니다.
 - `OnDrawGizmosSelected`: 2D 과정 Chapter 18처럼 Scene 뷰에 범위를 그려 보여 줍니다.
@@ -244,24 +245,45 @@ namespace Lantern.Level
 ### 16-10 따라하기 — 밀고, 굴리고, 밟기
 
 1. 비탈 위에 Rigidbody 통을 놓아 굴러 내려오게 하고, `PM_Wood`를 입힌다.
-2. 사원 앞마당에 Box Collider와 Rigidbody를 붙인 상자 세 개를 `Prop` 레이어로 둔다.
+2. **Layer > Add Layer...** 에서 `Prop` 레이어를 만들고, 사원 앞마당에 Box Collider와 Rigidbody를 붙인 상자 세 개를 `Prop` 레이어로 둔다.
 3. `PlayerPusher`를 `Player`에 붙여 상자를 밀어 본다. 상자 위에 올라서서 걸어도 딛고 선 상자가 밀려 나가지 않는지 확인한다.
 4. `Player`의 Tag를 `Player`로 두고, 발판과 `PressurePlate`로 사원 문이 열리게 한다.
 5. `ExplosionTester`로 상자를 날려 본 뒤 지운다.
-6. `Enemy`, `PlayerAttack`, `EnemyAttack`, `Prop` 레이어를 만들고 Layer Collision Matrix를 표대로 맞춘다.
+6. `Enemy`, `PlayerAttack`, `EnemyAttack` 레이어를 만들고 Layer Collision Matrix를 표대로 맞춘다.
 
-다음 장에서는 이 판정 도구로 칼을 휘둘러 적을 때립니다.
+## 연습문제
 
-### 연습문제
+### 1. 바위의 Mesh Collider 오류
 
-1. 문제: 굴러다니는 바위에 바위 모양 그대로 Mesh Collider를 씌웠더니 Console에 오류가 납니다. 이유와 고치는 방법 두 가지를 쓰세요.
-2. 문제: `PlayerPusher`에서 `hit.moveDirection.y < -0.3f` 검사를 지우면 어떤 일이 생기는지 쓰세요.
-3. 문제: 플레이어의 화살이 플레이어 자신의 몸에 맞아 바로 사라집니다. 코드를 고치지 않고 해결하는 방법을 쓰세요.
-   - 조건: 화살은 `PlayerAttack` 레이어, 플레이어는 `Player` 레이어
+굴러다니는 바위에 바위 모양 그대로 Mesh Collider를 씌웠더니 Console에 오류가 납니다. 이유와 고치는 방법 두 가지를 쓰세요.
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- Rigidbody가 있는 움직이는 물체에 Convex를 끈 Mesh Collider는 쓸 수 없다. Mesh Collider의 Convex를 켜거나, 공이나 캡슐 콜라이더 몇 개로 바꾼다. 검사를 지우면 상자 위에 올라서 있을 때도 미는 힘이 들어가, 딛고 선 상자가 걷는 방향으로 밀려 발밑에서 빠져나간다. Project Settings > Physics의 Layer Collision Matrix에서 `PlayerAttack`과 `Player`가 만나는 칸의 체크를 끈다.
+Rigidbody가 있는 움직이는 물체에는 Convex를 끈 Mesh Collider를 쓸 수 없습니다. Mesh Collider의 Convex를 켜거나, 공이나 캡슐 콜라이더 몇 개로 바꿉니다.
+
+</details>
+
+### 2. 밀기 방향 검사 제거
+
+`PlayerPusher`에서 `hit.moveDirection.y < -0.3f` 검사를 지우면 어떤 일이 생기는지 쓰세요.
+
+<details><summary>정답</summary>
+
+상자 위에 올라서 있을 때도 미는 힘이 들어가, 딛고 선 상자가 걷는 방향으로 밀려 발밑에서 빠져나갑니다.
+
+</details>
+
+### 3. 화살이 플레이어에게 맞는 문제
+
+플레이어의 화살이 플레이어 자신의 몸에 맞아 바로 사라집니다. 코드를 고치지 않고 해결하는 방법을 쓰세요.
+
+- 조건: 화살은 `PlayerAttack` 레이어, 플레이어는 `Player` 레이어
+
+<details><summary>정답</summary>
+
+Project Settings > Physics의 Layer Collision Matrix에서 `PlayerAttack`과 `Player`가 만나는 칸의 체크를 끕니다.
+
+</details>
 
 ---
 

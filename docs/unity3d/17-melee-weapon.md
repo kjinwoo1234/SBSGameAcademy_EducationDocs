@@ -13,7 +13,7 @@
 
 2D 과정 Chapter 18에서는 "공격 시작 몇 초 뒤, 캐릭터 앞 몇 칸에 상자"를 데이터로 적고 그 상자 안을 검사했습니다. 그림이 납작해서 판정 상자를 캐릭터 앞에 두면 충분했습니다.
 
-3D 칼은 위에서 내려치기도 하고, 옆으로 베기도 하고, 몸을 돌며 휘두르기도 합니다. 캐릭터 앞의 상자 하나로는 칼이 지나간 길을 담을 수 없습니다. 그래서 이 장에서는 두 가지를 바꿉니다.
+3D 칼은 위에서 내려치기도 하고, 옆으로 베기도 하고, 몸을 돌며 휘두르기도 합니다. 캐릭터 앞의 상자 하나로는 칼이 지나간 길을 담을 수 없습니다. 그래서 두 가지를 바꿉니다.
 
 | 바꾸는 것 | 2D 과정 | 3D 과정 |
 |---|---|---|
@@ -253,7 +253,7 @@ namespace Lantern.Player
 
 ### 17-6 판정 이벤트 달기
 
-`Rig_Medium_CombatMelee.fbx` 안의 한 손 공격 클립 셋 `Melee_1H_Attack_Chop`(1타), `Melee_1H_Attack_Slice_Diagonal`(2타), `Melee_1H_Attack_Stab`(3타)을 Chapter 11의 구르기처럼 설정합니다. 이 장에서는 셋을 차례로 `Attack1`, `Attack2`, `Attack3`이라고 부릅니다. Loop Time은 끄고, Root Transform Rotation과 Position (Y)는 Bake하고, Position (XZ)는 Bake하지 않아 루트 모션으로 앞으로 내딛게 합니다.
+`Rig_Medium_CombatMelee.fbx` 안의 한 손 공격 클립 셋 `Melee_1H_Attack_Chop`(1타), `Melee_1H_Attack_Slice_Diagonal`(2타), `Melee_1H_Attack_Stab`(3타)을 Chapter 11의 구르기처럼 설정합니다. 아래에서는 셋을 차례로 `Attack1`, `Attack2`, `Attack3`이라고 부릅니다. Loop Time은 끄고, Root Transform Rotation과 Position (Y)는 Bake하고, Position (XZ)는 Bake하지 않아 루트 모션으로 앞으로 내딛게 합니다.
 
 그다음 각 클립에 Chapter 11-6의 방법으로 이벤트 셋을 답니다. Function은 모두 `AnimEvent`이고 String만 다릅니다.
 
@@ -488,19 +488,43 @@ public sealed class DamageLogger : MonoBehaviour
 6. `Player`에 `Health`를 붙이고 구르기 무적을 넣는다. `PlayerController`의 Combat Data와 Weapon 칸을 채운다.
 7. 허수아비로 콤보와 피해를 확인한다. 박자를 놓치면 콤보가 끊기는지도 확인한다.
 
-2D 과정 Chapter 20의 히트스톱과 화면 흔들림은 3D에서도 그대로 씁니다. 연습문제 3에서 직접 붙여 봅니다. 다음 장에서는 멀리 있는 적을 겨눠 쏘는 법을 배웁니다.
+2D 과정 Chapter 20의 히트스톱과 화면 흔들림은 3D에서도 그대로 씁니다. 연습문제 3에서 직접 붙여 봅니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: `PlayerAttackState.Exit`에서 `Player.Weapon.End()`를 지우면 어떤 상황에서 어떤 문제가 생기는지 쓰세요.
-2. 문제: 3타째의 피해를 30으로, 끝나는 시간을 1초로 바꾸려면 무엇을 고치면 되는지 쓰세요.
-   - 조건: 코드는 고치지 않는다
-3. 문제: 2D 과정 Chapter 20의 히트스톱을 이 게임에 붙이려면 어느 이벤트를 구독해 무엇을 하면 되는지 쓰세요.
-   - 출력: 구독할 이벤트와 하는 일
+### 1. 무기 판정 끄기 누락
 
-### 정답 포인트
+`PlayerAttackState.Exit`에서 `Player.Weapon.End()`를 지우면 어떤 상황에서 어떤 문제가 생기는지 쓰세요.
 
-- 공격 도중 `HitEnd` 전에 다른 상태로 바뀌면 판정이 켜진 채 남아, 걷기만 해도 칼에 닿은 적이 맞는다. `PlayerCombatData` 에셋의 Combo[2]에서 Damage와 Duration만 바꾼다. 허수아비나 적의 `Health.Damaged`를 구독해, 맞을 때 `Time.timeScale`을 0으로 멈췄다가, 멈춰도 흐르는 실제 시간(`Time.unscaledTime`)으로 0.05초쯤 잰 뒤 원래 값으로 되돌린다.
+<details><summary>정답</summary>
+
+공격 도중 `HitEnd` 전에 다른 상태로 바뀌면 판정이 켜진 채 남습니다. 그러면 걷기만 해도 칼에 닿은 적이 맞습니다.
+
+</details>
+
+### 2. 3타 수치 바꾸기
+
+3타째의 피해를 30으로, 끝나는 시간을 1초로 바꾸려면 무엇을 고치면 되는지 쓰세요.
+
+- 조건: 코드는 고치지 않는다
+
+<details><summary>정답</summary>
+
+`PlayerCombatData` 에셋의 Combo[2]에서 Damage와 Duration만 바꿉니다.
+
+</details>
+
+### 3. 히트스톱 붙이기
+
+2D 과정 Chapter 20의 히트스톱을 이 게임에 붙이려면 어느 이벤트를 구독해 무엇을 하면 되는지 쓰세요.
+
+- 출력: 구독할 이벤트와 하는 일
+
+<details><summary>정답</summary>
+
+허수아비나 적의 `Health.Damaged`를 구독합니다. 맞을 때 `Time.timeScale`을 0으로 멈췄다가, 멈춰도 흐르는 실제 시간(`Time.unscaledTime`)으로 0.05초쯤 잰 뒤 원래 값으로 되돌립니다.
+
+</details>
 
 ---
 

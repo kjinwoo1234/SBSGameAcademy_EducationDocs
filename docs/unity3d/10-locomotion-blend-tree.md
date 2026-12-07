@@ -186,7 +186,7 @@ if (input.JumpPressed && CanJump())
 
 ![Animator 창의 상태와 전이: 1 기본 상태 Locomotion, 2 JumpStart, 3 JumpAir, 4 JumpLand, 5 각 상태를 잇는 화살표](./img/10-jump-states.png)
 
-`Locomotion → JumpAir`는 점프 없이 단에서 걸어 떨어질 때를 위한 전이입니다. `JumpStart → JumpLand`는 낮은 턱으로 뛰어올라 `JumpStart`가 끝나기도 전에 착지했을 때를 위한 전이입니다. `VerticalSpeed` 조건을 함께 둔 이유는, 점프한 첫 프레임에는 아직 발밑에 바닥이 잡혀 `Grounded`가 잠깐 `true`일 수 있기 때문입니다.
+`Locomotion → JumpAir`는 점프 없이 단에서 걸어 떨어질 때를 위한 전이입니다. `JumpStart → JumpLand`는 낮은 턱으로 뛰어올라 `JumpStart`가 끝나기도 전에 착지했을 때를 위한 전이입니다. `VerticalSpeed` 조건은 내려오는 중일 때만 착지로 보도록 한 번 더 확인하는 안전장치입니다. Chapter 08에서 오르는 중(`rising`)에는 `IsGrounded`를 `false`로 두었으므로 보통은 `Grounded`만으로도 맞게 동작하지만, 바닥 판정 코드를 나중에 고쳐도 점프 직후 착지 동작이 나오지 않게 막아 줍니다.
 
 `JumpLand → Locomotion`은 착지 동작이 다 끝날 때까지 기다리지 않도록 Exit Time을 0.6으로 둡니다. 착지하자마자 바로 달려 나가고 싶은 플레이어를 붙잡아 두면 답답하기 때문입니다.
 
@@ -200,18 +200,39 @@ if (input.JumpPressed && CanJump())
 6. 실행해 걷기, 달리기, 멈추기, 점프, 단에서 걸어 떨어지기를 해 본다.
 7. 실행 중 Animator 창을 열어 두고 파란 막대가 어느 상태에 있는지, Speed 값이 어떻게 바뀌는지 본다.
 
-이제 모험가는 사람처럼 움직입니다. 다음 장에서는 거꾸로 **동작이 캐릭터를 움직이는** 루트 모션과, 동작의 특정 순간에 코드를 부르는 애니메이션 이벤트를 배웁니다.
+이제 모험가는 걷고, 달리고, 뛰는 동작이 이동 속도와 맞습니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 블렌드 트리의 Threshold를 Automate Thresholds로 0, 0.5, 1로 둔 채 `Speed`에 실제 속도를 넣으면 어떤 일이 생기는지 쓰세요.
-   - 조건: 걷기 속도 2일 때 어떤 동작이 나오는지 포함할 것
-2. 문제: `Acceleration`을 200으로 올렸을 때와 5로 내렸을 때 조작감이 어떻게 달라지는지 쓰세요.
-3. 문제: 단에서 걸어 떨어졌는데 `JumpStart` 동작이 나온다면 어느 전이가 잘못됐을지 쓰세요.
+### 1. 자동 Threshold
 
-### 정답 포인트
+블렌드 트리의 Threshold를 Automate Thresholds로 0, 0.5, 1로 둔 채 `Speed`에 실제 속도를 넣으면 어떤 일이 생기는지 쓰세요. 걷기 속도 2일 때 어떤 동작이 나오는지 포함합니다.
 
-- 속도가 1만 넘어도 블렌드 트리의 마지막 Threshold를 넘은 것으로 보여 걷기 속도 2에서 이미 달리기 동작이 나온다. 발은 빨리 뛰는데 몸은 천천히 가서 제자리 뛰기처럼 보인다. 200이면 거의 바로 최고 속도가 되어 날렵하지만 딱딱하고, 5면 1초 넘게 걸려 묵직하지만 굼뜨다. 걸어 떨어질 때는 `Jump` 트리거가 없어야 하므로 `Locomotion → JumpStart`의 조건이 `Jump`가 아니라 `Grounded` false로 잘못 들어간 경우다.
+<details><summary>정답</summary>
+
+속도가 1만 넘어도 블렌드 트리의 마지막 Threshold를 넘은 것으로 보여, 걷기 속도 2에서 이미 달리기 동작(`Running_A`)이 나옵니다. 발은 빨리 뛰는데 몸은 천천히 가서 제자리 뛰기처럼 보입니다.
+
+</details>
+
+### 2. 가속 값 바꾸기
+
+`Acceleration`을 200으로 올렸을 때와 5로 내렸을 때 조작감이 어떻게 달라지는지 쓰세요.
+
+<details><summary>정답</summary>
+
+200이면 달리기 속도 5.5까지 약 0.03초라 거의 바로 최고 속도가 되어 날렵하지만 딱딱합니다. 5면 약 1.1초가 걸려 묵직하지만 굼뜹니다.
+
+</details>
+
+### 3. 잘못된 전이 찾기
+
+단에서 걸어 떨어졌는데 `JumpStart` 동작이 나온다면 어느 전이가 잘못됐을지 쓰세요.
+
+<details><summary>정답</summary>
+
+걸어 떨어질 때는 `Jump` 트리거가 없어야 하므로 `Locomotion → JumpStart`의 조건이 `Jump`가 아니라 `Grounded` false로 잘못 들어간 경우입니다. 걸어 떨어질 때는 `Locomotion → JumpAir`가 동작해야 합니다.
+
+</details>
 
 ---
 

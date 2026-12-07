@@ -13,7 +13,7 @@
 
 2D 과정 Chapter 32에서 소리의 세 부품(AudioClip, AudioSource, AudioListener)과 `SoundManager`를 만들었고, 함정 소리는 Spatial Blend를 3D로 두어 멀수록 작게 했습니다. 3D 게임에서는 거의 **모든 소리가 위치를 가집니다.** 해골의 발소리, 궁수의 활시위, 골렘의 주먹, 흐르는 시냇물이 모두 그 자리에서 나야 플레이어가 소리만으로 "왼쪽 뒤에 적이 있다"를 알 수 있습니다.
 
-소리가 여기저기 흩어지면 2D 과정의 방식으로는 문제가 하나 생깁니다. 설정 화면의 "효과음 음량"을 바꿀 때, 씬 곳곳의 AudioSource 수십 개를 모두 찾아 `volume`을 바꿔야 합니다. 이 장에서는 **Audio Mixer**로 이 문제를 풉니다.
+소리가 여기저기 흩어지면 2D 과정의 방식으로는 문제가 하나 생깁니다. 설정 화면의 "효과음 음량"을 바꿀 때, 씬 곳곳의 AudioSource 수십 개를 모두 찾아 `volume`을 바꿔야 합니다. **Audio Mixer**를 쓰면 소리를 몇 개의 묶음으로 모아 묶음마다 음량을 한 번에 바꿀 수 있습니다.
 
 ### 23-2 귀는 어디에 둘까
 
@@ -101,7 +101,34 @@ namespace Lantern.Audio
 
 `PlayerAnimation`의 `OnAnimationEvent`에서 `Debug.Log("발소리")`를 지우고 `footstep.Play();`를 부르게 합니다. `footstep`은 `[SerializeField] RandomClipPlayer footstep;` 칸으로 만들어 `FootstepAudio`를 넣습니다.
 
-해골에게도 같은 `FootstepAudio`를 달고, `EnemyAnimationEvents`의 `EventFired`를 구독해 `Footstep`이 오면 재생하는 짧은 스크립트를 붙입니다. 해골이 등 뒤에서 다가오는 소리가 들립니다. 칼 휘두르는 소리, 맞는 소리, 화염구 터지는 소리도 같은 `RandomClipPlayer`를 그 자리에 두고 이벤트에서 부릅니다.
+해골에게도 같은 `FootstepAudio`를 달고, Chapter 20의 `EnemyAnimationEvents`가 보내는 `EventFired`를 구독해 `Footstep`이 오면 재생하는 짧은 스크립트를 해골 루트에 붙입니다.
+
+```csharp
+using Lantern.Enemies;
+using UnityEngine;
+
+namespace Lantern.Audio
+{
+    /// <summary>적의 애니메이션 이벤트 중 Footstep이 오면 발소리를 낸다.</summary>
+    public sealed class EnemyFootsteps : MonoBehaviour
+    {
+        [SerializeField] EnemyAnimationEvents animationEvents;
+        [SerializeField] RandomClipPlayer footstep;
+
+        void OnEnable() => animationEvents.EventFired += OnAnimationEvent;
+
+        void OnDisable() => animationEvents.EventFired -= OnAnimationEvent;
+
+        void OnAnimationEvent(string eventName)
+        {
+            if (eventName == "Footstep")
+                footstep.Play();
+        }
+    }
+}
+```
+
+**Animation Events** 칸에는 해골의 `Visual`을, **Footstep** 칸에는 해골의 `FootstepAudio`를 넣습니다. 실행해서 해골을 등지고 서 있으면, 해골이 등 뒤에서 다가오는 발소리가 들립니다. 칼 휘두르는 소리, 맞는 소리, 화염구 터지는 소리도 같은 `RandomClipPlayer`를 그 자리에 두고 이벤트에서 부릅니다.
 
 ### 23-5 Audio Mixer
 
@@ -162,7 +189,7 @@ namespace Lantern.Audio
 #### 코드 해석
 
 - `using UnityEngine.Audio;`: `AudioMixer`가 들어 있는 이름 공간입니다.
-- `mixer.SetFloat("이름", 값)`: 노출한 이름으로 값을 바꿉니다. 이름이 틀리면 아무 일도 일어나지 않고 `false`만 돌려주므로 23-6의 이름과 똑같이 적습니다.
+- `mixer.SetFloat("이름", 값)`: 노출한 이름으로 값을 바꿉니다. 이름이 틀리면 아무 일도 일어나지 않고 `false`만 돌려주므로 위 3단계에서 바꾼 이름과 대소문자까지 똑같이 적습니다.
 - `Mathf.Log10(음량) * 20f`: 0~1 음량을 데시벨로 바꾸는 식입니다. 1이면 0dB, 0.5면 약 -6dB, 0.1이면 -20dB, 0.0001이면 -80dB입니다.
 - `Mathf.Max(volume, 0.0001f)`: 0의 로그는 계산할 수 없으므로 아주 작은 값으로 막습니다. 슬라이더를 0으로 내리면 -80dB이 되어 들리지 않습니다.
 - 첫 `Apply()`를 `OnEnable`이 아니라 `Start`에서 부르는 이유: 씬이 열릴 때 Mixer는 처음 값으로 한 번 되돌아갑니다. `Awake`나 `OnEnable`에서 `SetFloat`으로 넣은 값은 이때 덮여 사라지므로, 저장된 음량은 `Start`에서 넣어야 적용됩니다.
@@ -213,17 +240,37 @@ Chapter 15의 Local Volume처럼 **귀의 위치**로 판단합니다. 귀는 �
 6. 숲 바람, 시냇물, 등불 불꽃 환경음을 놓는다.
 7. 실행해 눈을 감고 해골이 어느 쪽에서 다가오는지 소리로 알 수 있는지, 사원 안에서 발소리가 울리는지 확인한다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 설정 음량 0.25를 데시벨로 바꾸면 대략 얼마인지 쓰세요.
-   - 조건: log10(0.25)는 약 -0.6
-2. 문제: 발소리 AudioSource의 Volume Rolloff를 Linear, Min Distance 1, Max Distance 5로 두면 어떤 일이 생기는지 쓰세요.
-   - 조건: 귀는 카메라에 있고 모험가와 4미터 떨어져 있다
-3. 문제: 효과음을 Mixer로 줄이게 바꾼 뒤에도 어떤 AudioSource의 `volume`에 `GameSettings.SfxVolume`을 넣는 코드가 남아 있으면 어떻게 되는지 쓰세요.
+### 1. 음량을 데시벨로
 
-### 정답 포인트
+설정 음량 0.25를 데시벨로 바꾸면 대략 얼마인지 쓰세요. log10(0.25)는 약 -0.6입니다.
 
-- -0.6 × 20 = 약 -12dB. 발밑에서 카메라까지 이미 4미터라 Linear로 (5 - 4) ÷ (5 - 1) = 4분의 1까지 줄어 작게 들리고, 카메라가 조금만 멀어지거나 위로 올라가면 아예 들리지 않는다. 설정 음량이 Mixer에서 한 번, AudioSource에서 또 한 번 곱해져 두 번 줄어든다. 설정 0.5면 실제로는 0.25만큼 작게 들린다.
+<details><summary>정답</summary>
+
+`Mathf.Log10(0.25f) * 20f`이므로 -0.6 × 20 = 약 -12dB입니다.
+
+</details>
+
+### 2. 너무 짧은 Max Distance
+
+발소리 AudioSource의 Volume Rolloff를 Linear, Min Distance 1, Max Distance 5로 두면 어떤 일이 생기는지 쓰세요. 귀는 카메라에 있고 모험가와 4미터 떨어져 있습니다.
+
+<details><summary>정답</summary>
+
+발밑에서 카메라까지 이미 4미터라, Linear로 (5 - 4) ÷ (5 - 1) = 4분의 1 크기까지 줄어 작게 들립니다. 카메라가 조금만 멀어지거나 위로 올라가 5미터를 넘으면 아예 들리지 않습니다.
+
+</details>
+
+### 3. 두 번 줄어드는 음량
+
+효과음을 Mixer로 줄이게 바꾼 뒤에도 어떤 AudioSource의 `volume`에 `GameSettings.SfxVolume`을 넣는 코드가 남아 있으면 어떻게 되는지 쓰세요.
+
+<details><summary>정답</summary>
+
+설정 음량이 Mixer에서 한 번, AudioSource에서 또 한 번 곱해져 두 번 줄어듭니다. 설정이 0.5면 Mixer에서 0.5배, AudioSource에서 다시 0.5배가 되어 원래의 0.25배 크기로 들립니다.
+
+</details>
 
 ---
 

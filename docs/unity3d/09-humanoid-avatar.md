@@ -45,7 +45,7 @@ Unity는 사람 모양 뼈대를 **약속된 이름표**에 연결해 두는 방
 1. Project 창에서 Chapter 03의 모험가 모델 `KayKit_Adventurers/KayKit_Adventurers_2.0_FREE/Characters/fbx/Knight.fbx`를 선택한다.
 2. Inspector의 **Rig** 탭을 열고 **Animation Type**을 `Humanoid`로 바꾼다.
 3. **Avatar Definition**이 `Create From This Model`인지 확인하고 **Apply**를 누른다.
-4. 성공하면 **Configure...** 버튼 옆에 체크 표시가 생기고, Project 창의 `Knight.fbx` 옆에 `KnightAvatar`가 생긴다.
+4. 성공하면 **Configure...** 버튼 옆에 체크 표시가 생긴다. Project 창에서 `Knight.fbx` 왼쪽 화살표를 눌러 펼치면 그 안에 `KnightAvatar`가 생겨 있다.
 
 ![Knight.fbx의 Rig 탭: 1 Animation Type Humanoid, 2 Avatar Definition Create From This Model, 3 Configure 버튼 옆의 체크 표시, 4 Apply 버튼, 5 Project 창에 생긴 KnightAvatar](./img/09-rig-humanoid.png)
 
@@ -78,7 +78,7 @@ Unity는 뼈 이름과 위치를 보고 약속의 이름표를 스스로 연결�
 |---|---|---|---|
 | Loop Time | 끝나면 처음부터 반복 | 켬 | 끔 |
 | Loop Pose | 끝과 처음 자세를 맞춰 이음매를 없앤다 | 켬 | 끔 |
-| Root Transform Rotation > Bake Into Pose | 동작 중 몸이 도는 것을 제자리 회전으로 바꾼다 | 켬 | 켬 |
+| Root Transform Rotation > Bake Into Pose | 동작 중 몸이 도는 것을 자세에만 넣어, 캐릭터가 보는 방향은 바꾸지 않는다 | 켬 | 켬 |
 | Root Transform Position (Y) > Bake Into Pose | 동작 중 몸이 오르내리는 것을 제자리로 바꾼다 | 켬 | 켬 |
 | Root Transform Position (XZ) > Bake Into Pose | 동작 중 몸이 앞으로 가는 것을 제자리로 바꾼다 | 켬 | Chapter 11에서 정한다 |
 
@@ -129,18 +129,42 @@ Animator는 `Player`가 아니라 `Visual`에 붙어 있다는 점을 기억하�
 6. 실행해 숨 쉬는 모험가를 확인한다. 걸어 보면 서 있는 자세로 미끄러진다.
 7. `Mannequin_Large`로 리타기팅을 해 본 뒤 마네킹을 지운다.
 
-다음 장에서는 걷는 속도에 맞춰 서기, 걷기, 달리기 동작이 자연스럽게 섞이게 합니다.
+## 연습문제
 
-### 연습문제
+### 1. Animation Type 고르기
 
-1. 문제: 아래 세 캐릭터의 Animation Type을 Generic과 Humanoid 중에서 고르고 이유를 쓰세요.
-   - 입력: 두 발로 걷는 오크, 네 발로 걷는 늑대, 열리고 닫히는 보물 상자
-2. 문제: 달리기 동작의 Root Transform Position (XZ)에서 Bake Into Pose를 끄고, Animator의 Apply Root Motion을 켠 채 Character Controller로도 움직이면 어떤 일이 생기는지 쓰세요.
-3. 문제: 새로 받은 캐릭터를 Humanoid로 바꿨더니 Configure 화면에 빨간 동그라미가 두 개 있습니다. 해 볼 수 있는 방법 두 가지를 쓰세요.
+두 발로 걷는 오크, 네 발로 걷는 늑대, 열리고 닫히는 보물 상자의 Animation Type을 Generic과 Humanoid 중에서 고르고 이유를 쓰세요.
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 오크는 사람 뼈대라 Humanoid로 다른 동작을 함께 쓴다. 늑대는 네 발이라 Humanoid 약속에 맞지 않아 Generic. 상자는 뼈가 한두 개뿐이라 Generic(뼈가 없으면 None). Bake를 끄면 동작이 앞으로 가는 만큼과 코드가 옮기는 만큼이 더해져 발과 바닥이 맞지 않고 미끄러진다. 빨간 칸은 오른쪽 동그라미를 눌러 맞는 뼈를 직접 고르거나 Mapping > Automap을 다시 누르고, T자 자세가 아니면 Pose > Enforce T-Pose를 누른다.
+- 오크: Humanoid. 사람과 같은 뼈대라 아바타를 거쳐 다른 사람 모델의 동작을 함께 쓸 수 있다.
+- 늑대: Generic. 네 발 뼈대는 Humanoid의 약속된 사람 뼈대에 맞지 않는다.
+- 보물 상자: Generic. 뚜껑 뼈 한두 개를 자기 이름 그대로 움직이면 된다. 뼈가 아예 없으면 None으로 둔다.
+
+</details>
+
+### 2. 두 번 움직이는 달리기
+
+달리기 동작의 Root Transform Position (XZ)에서 Bake Into Pose를 끄고, Animator의 Apply Root Motion을 켠 채 Character Controller로도 움직이면 어떤 일이 생기는지 쓰세요.
+
+<details><summary>정답</summary>
+
+동작이 루트를 앞으로 옮기는 만큼과 코드가 Character Controller로 옮기는 만큼이 더해집니다. 캐릭터가 의도보다 빨리 나아가고, 발과 바닥이 맞지 않아 미끄러져 보입니다.
+
+</details>
+
+### 3. 빨간 동그라미 고치기
+
+새로 받은 캐릭터를 Humanoid로 바꿨더니 Configure 화면에 빨간 동그라미가 두 개 있습니다. 해 볼 수 있는 방법 두 가지를 쓰세요.
+
+<details><summary>정답</summary>
+
+- 빨간 칸 오른쪽의 작은 동그라미를 눌러 맞는 뼈를 직접 고른다.
+- 아래 **Mapping > Automap**을 다시 누른다.
+
+캐릭터가 T자 자세가 아니면 **Pose > Enforce T-Pose**도 함께 누릅니다.
+
+</details>
 
 ---
 

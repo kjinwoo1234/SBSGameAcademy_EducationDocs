@@ -162,7 +162,7 @@ void SpawnHitEffect(Collider hit, Vector3 direction)
 
 먼저 부모로 쓸 연기를 만듭니다. 묶음에서 **가장 오래 사는 것을 부모로** 두는 이유는 아래에서 설명합니다.
 
-1. **+ > Effects > Particle System**으로 `FX_FireballExplosion`을 만든다.
+1. **+ > Effects > Particle System**으로 `FX_FireballExplosion`을 만들고 Rotation을 (0, 0, 0)으로 바꾼다. 게임에서는 27-10대로 회전 없이 만들어지므로, 씬에서도 같은 모습으로 보며 설정하려는 것이다.
 2. **Main**: Duration `0.5`, Looping 끄기, Start Lifetime `0.8 ~ 1.4`, Start Speed `0.5 ~ 1.5`, Start Size `0.6 ~ 1.2`, Start Rotation `0 ~ 360`, Start Color는 A를 150쯤으로 낮춘 어두운 회색, Gravity Modifier `-0.05`, Simulation Space `World`, Stop Action `Destroy`.
 3. **Emission**: Rate over Time `0`, Burst Time `0`, Count `12`.
 4. **Shape**: Shape `Sphere`, Radius `0.3`.
@@ -202,7 +202,7 @@ Stop Action Destroy는 **그 Particle System 하나**가 끝났는지만 봅니�
 1. `FX_FireballExplosion`을 우클릭해 자식 Particle System `Debris`를 만든다. 이번에는 Rotation을 (-90, 0, 0) 그대로 둔다.
 2. **Main**: Duration `0.3`, Looping 끄기, Start Lifetime `0.8 ~ 1.2`, Start Speed `3 ~ 6`, Start Size `0.08 ~ 0.15`, Gravity Modifier `1`, Simulation Space `World`.
 3. **3D Start Rotation**을 켠다. 칸이 X, Y, Z 셋으로 나뉜다. 각각 Random Between Two Constants로 `0 ~ 360`을 넣는다.
-4. **Emission**: Burst Count `8`. **Shape**: `Hemisphere`, Radius `0.1`.
+4. **Emission**: Rate over Time `0`, Burst Count `8`. **Shape**: `Hemisphere`, Radius `0.1`.
 5. **Collision**을 켜고 **Type**을 `World`, **Bounce**를 `0.3`으로 둔다. 돌조각이 바닥에 맞고 통통 튄다.
 6. **Size over Lifetime**: 끝에서 0이 되는 곡선.
 7. **Renderer**: Render Mode `Mesh`, **Mesh** 칸에 `Cube`, Material에 Chapter 02의 `M_Stone`.
@@ -236,8 +236,6 @@ Chapter 18의 `Projectile`에는 이미 `hitEffectPrefab` 칸이 있고, 무언�
 7. 실행해 화염구를 쏘고, 폭발이 끝난 뒤 Hierarchy에서 `FX_FireballExplosion(Clone)`이 저절로 사라지는지 확인한다.
 8. Chapter 25의 Frame Debugger로 돌조각은 `DrawOpaqueObjects`, 불과 연기는 `DrawTransparentObjects`에 들어 있는지 확인한다.
 
-이 장에서는 한 번 터지고 사라지는 타격·폭발 이펙트까지입니다. 스태미나와 쿨다운을 화면에 보여 주는 HUD는 Chapter 28에서 만듭니다.
-
 ### 27-12 Chapter 21을 마친 뒤 — 화살과 바위의 먼지
 
 Chapter 20의 화살과 Chapter 21의 골렘 바위는 모두 `Fireball` 프리팹을 복제해 만들었습니다. 그래서 27-10을 먼저 했다면 **화살이 맞아도 화염구처럼 불꽃이 터집니다.** 화살과 바위에는 먼지가 어울립니다.
@@ -250,26 +248,49 @@ Chapter 20의 화살과 Chapter 21의 골렘 바위는 모두 `Fireball` 프리�
 
 골렘 바위가 맞은 자리에 큰 흙먼지와 돌조각이 튀면, Chapter 21의 바닥 예고와 함께 "저기 맞으면 아프다"는 것이 더 분명해집니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 27-7의 `SpawnHitEffect`에서 `Quaternion.LookRotation(direction)` 대신 `Quaternion.identity`를 넘기면 불똥이 어떻게 튀는지 쓰세요.
-   - 입력: `FX_SwordSpark`의 Shape는 Cone이다
-   - 출력: 불똥이 튀는 방향과 이유
-   - 조건: 플레이어가 여러 방향에서 허수아비를 벤다고 가정한다
-2. 문제: `FX_FireballExplosion`의 부모를 `Fire`로, 연기를 그 자식으로 바꾸고 Stop Action Destroy를 부모 `Fire`에만 두면 어떤 일이 생기는지 쓰세요.
-   - 입력: 27-8의 수명 표
-   - 출력: 화면에 보이는 문제와 이유
-   - 조건: 수명은 최대값으로 계산한다
-3. 문제: 연기 머티리얼 `M_FX_Smoke`의 Blending Mode를 `Additive`로 바꾸면 어두운 숲에서 연기가 어떻게 보이는지 쓰세요.
-   - 입력: 연기의 Start Color는 어두운 회색이다
-   - 출력: 보이는 모습과 이유
-   - 조건: 27-2의 표를 근거로
+### 1. 회전 없이 넘긴 불똥 방향
 
-### 정답 포인트
+27-7의 `SpawnHitEffect`에서 `Quaternion.LookRotation(direction)` 대신 `Quaternion.identity`를 넘기면 불똥이 어떻게 튀는지 쓰세요.
 
-- 1번: 회전이 없으면 원뿔이 늘 월드의 +z쪽으로 열려, 어느 방향에서 베든 불똥이 같은 쪽으로만 튄다. 원뿔은 이펙트의 +z로 열리는데, 그 +z를 맞은 방향으로 돌려 주는 것이 `LookRotation(direction)`이었기 때문이다.
-- 2번: `Fire`는 최대 0.45초 만에 끝나 부모가 지워지고, 함께 자식 연기도 지워진다. 연기는 원래 1.4초까지 살아야 하는데 0.45초에 뚝 끊겨 사라진다. Stop Action은 자기 Particle System만 보기 때문이다.
-- 3번: 연기가 뒤를 가리지 못하고 밝기를 더하기만 해서, 어둡게 덮어야 할 자리가 오히려 뿌옇게 밝아진다. 어두운 회색은 더하는 밝기가 작아 거의 보이지 않는다. 연기처럼 뒤를 가려야 하는 것은 덮는 방식인 Alpha가 맞다.
+- 입력: `FX_SwordSpark`의 Shape는 Cone입니다
+- 출력: 불똥이 튀는 방향과 이유
+- 조건: 플레이어가 여러 방향에서 허수아비를 벤다고 가정합니다
+
+<details><summary>정답</summary>
+
+회전이 없으면 원뿔이 늘 월드의 +z쪽으로 열려, 어느 방향에서 베든 불똥이 같은 쪽으로만 튑니다. 원뿔은 이펙트의 +z로 열리는데, 그 +z를 맞은 방향으로 돌려 주는 것이 `LookRotation(direction)`이었기 때문입니다.
+
+</details>
+
+### 2. 부모만 Destroy한 화염구
+
+`FX_FireballExplosion`의 부모를 `Fire`로, 연기를 그 자식으로 바꾸고 Stop Action Destroy를 부모 `Fire`에만 두면 어떤 일이 생기는지 쓰세요.
+
+- 입력: 27-8의 수명 표
+- 출력: 화면에 보이는 문제와 이유
+- 조건: 수명은 최대값으로 계산합니다
+
+<details><summary>정답</summary>
+
+`Fire`는 최대 0.45초 만에 끝나 부모가 지워지고, 함께 자식 연기도 지워집니다. 연기는 원래 1.4초까지 살아야 하는데 0.45초에 뚝 끊겨 사라집니다. Stop Action은 자기 Particle System만 보기 때문입니다.
+
+</details>
+
+### 3. 연기에 Additive 쓰기
+
+연기 머티리얼 `M_FX_Smoke`의 Blending Mode를 `Additive`로 바꾸면 어두운 숲에서 연기가 어떻게 보이는지 쓰세요.
+
+- 입력: 연기의 Start Color는 어두운 회색입니다
+- 출력: 보이는 모습과 이유
+- 조건: 27-2의 표를 근거로
+
+<details><summary>정답</summary>
+
+연기가 뒤를 가리지 못하고 밝기를 더하기만 해서, 어둡게 덮어야 할 자리가 오히려 뿌옇게 밝아집니다. 어두운 회색은 더하는 밝기가 작아 거의 보이지 않습니다. 연기처럼 뒤를 가려야 하는 것은 덮는 방식인 Alpha가 맞습니다.
+
+</details>
 
 ---
 

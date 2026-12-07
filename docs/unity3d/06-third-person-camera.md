@@ -92,8 +92,8 @@ Scene 뷰에서 `CM PlayerCamera`를 선택하면 `Player` 둘레에 궤도 선�
 1. `LanternControls`를 열고 `Gameplay`에 `Look` 액션을 만든다. **Action Type**은 `Value`, **Control Type**은 `Vector 2`로 둔다.
 2. 바인딩에 `Delta [Mouse]`를 지정한다. **Delta**는 직전 프레임부터 마우스가 움직인 거리다. 저장한다.
 3. `CM PlayerCamera`의 **Cinemachine Input Axis Controller**에서 **Look Orbit X** 항목을 펼친다.
-4. **Input Action** 칸에 `Gameplay/Look`을 넣는다. Look Orbit X는 그 값의 x(좌우)를 Horizontal Axis에 넣는다.
-5. **Look Orbit Y**도 펼쳐 같은 `Gameplay/Look`을 넣는다. y(위아래)는 Vertical Axis에 들어간다.
+4. Project 창에서 `LanternControls`를 펼쳐 `Gameplay/Look`을 **Input Action** 칸에 끌어다 놓는다. 처음에 들어 있던 Cinemachine 기본 액션 `Player/Look`은 이것으로 바뀐다. Look Orbit X는 그 값의 x(좌우)를 Horizontal Axis에 넣는다.
+5. **Look Orbit Y**도 펼쳐 같은 `Gameplay/Look`을 끌어다 놓는다. y(위아래)는 Vertical Axis에 들어간다.
 6. 실행하고 마우스를 움직여 본다.
 
 ![Input Axis Controller: 1 Look Orbit X의 Input Action(Gameplay/Look)과 Gain, 2 Look Orbit Y의 Input Action과 Gain](./img/06-input-axis-controller.png)
@@ -104,7 +104,7 @@ Scene 뷰에서 `CM PlayerCamera`를 선택하면 `Player` 둘레에 궤도 선�
 
 ### 06-7 마우스 커서 가두기
 
-마우스로 카메라를 돌리다 보면 커서가 화면 밖으로 나가 다른 창을 누르게 됩니다. 게임 중에는 커서를 숨기고 화면 가운데에 가둡니다. `Assets/_Lantern/Scripts/Core`에 아래 스크립트를 만들어 `CM PlayerCamera`에 붙입니다.
+마우스로 카메라를 돌리다 보면 커서가 화면 밖으로 나가 다른 창을 누르게 됩니다. 게임 중에는 커서를 숨기고 화면 가운데에 가둡니다. `Assets/_Lantern/Scripts` 아래에 `Core` 폴더를 만들고, 그 안에 아래 스크립트를 만들어 `CM PlayerCamera`에 붙입니다.
 
 ```csharp
 using UnityEngine;
@@ -141,7 +141,7 @@ namespace Lantern.Core
 
 ### 06-8 벽에 가려지지 않게
 
-그레이박스 벽 가까이에 서서 카메라를 벽 쪽으로 돌려 보세요. 카메라가 벽 너머로 넘어가 캐릭터 대신 벽만 보입니다. Cinemachine의 **Deoccluder** 확장을 붙이면 카메라와 대상 사이를 무언가 가릴 때 카메라를 대상 쪽으로 당겨 옵니다.
+그레이박스 벽 가까이에 서서 카메라를 벽 쪽으로 돌려 봅니다. 카메라가 벽 너머로 넘어가 캐릭터 대신 벽만 보입니다. Cinemachine의 **Deoccluder** 확장을 붙이면 카메라와 대상 사이를 무언가 가릴 때 카메라를 대상 쪽으로 당겨 옵니다.
 
 먼저 플레이어의 콜라이더가 카메라를 가리는 물체로 잡히지 않도록 레이어를 나눕니다. 2D 과정 Chapter 08에서 레이어를 만든 방법과 같습니다.
 
@@ -166,19 +166,42 @@ namespace Lantern.Core
 6. `Player` 레이어를 만들어 플레이어에 지정하고, Deoccluder를 추가해 Collide Against에 `Player`가 빠져 있는지 확인한다.
 7. 실행해 마우스로 카메라를 한 바퀴 돌리고, 벽 쪽으로 돌려 카메라가 앞으로 당겨지는지 확인한다.
 
-지금은 카메라를 돌려도 `W`를 누르면 늘 월드의 +z로 걸어갑니다. 카메라가 뒤를 보고 있으면 `W`를 눌렀는데 화면 아래쪽으로 걸어오니 이상합니다. 다음 장에서 이 문제를 고칩니다.
+지금은 카메라를 돌려도 `W`를 누르면 늘 월드의 +z로 걸어갑니다. 카메라가 뒤를 보고 있으면 `W`를 눌렀는데 화면 아래쪽으로 걸어오니 이상합니다. 이 문제는 Chapter 07에서 고칩니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: Orbital Follow와 Rotation Composer가 각각 카메라의 무엇을 정하는지 한 줄씩 쓰세요.
-2. 문제: 카메라를 캐릭터에서 더 멀리, 그리고 땅 쪽으로 더 낮게 내려가게 하려면 어느 칸을 어떻게 바꿔야 하는지 쓰세요.
-   - 입력: Radius 4, Vertical Range (-10, 60)
-   - 출력: 바꿀 칸과 값의 예
-3. 문제: Deoccluder의 Collide Against에 `Player` 레이어까지 체크하면 어떤 일이 생길지 쓰세요.
+### 1. 카메라 구성 요소의 역할
 
-### 정답 포인트
+Orbital Follow와 Rotation Composer가 각각 카메라의 무엇을 정하는지 한 줄씩 쓰세요.
 
-- Orbital Follow는 대상 둘레의 궤도 위 위치를, Rotation Composer는 대상을 화면 자리에 맞추는 방향을 정한다. 더 멀리는 Radius를 6처럼 키우고, 더 낮게는 Vertical Range 최솟값을 -30처럼 내린다. `Player`까지 체크하면 플레이어의 캡슐을 장애물로 보고 카메라가 캐릭터 몸 안으로 당겨지거나 계속 떨린다.
+<details><summary>정답</summary>
+
+Orbital Follow는 대상 둘레의 궤도 위 위치를 정합니다. Rotation Composer는 대상을 화면 자리에 맞추는 방향을 정합니다.
+
+</details>
+
+### 2. 카메라 거리와 높이 조절
+
+카메라를 캐릭터에서 더 멀리, 그리고 땅 쪽으로 더 낮게 내려가게 하려면 어느 칸을 어떻게 바꿔야 하는지 쓰세요.
+
+- 입력: Radius 4, Vertical Range (-10, 60)
+- 출력: 바꿀 칸과 값의 예
+
+<details><summary>정답</summary>
+
+더 멀리는 Radius를 6처럼 키웁니다. 더 낮게는 Vertical Range 최솟값을 -20처럼 내립니다. 너무 내리면 카메라가 땅 밑으로 들어가니 조금씩 내리며 확인합니다.
+
+</details>
+
+### 3. Collide Against에 Player 체크
+
+Deoccluder의 Collide Against에 `Player` 레이어까지 체크하면 어떤 일이 생길지 쓰세요.
+
+<details><summary>정답</summary>
+
+플레이어의 캡슐을 장애물로 보고 카메라가 캐릭터 몸 안으로 당겨지거나 계속 떨립니다.
+
+</details>
 
 ---
 

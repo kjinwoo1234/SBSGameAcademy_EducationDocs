@@ -286,7 +286,7 @@ namespace Lantern.Player
 #### 코드 해석
 
 - `Update`의 세 줄이 몸의 하루입니다. 바닥을 확인하고(`UpdateGround`), 머리에게 무엇을 할지 묻고(`StateMachine.Tick`), 정해진 대로 움직입니다(`ApplyMovement`). 상태가 무엇이든 순서가 같습니다.
-- `Input`: 상태가 입력을 읽어야 하므로 공개합니다. 다른 곳에서 바꾸지 못하게 `private set`입니다.
+- `Input`: 상태가 입력을 읽어야 하므로 공개합니다. 다른 곳에서 바꾸지 못하게 `private set`입니다. 이름이 Unity의 `UnityEngine.Input` 클래스와 같지만, 클래스 안에서는 자기 멤버를 먼저 찾으므로 `Input.Move`는 이 속성을 가리킵니다.
 - `Locomote`: Chapter 10의 "입력대로 속도 맞추고 몸 돌리기"를 함수로 묶었습니다. 지상과 공중 상태가 함께 씁니다.
 - `SnapFacing`: 천천히 돌지 않고 한 번에 그 방향을 봅니다. 구르기를 시작할 때 씁니다.
 - `ApplyMovement`의 `if (Time.deltaTime <= 0f) return;`: 일시정지나 히트스톱으로 시간이 멈추면 아무것도 하지 않습니다. 루트 이동을 시간으로 나누는 곳에서 0으로 나누지 않으려는 것이기도 합니다. 그 위에서 `ConsumeRootDelta()`는 먼저 불러 비워 둡니다.
@@ -452,7 +452,7 @@ void OnStateChanged(IState previous, IState next)
 }
 ```
 
-`OnDestroy`에도 `player.StateMachine.StateChanged -= OnStateChanged;`를 더합니다. 구독을 `Awake`가 아니라 `Start`에서 하는 이유는 `RollState`가 `PlayerController.Awake`에서 만들어지기 때문입니다. 두 스크립트의 `Awake` 중 어느 쪽이 먼저 불릴지 정해져 있지 않으므로, 모든 `Awake`가 끝난 뒤인 `Start`에서 구독합니다.
+`OnDestroy`에도 `player.StateMachine.StateChanged -= OnStateChanged;`를 더합니다. `StateMachine`은 `PlayerController`의 속성 초기값(`= new StateMachine()`)으로 객체가 만들어질 때 이미 생기므로, 이 한 줄만 보면 `Awake`에서 구독해도 됩니다. `RollState`와 비교하는 것도 상태가 바뀌는 순간이라 그때는 `RollState`가 이미 있습니다. 그래도 구독은 `Start`에 모읍니다. Chapter 17부터는 `PlayerController.Awake`에서 만들어지는 상태 객체의 이벤트도 구독하는데, 두 스크립트의 `Awake` 중 어느 쪽이 먼저 불릴지 정해져 있지 않으므로 모든 `Awake`가 끝난 뒤인 `Start`에서 해야 안전합니다.
 
 `PlayerInputReader`에 Chapter 11에서 만든 `RollPressed`가 있는지 확인하고, Chapter 11의 `RootMotionTester`가 남아 있으면 떼어 지웁니다.
 
@@ -467,19 +467,63 @@ void OnStateChanged(IState previous, IState next)
 7. `A`를 누른 채 구르면 화면 왼쪽으로 즉시 돌아서 구르는지 확인한다.
 8. 2D 과정 Chapter 17처럼 `StateChanged`를 구독해 상태 이름을 Console에 찍는 줄을 잠시 넣어, 상태가 표대로 바뀌는지 확인한 뒤 지운다.
 
-Part 03이 끝났습니다. 모험가는 이제 걷고, 뛰고, 구르며, 동작이 자연스럽게 이어집니다. 다음 장부터는 모험가가 돌아다닐 세상을 만듭니다.
+## 연습문제
 
-### 연습문제
+### 1. 순서 바꾸기
 
-1. 문제: `PlayerController.Update`의 세 줄에서 `StateMachine.Tick()`과 `ApplyMovement()`의 순서를 바꾸면 어떤 일이 생기는지 쓰세요.
-   - 조건: 점프 키를 누른 프레임을 기준으로
-2. 문제: 공중에서도 한 번 구를 수 있게 하려면 어느 파일의 어디를 바꾸면 되는지 쓰세요.
-   - 출력: 파일 이름과 더할 조건문
-3. 문제: 구르기 도중 Chapter 20에서 만들 피격이 들어와 피격 상태로 바뀌어도 `UseRootMotion`이 꺼지는 이유를 쓰세요.
+`PlayerController.Update`의 세 줄에서 `StateMachine.Tick()`과 `ApplyMovement()`의 순서를 바꾸면, 점프 키를 누른 프레임에 어떤 일이 생기는지 쓰세요.
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 순서를 바꾸면 점프 속도를 넣기 전에 이번 프레임 이동이 끝나서 점프가 한 프레임 늦게 시작된다. 지금처럼 고르고 나서 움직여야 누른 프레임에 바로 뜬다. 공중 구르기는 `PlayerAirborneState.Tick`에 지상 상태와 같은 `if (Player.Input.RollPressed && Player.RollState.IsReady)` 갈래를 넣고, 공중에서 이미 굴렀는지 기억할 값을 두어 착지 때 되돌린다. 상태 머신은 다른 상태로 바꿀 때 항상 이전 상태의 `Exit`을 부르고, 구르기의 `Exit`에서 `UseRootMotion`을 끄기 때문이다.
+점프가 한 프레임 늦게 시작됩니다. 순서를 바꾸면 `ApplyMovement`가 이번 프레임 이동을 먼저 끝내고, 그 뒤에 지상 상태의 `Tick`이 `Jump()`로 점프 속도를 넣습니다. 그 속도는 다음 프레임 이동에서야 쓰입니다. 지금처럼 상태가 먼저 고르고 몸이 나중에 움직여야 누른 프레임에 바로 뜹니다.
+
+</details>
+
+### 2. 공중에서 한 번 구르기
+
+공중에서도 한 번 구를 수 있게 하려면 어느 파일의 어디를 바꾸면 되는지 쓰고, 더할 코드를 쓰세요. 착지하기 전까지는 한 번만 구를 수 있어야 합니다.
+
+<details><summary>정답</summary>
+
+`PlayerAirborneState.cs`의 `Tick`에 지상 상태와 같은 구르기 갈래를 더하고, 공중에서 이미 굴렀는지 기억할 필드를 둡니다. 구르기가 끝나고 공중 상태로 돌아와도 같은 상태 객체이므로 값이 남아 있고, 착지할 때 되돌립니다.
+
+```csharp
+bool airRollUsed;
+
+public override void Tick()
+{
+    if (Player.IsGrounded)
+    {
+        airRollUsed = false;
+        Player.StateMachine.ChangeState(Player.GroundedState);
+        return;
+    }
+
+    if (!airRollUsed && Player.Input.RollPressed && Player.RollState.IsReady)
+    {
+        airRollUsed = true;
+        Player.StateMachine.ChangeState(Player.RollState);
+        return;
+    }
+
+    if (Player.Input.JumpPressed && Player.CanJump())
+        Player.Jump();
+
+    Player.Locomote();
+}
+```
+
+</details>
+
+### 3. 피격으로 끊긴 구르기
+
+구르기 도중 Chapter 20에서 만들 피격이 들어와 피격 상태로 바뀌어도 `UseRootMotion`이 꺼지는 이유를 쓰세요.
+
+<details><summary>정답</summary>
+
+상태 머신의 `ChangeState`는 다른 상태로 바꿀 때 항상 이전 상태의 `Exit`을 부릅니다. 구르기의 `Exit`에서 `UseRootMotion`을 끄므로, 시간이 되어 끝나든 피격으로 끊기든 꺼집니다.
+
+</details>
 
 ---
 

@@ -338,7 +338,8 @@ namespace Lantern.Enemies
 
 #### 코드 해석
 
-- `PickPattern`: 2D 과정 Chapter 25의 패턴 고르기와 같은 생각입니다. 지금 페이즈에서 쓸 수 있고 거리가 맞는 패턴을 후보에 모읍니다. 후보가 둘 이상이면 **바로 전에 쓴 패턴을 빼고** 고릅니다. 같은 공격이 세 번 연달아 나오면 단조롭고, 운에 따라 너무 어려워지기 때문입니다.
+- `PickPattern`: 2D 과정 Chapter 25의 패턴 고르기와 같은 생각입니다. 지금 페이즈에서 쓸 수 있고 거리가 맞는 패턴을 후보에 모읍니다. 후보가 둘 이상이면 **바로 전에 쓴 패턴을 빼고** 고릅니다. 같은 공격이 연달아 나오면 단조롭고, 운에 따라 너무 어려워지기 때문입니다. 후보가 하나뿐이면 그 패턴이 다시 나와도 그대로 씁니다.
+- `candidates.Remove(lastPatternIndex)`: `Remove`는 목록에서 그 **값**을 찾아 지웁니다. 자리 번호로 지우는 `RemoveAt`과 다릅니다. 후보 목록에는 패턴 번호가 들어 있으므로 바로 전 패턴 번호가 빠집니다. 처음에는 `lastPatternIndex`가 -1이라 목록에 없으므로 아무것도 지워지지 않습니다.
 - `candidates`: 매번 새 목록을 만들지 않고 비워서 다시 씁니다. `List<int>`는 크기가 바뀌는 배열로, C# 과정에서 배웠습니다.
 - `Random.Range(0, candidates.Count)`: 0부터 개수보다 하나 작은 수까지 중 하나를 고릅니다. 정수를 넣으면 끝 값은 나오지 않습니다.
 - `ShowTelegraph`: Decal Projector를 위험한 자리 위 2미터에 두고, 너비와 높이를 지름에 맞춥니다. 코드에서는 Inspector의 Width, Height, Projection Depth가 `size`의 x, y, z입니다. z는 그대로 두려고 `telegraph.size.z`를 다시 넣었습니다. Projection Depth가 4라서 아래로 4미터까지 바닥을 찾아 그립니다.
@@ -416,6 +417,7 @@ namespace Lantern.Enemies
 - `radius`: 시간이 흐를수록 0에서 12미터까지 커집니다. Chapter 18의 `Mathf.Lerp`입니다. 그림(`ringVisual`)도 같은 반지름으로 키웁니다. 고리 모델은 지름 1미터로 만들어져 있어서 지름만큼 곱합니다.
 - `onRing`: 플레이어까지의 바닥 거리와 지금 반지름의 차이가 고리 두께의 절반 안이면 고리 위에 있는 것입니다.
 - `onGround`: 플레이어 발(`Player`의 위치)이 충격파가 시작된 높이보다 0.4미터 넘게 떠 있지 않으면 땅에 있는 것으로 봅니다. 점프해서 그보다 높이 떠 있으면 고리가 발밑으로 지나갑니다.
+- `hasHit`: 고리는 두께가 있어서 여러 프레임 동안 플레이어 발밑에 걸쳐 있습니다. 한 번 맞히면 `true`로 바꿔 같은 충격파에 두 번 맞지 않게 합니다.
 - `GetComponent<IDamageable>()`: 인터페이스로도 컴포넌트를 찾을 수 있습니다. 플레이어의 `Health`가 찾아집니다.
 
 빈 오브젝트 `Shockwave`를 만들어 이 스크립트를 붙이고, 자식에 고리 모양 모델을 넣어 **Ring Visual**에 연결합니다. `LanternAssets`에는 고리 모델이 없으므로 Blender 같은 도구로 지름 1미터(반지름 0.5미터)의 납작한 도넛(Torus)을 만들어 FBX로 가져오거나, 강사가 나눠 주는 완성본의 `Ring` 모델을 씁니다. 고리 머티리얼은 Emission을 켠 주황색으로 둡니다. 프리팹으로 저장해 `GolemData`의 Shockwave Prefab에 넣습니다. Rock Prefab에는 Chapter 20의 화살처럼 `Fireball`을 복제해 바위 모델(`Quaternius_StylizedNatureMegaKit`의 `Rock_Medium_3`)로 바꾸고 `EnemyAttack` 레이어로 둔 것을 넣습니다.
@@ -547,6 +549,7 @@ namespace Lantern.Enemies
 
 #### 코드 해석
 
+- `Begin`: `Enter`는 매개변수를 받지 않으므로 어떤 패턴을 쓸지 미리 알려 줄 방법이 따로 필요합니다. 고르기 상태가 `Begin(index)`로 패턴을 넘긴 다음 `ChangeTo`로 상태를 바꾸면, `Enter`에서 그 패턴의 트리거를 틉니다.
 - 내려찍기는 예고 원이 뜬 뒤로 골렘이 **돌지 않습니다.** 예고가 보인 자리에 그대로 떨어져야 플레이어가 믿고 피할 수 있습니다. 예고와 다른 곳을 때리면 억울한 보스가 됩니다.
 - 바위 던지기는 던지기 전까지 천천히 플레이어 쪽으로 돕니다. 1초에 90도라서 옆으로 계속 달리면 조준이 늦게 따라옵니다.
 - 충격파는 골렘 발밑에 작은 원을 보여 "땅을 친다"는 신호만 줍니다. 피하는 방법은 고리를 보고 점프하는 것입니다.
@@ -678,15 +681,37 @@ namespace Lantern.Enemies
 8. 실행해 보스방에 들어가 문이 닫히는지, 가까이서는 내려찍기, 멀리서는 바위 던지기가 나오는지, 체력이 절반 아래가 되면 포효하고 해골이 나타나며 충격파가 섞이는지 확인한다.
 9. 내려찍기 예고 원 밖으로 구르면 피해가 없는지, 충격파를 점프로 넘으면 피해가 없는지 확인한다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: `PickPattern`에서 `candidates.Remove(lastPatternIndex)` 줄을 지우면 플레이어 입장에서 무엇이 달라지는지 쓰세요.
-2. 문제: 충격파를 점프해도 자꾸 맞습니다. `Shockwave`에서 바꿔 볼 칸 두 개와 이유를 쓰세요.
-3. 문제: 페이즈 3(체력 20% 아래)을 더하려면 어느 데이터와 어느 코드를 고쳐야 하는지 쓰세요.
+### 1. 연속 패턴 방지
 
-### 정답 포인트
+`PickPattern`에서 `candidates.Remove(lastPatternIndex)` 줄을 지우면 플레이어 입장에서 무엇이 달라지는지 쓰세요.
 
-- 같은 패턴이 여러 번 연달아 나올 수 있어 전투가 단조로워지고, 운이 나쁘면 피하기 어려운 패턴만 계속 나온다. Jump Clear Height를 낮추면 조금만 떠도 피하고, Band Width를 줄이면 고리가 발밑을 지나는 시간이 짧아져 점프 정점에 맞추기 쉽다. 데이터에는 `Phase3HealthRatio` 같은 수치와 `Phase = 3`인 패턴을 더하고, `GolemController.OnHealthChanged`에 `Phase == 2`이고 체력이 그 비율 아래면 3으로 올리는 갈래를 더한다.
+<details><summary>정답</summary>
+
+같은 패턴이 여러 번 연달아 나올 수 있어 전투가 단조로워지고, 운이 나쁘면 피하기 어려운 패턴만 계속 나옵니다.
+
+</details>
+
+### 2. 충격파 판정 조정
+
+충격파를 점프해도 자꾸 맞습니다. `Shockwave`에서 바꿔 볼 칸 두 개와 이유를 쓰세요.
+
+<details><summary>정답</summary>
+
+Jump Clear Height를 낮추면 조금만 떠도 피합니다. Band Width를 줄이면 고리가 발밑을 지나는 시간이 짧아져 점프 정점에 맞추기 쉽습니다.
+
+</details>
+
+### 3. 페이즈 3 추가
+
+페이즈 3(체력 20% 아래)을 더하려면 어느 데이터와 어느 코드를 고쳐야 하는지 쓰세요.
+
+<details><summary>정답</summary>
+
+데이터에는 `Phase3HealthRatio` 같은 수치와 `Phase = 3`인 패턴을 더합니다. `GolemController.OnHealthChanged`에 `Phase == 2`이고 체력이 그 비율 아래면 3으로 올리는 갈래를 더합니다.
+
+</details>
 
 ---
 

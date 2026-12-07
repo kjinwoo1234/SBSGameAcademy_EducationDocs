@@ -78,7 +78,7 @@ Terrain은 처음에 높이 0으로 납작합니다. 높이는 0 아래로 내�
 
 1. 맵 가장자리를 따라 높은 언덕을 둘러 세워 플레이어가 맵 밖으로 나가지 못하게 한다. 언덕은 경사가 45도보다 가팔라야 Chapter 08의 미끄러짐이 동작해 오르지 못한다.
 2. 가운데에 시작 지점부터 사원까지 이어지는 완만한 골짜기 길을 낸다. `Shift`를 누른 채 Raise or Lower로 파고, Smooth Height로 다듬는다.
-3. 사원 자리는 Set Height로 평평하게 만든다. 높이를 5로 두면 월드 높이 0이 된다.
+3. 사원 자리는 Set Height로 평평하게 만든다. 아직 건드리지 않은 평지를 `Shift` + 왼쪽 버튼으로 찍어 그 높이를 Height 칸에 담은 뒤 칠하면, 사원 자리가 처음 표면과 같은 월드 높이 0에 맞춰진다.
 
 ### 13-6 땅 칠하기
 
@@ -102,7 +102,7 @@ Terrain Layer에도 Normal Map 칸이 있습니다. `T_Rock`의 Normal Map 칸�
 3. 나무를 고르고 **Brush Size**, **Tree Density**를 정한 뒤 땅을 문지른다. `Shift` + 문지르기는 나무를 지운다.
 4. **Tree Height**의 **Random?** 를 켜고 범위를 0.8~1.2로 두면 나무마다 키가 조금씩 다르게 심긴다.
 
-나무 프리팹에 콜라이더가 있으면 Terrain에 심은 나무도 부딪힙니다. Terrain의 Terrain Collider 컴포넌트에서 **Enable Tree Colliders**가 켜져 있는지 확인합니다. 길 위에는 나무를 심지 말고, 언덕 쪽에 빽빽하게 심어 숲처럼 보이게 합니다.
+나무 프리팹에 콜라이더가 있으면 Terrain에 심은 나무도 부딪힙니다. `FBX (Unity)` 모델에는 콜라이더가 없어서 이대로는 플레이어가 나무를 통과합니다. 부딪히게 하려면 모델을 Scene에 꺼내 Capsule Collider를 붙이고 프리팹으로 만든 뒤, 그 프리팹을 Tree Prefab 칸에 넣습니다. Terrain의 Terrain Collider 컴포넌트에서 **Enable Tree Colliders**가 켜져 있는지 확인합니다. 길 위에는 나무를 심지 말고, 언덕 쪽에 빽빽하게 심어 숲처럼 보이게 합니다.
 
 ### 13-8 풀 심기
 
@@ -127,7 +127,7 @@ Terrain 오브젝트에는 **Terrain Collider**가 처음부터 붙어 있어서
 | 칸 | 뜻 | 작게 하면 | 크게 하면 |
 |---|---|---|---|
 | Pixel Error | 먼 땅의 모양을 얼마나 뭉개도 되는가 | 정확하지만 무겁다 | 가볍지만 언덕 모양이 출렁인다 |
-| Base Map Dist. | 이보다 먼 땅은 칠한 그림을 흐린 한 장으로 바꿔 그린다 | 가깝게서도 흐려진다 | 무겁다 |
+| Base Map Dist. | 이보다 먼 땅은 칠한 그림을 흐린 한 장으로 바꿔 그린다 | 가까이서도 흐려진다 | 무겁다 |
 | Detail Distance | 이보다 먼 풀은 그리지 않는다 | 풀이 눈앞에서 생겼다 사라진다 | 무겁다 |
 | Tree Distance | 이보다 먼 나무는 그리지 않는다 | 숲이 비어 보인다 | 무겁다 |
 | Billboard Start | 이보다 먼 나무는 납작한 그림으로 바꿔 그린다 | 나무가 가까이서도 납작하다 | 무겁다 |
@@ -140,24 +140,46 @@ Terrain 오브젝트에는 **Terrain Collider**가 처음부터 붙어 있어서
 2. Set Height 5로 땅을 올리고 Terrain의 Position을 (-100, -5, -100)으로 둔다.
 3. 가장자리 언덕, 가운데 골짜기 길, 평평한 사원 자리를 만든다.
 4. 풀, 흙, 바위, 이끼 Terrain Layer를 만들어 칠한다.
-5. 소나무와 참나무를 언덕에 심고, 길가에 풀을 심는다.
+5. 소나무와 활엽수를 언덕에 심고, 길가에 풀을 심는다.
 6. 남겨 둔 계단, 단, 비탈과 Chapter 03의 기둥, 바위, 등불을 사원 자리로 옮긴다.
 7. Terrain을 `Ground` 레이어로 두고, 길 시작점에서 사원까지 걸어 본다.
 
 ![완성한 숲길: 1 둘러싼 바위 언덕, 2 흙으로 칠한 골짜기 길, 3 언덕의 소나무 숲, 4 길가의 풀, 5 길 끝의 사원 자리](./img/13-forest-path.png)
 
-지형은 생겼지만 아직 한낮의 밋밋한 빛 아래 있습니다. 다음 장에서 빛과 그림자로 숲의 시간과 분위기를 정합니다.
+## 연습문제
 
-### 연습문제
+### 1. 높이를 5로 평탄화한 이유
 
-1. 문제: Terrain Height가 60일 때 Set Height에 5를 넣고 Flatten Tile을 누른 이유를 쓰세요.
-2. 문제: 400 × 400미터 땅에 Terrain Layer의 Tile Size가 10이면 그림이 가로로 몇 번 반복되는지 쓰세요.
-   - 출력: 반복 횟수와 계산
-3. 문제: 플레이어가 언덕을 기어올라 맵 밖으로 나갑니다. 지형과 코드 중 무엇을 어떻게 확인할지 두 가지를 쓰세요.
+Terrain Height가 60일 때 Set Height에 5를 넣고 Flatten Tile을 누른 이유를 쓰세요.
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 높이는 0 아래로 내려갈 수 없으므로, 먼저 5미터 올려 두어야 표면 아래로 파서 골짜기를 만들 수 있다. 400 ÷ 10 = 40번. 언덕 경사가 Character Controller의 Slope Limit보다 가파른지 Raise로 더 세우고, Terrain이 `Ground` 레이어인지와 `PlayerMovementData`의 Ground Layer에 `Ground`가 들어 있는지 확인한다. 그래야 가파른 면에서 미끄러진다.
+높이는 0 아래로 내려갈 수 없으므로 먼저 5미터 올려 두어야 합니다. 그래야 표면 아래로 파서 골짜기를 만들 수 있습니다.
+
+</details>
+
+### 2. 텍스처 반복 횟수
+
+400 × 400미터 땅에 Terrain Layer의 Tile Size가 10이면 그림이 가로로 몇 번 반복되는지 쓰세요.
+
+- 출력: 반복 횟수와 계산
+
+<details><summary>정답</summary>
+
+400 ÷ 10 = 40번 반복됩니다.
+
+</details>
+
+### 3. 맵 밖으로 나가는 문제 점검
+
+플레이어가 언덕을 기어올라 맵 밖으로 나갑니다. 지형과 코드 중 무엇을 어떻게 확인할지 두 가지를 쓰세요.
+
+<details><summary>정답</summary>
+
+- 언덕 경사가 Character Controller의 Slope Limit보다 가파른지 확인합니다. 경사가 완만하면 Raise로 더 세웁니다.
+- Terrain이 `Ground` 레이어인지, `PlayerMovementData`의 Ground Layer에 `Ground`가 들어 있는지 확인합니다. 그래야 가파른 면에서 미끄러집니다.
+
+</details>
 
 ---
 

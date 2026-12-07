@@ -82,7 +82,7 @@ Capsule의 높이가 2미터라는 점을 기억해 두세요. 이 과정에서 
 
 색 하나로는 돌의 얼룩이나 나뭇결을 표현할 수 없습니다. 이럴 때 겉면에 그림을 붙입니다. 3D 물체 겉에 붙이는 그림을 **텍스처**(Texture)라고 합니다. 2D 과정의 스프라이트도 텍스처의 한 종류입니다.
 
-Chapter 03에서 넣을 에셋 묶음 가운데 ambientCG의 `Rock064` 재질에는 색 그림 `Rock064_1K-JPG_Color.jpg`와 노멀 맵 `Rock064_1K-JPG_NormalGL.jpg`가 들어 있습니다. 두 파일을 `Assets/_Lantern/Materials/Textures` 폴더를 만들어 복사하고, 이름을 `T_StoneFloor_Color`와 `T_StoneFloor_Normal`로 바꿉니다. 노멀 맵은 이름 끝이 `NormalGL`인 것을 고릅니다. `NormalDX`는 다른 엔진용이라 Unity에서는 굴곡이 반대로 보입니다. 묶음을 아직 넣지 않았다면 Chapter 03-1의 1번(압축을 풀어 `Assets/ThirdParty`에 넣기)을 먼저 하고 돌아옵니다.
+Chapter 03에서 넣을 에셋 묶음 가운데 `ThirdParty/LanternAssets/ambientCG/Rock064_1K` 폴더에는 색 그림 `Rock064_1K-JPG_Color.jpg`와 노멀 맵 `Rock064_1K-JPG_NormalGL.jpg`가 들어 있습니다. 두 파일을 `Assets/_Lantern/Materials/Textures` 폴더를 만들어 복사하고, 이름을 `T_StoneFloor_Color`와 `T_StoneFloor_Normal`로 바꿉니다. 노멀 맵은 이름 끝이 `NormalGL`인 것을 고릅니다. `NormalDX`는 다른 엔진용이라 Unity에서는 굴곡이 반대로 보입니다. 묶음을 아직 넣지 않았다면 Chapter 03-1의 1번(압축을 풀어 `Assets/ThirdParty`에 넣기)을 먼저 하고 돌아옵니다.
 
 1. `M_StoneFloor` 머티리얼을 새로 만든다.
 2. `T_StoneFloor_Color`를 **Base Map** 왼쪽의 작은 사각형 칸에 끌어다 놓는다. 색 칸은 흰색으로 둔다. 색 칸의 색은 그림에 곱해지므로 흰색이면 그림 그대로 보인다.
@@ -116,30 +116,48 @@ Plane은 10미터나 되는데 돌 그림 한 장이 그 위에 크게 늘어나
 ### 02-8 따라하기 — 그레이박스 연습장
 
 1. `Sandbox` 씬의 Plane에 `M_StoneFloor`를 입히고 Tiling을 5로 둔다.
-2. Cube로 벽 네 개를 만들어 바닥 가장자리를 둘러싼다. 벽 하나의 Scale은 (10, 3, 0.5)로 시작해 위치를 맞춘다.
-3. Cube 다섯 개로 높이 0.25미터씩 올라가는 계단을 만든다. 첫 칸은 Scale (2, 0.25, 0.5), 둘째 칸은 Scale (2, 0.5, 0.5)처럼 높이를 늘리고, Position y는 각 높이의 절반으로 둔다.
-4. 계단 꼭대기 높이에 Cube로 2 × 2미터 단을 만든다.
-5. Capsule 하나를 바닥에 세우고(Position y 1) 이름을 `HeightRef`로 짓는다. 계단과 문 크기가 사람에게 알맞은지 비교한다.
+2. Cube로 벽 네 개를 만들어 바닥 가장자리를 둘러싼다. 벽 하나의 Scale은 (10, 3, 0.5), Position y는 높이의 절반인 1.5로 시작해 위치를 맞춘다.
+3. Cube 다섯 개로 높이 0.25미터씩 올라가는 계단을 만든다. 첫 칸은 Scale (2, 0.25, 0.5), 둘째 칸은 Scale (2, 0.5, 0.5)처럼 높이를 늘리고, Position y는 각 높이의 절반으로 둔다. Position z는 칸마다 0.5씩 늘려 칸을 붙여 놓는다.
+4. 계단 꼭대기 높이(1.25미터)에 맞춰 Cube로 2 × 2미터 단을 만든다. Scale (2, 1.25, 2), Position y 0.625로 두고 마지막 칸 뒤에 붙인다.
+5. Capsule 하나를 바닥에 세우고(Position y 1) 이름을 `HeightRef`로 짓는다. 계단 한 칸과 단의 높이가 사람에게 알맞은지 비교한다.
 6. 벽은 `M_Stone`, 계단과 단은 `M_Plastic`을 입혀 구분한다.
 7. 씬을 저장한다.
 
 ![완성한 그레이박스 연습장: 1 돌 바닥, 2 둘러싼 벽, 3 다섯 칸 계단과 단, 4 크기 비교용 HeightRef 캡슐](./img/02-greybox.png)
 
-이 연습장은 Chapter 05에서 캐릭터를 걸어 보게 하는 데 다시 씁니다. 다음 장에서는 기본 도형 대신 다른 사람이 만든 3D 모델을 가져옵니다.
+이 연습장은 Chapter 05에서 캐릭터를 걸어 보게 하는 데 다시 씁니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: Mesh Filter, Mesh Renderer, 머티리얼이 각각 무엇을 정하는지 한 줄씩 쓰세요.
-2. 문제: 젖어서 번들거리는 검은 바위와, 녹슬어 거친 쇠문을 만들려고 합니다. 각 머티리얼의 Metallic과 Smoothness를 대략 정해 보세요.
-   - 출력: 머티리얼 두 개의 Metallic, Smoothness 값
-   - 조건: 값은 0~1, 소수 한 자리
-3. 문제: 20 × 20미터 바닥(Plane Scale 2)에 2미터 크기 타일 그림(그림 한 장에 타일 하나)을 깔려면 Tiling을 얼마로 해야 하는지 쓰세요.
-   - 입력: Plane은 Scale 1일 때 10미터
-   - 출력: Tiling X, Y 값과 계산
+### 1. 세 가지가 정하는 것
 
-### 정답 포인트
+Mesh Filter, Mesh Renderer, 머티리얼이 각각 무엇을 정하는지 한 줄씩 쓰세요.
 
-- Mesh Filter는 모양(메시), Mesh Renderer는 그 모양을 그리기와 머티리얼 목록, 머티리얼은 겉면의 색, 그림, 금속 느낌, 매끈함이다. 젖은 바위는 Metallic 0, Smoothness 0.6 정도, 녹슨 쇠문은 Metallic 0.6~0.8, Smoothness 0.2 정도면 된다. 바닥 20미터 ÷ 타일 2미터 = 10이므로 Tiling은 (10, 10)이다.
+<details><summary>정답</summary>
+
+Mesh Filter는 어떤 모양(메시)을 쓸지 정합니다. Mesh Renderer는 그 모양을 화면에 그리고, 겉면에 입힐 머티리얼 목록과 그림자 설정을 갖습니다. 머티리얼은 겉면의 색, 그림, 금속 느낌, 매끈함을 정합니다.
+
+</details>
+
+### 2. 바위와 쇠문
+
+젖어서 번들거리는 검은 바위와, 녹슬어 거친 쇠문을 만들려고 합니다. 각 머티리얼의 Metallic과 Smoothness를 0~1 사이 소수 한 자리로 대략 정해 보세요.
+
+<details><summary>정답</summary>
+
+젖은 바위는 금속이 아니고 물기로 매끈하므로 Metallic 0, Smoothness 0.6 정도입니다. 녹슨 쇠문은 금속이지만 녹이 덮여 거칠므로 Metallic 0.7, Smoothness 0.2 정도입니다. 0.6~0.8 사이면 모두 맞습니다.
+
+</details>
+
+### 3. 타일 바닥의 Tiling
+
+20 × 20미터 바닥(Plane Scale 2)에 2미터 크기 타일 그림(그림 한 장에 타일 하나)을 깔려면 Tiling X, Y를 얼마로 해야 하는지 계산과 함께 쓰세요. Plane은 Scale 1일 때 10미터입니다.
+
+<details><summary>정답</summary>
+
+Plane Scale 2는 10 × 2 = 20미터입니다. 바닥 20미터 ÷ 타일 2미터 = 10이므로 Tiling은 X 10, Y 10입니다.
+
+</details>
 
 ---
 

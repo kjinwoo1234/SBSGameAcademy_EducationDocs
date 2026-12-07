@@ -322,7 +322,7 @@ namespace Lantern.Enemies
 - `OnDamaged`: 맞으면 `HurtState.Begin`으로 이번 피격 정보를 넘긴 뒤 피격 상태로 바꿉니다. 이미 피격 상태일 때 또 맞으면 `ChangeState`는 같은 상태라서 아무 일도 하지 않지만, `Begin`이 시간을 다시 채워 피격이 이어집니다.
 - `OnAnimationEvent`: 공격 상태일 때만 이벤트에 반응합니다. 무기가 있으면 칼날 판정을 켜고 끄고, `Shoot` 이벤트가 오면 투사체를 쏩니다. **근접과 원거리의 차이는 무기 칸, 발사 지점 칸, 데이터의 투사체 칸, 그리고 동작에 단 이벤트뿐**입니다.
 - `if (weapon != null)`: `weapon?.Begin(...)`처럼 `?.`를 쓰지 않았습니다. Inspector에서 비워 둔 Unity 오브젝트 칸은 `?.`로는 비어 있다고 알아채지 못하는 경우가 있어서, Unity 오브젝트는 `!= null`로 검사합니다.
-- `Quaternion.Euler(0f, 각도, 0f) * transform.forward`: 앞 방향을 y축으로 그 각도만큼 돌린 방향입니다. Chapter 04-2의 "회전 합치기"를 방향에 쓴 것입니다. 시야의 왼쪽 끝과 오른쪽 끝을 선으로 그립니다.
+- `Quaternion.Euler(0f, 각도, 0f) * transform.forward`: 앞 방향을 y축으로 그 각도만큼 돌린 방향입니다. Chapter 04-2의 "회전 합치기"처럼 `*`를 쓰지만, 오른쪽에 회전 대신 방향(`Vector3`)을 두면 결과도 회전이 아니라 그만큼 돌린 방향이 됩니다. 회전은 항상 `*`의 왼쪽에 둡니다. 이렇게 구한 시야의 왼쪽 끝과 오른쪽 끝을 선으로 그립니다.
 
 ### 20-6 적의 상태
 
@@ -712,7 +712,7 @@ namespace Lantern.Player
         public override void Tick()
         {
             if (Time.time >= restartTime)
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+                SceneManager.LoadScene(Player.gameObject.scene.name);
         }
     }
 }
@@ -722,7 +722,7 @@ namespace Lantern.Player
 
 - `HurtState.Begin`: 적의 피격 상태와 같은 방식입니다. 맞은 방향으로 밀리는 속도를 넣고, `Tick`에서 줄입니다. 모험가는 Character Controller로 움직이므로 `ApplyMovement`가 이 속도를 함께 더해 벽에 막히며 밀립니다.
 - `Enter`에서 `UseRootMotion = false`: 공격이나 구르기 도중 맞으면 루트 모션을 끕니다. 그 상태의 `Exit`에서도 끄지만, 순서를 따지지 않아도 되게 한 번 더 확실히 합니다.
-- `SceneManager.LoadScene(…buildIndex)`: 3초 뒤 지금 씬을 다시 엽니다. 2D 과정 Chapter 29처럼 화면을 어둡게 하고 "다시 하기" 버튼을 띄우는 흐름으로 바꿔도 됩니다. 씬을 번호로 열려면 2D 과정 Chapter 31처럼 **Build Profiles**의 씬 목록에 `Stage01`이 들어 있어야 합니다.
+- `SceneManager.LoadScene(Player.gameObject.scene.name)`: 3초 뒤 모험가가 있는 씬, 곧 지금 씬을 처음부터 다시 엽니다. 2D 과정 Chapter 29의 `GameFlow`와 같은 방법입니다. 그 장처럼 화면에 메시지를 띄운 뒤 다시 여는 흐름으로 바꿔도 됩니다. 빌드한 게임에서도 열리려면 2D 과정 Chapter 31처럼 **Build Profiles**의 씬 목록에 `Stage01`이 들어 있어야 합니다.
 
 `PlayerAnimation`에서는 체력 이벤트를 바로 구독해 동작을 보냅니다. Chapter 17의 `StepStarted`처럼 `Start`에서 `player.Health.Damaged`와 `player.Health.Died`를 구독해 각각 `Hit` 트리거, `Die` 트리거를 보내고 `OnDestroy`에서 해제합니다. 그리고 `PlayerAnimator`에 20-6의 적과 같은 모양으로 Any State → Hit, Any State → Die 전이를 만듭니다.
 
@@ -739,19 +739,41 @@ namespace Lantern.Player
 
 ![숲길의 해골들: 1 Scene 뷰에 그려진 해골 전사의 노란 시야선과 빨간 공격 범위, 2 언덕 위의 해골 궁수, 3 화살을 피해 구르는 모험가](./img/20-skeletons.png)
 
-다음 장에서는 이 상태 머신에 패턴과 페이즈를 더해 보스를 만듭니다.
+## 연습문제
 
-### 연습문제
+### 1. 검사 순서 바꾸기
 
-1. 문제: `CanSeeTarget`에서 거리, 각도, 광선 검사 순서를 광선, 각도, 거리 순으로 바꾸면 결과와 성능이 어떻게 달라지는지 쓰세요.
-2. 문제: 궁수의 NavMesh Agent Stopping Distance를 12로 두면 어떤 일이 생기는지 쓰세요.
-   - 입력: AttackRange 10
-3. 문제: 해골 전사를 "등 뒤에서 맞으면 두 배 피해"로 만들려면 어느 코드에서 무엇을 비교하면 될지 쓰세요.
-   - 조건: `DamageInfo.Direction`을 쓸 것
+`CanSeeTarget`에서 거리, 각도, 광선 검사 순서를 광선, 각도, 거리 순으로 바꾸면 결과와 성능이 어떻게 달라지는지 쓰세요.
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 결과는 같지만, 광선을 먼저 쏘면 멀리 있거나 등 뒤에 있어 어차피 못 보는 경우에도 매번 물리 검사를 해서 느려진다. Stopping Distance가 공격 거리보다 크면 12미터에서 멈춰 서서 공격 거리 10미터 안에 들어오지 않아, 계속 쫓기만 하고 쏘지 않는다. 피해를 정하는 곳(예: 해골 전용으로 `Health` 앞에 둔 스크립트)에서 `DamageInfo.Direction`과 해골의 `transform.forward`를 비교해, 두 방향이 같은 쪽을 향하면(`Vector3.Dot`이 0보다 크거나 `Vector3.Angle`이 90도보다 작으면) 등 뒤에서 맞은 것이다.
+결과는 같습니다. 하지만 광선을 먼저 쏘면 멀리 있거나 등 뒤에 있어 어차피 못 보는 경우에도 매번 물리 검사를 해서 느려집니다.
+
+</details>
+
+### 2. Stopping Distance가 공격 거리보다 클 때
+
+궁수의 NavMesh Agent Stopping Distance를 12로 두면 어떤 일이 생기는지 쓰세요.
+
+- 입력: AttackRange 10
+
+<details><summary>정답</summary>
+
+Stopping Distance가 공격 거리보다 크면 12미터에서 멈춰 서서 공격 거리 10미터 안에 들어오지 않습니다. 그래서 계속 쫓기만 하고 쏘지 않습니다.
+
+</details>
+
+### 3. 등 뒤 두 배 피해
+
+해골 전사를 "등 뒤에서 맞으면 두 배 피해"로 만들려면 어느 코드에서 무엇을 비교하면 될지 쓰세요.
+
+- 조건: `DamageInfo.Direction`을 쓸 것
+
+<details><summary>정답</summary>
+
+피해를 정하는 곳(예: 해골 전용으로 `Health` 앞에 둔 스크립트)에서 `DamageInfo.Direction`과 해골의 `transform.forward`를 비교합니다. 두 방향이 같은 쪽을 향하면, 곧 `Vector3.Angle(info.Direction, transform.forward)`가 90도보다 작으면 등 뒤에서 맞은 것입니다. `Direction`은 공격자에서 피격자로 향하므로, 뒤에서 때리면 해골의 앞 방향과 거의 같아집니다.
+
+</details>
 
 ---
 

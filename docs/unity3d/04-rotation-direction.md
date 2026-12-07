@@ -33,7 +33,7 @@ Inspector의 세 각도를 **Euler 각**(오일러 각)이라고 합니다. 사�
 |---|---|
 | 각도로 회전 만들기 | `Quaternion.Euler(0f, 90f, 0f)` |
 | 회전을 오브젝트에 넣기 | `transform.rotation = 회전;` |
-| 회전 두 개 합치기 | `회전A * 회전B` (A만큼 돈 다음 B만큼 더 돈다) |
+| 회전 두 개 합치기 | `회전A * 회전B` (A만큼 돈 다음, 그 상태의 자기 축으로 B만큼 더 돈다) |
 
 2D 과정에서 기사를 뒤집을 때 쓴 `Quaternion.Euler(0f, 180f, 0f)`가 바로 첫 줄입니다. `transform.rotation`에 각도 숫자를 바로 넣을 수는 없고, 항상 `Quaternion`으로 만들어 넣는다고 기억하세요.
 
@@ -86,7 +86,7 @@ Chapter 03의 툴바 **Global / Local** 버튼이 바로 이 차이를 보여 �
 | `transform.up` | 이 오브젝트의 위(+y) |
 | `Vector3.forward` | 월드의 앞. 오브젝트가 돌아도 늘 (0, 0, 1) |
 
-차이를 보려고 돌면서 앞으로 나아가는 스크립트를 만듭니다. `Spinner`를 떼고 `Wanderer` 스크립트를 붙입니다.
+차이를 보려고 돌면서 앞으로 나아가는 스크립트를 만듭니다. Cube의 Rotation z를 0으로 되돌리고 `Spinner`를 떼고 `Wanderer` 스크립트를 붙입니다.
 
 ```csharp
 using UnityEngine;
@@ -155,31 +155,67 @@ public class LookAtTarget : MonoBehaviour
 | 함수 | 돌아가는 방식 | 이럴 때 |
 |---|---|---|
 | `RotateTowards` | 1초에 정해진 각도씩 일정하게 | 캐릭터 회전, 포탑. 속도가 예측 가능하다 |
-| `Slerp(지금, 목표, 비율)` | 남은 각도의 일정 비율씩. 처음엔 빠르고 끝에서 느려진다 | 카메라처럼 부드럽게 멈춰야 하는 것 |
+| `Quaternion.Slerp(지금, 목표, 비율)` | 남은 각도의 일정 비율씩. 처음엔 빠르고 끝에서 느려진다 | 카메라처럼 부드럽게 멈춰야 하는 것 |
+
+`Slerp`로 바꾸려면 `RotateTowards` 줄을 아래처럼 고칩니다. 비율 `5f * Time.deltaTime`은 한 프레임에 남은 각도의 몇 분의 일만큼 도는지를 뜻하므로, 멀리 있을 때는 크게 돌고 목표에 가까워질수록 조금씩 돕니다.
+
+```csharp
+transform.rotation = Quaternion.Slerp(transform.rotation, look, 5f * Time.deltaTime);
+```
 
 ### 04-6 따라하기 — 돌고, 걷고, 바라보기
 
 1. `Sandbox` 씬에 Cube를 두고 `Spinner`를 붙여 돌린다. Rotation z를 30으로 기울여 `Space.Self`와 `Space.World`를 번갈아 실행해 본다.
-2. `Spinner`를 떼고 `Wanderer`를 붙여 원을 그리며 걷게 한다. `transform.forward`와 `Vector3.forward`를 바꿔 차이를 본다.
+2. Cube의 Rotation z를 0으로 되돌리고 `Spinner`를 떼고 `Wanderer`를 붙여 원을 그리며 걷게 한다. `transform.forward`와 `Vector3.forward`를 바꿔 차이를 본다.
 3. Cylinder로 `Turret`을 만들고 Cube 하나를 자식으로 넣어 앞(+z)으로 튀어나온 포신을 만든다. 포신 Position (0, 0.5, 0.6), Scale (0.2, 0.2, 1).
 4. `Turret`에 `LookAtTarget`을 붙이고 Target에 `Adventurer`를 넣는다.
 5. 실행 중 `Adventurer`를 Scene 뷰에서 끌어 포탑이 포신을 돌려 따라오는지 확인한다.
 6. `toTarget.y = 0f;` 줄을 잠시 지우고 `Adventurer`를 높이 들어 올려 포탑이 젖혀지는지 본 뒤 되돌린다.
 
-이 장에서 배운 "방향 = 목표 - 나", "바닥 평면으로 누르기", "`RotateTowards`로 천천히 돌기"는 플레이어 회전(Chapter 07), 적 AI(Chapter 20), 보스(Chapter 21)에서 계속 씁니다. 다음 장부터 모험가를 키보드로 움직입니다.
+"방향 = 목표 - 나", "바닥 평면으로 누르기", "`RotateTowards`로 천천히 돌기"는 플레이어 회전(Chapter 07), 적 AI(Chapter 20), 보스(Chapter 21)에서 다시 씁니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 캐릭터가 오른쪽으로 90도 돌아서게 하는 코드를 한 줄로 쓰세요. 한 번에 돌린다.
-   - 출력: `transform.rotation = …;` 형태
-2. 문제: 04-4의 `Wanderer`를 고쳐, 돌지 않고 바라보는 방향의 **오른쪽**으로 게처럼 옆걸음질하게 만드세요.
-   - 입력: 04-4 코드
-   - 출력: 바꾼 줄
-3. 문제: 04-5의 `LookAtTarget`에서 `toTarget.y = 0f;`를 지우면 어떤 일이 생기는지, 그리고 그것이 오히려 필요한 경우를 하나 쓰세요.
+### 1. 오른쪽으로 돌아서기
 
-### 정답 포인트
+캐릭터가 지금 바라보는 방향에서 오른쪽으로 90도 한 번에 돌아서게 하는 코드를 `transform.rotation = …;` 한 줄로 쓰세요.
 
-- `transform.rotation = transform.rotation * Quaternion.Euler(0f, 90f, 0f);` 또는 지금 y가 0이면 `Quaternion.Euler(0f, 90f, 0f)`. 옆걸음질은 `Rotate` 줄을 지우고 `transform.forward`를 `transform.right`로 바꾼다. y를 지우면 높이 차이만큼 위아래로도 기울어 바라본다. 하늘을 나는 적을 겨누는 대포나 사람의 눈처럼 위아래도 봐야 하는 것에는 그쪽이 맞다.
+<details><summary>정답</summary>
+
+```csharp
+transform.rotation = transform.rotation * Quaternion.Euler(0f, 90f, 0f);
+```
+
+지금 회전에 y축 90도 회전을 곱해 더합니다. `transform.Rotate(0f, 90f, 0f);`도 같은 결과입니다. 지금 Rotation y가 0일 때만 `transform.rotation = Quaternion.Euler(0f, 90f, 0f);`로 써도 같습니다.
+
+</details>
+
+### 2. 게처럼 옆걸음질
+
+04-4의 `Wanderer`를 고쳐, 돌지 않고 바라보는 방향의 **오른쪽**으로 게처럼 옆걸음질하게 만드세요. 바꾼 `Update`를 쓰세요.
+
+<details><summary>정답</summary>
+
+```csharp
+void Update()
+{
+    transform.position += transform.right * (moveSpeed * Time.deltaTime);
+}
+```
+
+`Rotate` 줄을 지워 돌지 않게 하고, `transform.forward`를 `transform.right`로 바꿉니다.
+
+</details>
+
+### 3. 높이 차이 지우기
+
+04-5의 `LookAtTarget`에서 `toTarget.y = 0f;`를 지우면 어떤 일이 생기는지, 그리고 그렇게 하는 편이 오히려 맞는 경우를 하나 쓰세요.
+
+<details><summary>정답</summary>
+
+높이 차이만큼 위아래로도 기울어 목표를 바라봅니다. 목표가 높으면 포탑이 뒤로 젖혀지고, 낮으면 앞으로 숙여집니다. 하늘을 나는 적을 겨누는 대포처럼 위아래도 봐야 하는 것에는 이쪽이 맞습니다.
+
+</details>
 
 ---
 

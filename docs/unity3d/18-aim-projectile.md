@@ -37,7 +37,7 @@
 public bool AimHeld => aimAction.action.IsPressed();
 ```
 
-`OnEnable`에도 `aimAction.action.Enable();`을 더합니다.
+`OnEnable`에도 `aimAction.action.Enable();`을 더하고, Inspector의 **Aim Action** 칸에 `Gameplay/Aim`을 넣습니다.
 
 `PlayerCombatData`에 화염구 수치를 더합니다.
 
@@ -150,7 +150,7 @@ namespace Lantern.Combat
 
 1. Sphere를 만들어 Scale을 0.3으로 두고, Emission을 켠 주황색 머티리얼을 입힌다. Chapter 15의 Bloom으로 번져 보인다.
 2. Sphere Collider의 **Is Trigger**를 켠다.
-3. `Rigidbody`를 붙이고 **Use Gravity**를 끄고, **Collision Detection**을 `Continuous Dynamic`으로 둔다. 빠르게 날아가도 얇은 벽을 뚫지 않는다.
+3. `Rigidbody`를 붙이고 **Use Gravity**를 끈다. **Collision Detection**은 `Discrete` 그대로 둔다. Chapter 16의 `Continuous`는 트리거 콜라이더에는 적용되지 않는다. 속도 25인 화염구는 물리 계산 한 번(0.02초)에 0.5미터를 가므로, 겨눌 벽은 0.5미터보다 두껍게 만들어야 화염구가 뚫고 지나가지 않는다.
 4. 자식으로 Point Light(Realtime, Range 3, 주황, No Shadows)를 둔다. 날아가며 주변을 비춘다.
 5. `Projectile`을 붙이고, 2D 과정 Chapter 24처럼 Particle System으로 짧게 터지는 효과 프리팹을 만들어 **Hit Effect Prefab**에 넣는다.
 6. Layer를 `PlayerAttack`으로 두고 `_Lantern/Prefabs`에 `Fireball` 프리팹으로 저장한 뒤 씬에서 지운다.
@@ -364,17 +364,39 @@ void OnFired() => animator.SetTrigger(CastId);
 7. `HUD`와 `Crosshair`, `CrosshairView`를 만들고 Animator에 조준 상태를 잇는다.
 8. 실행해 오른쪽 버튼을 누른 채 허수아비를 겨누고 왼쪽 버튼으로 쏜다. 조준점과 화염구가 맞는 자리가 같은지, 벽을 겨누면 벽에서 터지는지 확인한다.
 
-Part 05가 끝났습니다. 모험가는 이제 칼과 화염구로 싸울 수 있습니다. 다음 장부터 맞서 싸울 적을 만듭니다.
+모험가는 이제 칼과 화염구로 싸울 수 있습니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: `GetAimPoint`에서 AimLayers에 `Player`를 넣으면 어떤 일이 생기는지 쓰세요.
-2. 문제: 화염구를 카메라 위치에서 바로 쏘지 않고 등불에서 쏘는 이유를 쓰세요.
-3. 문제: 화염구가 날아가며 점점 떨어지게 하려면 프리팹에서 무엇을 바꾸면 되는지, 그때 조준점과 맞는 자리가 어떻게 달라지는지 쓰세요.
+### 1. 조준 레이어에 Player 넣기
 
-### 정답 포인트
+`GetAimPoint`에서 AimLayers에 `Player`를 넣으면 어떤 일이 생기는지 쓰세요.
 
-- 광선이 카메라와 겨눈 곳 사이에 있는 모험가 몸에 먼저 맞아, 겨눈 지점이 모험가 몸이 되고 화염구가 엉뚱하게 옆이나 아래로 날아간다. 카메라는 캐릭터 뒤에 있어서 거기서 쏘면 화염구가 캐릭터 뒤에서 나타나 몸을 지나가는 것처럼 보이기 때문이다. Rigidbody의 Use Gravity를 켜면 포물선으로 떨어진다. 멀리 겨눌수록 조준점보다 아래에 맞는다.
+<details><summary>정답</summary>
+
+광선이 카메라와 겨눈 곳 사이에 있는 모험가 몸에 먼저 맞아, 겨눈 지점이 모험가 몸이 됩니다. 그래서 화염구가 엉뚱하게 옆이나 아래로 날아갑니다.
+
+</details>
+
+### 2. 등불에서 쏘는 이유
+
+화염구를 카메라 위치에서 바로 쏘지 않고 등불에서 쏘는 이유를 쓰세요.
+
+<details><summary>정답</summary>
+
+카메라는 캐릭터 뒤에 있어서 거기서 쏘면 화염구가 캐릭터 뒤에서 나타나 몸을 지나가는 것처럼 보이기 때문입니다.
+
+</details>
+
+### 3. 포물선으로 떨어지는 화염구
+
+화염구가 날아가며 점점 떨어지게 하려면 프리팹에서 무엇을 바꾸면 되는지, 그때 조준점과 맞는 자리가 어떻게 달라지는지 쓰세요.
+
+<details><summary>정답</summary>
+
+Rigidbody의 Use Gravity를 켜면 포물선으로 떨어집니다. 멀리 겨눌수록 조준점보다 아래에 맞습니다.
+
+</details>
 
 ---
 

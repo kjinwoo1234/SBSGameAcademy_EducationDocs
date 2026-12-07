@@ -13,7 +13,7 @@
 
 2D 과정의 Bastion은 그림 몇 장을 겹쳐 그리는 게임이라 보통 컴퓨터에서 느려질 일이 거의 없었습니다. Lantern은 다릅니다. 나무 수백 그루, 풀 수만 포기, 실시간 그림자, 포스트 프로세싱, 해골 여러 마리의 길 찾기가 한 프레임 안에 모두 끝나야 합니다.
 
-1초에 60장을 그리려면 한 장을 **16.6밀리초**(ms) 안에 끝내야 합니다. 30장이면 33.3ms입니다. 최적화는 감으로 하지 않습니다. 아래 순서를 지킵니다.
+1초에 60장을 그리려면 한 장을 **16.7밀리초**(ms) 안에 끝내야 합니다. 30장이면 33.3ms입니다. 최적화는 감으로 하지 않습니다. 아래 순서를 지킵니다.
 
 1. **잰다.** 어디서 시간이 드는지 숫자로 확인한다.
 2. **가장 큰 것 하나를 고친다.**
@@ -93,7 +93,7 @@ Chapter 14에서 움직이지 않는 물체에 **Static**을 켰습니다. 그�
 
 **Edit > Project Settings > Player**의 **Other Settings**에서 **Static Batching**이 켜져 있는지 확인합니다. 바위, 기둥, 사원 벽, 계단처럼 같은 머티리얼을 쓰는 물체가 많은 사원 안에서 효과가 큽니다.
 
-Static을 켠 물체는 실행 중에 옮겨도 움직이지 않습니다. 골렘이 부수는 기둥, 굴러가는 술통처럼 움직일 물체는 Static을 끕니다(Chapter 16).
+Static을 켠 물체는 실행 중에 옮겨도 움직이지 않습니다. Chapter 16의 굴러가는 통처럼 움직일 물체는 Static을 끕니다.
 
 ### 24-6 멀리 있는 것은 덜 자세하게: LOD Group
 
@@ -134,13 +134,13 @@ Terrain에 심은 나무는 LOD Group 대신 Chapter 13의 **Billboard Start**�
 | Smallest Occluder | 이보다 작은 물체는 가리는 물체로 치지 않는다 | 5 |
 | Smallest Hole | 이보다 작은 틈은 막힌 것으로 본다 | 0.25 |
 
-카메라 Inspector의 **Occlusion Culling** 체크가 켜져 있어야 동작합니다(기본값). 굽기는 Static 물체만 다룹니다. 움직이는 해골은 Occludee Static을 켤 수 없지만, 대신 Mesh Renderer의 **Dynamic Occlusion**이 켜져 있으면 구워 둔 벽 뒤에서 함께 빠집니다.
+카메라 Inspector의 **Occlusion Culling** 체크가 켜져 있어야 동작합니다(기본값). 굽기는 Static 물체만 다룹니다. 움직이는 해골은 Occludee Static을 켤 수 없지만, 대신 Skinned Mesh Renderer(Chapter 09)의 **Dynamic Occlusion**이 켜져 있으면 구워 둔 벽 뒤에서 함께 빠집니다.
 
 사방이 트인 숲에서는 가릴 것이 적어 효과가 작고, 벽으로 막힌 사원 안에서 효과가 큽니다. Stats의 Triangles를 사원 안에서 굽기 전과 비교해 봅니다.
 
 ### 24-8 거리 줄이기: 카메라, 그림자, Terrain
 
-Chapter 15의 안개(Exponential Squared, Density 0.02)는 약 80미터부터 짙어져 100미터 밖은 거의 보이지 않습니다. **보이지 않는 곳은 그릴 필요가 없습니다.** 여러 곳의 "그리는 거리"를 안개에 맞춰 줄입니다.
+Chapter 15의 안개(Exponential Squared, Density 0.02)는 40미터쯤에서 절반이 가려지고, 80미터면 90% 넘게 가려져 100미터 밖은 거의 보이지 않습니다. **보이지 않는 곳은 그릴 필요가 없습니다.** 여러 곳의 "그리는 거리"를 안개에 맞춰 줄입니다.
 
 | 어디 | 칸 | 처음 값 | 바꾼 값 |
 |---|---|---|---|
@@ -274,20 +274,49 @@ README에 들어갈 항목은 2D 과정 Chapter 35-7과 같습니다. 3D 게임�
 7. `FrameRateDisplay`를 붙이고 Windows로 빌드해 24-11의 점검 목록을 확인한다.
 8. 1번과 같은 자리에서 다시 재서 README의 성능 표를 채운다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: Profiler에서 `Gfx.WaitForPresentOnGfxThread`가 한 프레임의 대부분을 차지할 때, 스크립트의 `Update`를 고치는 것이 왜 도움이 안 되는지 쓰고, 대신 줄여 볼 것을 두 가지 쓰세요.
-2. 문제: 카메라 Far를 150으로 줄였는데 안개의 Density를 0.005로 바꾸면 어떤 일이 생기는지 쓰세요.
-   - 조건: Exponential Squared 안개는 Density가 작을수록 먼 곳까지 맑게 보인다
-3. 문제: 골렘이 부수는 기둥에 Batching Static을 켜 두면 어떤 일이 생기는지 쓰세요.
-4. 문제: `FrameRateDisplay`에서 `Time.unscaledDeltaTime` 대신 `Time.deltaTime`을 쓰면 일시정지 중에 어떤 일이 생기는지 쓰세요.
+### 1. GPU 대기와 Update
 
-### 정답 포인트
+Profiler에서 `Gfx.WaitForPresentOnGfxThread`가 한 프레임의 대부분을 차지할 때, 스크립트의 `Update`를 고치는 것이 왜 도움이 안 되는지 쓰고, 대신 줄여 볼 것을 두 가지 쓰세요.
 
-- CPU는 이미 일을 끝내고 GPU를 기다리는 중이라 CPU 일을 줄여도 기다리는 시간만 늘어난다. URP 설정 에셋의 Render Scale을 낮추거나, 그림자 Max Distance나 Cascade Count를 줄이거나, 무거운 포스트 프로세싱 효과(Bloom, Depth of Field 등)를 끈다.
-- 안개가 옅어져 150미터 너머까지 보이는데 카메라는 150미터 밖을 그리지 않으므로, 먼 숲과 언덕이 선을 그은 듯 잘려 하늘이 드러난다. Far와 Tree Distance를 함께 늘리거나 Density를 되돌린다.
-- 빌드할 때 다른 물체와 한 메시로 합쳐져서, 부서지거나 쓰러지게 옮겨도 기둥이 제자리에 그대로 보인다. 움직일 물체는 Static을 끈다.
-- 일시정지 중에는 `Time.deltaTime`이 0이라 `elapsed`가 늘지 않아 숫자가 더는 바뀌지 않고, 일시정지 동안 그린 장수만 `frames`에 쌓인다. 다시 시작하면 쌓인 장수를 짧은 시간으로 나눠 실제보다 매우 큰 FPS가 한 번 찍힌다.
+<details><summary>정답</summary>
+
+CPU는 이미 일을 끝내고 GPU를 기다리는 중이라 CPU 일을 줄여도 기다리는 시간만 늘어납니다. URP 설정 에셋의 Render Scale을 낮추거나, 그림자 Max Distance나 Cascade Count를 줄이거나, 무거운 포스트 프로세싱 효과(Bloom, Depth of Field 등)를 끕니다.
+
+</details>
+
+### 2. 카메라 Far와 안개 Density
+
+카메라 Far를 150으로 줄였는데 안개의 Density를 0.005로 바꾸면 어떤 일이 생기는지 쓰세요.
+
+- 조건: Exponential Squared 안개는 Density가 작을수록 먼 곳까지 맑게 보인다
+
+<details><summary>정답</summary>
+
+안개가 옅어져 150미터 너머까지 보이는데 카메라는 150미터 밖을 그리지 않으므로, 먼 숲과 언덕이 선을 그은 듯 잘려 하늘이 드러납니다. Far와 Tree Distance를 함께 늘리거나 Density를 되돌립니다.
+
+</details>
+
+### 3. 굴러가는 통과 Batching Static
+
+Chapter 16의 굴러가는 통에 Batching Static을 켜 두면 어떤 일이 생기는지 쓰세요.
+
+<details><summary>정답</summary>
+
+빌드할 때 다른 물체와 한 메시로 합쳐져서, Rigidbody가 통을 굴려도 통의 모습은 제자리에 그대로 보입니다. 움직일 물체는 Static을 끕니다.
+
+</details>
+
+### 4. deltaTime과 일시정지
+
+`FrameRateDisplay`에서 `Time.unscaledDeltaTime` 대신 `Time.deltaTime`을 쓰면 일시정지 중에 어떤 일이 생기는지 쓰세요.
+
+<details><summary>정답</summary>
+
+일시정지 중에는 `Time.deltaTime`이 0이라 `elapsed`가 늘지 않아 숫자가 더는 바뀌지 않고, 일시정지 동안 그린 장수만 `frames`에 쌓입니다. 다시 시작하면 쌓인 장수를 짧은 시간으로 나눠 실제보다 매우 큰 FPS가 한 번 찍힙니다.
+
+</details>
 
 ---
 
