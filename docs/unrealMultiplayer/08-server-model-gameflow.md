@@ -603,7 +603,7 @@ void AMyPlayerController::RequestRestart()
 
 빠른 확인은 플레이어 수 2, **Play As Listen Server**로 합니다. 방 만들기와 참가까지 포함한 전체 흐름은 Chapter 06처럼 넷 모드를 **Play Standalone**으로 두고 창 두 개로 확인합니다.
 
-<!-- 그림 필요: 08-pie-listen-server-checklist.png — 1 플레이 설정의 플레이어 수 2, 2 넷 모드, 3 나란히 배치한 서버 창과 클라이언트 창을 표시 -->
+![플레이어 수 2, Play As Listen Server로 띄운 서버 창과 클라이언트 창](./img/08-pie-listen-server-checklist.png)
 
 1. `BP_MyGameMode`의 **Max Kill Score**를 `2`로, **Match Seconds**를 `60`으로 낮춘다.
 2. 툴바의 재생 버튼 옆 점 세 개 메뉴에서 **플레이어 수** `2`, **넷 모드** **Play As Listen Server**로 정하고 실행한다.
