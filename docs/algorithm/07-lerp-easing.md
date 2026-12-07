@@ -266,7 +266,7 @@ class Program
 **코드 해석**
 - `Bar`는 체력을 20칸 막대로 바꿉니다. `hp / maxHp * width`로 칸 수를 구하고 `(int)`로 소수점 아래를 버립니다.
 - `#`은 `hpCells`개, `=`는 `shownCells - hpCells`개, 나머지는 공백입니다. 세 문자열을 `+`로 이어 붙여 늘 20글자가 됩니다.
-- 표시값이 `100 → 82 → 69.4 → …`로, 처음엔 18씩 줄다가 점점 조금씩 줍니다. 차이 `60`의 30%, 남은 `42`의 30%처럼 계속 남은 차이의 일부만 움직이기 때문입니다.
+- 표시값이 `100 → 82 → 69.4 → …`로, 처음엔 18만큼 줄다가 점점 조금씩 줍니다. 차이 `60`의 30%, 남은 `42`의 30%처럼 계속 남은 차이의 일부만 움직이기 때문입니다.
 - 이 방식은 정확히 `40`에 닿지 않고 계속 가까워지기만 합니다. 실제 게임에서는 차이가 아주 작아지면 `shown = hp;`로 맞춰 끝냅니다.
 
 | 쓰는 법 | 식 | 움직임 | 쓰는 곳 |
@@ -405,50 +405,208 @@ t     Linear       EaseIn       EaseOut      SmoothStep
 
 > **Unity에서는** `Mathf.Lerp(a, b, t)`와 `Vector2.Lerp`, `Vector3.Lerp`가 이 장의 `Lerp`입니다. Unity의 `Lerp`는 안에서 `t`를 `0`~`1`로 **이미 잘라** 주고, 자르지 않는 버전은 `Mathf.LerpUnclamped`입니다. `Clamp01`도 `Mathf.Clamp01`로 있습니다. `Mathf.SmoothStep(a, b, t)`는 이 장의 SmoothStep을 거친 `Lerp`를 한 번에 해 줍니다. 07-4처럼 매 프레임 `Lerp(현재, 목표, 0.3f)`를 하면 1초에 그리는 횟수가 많은 PC일수록 더 빨리 따라가는 문제가 생깁니다. 이 문제는 이 과정 Chapter 11의 델타 타임에서 다룹니다.
 
-이 장에서는 선형 보간 공식, `t`의 범위와 자르기, 숫자와 `Vec2`의 `Lerp`, 따라 줄어드는 체력바, EaseIn·EaseOut·SmoothStep 비교까지입니다. 다음 장에서는 움직이는 물체끼리 부딪쳤는지 판정하는 방법을 다룹니다.
+## 연습문제
 
-### 연습문제
+### 1. 화면 밝아지기
 
-**문제 1**
-- 문제: 화면이 1초 동안 검은색에서 밝아지는 연출을 숫자로 만드세요. 밝기는 `0`에서 `255`까지이고, `0.25`초마다 밝기를 정수로 출력합니다. 1.5초까지 출력합니다.
-- 입력: 없음
-- 출력:
-  ```text
-  0초: 0
-  0.25초: 63
-  0.5초: 127
-  0.75초: 191
-  1초: 255
-  1.25초: 255
-  1.5초: 255
-  ```
-- 조건: `t = elapsed / duration`을 `Clamp01`로 자르고 `Lerp` 결과를 `(int)`로 바꿀 것
+화면이 1초 동안 검은색에서 밝아지는 연출을 숫자로 만드세요. 밝기는 `0`에서 `255`까지이고, `0.25`초마다 밝기를 정수로 출력합니다. 1.5초까지 출력합니다. `t = elapsed / duration`을 `Clamp01`로 자르고 `Lerp` 결과를 `(int)`로 바꿉니다.
 
-**문제 2**
-- 문제: 카메라가 `(0, 0)`에 있고 플레이어가 `(10, 0)`에 있습니다. 카메라가 매 프레임 플레이어 쪽으로 50%씩 다가가게 하고, 5프레임 동안 카메라 위치를 출력하세요.
-- 입력: 없음
-- 출력:
-  ```text
-  1프레임: (5, 0)
-  2프레임: (7.5, 0)
-  3프레임: (8.75, 0)
-  4프레임: (9.375, 0)
-  5프레임: (9.6875, 0)
-  ```
-- 조건: `camera = Vec2.Lerp(camera, player, 0.5f);`
+```text
+0초: 0
+0.25초: 63
+0.5초: 127
+0.75초: 191
+1초: 255
+1.25초: 255
+1.5초: 255
+```
 
-**문제 3**
-- 문제: 07-6의 표에 EaseIn을 한 번 더 제곱한 `t * t * t`를 다섯 번째 막대로 추가하고, EaseIn과 비교해 무엇이 달라졌는지 한 문장으로 쓰세요.
-- 입력: 없음
-- 출력: 막대 다섯 개가 한 줄씩 나오는 표. 새 막대는 `0.5`에서 한 칸, `0.8`에서 다섯 칸
-- 조건: 새 메서드 이름은 `EaseInCubic`. 막대 폭은 10칸 그대로
+<details><summary>정답</summary>
 
-### 정답 포인트
+```csharp
+using System;
 
-- 문제 1: `float t = Clamp01(elapsed / 1); int bright = (int)Lerp(0, 255, t);`. `0.25 × 255 = 63.75`라 `(int)`로 버려 `63`
-- 문제 2: 남은 거리 `10 → 5 → 2.5 → 1.25 …`가 매번 절반씩 준다. 07-4의 "매번 따라가기"와 같은 모양
-- 문제 3: `static float EaseInCubic(float t) { return t * t * t; }`. 앞부분이 EaseIn보다 더 오래 느리고 끝에서 더 급하게 빨라진다
-- 공통: `Lerp`는 늘 `a + (b - a) * t`. 느낌을 바꾸고 싶으면 `Lerp`가 아니라 **`t`를 바꾼다**
+class Program
+{
+    static float Lerp(float a, float b, float t)
+    {
+        return a + (b - a) * t;
+    }
+
+    static float Clamp01(float t)
+    {
+        if (t < 0)
+        {
+            return 0;
+        }
+        if (t > 1)
+        {
+            return 1;
+        }
+        return t;
+    }
+
+    static void Main()
+    {
+        float duration = 1;
+
+        for (float elapsed = 0; elapsed <= 1.5f; elapsed += 0.25f)
+        {
+            float t = Clamp01(elapsed / duration);
+            int bright = (int)Lerp(0, 255, t);
+            Console.WriteLine($"{elapsed}초: {bright}");
+        }
+    }
+}
+```
+
+`0.25 × 255 = 63.75`라 `(int)`로 소수점 아래를 버려 `63`이 됩니다. 1초가 지나면 `Clamp01`이 `t`를 `1`로 잘라 `255`에 멈춥니다.
+
+</details>
+
+### 2. 따라오는 카메라
+
+카메라가 `(0, 0)`에 있고 플레이어가 `(10, 0)`에 있습니다. 카메라가 매 프레임 플레이어 쪽으로 50%씩 다가가게 하고, 5프레임 동안 카메라 위치를 출력하세요. 카메라는 `camera = Vec2.Lerp(camera, player, 0.5f);`로 옮깁니다.
+
+```text
+1프레임: (5, 0)
+2프레임: (7.5, 0)
+3프레임: (8.75, 0)
+4프레임: (9.375, 0)
+5프레임: (9.6875, 0)
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+struct Vec2
+{
+    public float X;
+    public float Y;
+
+    public Vec2(float x, float y)
+    {
+        X = x;
+        Y = y;
+    }
+
+    public static Vec2 operator +(Vec2 a, Vec2 b)
+    {
+        return new Vec2(a.X + b.X, a.Y + b.Y);
+    }
+
+    public static Vec2 operator -(Vec2 a, Vec2 b)
+    {
+        return new Vec2(a.X - b.X, a.Y - b.Y);
+    }
+
+    public static Vec2 operator *(Vec2 v, float k)
+    {
+        return new Vec2(v.X * k, v.Y * k);
+    }
+
+    public static Vec2 Lerp(Vec2 a, Vec2 b, float t)
+    {
+        return a + (b - a) * t;
+    }
+
+    public override string ToString()
+    {
+        return $"({X}, {Y})";
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Vec2 camera = new Vec2(0, 0);
+        Vec2 player = new Vec2(10, 0);
+
+        for (int frame = 1; frame <= 5; frame++)
+        {
+            camera = Vec2.Lerp(camera, player, 0.5f);
+            Console.WriteLine($"{frame}프레임: {camera}");
+        }
+    }
+}
+```
+
+남은 거리가 `10 → 5 → 2.5 → 1.25 …`로 매번 절반씩 줍니다. 07-4의 "매번 따라가기"와 같은 모양이라 플레이어에 닿지 않고 계속 가까워지기만 합니다.
+
+</details>
+
+### 3. 더 느린 출발
+
+07-6의 표에 EaseIn을 한 번 더 곱한 `t * t * t`를 다섯 번째 막대로 추가하고, EaseIn과 비교해 무엇이 달라졌는지 한 문장으로 쓰세요. 새 메서드 이름은 `EaseInCubic`이고, 막대 폭은 10칸 그대로입니다. 새 막대는 `0.5`에서 한 칸, `0.8`에서 다섯 칸입니다.
+
+```text
+t     Linear       EaseIn       EaseOut      SmoothStep   EaseInCubic
+0.0   |          | |          | |          | |          | |          |
+0.1   |#         | |          | |#         | |          | |          |
+0.2   |##        | |          | |###       | |#         | |          |
+0.3   |###       | |          | |#####     | |##        | |          |
+0.4   |####      | |#         | |######    | |###       | |          |
+0.5   |#####     | |##        | |#######   | |#####     | |#         |
+0.6   |######    | |###       | |########  | |######    | |##        |
+0.7   |#######   | |####      | |######### | |#######   | |###       |
+0.8   |########  | |######    | |######### | |########  | |#####     |
+0.9   |######### | |########  | |######### | |######### | |#######   |
+1.0   |##########| |##########| |##########| |##########| |##########|
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+class Program
+{
+    static float EaseIn(float t)
+    {
+        return t * t;
+    }
+
+    static float EaseInCubic(float t)
+    {
+        return t * t * t;
+    }
+
+    static float EaseOut(float t)
+    {
+        float u = 1 - t;
+        return 1 - u * u;
+    }
+
+    static float SmoothStep(float t)
+    {
+        return t * t * (3 - 2 * t);
+    }
+
+    static string Bar(float value, int width)
+    {
+        int cells = (int)(value * width);
+        return "|" + new string('#', cells) + new string(' ', width - cells) + "|";
+    }
+
+    static void Main()
+    {
+        int width = 10;
+        Console.WriteLine("t     Linear       EaseIn       EaseOut      SmoothStep   EaseInCubic");
+        for (int step = 0; step <= 10; step++)
+        {
+            float t = step / 10f;
+            Console.WriteLine($"{t:F1}   {Bar(t, width)} {Bar(EaseIn(t), width)} {Bar(EaseOut(t), width)} {Bar(SmoothStep(t), width)} {Bar(EaseInCubic(t), width)}");
+        }
+    }
+}
+```
+
+EaseInCubic은 EaseIn보다 앞부분이 더 오래 느리고, 끝에서 더 급하게 빨라집니다. 느낌을 바꾸고 싶을 때는 `Lerp`가 아니라 `t`를 바꿉니다.
+
+</details>
 
 ---
 
