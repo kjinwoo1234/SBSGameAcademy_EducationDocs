@@ -9,7 +9,7 @@
 
 ### 09-1 Random 다시 보기
 
-게임에는 매번 결과가 달라야 재미있는 곳이 많습니다. 몬스터가 떨어뜨리는 아이템, 공격이 치명타로 들어갈지, 카드 덱의 순서가 그렇습니다. C# Chapter 24에서 뱀 게임의 먹이 자리를 정할 때 **`Random`** 객체를 만들고 **`Next`**로 난수를 받았습니다. 이 장은 그 `Random` 하나로 게임의 운을 설계하는 방법을 다룹니다.
+게임에는 매번 결과가 달라야 재미있는 곳이 많습니다. 몬스터가 떨어뜨리는 아이템, 공격이 치명타로 들어갈지, 카드 덱의 순서가 그렇습니다. C# Chapter 24에서 뱀 게임의 먹이 자리를 정할 때 **`Random`** 객체를 만들고 **`Next`**로 난수를 받았습니다.
 
 다시 정리하면 `random.Next(n)`은 `0` 이상 `n` 미만의 정수를, `random.Next(a, b)`는 `a` 이상 `b` 미만의 정수를 돌려줍니다. 두 번째 수는 결과에 들어가지 않는다는 점이 가장 자주 틀리는 곳입니다. 주사위는 1부터 6까지이므로 `Next(1, 7)`이라고 써야 합니다.
 
@@ -87,9 +87,9 @@ class Program
 **코드 해석**
 - `first`와 `second`는 서로 다른 객체지만 시드가 `42`로 같아서 같은 숫자 줄을 냅니다.
 - 시드를 `43`으로 바꾸면 전혀 다른 순서가 나옵니다. 시드가 비슷하다고 결과가 비슷하지는 않습니다.
-- 이 장의 나머지 예제는 모두 시드를 넣어, 책에 적힌 예상 출력과 여러분의 결과가 같게 했습니다.
+- 뒤의 예제는 모두 시드를 넣었으므로, 실행하면 예상 출력과 같은 숫자가 나옵니다.
 
-> **주의:** `Random`을 반복문 안에서 매번 `new Random()`으로 새로 만들지 마세요. 아주 짧은 시간에 여러 개를 만들면 시드가 같아져 같은 숫자만 나올 수 있습니다. 객체는 하나 만들어 두고 계속 `Next`를 부르는 것이 원칙입니다.
+> **주의:** `Random`을 반복문 안에서 매번 `new Random()`으로 새로 만들지 마세요. 지금의 .NET은 객체마다 다른 시드를 골라 주지만, 옛 .NET Framework처럼 현재 시각으로 시드를 정하는 환경에서는 아주 짧은 시간에 만든 여러 객체의 시드가 같아져 같은 숫자만 나올 수 있습니다. 객체는 하나 만들어 두고 계속 `Next`를 부르는 것이 원칙입니다.
 
 ### 09-3 확률을 숫자 범위로 바꾸기
 
@@ -225,7 +225,7 @@ class Program
 
 여섯 마리만 보면 전설의 검이 한 번도 안 나왔습니다. 그렇다고 코드가 틀렸는지는 알 수 없습니다. 09-3에서 봤듯이 횟수가 적으면 결과가 들쭉날쭉하기 때문입니다. 대신 **아주 많이** 뽑으면 실제 비율이 표의 확률에 가까워집니다. 그래서 드롭 테이블을 만들면 1만 번쯤 뽑아 세어 보는 것이 가장 쉬운 검사입니다.
 
-세는 데는 아이템 개수만큼의 정수 배열 `counts`를 씁니다. 뽑힌 인덱스 칸을 `counts[index]++`로 하나씩 올리면 됩니다. 비율은 `횟수 * 100.0 / 전체 횟수`로 구합니다. `100.0`처럼 소수점을 붙여야 C# Chapter 04의 정수 나눗셈 문제를 피할 수 있습니다. 출력의 `{percent:F1}`은 Chapter 02에서 본 대로 소수 첫째 자리까지만 보여 달라는 표시입니다.
+세는 데는 아이템 개수만큼의 정수 배열 `counts`를 씁니다. 뽑힌 인덱스 칸을 `counts[index]++`로 하나씩 올리면 됩니다. 비율은 `횟수 * 100.0 / 전체 횟수`로 구합니다. `100.0`처럼 소수점을 붙여야 C# Chapter 04의 정수 나눗셈 문제를 피할 수 있습니다. 출력의 `{percent:F1}`은 C# Chapter 02에서 본 대로 소수 첫째 자리까지만 보여 달라는 표시입니다.
 
 아래를 실행해 네 아이템의 비율이 50%, 30%, 15%, 5%에 가까운지 확인해 보세요.
 
@@ -289,7 +289,7 @@ class Program
 
 **코드 해석**
 - `new int[items.Length]`로 만든 `counts`는 칸마다 `0`에서 시작합니다. 네 칸의 합은 항상 `tries`인 `10000`입니다.
-- `expected`의 `20`은 이 표의 가중치 합입니다. 실제 비율과 기대 비율의 차이가 0.5보다 작으면 뽑기 코드가 맞다고 봐도 됩니다.
+- `expected`의 `20`은 이 표의 가중치 합입니다. 실제 비율과 기대 비율의 차이가 1보다 작으면 뽑기 코드가 맞다고 봐도 됩니다. 1만 번 뽑아도 0.5 정도의 차이는 흔히 생깁니다.
 - `tries`를 `100`으로 줄여 실행해 보세요. 비율이 기대값에서 훨씬 멀어집니다. 많이 뽑을수록 확률에 가까워진다는 것을 직접 볼 수 있습니다.
 - 가중치 하나를 일부러 `0`으로 바꿔 보는 것도 좋은 검사입니다. 그 아이템이 `0번` 나와야 합니다.
 
@@ -444,42 +444,166 @@ CBA   10025        8930
 | 피셔-예이츠 | 뒤에서 앞으로 | `Next(i + 1)` 아직 안 정한 칸만 | 모든 순서가 같은 확률 |
 | 잘못된 셔플 | 앞에서 뒤로 | `Next(a.Length)` 늘 전체 | 일부 순서가 더 잘 나옴 |
 
-> **Unity에서는** 난수를 `UnityEngine.Random.Range(최솟값, 최댓값)`으로 받습니다. 정수로 부르면 최댓값이 결과에 들어가지 않는 점이 `Next(a, b)`와 같고, `Random.value`는 `0`부터 `1` 사이 실수를 돌려줍니다. 시드는 `Random.InitState(42)`로 정합니다. 이 장의 `PickIndex`와 `Shuffle`은 Unity 스크립트에 그대로 옮겨 쓸 수 있고, 이때 `Random` 대신 `Random.Range`를 부르면 됩니다.
+> **Unity에서는** 난수를 `UnityEngine.Random.Range(최솟값, 최댓값)`으로 받습니다. 정수로 부르면 최댓값이 결과에 들어가지 않는 점이 `Next(a, b)`와 같고, `Random.value`는 `0`부터 `1` 사이 실수를 돌려줍니다. 시드는 `Random.InitState(42)`로 정합니다. `PickIndex`와 `Shuffle`을 Unity 스크립트로 옮길 때는 `Random` 매개변수를 빼고, `random.Next(n)`을 `Random.Range(0, n)`으로 바꾸면 됩니다.
 
-이 장에서는 시드, 확률 범위, 가중치 드롭 테이블, 피셔-예이츠 셔플까지입니다. 몬스터가 상황에 따라 행동을 바꾸는 상태 머신은 다음 장에서 만듭니다.
+## 연습문제
 
-### 연습문제
+### 1. 회피 판정
 
-**문제 1**
-- 문제: 회피 확률 25%인 캐릭터가 공격을 10번 받을 때 회피했는지 출력하세요.
-- 입력: 없음. `new Random(5)`를 씁니다.
-- 출력: `1번째: 회피` 또는 `1번째: 맞음` 형태로 10줄. 마지막 줄에 `회피 3번`처럼 회피 횟수
-- 조건: `random.Next(100)`과 회피 확률 변수 `dodgeChance`를 비교합니다.
+회피 확률 25%인 캐릭터가 공격을 10번 받을 때 회피했는지 출력하세요. 입력은 없고 `new Random(5)`를 씁니다. `1번째: 회피` 또는 `1번째: 맞음` 형태로 10줄을 출력하고, 마지막 줄에 `회피 3번`처럼 회피 횟수를 출력합니다. `random.Next(100)`과 회피 확률 변수 `dodgeChance`를 비교합니다.
 
-**문제 2**
-- 문제: 보물 상자 드롭 테이블 `일반 70, 희귀 25, 전설 5`를 만들고 1만 번 열어 비율을 출력하세요.
-- 입력: 없음. 시드는 자유
-- 출력:
-  ```text
-  일반: 70.?%
-  희귀: 2?.?%
-  전설: ?.?%
-  ```
-  숫자는 시드에 따라 조금씩 다르지만 70%, 25%, 5%에 가까워야 합니다.
-- 조건: 본문의 `PickIndex`를 그대로 쓰고, 비율은 `{값:F1}`로 출력합니다.
+```text
+1번째: 맞음
+2번째: 맞음
+3번째: 맞음
+4번째: 맞음
+5번째: 맞음
+6번째: 맞음
+7번째: 회피
+8번째: 맞음
+9번째: 맞음
+10번째: 회피
+회피 2번
+```
 
-**문제 3**
-- 문제: `1`부터 `10`까지 든 정수 배열을 피셔-예이츠로 섞어 앞의 세 개를 "이번 주 보상"으로 출력하세요.
-- 입력: 없음. `new Random(99)`를 씁니다.
-- 출력: `이번 주 보상: ? ? ?` 한 줄. 세 숫자는 서로 달라야 합니다.
-- 조건: `string[]`이 아니라 `int[]`를 섞도록 `Shuffle`을 고칩니다. `temp`의 타입도 함께 바꿉니다.
+<details><summary>정답</summary>
 
-### 정답 포인트
+```csharp
+using System;
 
-- 문제 1: `if (random.Next(100) < dodgeChance)`이면 `회피`를 출력하고 `dodgeCount++`. 반복문이 끝난 뒤 `$"회피 {dodgeCount}번"`
-- 문제 2: `string[] items = { "일반", "희귀", "전설" }; int[] weights = { 70, 25, 5 };`로 바꾸고, 09-5의 세기 반복문과 `counts[i] * 100.0 / tries`를 그대로 씁니다.
-- 문제 3: `static void Shuffle(int[] values, Random random)`으로 매개변수와 `int temp`를 바꿉니다. 섞은 배열의 `values[0]`, `values[1]`, `values[2]`를 출력합니다. 셔플은 자리만 바꾸므로 세 숫자가 겹칠 수 없습니다.
-- 공통: 재현이 필요하면 시드를 넣고, 확률 코드는 많이 뽑아 세어 확인하며, 섞을 때는 뒤에서부터 아직 안 정한 칸만 고릅니다.
+class Program
+{
+    static void Main()
+    {
+        Random random = new Random(5);
+        int dodgeChance = 25;
+        int dodgeCount = 0;
+
+        for (int attack = 1; attack <= 10; attack++)
+        {
+            if (random.Next(100) < dodgeChance)
+            {
+                Console.WriteLine($"{attack}번째: 회피");
+                dodgeCount++;
+            }
+            else
+            {
+                Console.WriteLine($"{attack}번째: 맞음");
+            }
+        }
+        Console.WriteLine($"회피 {dodgeCount}번");
+    }
+}
+```
+
+`random.Next(100) < dodgeChance`가 참일 확률이 25%입니다. 회피할 때마다 `dodgeCount++`로 세고, 반복문이 끝난 뒤 한 번 출력합니다.
+
+</details>
+
+### 2. 보물 상자 드롭 테이블
+
+보물 상자 드롭 테이블 `일반 70, 희귀 25, 전설 5`를 만들고 1만 번 열어 비율을 출력하세요. 입력은 없고 시드는 자유입니다. 본문의 `PickIndex`를 그대로 쓰고, 비율은 `{값:F1}`로 출력합니다. 숫자는 시드에 따라 조금씩 다르지만 70%, 25%, 5%에 가까워야 합니다. 아래는 `new Random(2026)`의 결과입니다.
+
+```text
+일반: 70.9%
+희귀: 24.0%
+전설: 5.0%
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+class Program
+{
+    static int PickIndex(int[] weights, Random random)
+    {
+        int total = 0;
+        for (int i = 0; i < weights.Length; i++)
+        {
+            total += weights[i];
+        }
+
+        int roll = random.Next(total);
+        for (int i = 0; i < weights.Length; i++)
+        {
+            if (roll < weights[i])
+            {
+                return i;
+            }
+            roll -= weights[i];
+        }
+        return weights.Length - 1;
+    }
+
+    static void Main()
+    {
+        string[] items = { "일반", "희귀", "전설" };
+        int[] weights = { 70, 25, 5 };
+        int[] counts = new int[items.Length];
+        Random random = new Random(2026);
+        int tries = 10000;
+
+        for (int t = 0; t < tries; t++)
+        {
+            int index = PickIndex(weights, random);
+            counts[index]++;
+        }
+
+        for (int i = 0; i < items.Length; i++)
+        {
+            double percent = counts[i] * 100.0 / tries;
+            Console.WriteLine($"{items[i]}: {percent:F1}%");
+        }
+    }
+}
+```
+
+09-5 코드에서 `items`와 `weights`만 바꾸고, 기대 비율 출력을 뺐습니다. `PickIndex`는 가중치 합을 스스로 구하므로 표가 바뀌어도 고칠 곳이 없습니다.
+
+</details>
+
+### 3. 이번 주 보상 뽑기
+
+`1`부터 `10`까지 든 정수 배열을 피셔-예이츠로 섞어 앞의 세 개를 "이번 주 보상"으로 출력하세요. 입력은 없고 `new Random(99)`를 씁니다. `이번 주 보상: ? ? ?` 한 줄을 출력하며, 세 숫자는 서로 달라야 합니다. `string[]`이 아니라 `int[]`를 섞도록 `Shuffle`을 고치고, `temp`의 타입도 함께 바꿉니다.
+
+```text
+이번 주 보상: 4 3 7
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+class Program
+{
+    static void Shuffle(int[] values, Random random)
+    {
+        for (int i = values.Length - 1; i > 0; i--)
+        {
+            int j = random.Next(i + 1);
+            int temp = values[i];
+            values[i] = values[j];
+            values[j] = temp;
+        }
+    }
+
+    static void Main()
+    {
+        int[] values = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+        Random random = new Random(99);
+
+        Shuffle(values, random);
+        Console.WriteLine($"이번 주 보상: {values[0]} {values[1]} {values[2]}");
+    }
+}
+```
+
+매개변수를 `int[] values`로, 임시 변수를 `int temp`로 바꿨습니다. 셔플은 자리만 바꾸므로 앞의 세 숫자가 겹칠 수 없습니다.
+
+</details>
 
 ---
 
