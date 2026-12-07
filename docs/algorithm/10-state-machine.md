@@ -9,7 +9,7 @@
 
 ### 10-1 상태 하나로 행동 정하기
 
-C# Chapter 29에서 `enum`으로 "정해진 몇 가지 중 하나"인 값을 만들고, `switch`로 값마다 다른 일을 시켰습니다. 이 장은 그 도구로 몬스터 인공지능을 만듭니다.
+C# Chapter 29에서 `enum`으로 "정해진 몇 가지 중 하나"인 값을 만들고, `switch`로 값마다 다른 일을 시켰습니다. 이 두 도구만으로 몬스터 인공지능을 만들 수 있습니다.
 
 먼저 `enum` 없이 만들면 어떻게 되는지 봅시다. 몬스터가 쫓아가는지, 공격하는지를 `bool` 변수로 따로 두었다고 합시다.
 
@@ -74,7 +74,7 @@ class Program
 ```
 
 **코드 해석**
-- `MonsterState`는 대기 `Idle`, 순찰 `Patrol`, 추적 `Chase`, 공격 `Attack` 네 상태입니다. 이 장 내내 이 네 이름을 씁니다.
+- `MonsterState`는 대기 `Idle`, 순찰 `Patrol`, 추적 `Chase`, 공격 `Attack` 네 상태입니다.
 - `state`에 `Chase`를 넣는 순간 `Idle`은 저절로 사라집니다. `bool` 셋을 따로 끄고 켤 때 생기던 실수가 구조적으로 막힙니다.
 - `switch`는 지금 상태에 맞는 `case` 하나만 실행합니다.
 
@@ -82,7 +82,7 @@ class Program
 
 상태 머신은 세 가지 말로 설명합니다. **상태**는 지금 무엇을 하고 있는가입니다. **전이**는 한 상태에서 다른 상태로 옮겨 가는 것입니다. **조건**은 언제 옮겨 가는가입니다. 예를 들어 "순찰 중에 플레이어가 4칸 안으로 들어오면 추적으로 바꾼다"에서 순찰과 추적이 상태, 순찰에서 추적으로 가는 것이 전이, "4칸 안"이 조건입니다.
 
-코드를 쓰기 전에 이것을 표로 먼저 적습니다. 이 표를 **상태 전이표**라고 합니다. 이 장의 몬스터는 한 줄로 된 복도 위에 있고, 몬스터와 플레이어의 칸 번호 차이를 거리로 씁니다.
+코드를 쓰기 전에 이것을 표로 먼저 적습니다. 이 표를 **상태 전이표**라고 합니다. 여기서 몬스터는 한 줄로 된 복도 위에 있고, 몬스터와 플레이어의 칸 번호 차이를 거리로 씁니다.
 
 | 현재 상태 | 조건 | 다음 상태 |
 |---|---|---|
@@ -261,7 +261,7 @@ Attack: 몽둥이를 휘두른다
 **코드 해석**
 - `Act`는 상태와 두 위치를 받아 **움직인 뒤의 몬스터 위치**를 돌려줍니다. `x = Act(...)`로 받아야 위치가 바뀝니다.
 - 순찰에서 `6`이 되었다가 추적에서 플레이어가 있는 `2` 쪽, 즉 왼쪽으로 한 칸 가서 다시 `5`입니다.
-- 추적은 `playerX > monsterX`로 플레이어가 오른쪽에 있는지 묻고 방향을 고릅니다. 다음 장들에서 2차원 맵으로 가면 이 한 줄이 길 찾기로 바뀝니다.
+- 추적은 `playerX > monsterX`로 플레이어가 오른쪽에 있는지 묻고 방향을 고릅니다. Chapter 14에서 2차원 맵으로 가면 이 한 줄이 Chapter 13의 길 찾기로 바뀝니다.
 
 ### 10-5 상태에 들어갈 때 한 번만 하는 일
 
@@ -506,45 +506,271 @@ class Program
 - 10턴에 거리 `7`이 놓치는 거리 `6`을 넘어 `Patrol`로 돌아갑니다. 몬스터가 순찰 범위 밖인 `6`에 있으므로, 순찰 코드가 방향을 뒤집어 범위 쪽인 왼쪽으로 돌아갑니다.
 - `Idle`에는 행동 `case`가 없습니다. 아무것도 안 하는 상태라 `switch`에서 빠져도 됩니다.
 
-> **Unity에서는** 같은 구조를 `MonoBehaviour` 안에 그대로 씁니다. 상태 `enum` 필드를 하나 두고, 매 프레임 불리는 `Update`에서 이 장의 `NextState`와 행동 `switch`를 실행합니다. 캐릭터 애니메이션을 고르는 Animator 창도 상태 머신입니다. 상태를 상자로, 전이를 화살표로 그리고 화살표마다 조건을 다는 화면이 10-2의 전이표와 같은 생각입니다.
+> **Unity에서는** 같은 구조를 `MonoBehaviour` 안에 그대로 씁니다. 상태 `enum` 필드를 하나 두고, 매 프레임 불리는 `Update`에서 10-3의 `NextState`와 행동 `switch`를 실행합니다. 캐릭터 애니메이션을 고르는 Animator 창도 상태 머신입니다. 상태를 상자로, 전이를 화살표로 그리고 화살표마다 조건을 다는 화면이 10-2의 전이표와 같은 생각입니다.
 
-이 장에서는 상태 전이표, `NextState`, 상태별 행동, 진입 처리, 턴 시뮬레이션까지입니다. 지금은 턴이 키 입력이나 배열 한 칸마다 넘어가지만, 실제 게임은 키를 기다리지 않고 계속 돌아갑니다. 그렇게 계속 도는 루프와 시간 계산은 다음 장에서 다룹니다.
+지금은 턴이 배열 한 칸마다 넘어가지만, 실제 게임은 키를 기다리지 않고 계속 돌아갑니다. 그렇게 계속 도는 루프와 시간 계산은 Chapter 11에서 다룹니다.
 
-### 연습문제
+## 연습문제
 
-**문제 1**
-- 문제: 문 `DoorState`에 `Closed`, `Open`, `Locked` 세 상태를 두고 전이표를 코드로 옮기세요. 전이는 `Closed`에서 "열기" 명령이면 `Open`, "잠그기"면 `Locked`, `Open`에서 "닫기"면 `Closed`, `Locked`에서 "열쇠"면 `Closed`입니다.
-- 입력: 없음. 명령 배열 `{ "열기", "잠그기", "닫기", "잠그기", "열기", "열쇠", "열기" }`를 차례로 넣습니다.
-- 출력:
-  ```text
-  열기 → Open
-  잠그기 → Open
-  닫기 → Closed
-  잠그기 → Locked
-  열기 → Locked
-  열쇠 → Closed
-  열기 → Open
-  ```
-- 조건: `static DoorState NextState(DoorState state, string command)`에 바깥 `switch`와 안쪽 `if`를 씁니다. 표에 없는 명령은 상태를 그대로 둡니다.
+### 1. 문의 상태 전이
 
-**문제 2**
-- 문제: 10-6의 몬스터에 `Flee` 상태를 더하세요. 어느 상태에서든 몬스터 HP가 `3` 이하이면 `Flee`가 되고, `Flee`에서는 플레이어 반대쪽으로 한 칸 갑니다.
-- 입력: 없음. 몬스터 HP는 `10`에서 시작하고, 몬스터가 `Attack` 상태로 행동한 턴마다 플레이어의 반격으로 `4`씩 줄어든다고 칩니다.
-- 출력: 10-6과 같은 형태에 몬스터 HP를 덧붙인 줄들. HP가 `3` 이하가 된 다음 턴에 `[진입] 도망친다`가 한 번 나와야 합니다.
-- 조건: `NextState`에 몬스터 HP 매개변수를 추가하고, HP 검사를 `switch` **앞**에 두어 모든 상태보다 먼저 검사합니다.
+문 `DoorState`에 `Closed`, `Open`, `Locked` 세 상태를 두고 전이표를 코드로 옮기세요. 전이는 `Closed`에서 "열기" 명령이면 `Open`, "잠그기"면 `Locked`, `Open`에서 "닫기"면 `Closed`, `Locked`에서 "열쇠"면 `Closed`입니다. 입력은 없고, 명령 배열 `{ "열기", "잠그기", "닫기", "잠그기", "열기", "열쇠", "열기" }`를 처음 상태 `Closed`부터 차례로 넣습니다. `static DoorState NextState(DoorState state, string command)`에 바깥 `switch`와 안쪽 `if`를 쓰고, 표에 없는 명령은 상태를 그대로 둡니다.
 
-**문제 3**
-- 문제: 아래 조건으로 경비병의 상태 전이표를 표로만 적으세요. 코드는 쓰지 않습니다. 경비병은 `Guard`, `Suspicious`, `Alert` 셋 중 하나입니다. 소리를 들으면 의심하고, 의심 중 3턴 안에 플레이어를 보면 경보, 3턴이 지나면 다시 경비, 경보는 플레이어가 10칸 밖으로 멀어지면 의심으로 돌아갑니다.
-- 입력: 없음
-- 출력: `현재 상태 | 조건 | 다음 상태` 세 열의 표
-- 조건: 표에 없는 경우는 상태를 유지한다는 규칙을 표 아래 한 줄로 적습니다.
+```text
+열기 → Open
+잠그기 → Open
+닫기 → Closed
+잠그기 → Locked
+열기 → Locked
+열쇠 → Closed
+열기 → Open
+```
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 문제 1: `case DoorState.Closed: if (command == "열기") { return DoorState.Open; } if (command == "잠그기") { return DoorState.Locked; } return state;`처럼 상태마다 쓰고, `Main`의 `foreach`에서 `state = NextState(state, command);` 후 출력합니다.
-- 문제 2: `NextState` 첫 줄에 `if (monsterHp <= 3) { return MonsterState.Flee; }`를 두고, 행동 `switch`의 `Flee`에서는 `Chase`와 반대로 `playerX > monsterX`이면 `monsterX--`입니다. `OnEnter`에 `Flee` 진입 문구를 추가합니다.
-- 문제 3: `Guard | 소리를 들음 | Suspicious`, `Suspicious | 플레이어를 봄 | Alert`, `Suspicious | 3턴 지남 | Guard`, `Alert | 거리 10 초과 | Suspicious` 네 줄입니다. `Suspicious`의 두 조건이 동시에 참일 때 어느 쪽을 위에 둘지 정해야 합니다.
-- 공통: 코드보다 전이표를 먼저 쓰고, 판단은 `NextState`, 매 턴 행동은 행동 `switch`, 바뀌는 순간 한 번은 `OnEnter`로 나눕니다.
+```csharp
+using System;
+
+enum DoorState
+{
+    Closed,
+    Open,
+    Locked
+}
+
+class Program
+{
+    static DoorState NextState(DoorState state, string command)
+    {
+        switch (state)
+        {
+            case DoorState.Closed:
+                if (command == "열기") { return DoorState.Open; }
+                if (command == "잠그기") { return DoorState.Locked; }
+                return state;
+
+            case DoorState.Open:
+                if (command == "닫기") { return DoorState.Closed; }
+                return state;
+
+            case DoorState.Locked:
+                if (command == "열쇠") { return DoorState.Closed; }
+                return state;
+
+            default:
+                return state;
+        }
+    }
+
+    static void Main()
+    {
+        string[] commands = { "열기", "잠그기", "닫기", "잠그기", "열기", "열쇠", "열기" };
+
+        DoorState state = DoorState.Closed;
+        foreach (string command in commands)
+        {
+            state = NextState(state, command);
+            Console.WriteLine($"{command} → {state}");
+        }
+    }
+}
+```
+
+`Open`에서 "잠그기", `Locked`에서 "열기"는 표에 없으므로 각 `case`의 마지막 `return state;`로 상태가 그대로 남습니다.
+
+</details>
+
+### 2. 도망치는 몬스터
+
+10-6의 몬스터에 `Flee` 상태를 더하세요. 어느 상태에서든 몬스터 HP가 `3` 이하이면 `Flee`가 되고, `Flee`에서는 플레이어 반대쪽으로 한 칸 갑니다. 입력은 없습니다. 몬스터 HP는 `10`에서 시작하고, 몬스터가 `Attack` 상태로 행동한 턴마다 플레이어의 반격으로 `4`씩 줄어든다고 칩니다. 플레이어 위치는 `{ 10, 10, 10, 8, 6, 5, 5, 5, 5, 5, 5 }`로, 몬스터 옆에 계속 서서 반격합니다. `NextState`에 몬스터 HP 매개변수를 추가하고, HP 검사를 `switch` **앞**에 두어 모든 상태보다 먼저 검사합니다. 10-6과 같은 형태에 몬스터 HP를 덧붙여 출력하고, HP가 `3` 이하가 된 다음 턴에 `[진입] 도망친다`가 한 번 나와야 합니다.
+
+```text
+1턴: 플레이어=10 몬스터=0 거리=10 Idle HP=10 몬스터HP=10
+2턴: 플레이어=10 몬스터=0 거리=10 Idle HP=10 몬스터HP=10
+        [진입] 순찰을 시작한다
+3턴: 플레이어=10 몬스터=1 거리=10 Patrol HP=10 몬스터HP=10
+4턴: 플레이어=8 몬스터=2 거리=7 Patrol HP=10 몬스터HP=10
+        [진입] "!" 플레이어를 발견했다
+5턴: 플레이어=6 몬스터=3 거리=4 Chase HP=10 몬스터HP=10
+6턴: 플레이어=5 몬스터=4 거리=2 Chase HP=10 몬스터HP=10
+        [진입] 무기를 치켜든다
+7턴: 플레이어=5 몬스터=4 거리=1 Attack HP=7 몬스터HP=6
+8턴: 플레이어=5 몬스터=4 거리=1 Attack HP=4 몬스터HP=2
+        [진입] 도망친다
+9턴: 플레이어=5 몬스터=3 거리=1 Flee HP=4 몬스터HP=2
+10턴: 플레이어=5 몬스터=2 거리=2 Flee HP=4 몬스터HP=2
+11턴: 플레이어=5 몬스터=1 거리=3 Flee HP=4 몬스터HP=2
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+enum MonsterState
+{
+    Idle,
+    Patrol,
+    Chase,
+    Attack,
+    Flee
+}
+
+class Program
+{
+    const int DetectRange = 4;
+    const int LoseRange = 6;
+    const int AttackRange = 1;
+    const int IdleTurns = 2;
+    const int FleeHp = 3;
+    const int PatrolLeft = 0;
+    const int PatrolRight = 4;
+
+    static MonsterState NextState(MonsterState state, int distance, int stateTurns, int monsterHp)
+    {
+        if (monsterHp <= FleeHp) { return MonsterState.Flee; }
+
+        switch (state)
+        {
+            case MonsterState.Idle:
+                if (distance <= DetectRange) { return MonsterState.Chase; }
+                if (stateTurns >= IdleTurns) { return MonsterState.Patrol; }
+                return MonsterState.Idle;
+
+            case MonsterState.Patrol:
+                if (distance <= DetectRange) { return MonsterState.Chase; }
+                return MonsterState.Patrol;
+
+            case MonsterState.Chase:
+                if (distance <= AttackRange) { return MonsterState.Attack; }
+                if (distance > LoseRange) { return MonsterState.Patrol; }
+                return MonsterState.Chase;
+
+            case MonsterState.Attack:
+                if (distance > AttackRange) { return MonsterState.Chase; }
+                return MonsterState.Attack;
+
+            default:
+                return state;
+        }
+    }
+
+    static void OnEnter(MonsterState state)
+    {
+        switch (state)
+        {
+            case MonsterState.Patrol:
+                Console.WriteLine("        [진입] 순찰을 시작한다");
+                break;
+            case MonsterState.Chase:
+                Console.WriteLine("        [진입] \"!\" 플레이어를 발견했다");
+                break;
+            case MonsterState.Attack:
+                Console.WriteLine("        [진입] 무기를 치켜든다");
+                break;
+            case MonsterState.Flee:
+                Console.WriteLine("        [진입] 도망친다");
+                break;
+        }
+    }
+
+    static void Main()
+    {
+        int[] playerXs = { 10, 10, 10, 8, 6, 5, 5, 5, 5, 5, 5 };
+
+        int monsterX = 0;
+        int patrolDir = 1;
+        MonsterState state = MonsterState.Idle;
+        int stateTurns = 0;
+        int playerHp = 10;
+        int monsterHp = 10;
+
+        for (int turn = 0; turn < playerXs.Length; turn++)
+        {
+            int playerX = playerXs[turn];
+            int distance = playerX - monsterX;
+            if (distance < 0)
+            {
+                distance = -distance;
+            }
+
+            MonsterState next = NextState(state, distance, stateTurns, monsterHp);
+            if (next != state)
+            {
+                state = next;
+                stateTurns = 0;
+                OnEnter(state);
+            }
+
+            switch (state)
+            {
+                case MonsterState.Patrol:
+                    if (monsterX + patrolDir < PatrolLeft || monsterX + patrolDir > PatrolRight)
+                    {
+                        patrolDir = -patrolDir;
+                    }
+                    monsterX += patrolDir;
+                    break;
+                case MonsterState.Chase:
+                    if (playerX > monsterX)
+                    {
+                        monsterX++;
+                    }
+                    else
+                    {
+                        monsterX--;
+                    }
+                    break;
+                case MonsterState.Attack:
+                    playerHp -= 3;
+                    monsterHp -= 4;
+                    break;
+                case MonsterState.Flee:
+                    if (playerX > monsterX)
+                    {
+                        monsterX--;
+                    }
+                    else
+                    {
+                        monsterX++;
+                    }
+                    break;
+            }
+            stateTurns++;
+
+            Console.WriteLine($"{turn + 1}턴: 플레이어={playerX} 몬스터={monsterX} 거리={distance} {state} HP={playerHp} 몬스터HP={monsterHp}");
+        }
+    }
+}
+```
+
+8턴에 두 번째 반격을 받아 몬스터 HP가 `2`가 되고, 9턴 판단에서 `switch`보다 먼저 있는 HP 검사가 `Flee`를 돌려줍니다. 그 뒤로는 HP가 그대로 `2`라 계속 `Flee`이므로 진입 줄은 한 번만 나옵니다. `Flee`의 행동은 `Chase`와 방향만 반대입니다.
+
+</details>
+
+### 3. 경비병의 전이표
+
+아래 조건으로 경비병의 상태 전이표를 표로만 적으세요. 코드는 쓰지 않습니다. 경비병은 `Guard`, `Suspicious`, `Alert` 셋 중 하나입니다. 소리를 들으면 의심하고, 의심 중 3턴 안에 플레이어를 보면 경보, 3턴이 지나면 다시 경비, 경보는 플레이어가 10칸 밖으로 멀어지면 의심으로 돌아갑니다. `현재 상태 | 조건 | 다음 상태` 세 열의 표로 적고, 표에 없는 경우는 상태를 유지한다는 규칙을 표 아래 한 줄로 적습니다.
+
+```text
+현재 상태 | 조건 | 다음 상태
+Guard | ... | ...
+```
+
+<details><summary>정답</summary>
+
+| 현재 상태 | 조건 | 다음 상태 |
+|---|---|---|
+| Guard | 소리를 들음 | Suspicious |
+| Suspicious | 플레이어를 봄 | Alert |
+| Suspicious | 이 상태로 3턴이 지남 | Guard |
+| Alert | 거리 10 초과 | Suspicious |
+
+표에 없는 경우는 지금 상태를 그대로 유지합니다.
+
+`Suspicious`의 두 조건이 같은 턴에 함께 참이면 위에 적은 줄이 이깁니다. 플레이어를 본 것이 더 중요하므로 `Alert`로 가는 줄을 위에 둡니다.
+
+</details>
 
 ---
 
