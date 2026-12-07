@@ -11,7 +11,7 @@
 
 지금까지는 맵을 `string[] lines`에 손으로 그렸습니다. 손으로 그린 맵은 몇 번 하면 길을 외워 버립니다. 로그라이크 게임은 들어갈 때마다 던전 모양이 바뀌어서 매번 새롭습니다. 이렇게 사람이 아니라 프로그램이 규칙에 따라 맵을 만들어 내는 것을 **절차적 생성**이라고 합니다. 정해 둔 절차대로 만든다는 뜻입니다.
 
-절차적 생성에는 여러 방법이 있는데, 이 장은 가장 쉬운 생각에서 출발합니다. 먼저 맵 **전체를 벽으로 채웁니다**. 그다음 땅굴을 파듯 일부 칸을 바닥으로 바꿉니다. 벽 사이에 방을 그려 넣는 것보다, 꽉 찬 벽에서 파내는 쪽이 맵 밖으로 새는 구멍이나 바깥 테두리를 신경 쓰지 않아도 되어 간단합니다.
+절차적 생성에는 여러 방법이 있습니다. 가장 쉬운 방법은 이렇습니다. 먼저 맵 **전체를 벽으로 채웁니다**. 그다음 땅굴을 파듯 일부 칸을 바닥으로 바꿉니다. 벽 사이에 방을 그려 넣는 것보다, 꽉 찬 벽에서 파내는 쪽이 맵 밖으로 새는 구멍이나 바깥 테두리를 신경 쓰지 않아도 되어 간단합니다.
 
 벽으로 채우는 `FillWalls`와 맵을 찍는 `PrintMap`을 만들고, 십자 모양을 손으로 파 봅니다. 아래를 실행해 보세요.
 
@@ -131,7 +131,7 @@ class Program
 - `random.Next(4)`가 `0`부터 `3`까지 하나를 뽑아 위, 아래, 왼쪽, 오른쪽 중 하나가 됩니다. 시드 `1`을 넣어 책과 같은 모양이 나오게 했습니다.
 - `if`의 네 조건이 모두 맞을 때만 `walker`를 옮기고 그 칸을 팝니다. 맨 바깥 줄과 칸은 한 번도 파이지 않습니다.
 - 150걸음인데 바닥은 그보다 훨씬 적습니다. 이미 판 칸을 다시 밟는 걸음이 많고, 테두리에 막혀 버린 걸음도 있기 때문입니다.
-- 이 던전은 가운데에 몰려 있고 왼쪽이 텅 비어 있습니다. 걸음 수만 정해서는 던전이 얼마나 넓을지 알 수 없습니다. 다음 소절에서 이 문제를 고칩니다.
+- 이 던전은 가운데에 몰려 있고 왼쪽이 텅 비어 있습니다. 걸음 수만 정해서는 던전이 얼마나 넓을지 알 수 없습니다.
 
 ### 15-3 목표 바닥 비율
 
@@ -472,34 +472,466 @@ Chapter 09-2에서 시드가 같으면 난수 순서가 같다는 것을 보았�
 
 > **Unity에서는** 2D 과정에서 쓴 Tilemap에 이 장의 맵을 그대로 옮겨 그릴 수 있습니다. `map[y, x]`가 `'#'`이면 벽 타일, `'.'`이면 바닥 타일을 `tilemap.SetTile(new Vector3Int(x, -y, 0), tile)`처럼 놓습니다. y에 `-`를 붙인 것은 Unity의 y가 위로 갈수록 커지기 때문입니다. 시드는 `new System.Random(seed)`처럼 C#의 `Random`을 그대로 쓰거나 `UnityEngine.Random.InitState(seed)`로 정합니다.
 
-이 장에서는 벽 채우기, 랜덤 워크, 목표 바닥 비율, 시드 재현, 물건 배치, 연결 확인까지입니다. 다음 장에서는 Chapter 03부터 이 장까지 만든 것을 모두 합쳐 콘솔 미니 로그라이크 한 편을 완성합니다.
+## 연습문제
 
-### 연습문제
+### 1. 큰 던전의 바닥 수
 
-**문제 1**
-- 문제: 15-4의 `GenerateDungeon`으로 가로 `40`, 세로 `12`, 비율 `0.5`인 던전을 시드 `100`으로 만들어 찍고, 바닥 칸 수를 출력하세요.
-- 입력: 없음
-- 출력: 던전 그림 아래에 `바닥 190칸`
-- 조건: 바닥 수는 15-5의 `FloorCells(map).Count`로 셉니다.
+15-4의 `GenerateDungeon`으로 가로 `40`, 세로 `12`, 비율 `0.5`인 던전을 시드 `100`으로 만들어 찍고, 던전 그림 아래에 바닥 칸 수를 출력하세요. 바닥 수는 15-5의 `FloorCells(map).Count`로 셉니다.
 
-**문제 2**
-- 문제: 15-3의 랜덤 워크에서, 일꾼이 매 걸음 방향을 새로 뽑지 않고 **70% 확률로 직전 방향을 유지**하도록 바꾸세요. 그러면 긴 복도가 생깁니다.
-- 입력: 없음. 시드는 자유
-- 출력: 15-3보다 가로·세로로 길게 뻗은 통로가 많은 던전 그림
-- 조건: 방향 인덱스 `d`를 반복 밖에 두고, Chapter 09-3처럼 `random.Next(100) < 70`이 아닐 때만 `d = random.Next(4);`로 새로 뽑습니다.
+```text
+########################################
+#######....#....#.......################
+####..............#......###############
+####..........#...#......###############
+#####....................###############
+#####....................###############
+#####...................################
+#####..##.................##############
+#####..##.................##############
+######....##.................###########
+########.###.................###########
+########################################
+바닥 190칸
+```
 
-**문제 3**
-- 문제: 15-5에서 계단을 무작위로 놓지 말고, 시작 칸에서 **가장 먼** 바닥 칸에 놓으세요.
-- 입력: 없음. 시드 `2026`
-- 출력: 던전 그림과 `계단까지 ?걸음` 한 줄. 숫자는 직접 실행해 확인합니다.
-- 조건: 시작 칸을 놓은 뒤 `Bfs`를 돌리고, `freeCells` 중 `dist`가 가장 큰 칸을 찾아 그 인덱스로 `RemoveAt`하고 `'>'`를 적습니다.
+<details><summary>정답</summary>
 
-### 정답 포인트
+```csharp
+using System;
+using System.Collections.Generic;
 
-- 문제 1: `char[,] map = GenerateDungeon(40, 12, 0.5f, new Random(100));` 후 `PrintMap(map);`, `FloorCells(map).Count`. 목표는 `38 × 10 × 0.5 = 190`칸이므로 언제나 `190`이 나옵니다.
-- 문제 2: `int d = random.Next(4);`를 `while` 앞으로 옮기고, 반복 안 첫 줄을 `if (random.Next(100) >= 70) { d = random.Next(4); }`로 바꿉니다. 70을 90으로 올리면 복도가 더 길어집니다.
-- 문제 3: `int[,] dist = Bfs(map, start, parent);` 후 `int best = 0; for (int i = 1; i < freeCells.Count; i++) { if (dist[freeCells[i].Y, freeCells[i].X] > dist[freeCells[best].Y, freeCells[best].X]) { best = i; } }`로 가장 먼 칸의 인덱스를 찾습니다.
-- 공통: 벽으로 채운 뒤 파고, 크기는 비율로, 재현은 시드로, 배치는 빈 바닥 목록에서 뽑아 빼고, 다 만든 뒤에는 BFS로 연결을 확인합니다.
+struct Cell
+{
+    public int X;
+    public int Y;
+
+    public Cell(int x, int y)
+    {
+        X = x;
+        Y = y;
+    }
+
+    public override string ToString()
+    {
+        return $"({X}, {Y})";
+    }
+}
+
+class Program
+{
+    static int[] DirX = { 0, 0, -1, 1 };
+    static int[] DirY = { -1, 1, 0, 0 };
+
+    static char[,] FillWalls(int width, int height)
+    {
+        char[,] map = new char[height, width];
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                map[y, x] = '#';
+            }
+        }
+        return map;
+    }
+
+    static void PrintMap(char[,] map)
+    {
+        for (int y = 0; y < map.GetLength(0); y++)
+        {
+            for (int x = 0; x < map.GetLength(1); x++)
+            {
+                Console.Write(map[y, x]);
+            }
+            Console.WriteLine();
+        }
+    }
+
+    static char[,] GenerateDungeon(int width, int height, float floorRatio, Random random)
+    {
+        char[,] map = FillWalls(width, height);
+        int target = (int)((width - 2) * (height - 2) * floorRatio);
+        int floorCount = 0;
+        int steps = 0;
+
+        Cell walker = new Cell(width / 2, height / 2);
+        map[walker.Y, walker.X] = '.';
+        floorCount++;
+
+        while (floorCount < target && steps < 100000)
+        {
+            steps++;
+            int d = random.Next(4);
+            int nx = walker.X + DirX[d];
+            int ny = walker.Y + DirY[d];
+            if (nx >= 1 && nx <= width - 2 && ny >= 1 && ny <= height - 2)
+            {
+                walker = new Cell(nx, ny);
+                if (map[ny, nx] == '#')
+                {
+                    map[ny, nx] = '.';
+                    floorCount++;
+                }
+            }
+        }
+        return map;
+    }
+
+    static List<Cell> FloorCells(char[,] map)
+    {
+        List<Cell> cells = new List<Cell>();
+        for (int y = 0; y < map.GetLength(0); y++)
+        {
+            for (int x = 0; x < map.GetLength(1); x++)
+            {
+                if (map[y, x] == '.')
+                {
+                    cells.Add(new Cell(x, y));
+                }
+            }
+        }
+        return cells;
+    }
+
+    static void Main()
+    {
+        char[,] map = GenerateDungeon(40, 12, 0.5f, new Random(100));
+        PrintMap(map);
+        Console.WriteLine($"바닥 {FloorCells(map).Count}칸");
+    }
+}
+```
+
+목표는 `38 × 10 × 0.5 = 190`칸이므로 시드를 바꿔도 바닥은 늘 `190`칸입니다.
+
+</details>
+
+### 2. 직전 방향 유지하기
+
+15-3의 랜덤 워크에서, 일꾼이 매 걸음 방향을 새로 뽑지 않고 **70% 확률로 직전 방향을 유지**하도록 바꾸세요. 그러면 긴 복도가 생깁니다. 방향 인덱스 `d`를 반복 밖에 두고, Chapter 09-3처럼 `random.Next(100) < 70`이 아닐 때만 `d = random.Next(4);`로 새로 뽑습니다. 시드는 자유입니다. 아래는 시드 `1`일 때의 출력입니다.
+
+```text
+##############################
+#.................############
+#.###.#...........############
+#.###.####......##############
+#..##.#.....##..##############
+#...............##############
+#..#.............#############
+#..#...####.##.###############
+#..########.##.###############
+##############################
+안쪽 224칸 중 바닥 89칸, 걸음 187번
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+struct Cell
+{
+    public int X;
+    public int Y;
+
+    public Cell(int x, int y)
+    {
+        X = x;
+        Y = y;
+    }
+
+    public override string ToString()
+    {
+        return $"({X}, {Y})";
+    }
+}
+
+class Program
+{
+    static int[] DirX = { 0, 0, -1, 1 };
+    static int[] DirY = { -1, 1, 0, 0 };
+
+    static char[,] FillWalls(int width, int height)
+    {
+        char[,] map = new char[height, width];
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                map[y, x] = '#';
+            }
+        }
+        return map;
+    }
+
+    static void PrintMap(char[,] map)
+    {
+        for (int y = 0; y < map.GetLength(0); y++)
+        {
+            for (int x = 0; x < map.GetLength(1); x++)
+            {
+                Console.Write(map[y, x]);
+            }
+            Console.WriteLine();
+        }
+    }
+
+    static void Main()
+    {
+        int width = 30;
+        int height = 10;
+        float floorRatio = 0.4f;
+        char[,] map = FillWalls(width, height);
+        Random random = new Random(1);
+
+        int inside = (width - 2) * (height - 2);
+        int target = (int)(inside * floorRatio);
+        int floorCount = 0;
+        int steps = 0;
+
+        Cell walker = new Cell(width / 2, height / 2);
+        map[walker.Y, walker.X] = '.';
+        floorCount++;
+
+        int d = random.Next(4);
+        while (floorCount < target && steps < 100000)
+        {
+            steps++;
+            if (random.Next(100) >= 70)
+            {
+                d = random.Next(4);
+            }
+            int nx = walker.X + DirX[d];
+            int ny = walker.Y + DirY[d];
+            if (nx >= 1 && nx <= width - 2 && ny >= 1 && ny <= height - 2)
+            {
+                walker = new Cell(nx, ny);
+                if (map[ny, nx] == '#')
+                {
+                    map[ny, nx] = '.';
+                    floorCount++;
+                }
+            }
+        }
+
+        PrintMap(map);
+        Console.WriteLine($"안쪽 {inside}칸 중 바닥 {floorCount}칸, 걸음 {steps}번");
+    }
+}
+```
+
+`int d = random.Next(4);`를 `while` 앞으로 옮기고, 반복 안에서는 `random.Next(100) >= 70`일 때만 새 방향을 뽑습니다. 15-3보다 가로, 세로로 길게 뻗은 통로가 많아집니다. `70`을 `90`으로 올리면 복도가 더 길어집니다.
+
+</details>
+
+### 3. 가장 먼 칸에 계단 놓기
+
+15-5에서 계단을 무작위로 놓지 말고, 시작 칸에서 **가장 먼** 바닥 칸에 놓으세요. 시드는 `2026`입니다. 시작 칸을 놓은 뒤 `Bfs`를 돌리고, `freeCells` 중 `dist`가 가장 큰 칸을 찾아 그 인덱스로 `RemoveAt`하고 `'>'`를 적습니다. 던전 그림과 `계단까지 ?걸음` 한 줄을 출력합니다.
+
+```text
+##############################
+############..........#...####
+##########................####
+#########..##..@......###.####
+##########.##......##..##....#
+###############....###...##.>#
+###################..........#
+###################.........##
+#####################.......##
+##############################
+계단까지 17걸음
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+struct Cell
+{
+    public int X;
+    public int Y;
+
+    public Cell(int x, int y)
+    {
+        X = x;
+        Y = y;
+    }
+
+    public override string ToString()
+    {
+        return $"({X}, {Y})";
+    }
+}
+
+class Program
+{
+    static int[] DirX = { 0, 0, -1, 1 };
+    static int[] DirY = { -1, 1, 0, 0 };
+
+    static char[,] FillWalls(int width, int height)
+    {
+        char[,] map = new char[height, width];
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                map[y, x] = '#';
+            }
+        }
+        return map;
+    }
+
+    static void PrintMap(char[,] map)
+    {
+        for (int y = 0; y < map.GetLength(0); y++)
+        {
+            for (int x = 0; x < map.GetLength(1); x++)
+            {
+                Console.Write(map[y, x]);
+            }
+            Console.WriteLine();
+        }
+    }
+
+    static char[,] GenerateDungeon(int width, int height, float floorRatio, Random random)
+    {
+        char[,] map = FillWalls(width, height);
+        int target = (int)((width - 2) * (height - 2) * floorRatio);
+        int floorCount = 0;
+        int steps = 0;
+
+        Cell walker = new Cell(width / 2, height / 2);
+        map[walker.Y, walker.X] = '.';
+        floorCount++;
+
+        while (floorCount < target && steps < 100000)
+        {
+            steps++;
+            int d = random.Next(4);
+            int nx = walker.X + DirX[d];
+            int ny = walker.Y + DirY[d];
+            if (nx >= 1 && nx <= width - 2 && ny >= 1 && ny <= height - 2)
+            {
+                walker = new Cell(nx, ny);
+                if (map[ny, nx] == '#')
+                {
+                    map[ny, nx] = '.';
+                    floorCount++;
+                }
+            }
+        }
+        return map;
+    }
+
+    static List<Cell> FloorCells(char[,] map)
+    {
+        List<Cell> cells = new List<Cell>();
+        for (int y = 0; y < map.GetLength(0); y++)
+        {
+            for (int x = 0; x < map.GetLength(1); x++)
+            {
+                if (map[y, x] == '.')
+                {
+                    cells.Add(new Cell(x, y));
+                }
+            }
+        }
+        return cells;
+    }
+
+    static Cell PlaceRandom(char[,] map, List<Cell> freeCells, char c, Random random)
+    {
+        int index = random.Next(freeCells.Count);
+        Cell picked = freeCells[index];
+        freeCells.RemoveAt(index);
+        map[picked.Y, picked.X] = c;
+        return picked;
+    }
+
+    static bool IsWalkable(char[,] map, int x, int y)
+    {
+        if (x < 0 || y < 0 || y >= map.GetLength(0) || x >= map.GetLength(1))
+        {
+            return false;
+        }
+        if (map[y, x] == '#')
+        {
+            return false;
+        }
+        return true;
+    }
+
+    static int[,] Bfs(char[,] map, Cell start, Cell[,] parent)
+    {
+        int height = map.GetLength(0);
+        int width = map.GetLength(1);
+        int[,] dist = new int[height, width];
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                dist[y, x] = -1;
+            }
+        }
+
+        Queue<Cell> queue = new Queue<Cell>();
+        queue.Enqueue(start);
+        dist[start.Y, start.X] = 0;
+        parent[start.Y, start.X] = start;
+
+        while (queue.Count > 0)
+        {
+            Cell c = queue.Dequeue();
+            for (int d = 0; d < 4; d++)
+            {
+                int nx = c.X + DirX[d];
+                int ny = c.Y + DirY[d];
+                if (IsWalkable(map, nx, ny) && dist[ny, nx] == -1)
+                {
+                    dist[ny, nx] = dist[c.Y, c.X] + 1;
+                    parent[ny, nx] = c;
+                    queue.Enqueue(new Cell(nx, ny));
+                }
+            }
+        }
+        return dist;
+    }
+
+    static void Main()
+    {
+        Random random = new Random(2026);
+        char[,] map = GenerateDungeon(30, 10, 0.4f, random);
+        List<Cell> freeCells = FloorCells(map);
+        Cell start = PlaceRandom(map, freeCells, '@', random);
+
+        Cell[,] parent = new Cell[map.GetLength(0), map.GetLength(1)];
+        int[,] dist = Bfs(map, start, parent);
+
+        int best = 0;
+        for (int i = 1; i < freeCells.Count; i++)
+        {
+            Cell c = freeCells[i];
+            Cell b = freeCells[best];
+            if (dist[c.Y, c.X] > dist[b.Y, b.X])
+            {
+                best = i;
+            }
+        }
+        Cell stairs = freeCells[best];
+        freeCells.RemoveAt(best);
+        map[stairs.Y, stairs.X] = '>';
+
+        PrintMap(map);
+        Console.WriteLine($"계단까지 {dist[stairs.Y, stairs.X]}걸음");
+    }
+}
+```
+
+`best`는 지금까지 찾은 가장 먼 칸의 인덱스입니다. 더 먼 칸을 만날 때마다 `best`를 바꾸고, 끝나면 그 칸을 목록에서 빼고 `'>'`를 적습니다. 15-5에서 `(24, 5)`에 있던 계단이 오른쪽 끝 `(28, 5)`로 옮겨졌습니다.
+
+</details>
 
 ---
 
