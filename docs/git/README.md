@@ -30,7 +30,7 @@
 
 
 
-- [Chapter 1 GUI를 위한 버전 관리 환경 구축하기](./01-gui-environment.md)
+- [Chapter 1 SourceTree와 GitHub 화면 익히기](./01-gui-environment.md)
 
 - [Chapter 2 혼자서 Git으로 버전 관리하기](./02-solo-sourcetree.md)
 
