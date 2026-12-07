@@ -10,7 +10,7 @@
 
 ### 18-1 나머지로 짝수·홀수와 배수 판정하기
 
-Part 01에서는 맵, 벡터, 길 찾기처럼 게임 화면에 바로 보이는 계산을 만들었습니다. Part 02에서는 문제를 작은 계산 규칙으로 바꿔 푸는 연습을 합니다. 첫 재료는 C# Chapter 04에서 본 나머지 연산자 `%`입니다.
+나머지 연산자 `%`는 C# Chapter 04에서 배웠습니다. 수학 문제를 코드로 풀 때 가장 자주 쓰는 연산자입니다.
 
 턴제 게임에서 "짝수 턴마다 적이 움직인다", "3턴마다 독 피해를 입는다" 같은 규칙을 자주 만듭니다. 이런 규칙은 모두 **나머지**로 판정합니다. `turn % 2`가 `0`이면 2로 나누어 떨어지므로 짝수이고, `turn % 3`이 `0`이면 3의 배수입니다. 어떤 수 `k`로 나눈 나머지가 `0`이면 그 수는 **k의 배수**라고 부릅니다.
 
@@ -59,7 +59,7 @@ class Program
 - 두 `if`를 `else if`로 잇지 않았기 때문에 6턴처럼 두 조건이 모두 참이면 두 문장이 다 붙습니다.
 - `line += " 적 이동"`은 문자열 끝에 글자를 이어 붙입니다.
 
-홀수 판정에는 함정이 하나 있습니다. C#의 `%`는 나누는 수가 음수일 때 **결과도 음수**가 됩니다. `-3 % 2`는 `1`이 아니라 `-1`입니다. 맵 좌표를 `-3`처럼 음수까지 쓰는 게임에서 `n % 2 == 1`로 홀수를 판정하면 음수 홀수를 놓칩니다. 이어서 확인해 봅시다.
+홀수 판정에는 함정이 하나 있습니다. C#의 `%`는 나누어지는 왼쪽 수가 음수일 때 **결과도 음수**가 됩니다. `-3 % 2`는 `1`이 아니라 `-1`입니다. 맵 좌표를 `-3`처럼 음수까지 쓰는 게임에서 `n % 2 == 1`로 홀수를 판정하면 음수 홀수를 놓칩니다. 이어서 확인해 봅시다.
 
 ```csharp
 using System;
@@ -184,7 +184,7 @@ class Program
 **코드 해석**
 - `n % i == 0`이면 `i`가 `n`을 나누어 떨어지게 하므로 약수입니다.
 - `checks`는 나눠 본 횟수입니다. `n`이 24이면 24번, 100만이면 100만 번 나눕니다.
-- Chapter 02에서 본 것처럼 반복 횟수가 `n`에 비례하므로 O(n)입니다.
+- 반복 횟수가 `n`에 비례하므로 시간 복잡도는 O(n)입니다.
 
 ### 18-4 √n까지만 검사하기
 
@@ -495,46 +495,180 @@ class Program
 
 > **Unity에서는** `%`를 그대로 씁니다. `Time.frameCount % 60 == 0`처럼 "60프레임마다 한 번" 같은 규칙을 만들고, 체스판 무늬 바닥을 `(x + y) % 2`로 칠합니다. 2진수는 Unity의 **LayerMask**에서 만납니다. Inspector에서 여러 레이어를 체크하면, 레이어마다 2진수 한 자리를 켜고 끈 정수 하나로 저장됩니다. 최대공약수·최소공배수 메서드는 Unity에 따로 없어서 이 장처럼 직접 만들어 씁니다.
 
-이 장에서는 나머지, 약수, 최대공약수·최소공배수, 2진수 변환까지입니다. 유클리드 호제법처럼 "같은 규칙을 더 작은 문제에 다시 적용하는" 풀이를 메서드가 자기 자신을 부르는 방식으로 적는 **재귀**는 다음 장에서 배웁니다.
+## 연습문제
 
-### 연습문제
+### 1. 체스판 무늬 찍기
 
-**문제 1**
-- 문제: 가로 8칸, 세로 4칸 격자에 체스판 무늬를 찍으세요. `(x + y) % 2 == 0`인 칸은 `#`, 나머지는 `.`입니다.
-- 입력: 없음
-- 출력:
-  ```text
-  #.#.#.#.
-  .#.#.#.#
-  #.#.#.#.
-  .#.#.#.#
-  ```
-- 조건: `for` 두 개를 겹쳐 쓰고, 바깥이 `y`, 안쪽이 `x`
+가로 8칸, 세로 4칸 격자에 체스판 무늬를 찍으세요. `(x + y) % 2 == 0`인 칸은 `#`, 나머지는 `.`입니다. `for` 두 개를 겹쳐 쓰고, 바깥이 `y`, 안쪽이 `x`입니다.
 
-**문제 2**
-- 문제: 약수가 1과 자기 자신 둘뿐인 수를 **소수**라고 합니다. `static bool IsPrime(int n)`을 만들어 2부터 50까지의 소수를 한 줄에 출력하세요.
-- 입력: 없음
-- 출력: `2 3 5 7 11 13 17 19 23 29 31 37 41 43 47`
-- 조건: 18-4처럼 `i * i <= n`까지만 검사. 2 이상에서 나누어 떨어지는 수가 하나라도 있으면 소수가 아님
+```text
+#.#.#.#.
+.#.#.#.#
+#.#.#.#.
+.#.#.#.#
+```
 
-**문제 3**
-- 문제: 두 정수를 입력받아 최대공약수, 최소공배수, 두 수의 2진수를 출력하세요.
-- 입력: `Console.ReadLine()`으로 한 줄에 하나씩 두 줄. 예: `12`, `18`
-- 출력:
-  ```text
-  최대공약수: 6
-  최소공배수: 36
-  12 = 1100
-  18 = 10010
-  ```
-- 조건: `Gcd`, `Lcm`, `ToBinary`를 직접 만들어 쓰고, 2진수는 `Convert.ToString(값, 2)`와 같은지 눈으로 확인
+<details><summary>정답</summary>
 
-### 정답 포인트
+```csharp
+using System;
 
-- 문제 1: 안쪽 `for`에서 `if ((x + y) % 2 == 0) Console.Write('#'); else Console.Write('.');`, 안쪽 `for`가 끝나면 `Console.WriteLine();`
-- 문제 2: `if (n < 2) return false;` 뒤 `for (int i = 2; i * i <= n; i++) { if (n % i == 0) return false; }` 를 지나면 `return true;`
-- 문제 3: `int.Parse(Console.ReadLine())`로 두 수를 받고, `Lcm`은 `a / Gcd(a, b) * b`, `ToBinary`는 `n % 2`를 문자열 앞에 붙이며 `n /= 2`
-- 공통: 나머지 `%`는 "나누어 떨어지는가"와 "마지막 자리는 무엇인가"를 동시에 답한다. 검사 범위를 줄일 수 있는지 먼저 따져 본다
+class Program
+{
+    static void Main()
+    {
+        for (int y = 0; y < 4; y++)
+        {
+            for (int x = 0; x < 8; x++)
+            {
+                if ((x + y) % 2 == 0)
+                {
+                    Console.Write('#');
+                }
+                else
+                {
+                    Console.Write('.');
+                }
+            }
+            Console.WriteLine();
+        }
+    }
+}
+```
+
+안쪽 `for`가 한 줄의 칸을 찍고, 안쪽 `for`가 끝나면 `Console.WriteLine()`으로 줄을 바꿉니다.
+
+</details>
+
+### 2. 50 이하의 소수
+
+약수가 1과 자기 자신 둘뿐인 수를 **소수**라고 합니다. `static bool IsPrime(int n)`을 만들어 2부터 50까지의 소수를 한 줄에 출력하세요. 18-4처럼 `i * i <= n`까지만 검사하고, 2 이상에서 나누어 떨어지는 수가 하나라도 있으면 소수가 아닙니다.
+
+```text
+2 3 5 7 11 13 17 19 23 29 31 37 41 43 47
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+class Program
+{
+    static bool IsPrime(int n)
+    {
+        if (n < 2)
+        {
+            return false;
+        }
+
+        for (int i = 2; i * i <= n; i++)
+        {
+            if (n % i == 0)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    static void Main()
+    {
+        for (int n = 2; n <= 50; n++)
+        {
+            if (IsPrime(n))
+            {
+                Console.Write(n + " ");
+            }
+        }
+        Console.WriteLine();
+    }
+}
+```
+
+나누어 떨어지는 `i`를 찾는 순간 `return false`로 끝내고, 반복을 끝까지 지나면 소수이므로 `return true`입니다.
+
+</details>
+
+### 3. 최대공약수, 최소공배수, 2진수
+
+두 정수를 `Console.ReadLine()`으로 한 줄에 하나씩 입력받아 최대공약수, 최소공배수, 두 수의 2진수를 출력하세요. `Gcd`, `Lcm`, `ToBinary`를 직접 만들어 쓰고, 2진수는 `Convert.ToString(값, 2)`와 같은지 눈으로 확인합니다.
+
+```text
+12
+18
+최대공약수: 6
+최소공배수: 36
+12 = 1100
+18 = 10010
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+class Program
+{
+    static int Gcd(int a, int b)
+    {
+        while (b != 0)
+        {
+            int r = a % b;
+            a = b;
+            b = r;
+        }
+        return a;
+    }
+
+    static int Lcm(int a, int b)
+    {
+        return a / Gcd(a, b) * b;
+    }
+
+    static string ToBinary(int n)
+    {
+        if (n == 0)
+        {
+            return "0";
+        }
+
+        string result = "";
+        while (n > 0)
+        {
+            result = (n % 2) + result;
+            n /= 2;
+        }
+        return result;
+    }
+
+    static void Main()
+    {
+        int a = int.Parse(Console.ReadLine());
+        int b = int.Parse(Console.ReadLine());
+
+        Console.WriteLine($"최대공약수: {Gcd(a, b)}");
+        Console.WriteLine($"최소공배수: {Lcm(a, b)}");
+        Console.WriteLine($"{a} = {ToBinary(a)}");
+        Console.WriteLine($"{b} = {ToBinary(b)}");
+        Console.WriteLine($"Convert: {Convert.ToString(a, 2)}, {Convert.ToString(b, 2)}");
+    }
+}
+```
+
+```text
+12
+18
+최대공약수: 6
+최소공배수: 36
+12 = 1100
+18 = 10010
+Convert: 1100, 10010
+```
+
+`Lcm`은 18-6처럼 `a / Gcd(a, b) * b` 순서로 계산합니다. 마지막 줄은 `ToBinary`의 결과를 `Convert.ToString`과 비교하기 위한 출력입니다.
+
+</details>
 
 ---
 
