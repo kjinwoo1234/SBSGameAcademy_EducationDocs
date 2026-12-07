@@ -120,7 +120,7 @@ class Program
 
 `lines`로 읽기는 되지만 **바꾸기**는 안 됩니다. 플레이어가 금화를 주우면 그 칸을 `.`으로 바꿔야 하는데, `lines[2][9] = '.';`라고 쓰면 컴파일 오류 **CS0200**이 납니다. C#의 문자열은 한번 만들면 안의 글자를 고칠 수 없게 정해져 있기 때문입니다.
 
-그래서 맵을 칸마다 고칠 수 있는 **2차원 배열**로 옮깁니다. C# 과정 Chapter 24의 테트리스 보드에서 `int[,]`를 잠깐 썼습니다. 이번에는 글자를 담으므로 `char[,]`입니다.
+그래서 맵을 칸마다 고칠 수 있는 **2차원 배열**로 옮깁니다. C# 과정 Chapter 07에서 `int[,]`로 배운 2차원 배열입니다. 이번에는 글자를 담으므로 `char[,]`입니다.
 
 | 사용형 | 뜻 |
 |---|---|
@@ -538,7 +538,7 @@ class Program
 ```
 
 **코드 해석**
-- `Put`은 C# 과정 Chapter 24과 같은 메서드입니다. 커서를 `(x, y)`로 옮기고 글자 하나를 찍습니다.
+- `Put`은 C# 과정 Chapter 24에서 쓴 것과 같은 메서드입니다. 커서를 `(x, y)`로 옮기고 글자 하나를 찍습니다.
 - `DrawAll`은 반복 **밖**에서 한 번만 부릅니다. 반복 안에서는 `Put`을 두 번만 부릅니다.
 - `Put(px, py, map[py, px]);`가 떠난 칸을 지형으로 되돌리고, 좌표를 바꾼 뒤 `Put(px, py, '@');`가 새 칸에 `@`를 찍습니다. 순서를 바꾸면 새 칸에 `@`를 찍었다가 바로 지형으로 덮어 버립니다.
 - 맵 아래 `height`번째 줄에 상태를 출력합니다. 글자 수가 줄어들 때 앞 글자가 남지 않도록 끝에 공백을 몇 칸 붙였습니다.
@@ -552,45 +552,247 @@ class Program
 
 > **Unity에서는** 칸으로 된 2D 맵을 **Tilemap**으로 만듭니다. 칸 좌표는 `Vector3Int`로 다루고, `tilemap.GetTile(좌표)`로 이 장의 `map[y, x]`처럼 칸을 읽고 `SetTile`로 바꿉니다. 다만 Unity 좌표는 y가 **위로** 갈수록 커져서, 콘솔과 위아래가 반대입니다. 그리기는 Unity가 알아서 해 주므로 03-7처럼 바뀐 칸을 직접 다시 찍을 필요는 없습니다.
 
-이 장에서는 2차원 배열 맵, 맵 출력, `@` 이동, `IsWalkable`로 벽 막기, 다시 그리기까지입니다. 맵에서는 칸이 정수 좌표였지만, 게임 속 캐릭터는 한 칸보다 작게 미끄러지듯 움직이기도 합니다. 다음 장에서는 소수가 들어간 위치와 방향을 `struct`로 묶어 다룹니다.
+## 연습문제
 
-### 연습문제
+### 1. 금화 세기
 
-**문제 1**
-- 문제: 03-3의 `map`에서 금화 `$`가 몇 개인지 세고, 각 금화의 좌표를 출력하세요.
-- 입력: 없음. 본문의 12×6 맵 사용
-- 출력:
-  ```text
-  금화 (9, 2)
-  금화 (2, 4)
-  모두 2개
-  ```
-- 조건: `GetLength(0)`, `GetLength(1)`로 두 겹 `for`를 돌고, `map[y, x] == '$'`로 판정. y 줄을 바깥 반복에 둘 것
+03-3의 `map`에서 금화 `$`가 몇 개인지 세고, 각 금화의 좌표를 출력하세요. 입력은 없고 본문의 12×6 맵을 그대로 씁니다. `GetLength(0)`, `GetLength(1)`로 두 겹 `for`를 돌고, `map[y, x] == '$'`로 판정합니다. y 줄을 바깥 반복에 둡니다.
 
-**문제 2**
-- 문제: 03-7의 게임에 금화 줍기를 더하세요. `@`가 `$` 칸에 도착하면 그 칸을 `.`으로 바꾸고 금화 수를 1 올려 상태 줄에 함께 보여 줍니다.
-- 입력: 방향키 또는 WASD. 콘솔 창 클릭 필요
-- 출력: 두 금화를 모두 주운 뒤 상태 줄 예. 이동 횟수는 지나간 길에 따라 다름
-  ```text
-  이동 14번  위치 (2, 4)  발밑 .  금화 2
-  ```
-- 조건: 좌표를 바꾼 **뒤** `map[py, px] == '$'`를 검사. 맵 배열을 바꾸므로 떠날 때 다시 찍는 글자도 자연히 `.`이 될 것
+```text
+금화 (9, 2)
+금화 (2, 4)
+모두 2개
+```
 
-**문제 3**
-- 문제: 03-7의 게임에서 `@`가 계단 `>`에 도착하면 반복을 끝내고 맵 아래에 `계단에 도착했습니다`를 출력하세요.
-- 입력: 방향키 또는 WASD
-- 출력: 계단에 도착하면 마지막 줄에
-  ```text
-  계단에 도착했습니다
-  ```
-- 조건: `IsWalkable`은 고치지 말 것. 이동한 뒤 `map[py, px] == '>'`이면 `break`
+<details><summary>정답</summary>
 
-### 정답 포인트
+```csharp
+using System;
 
-- 문제 1: `int count = 0; for (int y …) for (int x …) if (map[y, x] == '$') { Console.WriteLine($"금화 ({x}, {y})"); count++; }`. y를 바깥에 두면 위 줄부터 찾으므로 `(9, 2)`가 먼저 나온다
-- 문제 2: `Put(px, py, '@'); moves++;` 다음에 `if (map[py, px] == '$') { map[py, px] = '.'; gold++; }`. 상태 줄에 `금화 {gold}`를 덧붙인다
-- 문제 3: 이동 처리 뒤 `if (map[py, px] == '>') { break; }`. 반복 밖에서 `SetCursorPosition(0, height + 1)` 후 출력
-- 공통: 칸 접근은 언제나 `map[y, x]` 순서. 맵 배열에는 지형만 두고 `@`는 좌표로 따로 그린다
+class Program
+{
+    static char[,] LoadMap(string[] lines)
+    {
+        int height = lines.Length;
+        int width = lines[0].Length;
+        char[,] map = new char[height, width];
+
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                map[y, x] = lines[y][x];
+            }
+        }
+        return map;
+    }
+
+    static void Main()
+    {
+        string[] lines =
+        {
+            "############",
+            "#@.....#...#",
+            "#.###..#.$.#",
+            "#...#..E...#",
+            "#.$.#....#>#",
+            "############"
+        };
+
+        char[,] map = LoadMap(lines);
+
+        int count = 0;
+        for (int y = 0; y < map.GetLength(0); y++)
+        {
+            for (int x = 0; x < map.GetLength(1); x++)
+            {
+                if (map[y, x] == '$')
+                {
+                    Console.WriteLine($"금화 ({x}, {y})");
+                    count++;
+                }
+            }
+        }
+        Console.WriteLine($"모두 {count}개");
+    }
+}
+```
+
+y를 바깥 반복에 두면 위 줄부터 찾으므로 `(9, 2)`가 먼저 나옵니다.
+
+</details>
+
+### 2. 금화 줍기
+
+03-7의 게임에 금화 줍기를 더하세요. `@`가 `$` 칸에 도착하면 그 칸을 `.`으로 바꾸고 금화 수를 1 올려 상태 줄에 함께 보여 줍니다. 입력은 방향키 또는 WASD이고, 콘솔 창을 클릭한 뒤 누릅니다. 좌표를 바꾼 **뒤** `map[py, px] == '$'`를 검사합니다. 맵 배열을 바꾸므로 떠날 때 다시 찍는 글자도 자연히 `.`이 됩니다.
+
+아래는 가장 짧은 길로 두 금화를 모두 주운 뒤의 상태 줄입니다. 이동 횟수는 지나간 길에 따라 다릅니다.
+
+```text
+이동 26번  위치 (2, 4)  발밑 .  금화 2
+```
+
+<details><summary>정답</summary>
+
+03-7 코드에서 `Main`만 아래로 바꿉니다.
+
+```csharp
+    static void Main()
+    {
+        string[] lines =
+        {
+            "############",
+            "#@.....#...#",
+            "#.###..#.$.#",
+            "#...#..E...#",
+            "#.$.#....#>#",
+            "############"
+        };
+
+        char[,] map = LoadMap(lines);
+        int px;
+        int py;
+        FindPlayer(map, out px, out py);
+        int height = map.GetLength(0);
+
+        Console.CursorVisible = false;
+        Console.Clear();
+        DrawAll(map);
+        Put(px, py, '@');
+
+        int moves = 0;
+        int gold = 0;
+        while (true)
+        {
+            Console.SetCursorPosition(0, height);
+            Console.Write($"이동 {moves}번  위치 ({px}, {py})  발밑 {map[py, px]}  금화 {gold}   ");
+
+            ConsoleKey key = Console.ReadKey(true).Key;
+            if (key == ConsoleKey.Escape)
+            {
+                break;
+            }
+
+            int dx = 0;
+            int dy = 0;
+            if (key == ConsoleKey.UpArrow || key == ConsoleKey.W) { dy = -1; }
+            if (key == ConsoleKey.DownArrow || key == ConsoleKey.S) { dy = 1; }
+            if (key == ConsoleKey.LeftArrow || key == ConsoleKey.A) { dx = -1; }
+            if (key == ConsoleKey.RightArrow || key == ConsoleKey.D) { dx = 1; }
+
+            int nx = px + dx;
+            int ny = py + dy;
+            if (IsWalkable(map, nx, ny))
+            {
+                Put(px, py, map[py, px]);
+                px = nx;
+                py = ny;
+                Put(px, py, '@');
+                moves++;
+
+                if (map[py, px] == '$')
+                {
+                    map[py, px] = '.';
+                    gold++;
+                }
+            }
+        }
+
+        Console.SetCursorPosition(0, height + 1);
+        Console.CursorVisible = true;
+    }
+```
+
+`gold`를 반복 밖에서 `0`으로 만들고, 이동한 뒤 발밑이 `$`면 맵 칸을 `.`으로 바꾸고 `gold`를 1 올립니다. 상태 줄 끝에 `금화 {gold}`를 덧붙였습니다.
+
+</details>
+
+### 3. 계단에 도착하면 끝내기
+
+03-7의 게임에서 `@`가 계단 `>`에 도착하면 반복을 끝내고 맵 아래에 `계단에 도착했습니다`를 출력하세요. 입력은 방향키 또는 WASD입니다. `IsWalkable`은 고치지 않고, 이동한 뒤 `map[py, px] == '>'`이면 `break`합니다. `Esc`로 끝냈을 때는 이 글을 출력하지 않습니다.
+
+```text
+계단에 도착했습니다
+```
+
+<details><summary>정답</summary>
+
+03-7 코드에서 `Main`만 아래로 바꿉니다.
+
+```csharp
+    static void Main()
+    {
+        string[] lines =
+        {
+            "############",
+            "#@.....#...#",
+            "#.###..#.$.#",
+            "#...#..E...#",
+            "#.$.#....#>#",
+            "############"
+        };
+
+        char[,] map = LoadMap(lines);
+        int px;
+        int py;
+        FindPlayer(map, out px, out py);
+        int height = map.GetLength(0);
+
+        Console.CursorVisible = false;
+        Console.Clear();
+        DrawAll(map);
+        Put(px, py, '@');
+
+        int moves = 0;
+        bool arrived = false;
+        while (true)
+        {
+            Console.SetCursorPosition(0, height);
+            Console.Write($"이동 {moves}번  위치 ({px}, {py})  발밑 {map[py, px]}   ");
+
+            ConsoleKey key = Console.ReadKey(true).Key;
+            if (key == ConsoleKey.Escape)
+            {
+                break;
+            }
+
+            int dx = 0;
+            int dy = 0;
+            if (key == ConsoleKey.UpArrow || key == ConsoleKey.W) { dy = -1; }
+            if (key == ConsoleKey.DownArrow || key == ConsoleKey.S) { dy = 1; }
+            if (key == ConsoleKey.LeftArrow || key == ConsoleKey.A) { dx = -1; }
+            if (key == ConsoleKey.RightArrow || key == ConsoleKey.D) { dx = 1; }
+
+            int nx = px + dx;
+            int ny = py + dy;
+            if (IsWalkable(map, nx, ny))
+            {
+                Put(px, py, map[py, px]);
+                px = nx;
+                py = ny;
+                Put(px, py, '@');
+                moves++;
+
+                if (map[py, px] == '>')
+                {
+                    arrived = true;
+                    break;
+                }
+            }
+        }
+
+        Console.SetCursorPosition(0, height + 1);
+        if (arrived)
+        {
+            Console.WriteLine("계단에 도착했습니다");
+        }
+        Console.CursorVisible = true;
+    }
+```
+
+`break`는 반복만 끝내므로, `Esc`로 끝났는지 계단에 도착해 끝났는지를 `bool` 변수 `arrived`에 적어 둡니다. 반복 밖에서 커서를 맵 아래로 옮긴 뒤 `arrived`가 `true`일 때만 출력합니다.
+
+</details>
 
 ---
 
