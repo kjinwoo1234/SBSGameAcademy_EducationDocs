@@ -55,21 +55,34 @@ SourceTree는 내 PC에 설치된 Git을 대신 실행해 주는 화면입니다
 
 **SourceTree**는 Atlassian에서 만든 무료 **Git GUI 프로그램**입니다. 커밋, 푸시, 브랜치를 클릭으로 다룰 수 있습니다.
 
-1. 브라우저에서 [https://www.sourcetreeapp.com/](https://www.sourcetreeapp.com/)에 들어가 **Download for Windows**를 눌러 설치 파일을 받습니다.
+1. 브라우저에서 [https://www.sourcetreeapp.com/](https://www.sourcetreeapp.com/)에 들어갑니다. 가운데 파란 다운로드 단추가 Windows용인지 확인하고 누릅니다. 단추에 **Mac OS X**가 적혀 있으면 바로 아래 **Also available for Windows**를 누릅니다.
 
-<!-- 그림 필요: 00-sourcetree-download.png — 1 Download for Windows 단추를 표시 -->
+![SourceTree 다운로드 화면](./img/00-sourcetree-download.png)
+
+1. 다운로드 단추. 접속한 PC에 따라 Windows용 또는 Mac용으로 보입니다.
+2. **Also available for Windows**: Mac용 단추가 보일 때 누르는 Windows용 링크
 
 2. 설치 파일을 실행합니다. 첫 화면에서 Atlassian 계정 등록을 물으면 **건너뛰기**를 누릅니다. GitHub 계정은 Chapter 1에서 연결합니다.
 
-<!-- 그림 필요: 00-sourcetree-register.png — 1 건너뛰기 단추를 표시 -->
+![SourceTree 계정 등록 화면](./img/00-sourcetree-register.png)
 
-3. 설치할 도구를 고르는 화면에서 **Git**만 체크합니다. 앞에서 Git을 설치했으므로 SourceTree가 그 Git을 찾아 씁니다. **Mercurial**은 Git과 다른 버전 관리 프로그램이라 체크하지 않습니다.
+1. **건너뛰기**
 
-<!-- 그림 필요: 00-sourcetree-tools.png — 1 Git 체크, 2 Mercurial 체크 해제, 3 다음 단추를 표시 -->
+3. 설치할 도구를 고르는 화면에서 Git 항목에 **Discovered and configured for pre-installed Git**라는 문구가 보이는지 확인합니다. 앞에서 설치한 Git을 SourceTree가 찾았다는 뜻입니다. **Mercurial**은 Git과 다른 버전 관리 프로그램이라 체크를 해제하고 **다음**을 누릅니다.
 
-4. 이름과 이메일을 묻는 화면이 나오면 본인 이름과 GitHub에 가입할 이메일을 적습니다. 이 값은 커밋마다 “누가 남긴 기록인지”로 붙습니다.
+![SourceTree 도구 설치 화면](./img/00-sourcetree-tools.png)
 
-<!-- 그림 필요: 00-sourcetree-author.png — 1 이름 칸, 2 이메일 칸을 표시 -->
+1. 설치한 Git을 찾았다는 문구
+2. **Mercurial** 체크 해제
+3. **다음**
+
+4. **Preferences** 화면에서 위 칸에 본인 이름, 아래 칸에 GitHub에 가입할 이메일을 적고 **다음**을 누릅니다. 이 값은 커밋마다 “누가 남긴 기록인지”로 붙습니다.
+
+![SourceTree 이름과 이메일 입력 화면](./img/00-sourcetree-author.png)
+
+1. 이름 칸
+2. 이메일 칸
+3. **다음**
 
 5. SSH 키를 불러올지 물으면 **아니오**를 누릅니다. 이 과정에서는 HTTPS 주소만 씁니다.
 6. SourceTree 창이 열리고 위쪽에 **로컬**, **원격**, **클론**, **추가**, **생성** 단추가 보이면 설치가 끝난 것입니다.
