@@ -14,7 +14,7 @@
 
 ### 07-1 UI는 요청하고, 결과는 나중에 온다
 
-Chapter 06의 로비를 넷 모드 **스탠드얼론으로 플레이**, 플레이어 수 `2`로 실행해 봅니다. 왼쪽 창에서 **방 만들기**를 누르면 몇 초 동안 아무 변화가 없다가 갑자기 게임 레벨로 넘어갑니다. 오른쪽 창에서 **새로고침**을 눌러도 화면은 그대로이고, 방이 몇 개 찾아졌는지는 출력 로그를 열어야 알 수 있습니다. 실패해도 마찬가지입니다. 플레이어는 출력 로그를 볼 수 없으므로 버튼이 고장 났다고 생각하고 여러 번 누르게 됩니다.
+Chapter 06의 로비를 넷 모드 **Play Standalone**, 플레이어 수 `2`로 실행해 봅니다. 왼쪽 창에서 **방 만들기**를 누르면 몇 초 동안 아무 변화가 없다가 갑자기 게임 레벨로 넘어갑니다. 오른쪽 창에서 **새로고침**을 눌러도 화면은 그대로이고, 방이 몇 개 찾아졌는지는 출력 로그를 열어야 알 수 있습니다. 실패해도 마찬가지입니다. 플레이어는 출력 로그를 볼 수 없으므로 버튼이 고장 났다고 생각하고 여러 번 누르게 됩니다.
 
 Chapter 06에서 본 대로 세션 함수는 **요청**과 **완료**가 따로입니다. `Host`는 "방을 만들어 달라"고 부탁만 하고 바로 돌아오며, 결과는 온라인 서비스가 일을 마친 뒤 `OnCreateSessionComplete`로 따로 옵니다. 이런 방식을 **비동기**(Asynchronous) 호출이라고 합니다. UI도 같은 구조를 따릅니다.
 
@@ -113,7 +113,7 @@ void UMyGameInstance::PrintSessionLog(const FString& Message)
 - 등록은 위젯이 만들어질 때 한 번만 하면 되므로 **Event Construct**에 둡니다. 게임 인스턴스는 프로그램이 켜질 때 이미 만들어져 있으므로 이 캐스트는 실패할 일이 없습니다. 07-5에서 볼 게임 레벨의 폰이나 플레이어 스테이트와 다른 점입니다.
 - 커스텀 이벤트는 반드시 **Event** 핀을 끌어서 만듭니다. 그래야 핀 이름과 타입이 델리게이트 선언과 정확히 맞습니다.
 
-넷 모드 **스탠드얼론으로 플레이**, 플레이어 수 `2`로 실행합니다. 한 창에서 **방 만들기**를 누르면 `StatusText`가 `Host: creating session ...`으로 바뀌었다가 `Host: session created, opening game level`로 바뀐 뒤 게임 레벨로 넘어가면 성공입니다. 서브시스템 설정 때문에 방 만들기가 실패하면 `Host: CreateSession failed`가 남아야 합니다.
+넷 모드 **Play Standalone**, 플레이어 수 `2`로 실행합니다. 한 창에서 **방 만들기**를 누르면 `StatusText`가 `Host: creating session ...`으로 바뀌었다가 `Host: session created, opening game level`로 바뀐 뒤 게임 레벨로 넘어가면 성공입니다. 서브시스템 설정 때문에 방 만들기가 실패하면 `Host: CreateSession failed`가 남아야 합니다.
 
 | 증상 | 원인과 고치는 법 |
 |---|---|
@@ -218,7 +218,7 @@ void UMyGameInstance::OnFindSessionsComplete(bool bSuccess)
 
 <!-- 그림 필요: 07-lobby-play-screen.png — 로비 플레이 화면: 1 StatusText(Join: found 1 session(s)), 2 ServerListText([0] My Room (1/4)), 3 RoomIndex 스핀 박스, 4 참가 버튼 을 표시 -->
 
-`LobbyMap`을 열고 넷 모드 **스탠드얼론으로 플레이**, 플레이어 수 `2`로 실행합니다.
+`LobbyMap`을 열고 넷 모드 **Play Standalone**, 플레이어 수 `2`로 실행합니다.
 
 1. 왼쪽 창에서 **방 만들기**를 눌러 `ThirdPersonMap`으로 넘어가게 한다.
 2. 오른쪽 창에서 **새로고침**을 누른다. `Join: searching sessions`가 보이고 목록이 비는지 본다.
@@ -235,7 +235,7 @@ void UMyGameInstance::OnFindSessionsComplete(bool bSuccess)
 
 ### 07-4 처치 점수 복제하기
 
-이제 게임 레벨로 넘어갑니다. 여기서부터는 Chapter 01처럼 넷 모드 **리슨 서버로 플레이**, 플레이어 수 `2`로 시험합니다. 로비를 거치지 않아도 두 창이 바로 연결되어 빠르게 확인할 수 있습니다.
+이제 게임 레벨로 넘어갑니다. 여기서부터는 Chapter 01처럼 넷 모드 **Play As Listen Server**, 플레이어 수 `2`로 시험합니다. 로비를 거치지 않아도 두 창이 바로 연결되어 빠르게 확인할 수 있습니다.
 
 먼저 무엇이 어긋나는지 봅니다. 언리얼 엔진 과정 Chapter 24에서 만든 `KillScore`는 아직 복제되지 않습니다. Chapter 04의 04-6에서 남은 시간을 확인할 때처럼 캐릭터의 `Tick`에 임시 로그를 넣습니다. 캐릭터 소스 파일 위쪽에 `#include "MyPlayerState.h"`가 있는지 확인합니다.
 
@@ -588,10 +588,10 @@ if (IsLocalController() && HudClass != nullptr)
 5. `WBP_Lobby`에 `StatusText`, `ServerListText`, 스핀 박스 `RoomIndex`를 추가한다.
 6. **Event Construct**에서 게임 인스턴스를 캐스트해 `LobbyGameInstance`로 승격하고, `Bind Event to On Lobby Status Changed`에 `HandleLobbyStatus`를 등록해 두 글자를 갱신한다.
 7. **참가** 버튼이 `RoomIndex` 값을 `Truncate`해 `Join`에 넘기게 한다.
-8. 넷 모드 **스탠드얼론으로 플레이**, 플레이어 수 `2`로 방을 만들고, 다른 창에서 목록을 보고 번호를 골라 참가한다.
+8. 넷 모드 **Play Standalone**, 플레이어 수 `2`로 방을 만들고, 다른 창에서 목록을 보고 번호를 골라 참가한다.
 9. `AMyPlayerState`의 `KillScore`를 `ReplicatedUsing = OnRep_KillScore`로 바꾸고 `GetLifetimeReplicatedProps`에 등록한다.
 10. `OnKillScoreChanged`를 추가하고, `AddKillScore`에 `HasAuthority()` 가드, `ForceNetUpdate()`, 방송을 넣는다. `OnRep_KillScore`와 `Reset`에서도 방송한다.
-11. 넷 모드 **리슨 서버로 플레이**로 바꾸고, 클라이언트 창에서 적을 쓰러뜨려 임시 로그의 `KillScore`가 두 창에서 맞는지 본 뒤 로그를 지운다.
+11. 넷 모드 **Play As Listen Server**로 바꾸고, 클라이언트 창에서 적을 쓰러뜨려 임시 로그의 `KillScore`가 두 창에서 맞는지 본 뒤 로그를 지운다.
 12. 리슨 서버로 서로 때려 두 창의 체력바가 맞게 줄어드는지 본다. 클라이언트 창이 멈춰 있으면 Chapter 02의 02-6대로 **Cast Failed** → `Delay 0.2` → 캐스트 다시 시도를 넣는다.
 13. **Event Construct** 뒤에 `Sequence`를 넣고, **Then 1**에서 `Get Owning Player` → `Player State` → `Cast To MyPlayerState` → `Bind Event to On Kill Score Changed` → 처음 값 호출을 잇는다. **Cast Failed**는 `Delay 0.2`를 거쳐 캐스트로 되돌린다. `HandleKillScoreChanged`에서 `ScoreText`에 `처치 {Score}`를 쓴다.
 14. `AMyGameState`에 `GetScoreboardText`를 추가하고, `ScoreboardText`와 `TimeText`를 바인딩으로 연결한다.

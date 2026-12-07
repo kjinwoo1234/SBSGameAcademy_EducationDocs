@@ -13,7 +13,7 @@
 
 ### 04-1 같은 캐릭터가 컴퓨터마다 다르다
 
-Chapter 02와 04에서 `HasAuthority()`로 서버에서만 체력을 바꾸고, 언리얼 엔진 과정 Chapter 25에서는 `IsLocalController()`로 내 화면에만 체력바를 띄웠습니다. 두 확인은 이름이 비슷해서 바꿔 써도 될 것 같지만, 바꿔 쓰면 한쪽 창에서만 생기는 버그가 됩니다. 플레이어 수 2, **리슨 서버로 플레이**로 실행했을 때 실제로 이렇게 어긋납니다.
+Chapter 02와 04에서 `HasAuthority()`로 서버에서만 체력을 바꾸고, 언리얼 엔진 과정 Chapter 25에서는 `IsLocalController()`로 내 화면에만 체력바를 띄웠습니다. 두 확인은 이름이 비슷해서 바꿔 써도 될 것 같지만, 바꿔 쓰면 한쪽 창에서만 생기는 버그가 됩니다. 플레이어 수 2, **Play As Listen Server**로 실행했을 때 실제로 이렇게 어긋납니다.
 
 | 잘못 쓴 코드 | 호스트 창 | 클라이언트 창 |
 |---|---|---|
@@ -61,9 +61,9 @@ Chapter 02와 04에서 `HasAuthority()`로 서버에서만 체력을 바꾸고, 
 
 | `ENetMode` 값 | 뜻 | 에디터에서 이 값이 나오는 창 |
 |---|---|---|
-| `NM_Standalone` | 혼자 플레이 | 플레이어 수 1, 스탠드얼론으로 플레이 |
-| `NM_ListenServer` | 서버이면서 플레이어 | 리슨 서버로 플레이의 첫 창(호스트) |
-| `NM_DedicatedServer` | 화면 없는 서버 | 클라이언트로 플레이를 고르면 뒤에서 도는 서버 |
+| `NM_Standalone` | 혼자 플레이 | 플레이어 수 1, Play Standalone |
+| `NM_ListenServer` | 서버이면서 플레이어 | Play As Listen Server의 첫 창(호스트) |
+| `NM_DedicatedServer` | 화면 없는 서버 | Play As Client를 고르면 뒤에서 도는 서버 |
 | `NM_Client` | 서버에 접속한 참가자 | 호스트가 아닌 나머지 창 |
 
 Chapter 01에서 넷 모드를 글자로 바꾸는 `GetNetModeText`를 `MyCharacter.cpp` 안에 `static`으로 만들었습니다. 04-4에서는 플레이어 컨트롤러에서도 넷 모드를 찍어야 하는데, `static` 함수는 그 `.cpp` 안에서만 보이므로 `MyPlayerController.cpp`에서는 부를 수 없습니다. 그래서 이 함수를 모든 파일이 포함하는 언리얼 엔진 과정 Chapter 18의 `Practice.h`로 옮깁니다.
@@ -142,7 +142,7 @@ void AMyCharacter::LogNetInfo()
 
 빌드한 뒤 확인합니다.
 
-1. 툴바 재생 버튼 옆 점 세 개 메뉴에서 **플레이어 수**를 `2`, **넷 모드**를 **리슨 서버로 플레이**로 바꾼다.
+1. 툴바 재생 버튼 옆 점 세 개 메뉴에서 **플레이어 수**를 `2`, **넷 모드**를 **Play As Listen Server**로 바꾼다.
 2. 재생 버튼을 누르고 2초 기다린다.
 3. 출력 로그의 검색 칸에 `LogNetInfo`를 입력해 이 함수가 찍은 줄만 남긴다.
 
@@ -168,7 +168,7 @@ void AMyCharacter::LogNetInfo()
 
 | 자주 하는 실수 | 고치는 법 |
 |---|---|
-| 줄이 두 개만 찍힌다 | 넷 모드가 **스탠드얼론으로 플레이**거나 플레이어 수가 1이다. 플레이 메뉴를 다시 확인한다 |
+| 줄이 두 개만 찍힌다 | 넷 모드가 **Play Standalone**이거나 플레이어 수가 1이다. 플레이 메뉴를 다시 확인한다 |
 | `[ListenServer]` 줄에서 클라이언트 캐릭터의 Remote가 `ROLE_SimulatedProxy`로 나오거나 `LocallyControlled`가 표와 다르다 | 빙의되기 전인 `BeginPlay`에서 바로 찍었다. 타이머로 늦춰 찍는다 |
 | `GetNetModeText`를 찾을 수 없다거나 이미 본문이 있다는 오류 | `MyCharacter.cpp` 위쪽에 `#include "Practice.h"`가 있는지, Chapter 01의 `static` 함수를 지웠는지 본다 |
 
@@ -410,7 +410,7 @@ void AMyGameMode::TickMatchTime()
 
 아직 위젯이 없으므로 콘솔 명령으로 두 창의 값을 직접 봅니다. `DisplayAll`은 지정한 클래스의 변수 값을 그 창 화면 위에 계속 띄워 주는 명령입니다.
 
-1. 플레이어 수 2, **리슨 서버로 플레이**로 실행한다.
+1. 플레이어 수 2, **Play As Listen Server**로 실행한다.
 2. 호스트 창을 클릭하고 `` ` `` 키(숫자 `1` 왼쪽)를 눌러 콘솔을 연 뒤 `DisplayAll MyGameState RemainingSeconds`를 입력하고 `Enter`를 누른다.
 3. 클라이언트 창을 클릭하고 같은 명령을 입력한다.
 
@@ -447,7 +447,7 @@ void AMyGameMode::TickMatchTime()
 
 ### 04-8 따라하기 — 역할별 책임 분리
 
-1. 툴바 재생 버튼 옆 점 세 개 메뉴에서 **플레이어 수**를 `2`, **넷 모드**를 **리슨 서버로 플레이**로 바꾼다.
+1. 툴바 재생 버튼 옆 점 세 개 메뉴에서 **플레이어 수**를 `2`, **넷 모드**를 **Play As Listen Server**로 바꾼다.
 2. Chapter 01의 `GetNetModeText`를 `MyCharacter.cpp`에서 지우고, `#include "Engine/EngineBaseTypes.h"`와 함께 `Practice.h`에 `inline` 함수로 옮긴다.
 3. `AMyCharacter`에 `LogNetInfo`를 만들고, `BeginPlay` 끝에서 2초 뒤 한 번 부르는 타이머를 건다.
 4. 빌드하고 실행해 출력 로그 검색 칸에 `LogNetInfo`를 넣는다. 네 줄을 04-2의 표와 비교한다.

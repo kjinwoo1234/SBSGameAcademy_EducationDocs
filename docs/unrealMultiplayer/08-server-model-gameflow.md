@@ -44,7 +44,7 @@ Chapter 01에서 네트워크 모드 네 가지를 배웠습니다. 그중 서�
 | 운영 비용 | 들지 않는다 | 서버 컴퓨터를 계속 켜 두어야 한다 |
 | 빌드 | 게임 하나로 충분하다 | 서버용 프로그램을 따로 빌드한다 |
 | 잘 맞는 게임 | 친구끼리 방을 만드는 소규모 게임 | 경쟁 게임, 인원이 많은 게임 |
-| 에디터에서 시험 | 넷 모드 **리슨 서버로 플레이** | 넷 모드 **클라이언트로 플레이** |
+| 에디터에서 시험 | 넷 모드 **Play As Listen Server** | 넷 모드 **Play As Client** |
 | 코드에서 조심할 점 | RepNotify가 호스트에서는 불리지 않으므로 서버에서 직접 부른다(Chapter 02) | 서버에 화면이 없으므로 위젯·소리 코드가 서버에서 실행되지 않게 한다 |
 
 두 모델의 게임 코드는 거의 같습니다. 이 과정에서 지킨 원칙인 "결과를 바꾸는 일은 서버에서, 보이는 일은 각자의 컴퓨터에서"는 어느 모델에서나 그대로 통합니다. 달라지는 것은 서버 컴퓨터에 **화면과 로컬 플레이어가 있느냐** 하나입니다.
@@ -64,13 +64,13 @@ PLOG(Warning, TEXT("NetMode = %d, Players = %d"), static_cast<int32>(GetNetMode(
 - `GetNumPlayers()`는 지금 접속해 있는 플레이어 수입니다. 참가자가 들어올 때마다 하나씩 늘어납니다.
 - 게임모드는 서버에만 있으므로 이 로그는 서버에서만 찍힙니다. 클라이언트 창의 로그에는 나오지 않습니다.
 
-플레이어 수 2, **리슨 서버로 플레이**로 실행해 `NetMode = 2, Players = 1`과 `NetMode = 2, Players = 2`가 차례로 찍히면 성공입니다. 넷 모드를 **클라이언트로 플레이**로 바꾸면 에디터가 보이지 않는 데디케이티드 서버를 뒤에서 띄우고 두 창을 모두 클라이언트로 접속시킵니다. 이때는 `NetMode = 1`이 찍힙니다.
+플레이어 수 2, **Play As Listen Server**로 실행해 `NetMode = 2, Players = 1`과 `NetMode = 2, Players = 2`가 차례로 찍히면 성공입니다. 넷 모드를 **Play As Client**로 바꾸면 에디터가 보이지 않는 데디케이티드 서버를 뒤에서 띄우고 두 창을 모두 클라이언트로 접속시킵니다. 이때는 `NetMode = 1`이 찍힙니다.
 
 ### 08-3 한 판의 흐름이 두 창에서 어긋나는 곳
 
 언리얼 엔진 과정 Chapter 29의 한 판 흐름은 이랬습니다. 게임모드의 `OnCharacterDead`가 점수를 올리다 `MaxKillScore`에 닿으면 `EndGame(Killer, true)`를 부르고, 플레이어가 쓰러지면 캐릭터의 `HandleDeath`가 `HandlePlayerDefeated`를 거쳐 `EndGame(PlayerController, false)`를 부릅니다. `EndGame`은 `bGameOver`를 켜고 그 컨트롤러의 `ShowResult(bWin)`을 불러 `WBP_Result`를 띄우고 게임을 일시 정지합니다.
 
-혼자 할 때는 맞는 흐름입니다. 테스트를 위해 `BP_MyGameMode`의 **Max Kill Score**를 `2`로 낮추고, 플레이어 수 2, **리슨 서버로 플레이**로 실행해 경우마다 두 창을 비교해 봅니다.
+혼자 할 때는 맞는 흐름입니다. 테스트를 위해 `BP_MyGameMode`의 **Max Kill Score**를 `2`로 낮추고, 플레이어 수 2, **Play As Listen Server**로 실행해 경우마다 두 창을 비교해 봅니다.
 
 | 일어난 일 | 서버 창(호스트) | 클라이언트 창 |
 |---|---|---|
@@ -474,7 +474,7 @@ bool AMyCharacter::CanFire() const
 - `MyCharacter.cpp`에서 게임 스테이트를 읽으려면 맨 위에 `#include "MyGameState.h"`를 넣습니다. Chapter 04에서는 이 파일에 넣지 않았습니다.
 - Chapter 03의 `Server_Attack_Implementation` 맨 앞에도 같은 두 확인을 넣어 근접 공격을 막습니다.
 
-빌드하고 **Max Kill Score**가 `2`인 상태로 플레이어 수 2, **리슨 서버로 플레이**를 실행합니다. 클라이언트 창의 플레이어가 적 둘을 쓰러뜨렸을 때 클라이언트 창에 "YOU WIN", 서버 창에 "GAME OVER"가 뜨고 두 창의 `WinnerText`에 같은 이름이 보이면 성공입니다. 이어서 `BP_MyGameMode`의 **Match Seconds**를 `20`으로 줄이고 아무도 처치하지 않은 채 기다려, 두 창 모두 "GAME OVER"와 `DRAW`가 뜨면 시간 종료도 성공입니다. 확인한 뒤 두 값을 되돌립니다.
+빌드하고 **Max Kill Score**가 `2`인 상태로 플레이어 수 2, **Play As Listen Server**를 실행합니다. 클라이언트 창의 플레이어가 적 둘을 쓰러뜨렸을 때 클라이언트 창에 "YOU WIN", 서버 창에 "GAME OVER"가 뜨고 두 창의 `WinnerText`에 같은 이름이 보이면 성공입니다. 이어서 `BP_MyGameMode`의 **Match Seconds**를 `20`으로 줄이고 아무도 처치하지 않은 채 기다려, 두 창 모두 "GAME OVER"와 `DRAW`가 뜨면 시간 종료도 성공입니다. 확인한 뒤 두 값을 되돌립니다.
 
 | 증상 | 원인과 고치는 법 |
 |---|---|
@@ -601,14 +601,14 @@ void AMyPlayerController::RequestRestart()
 
 ### 08-10 리슨 서버로 한 판 점검하기
 
-빠른 확인은 플레이어 수 2, **리슨 서버로 플레이**로 합니다. 방 만들기와 참가까지 포함한 전체 흐름은 Chapter 06처럼 넷 모드를 **스탠드얼론으로 플레이**로 두고 창 두 개로 확인합니다.
+빠른 확인은 플레이어 수 2, **Play As Listen Server**로 합니다. 방 만들기와 참가까지 포함한 전체 흐름은 Chapter 06처럼 넷 모드를 **Play Standalone**으로 두고 창 두 개로 확인합니다.
 
 <!-- 그림 필요: 08-pie-listen-server-checklist.png — 1 플레이 설정의 플레이어 수 2, 2 넷 모드, 3 나란히 배치한 서버 창과 클라이언트 창을 표시 -->
 
 1. `BP_MyGameMode`의 **Max Kill Score**를 `2`로, **Match Seconds**를 `60`으로 낮춘다.
-2. 툴바의 재생 버튼 옆 점 세 개 메뉴에서 **플레이어 수** `2`, **넷 모드** **리슨 서버로 플레이**로 정하고 실행한다.
+2. 툴바의 재생 버튼 옆 점 세 개 메뉴에서 **플레이어 수** `2`, **넷 모드** **Play As Listen Server**로 정하고 실행한다.
 3. 두 창을 나란히 놓고, 아래 표를 **클라이언트 창을 기준으로** 위에서부터 하나씩 확인한다. 클라이언트에서 맞으면 호스트에서도 대부분 맞지만, 반대는 그렇지 않다.
-4. 방 만들기와 참가(1, 2번)는 넷 모드를 **스탠드얼론으로 플레이**로 바꿔 따로 확인한다.
+4. 방 만들기와 참가(1, 2번)는 넷 모드를 **Play Standalone**으로 바꿔 따로 확인한다.
 5. 통과한 뒤 1번에서 바꾼 값을 되돌린다.
 
 | 번호 | 확인할 것 | 어긋나면 볼 곳 |
@@ -633,7 +633,7 @@ void AMyPlayerController::RequestRestart()
 
 표를 모두 통과했다면 두 가지 조건을 바꿔 한 번 더 돌려 봅니다.
 
-- **넷 모드 클라이언트로 플레이**: 두 창이 모두 클라이언트가 됩니다. 결과 화면이 두 창 모두에 뜨면 08-6의 `OnRep_MatchOver`가 복제만으로 동작한다는 뜻입니다. 호스트가 없으므로 다시 시작 버튼은 아무 창에도 보이지 않는 것이 맞습니다.
+- **넷 모드 Play As Client**: 두 창이 모두 클라이언트가 됩니다. 결과 화면이 두 창 모두에 뜨면 08-6의 `OnRep_MatchOver`가 복제만으로 동작한다는 뜻입니다. 호스트가 없으므로 다시 시작 버튼은 아무 창에도 보이지 않는 것이 맞습니다.
 - **지연 주기**: 에디터 환경설정의 플레이 항목에 있는 **네트워크 에뮬레이션**을 켜고 지연을 100ms 정도로 정합니다. 결과 화면이 클라이언트 창에 조금 늦게 뜨는 것은 정상입니다. 늦게 뜬 사이에 쏜 총알이 점수를 올린다면 서버 쪽 확인(`CanFire`)이 빠진 것입니다.
 
 ### 08-11 여기서 더 나아가려면
@@ -651,7 +651,7 @@ void AMyPlayerController::RequestRestart()
 
 ### 08-12 따라하기 — 네트워크 FPS 한 판
 
-1. 게임모드의 `PostLogin`에 `NetMode`와 `Players` 로그를 넣고, 리슨 서버와 클라이언트로 플레이에서 숫자가 어떻게 다른지 확인한다.
+1. 게임모드의 `PostLogin`에 `NetMode`와 `Players` 로그를 넣고, Play As Listen Server와 Play As Client에서 숫자가 어떻게 다른지 확인한다.
 2. `BP_MyGameMode`의 **Max Kill Score**를 `2`로 낮추고 Chapter 29의 코드 그대로 리슨 서버로 실행해, 08-3의 표처럼 클라이언트 창에 결과가 뜨지 않는 것을 확인한다.
 3. `MyPlayerController`의 `ShowResult`에 `IsLocalController()` 확인을 넣고, `ResultWidget`을 멤버 변수로 바꾸고, `SetGamePaused` 줄을 지운다.
 4. Client RPC `Client_ShowResult`를 선언하고 `_Implementation`에서 `ShowResult`를 부른다.
@@ -662,7 +662,7 @@ void AMyPlayerController::RequestRestart()
 9. `CanFire`와 `Server_Attack_Implementation`에 쓰러짐과 경기 종료 확인을 넣는다.
 10. `RequestRestart`를 만들어 `ServerTravel`을 부르고, `WBP_Result`의 다시 시작 버튼을 연결한 뒤 경기가 끝난 호스트에게만 보이게 한다.
 11. 08-10의 순서대로 표의 열세 항목을 통과시킨다. 통과하지 못한 항목은 오른쪽 칸에 적힌 곳으로 돌아가 고친다.
-12. 넷 모드 **클라이언트로 플레이**와 네트워크 에뮬레이션으로 한 번 더 확인한 뒤, 테스트로 바꾼 값을 되돌린다.
+12. 넷 모드 **Play As Client**와 네트워크 에뮬레이션으로 한 번 더 확인한 뒤, 테스트로 바꾼 값을 되돌린다.
 
 두 창에서 한 판을 시작해 끝내고 함께 다시 시작할 수 있으면 언리얼 멀티플레이 과정을 마친 것입니다. 이어서 08-11의 주제 가운데 하나를 골라 자신의 프로젝트에 붙여 보세요.
 
@@ -681,7 +681,7 @@ void AMyPlayerController::RequestRestart()
 
 ### 2. 직접 호출을 지우면
 
-`AMyGameState::SetMatchResult`에서 `OnRep_MatchOver();` 줄을 지우고 리슨 서버로 경기를 끝냈습니다. 어느 창에서 결과 화면이 뜨지 않는지, 넷 모드를 **클라이언트로 플레이**로 바꾸면 어떻게 되는지 이유와 함께 쓰세요.
+`AMyGameState::SetMatchResult`에서 `OnRep_MatchOver();` 줄을 지우고 리슨 서버로 경기를 끝냈습니다. 어느 창에서 결과 화면이 뜨지 않는지, 넷 모드를 **Play As Client**로 바꾸면 어떻게 되는지 이유와 함께 쓰세요.
 
 <details>
 <summary>정답</summary>
