@@ -638,7 +638,7 @@ Unhandled exception. System.IO.DirectoryNotFoundException: Could not find a part
 |---|---|
 | `Directory.Exists(경로)` | 그 경로에 폴더가 있으면 `true`를 돌려줍니다. |
 | `Directory.CreateDirectory(경로)` | 폴더를 만듭니다. 이미 있으면 아무 일도 하지 않고, 예외도 나지 않습니다. |
-| `File.Delete(경로)` | 파일을 지웁니다. 휴지통을 거치지 않고 바로 지워집니다. 파일이 없으면 아무 일도 하지 않습니다. |
+| `File.Delete(경로)` | 파일을 지웁니다. 휴지통을 거치지 않고 바로 지워집니다. 파일이 없으면 아무 일도 하지 않습니다. 경로 중간의 폴더가 없으면 `DirectoryNotFoundException`이 납니다. |
 
 ```csharp
 using System;
@@ -1148,7 +1148,7 @@ class Program
 
 #### 4. 없는 파일 안내하기
 
-`notice.txt`에 `오늘은 골드 2배 이벤트!`를 저장해 두세요. 그다음 읽을 파일 이름을 두 번 입력받아, 파일이 있으면 내용을 출력하고 없으면 `파일 이름 파일이 없습니다.`를 출력하세요.
+`notice.txt`에 `오늘은 골드 2배 이벤트!`를 저장해 두세요. 그다음 읽을 파일 이름을 두 번 입력받아, 파일이 있으면 내용을 출력하고 없으면 `save.txt 파일이 없습니다.`처럼 입력한 이름을 넣어 안내를 출력하세요.
 
 **입력 예**
 

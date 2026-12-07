@@ -78,7 +78,7 @@ await sound;                             │ 작업마다 await 한 줄
 await monster;                           ┘
 ```
 
-하고 싶은 말은 "이 작업들이 모두 끝날 때까지 기다려라" 한 문장입니다. 이것을 한 줄로 쓰는 방법이 다음 절의 `Task.WhenAll`입니다.
+하고 싶은 말은 "이 작업들이 모두 끝날 때까지 기다려라" 한 문장입니다. 이것을 한 줄로 쓰는 방법이 `Task.WhenAll`입니다.
 
 ### 28-2 `Task.WhenAll`
 
@@ -430,7 +430,7 @@ first와 b는 같은 Task인가: True
 | `await`의 결과 | 결과 배열 | 가장 먼저 끝난 작업 |
 | 걸리는 시간 | 가장 긴 작업의 시간 | 가장 짧은 작업의 시간 |
 
-`Task.WhenAny`는 먼저 끝난 작업을 알려 줄 뿐, 늦은 작업을 멈추지는 않습니다. 이 프로그램에서도 서버 A와 C의 접속 시도는 계속 진행되다가, `Main`이 끝나면서 프로그램과 함께 끝납니다. 이 점이 다음 절에서 문제가 됩니다.
+`Task.WhenAny`는 먼저 끝난 작업을 알려 줄 뿐, 늦은 작업을 멈추지는 않습니다. 이 프로그램에서도 서버 A와 C의 접속 시도는 계속 진행되다가, `Main`이 끝나면서 프로그램과 함께 끝납니다. 타임아웃을 만들 때 이 점이 문제가 됩니다.
 
 ### 28-7 `WhenAny`로 타임아웃 만들기
 
@@ -493,7 +493,7 @@ timeout   [대기 ──────]
 Main      [WhenAny ───] 시간 초과, 메뉴 [대기 ─────────────] 프로그램 끝
 ```
 
-실제 게임이라면 포기한 로딩이 뒤에서 계속 메모리를 쓰고, 다 끝난 뒤에 이미 떠난 화면에 맵을 그리려 할 수도 있습니다. `Task.WhenAny`는 기다리는 쪽만 그만둘 수 있고, 진행 중인 작업에게 "그만해" 하고 알릴 방법은 없습니다. 작업에게 멈추라고 알리는 방법이 다음 절의 취소 토큰입니다.
+실제 게임이라면 포기한 로딩이 뒤에서 계속 메모리를 쓰고, 다 끝난 뒤에 이미 떠난 화면에 맵을 그리려 할 수도 있습니다. `Task.WhenAny`는 기다리는 쪽만 그만둘 수 있고, 진행 중인 작업에게 "그만해" 하고 알릴 방법은 없습니다. 작업에게 멈추라고 알리는 방법이 취소 토큰입니다.
 
 ### 28-8 취소 토큰
 
@@ -622,7 +622,7 @@ Unhandled exception. System.Threading.Tasks.TaskCanceledException: A task was ca
 - 그만두는 방법은 예외입니다. 던져진 예외는 **`TaskCanceledException`**이고, 메시지는 `A task was canceled.`(작업이 취소되었습니다)입니다.
 - 예외는 22번째 줄 `await Task.Delay(3000, token);`에서 생겨 `WaitForBossAsync`가 돌려준 `Task`에 담겼다가, 15번째 줄 `await waiting;`에서 `Main`으로 전파되었습니다. 받아 주는 `catch`가 없으므로 프로그램이 멈췄고 `드래곤 등장!`과 `Main 끝`은 나오지 않았습니다.
 
-취소는 예외로 알려지므로 `try-catch`로 받습니다. 이때 `catch`에는 `TaskCanceledException` 대신 그 기반 클래스인 **`OperationCanceledException`**을 씁니다. `OperationCanceledException`은 "취소되어 작업을 그만두었다"는 뜻의 예외이고, `TaskCanceledException`은 그 파생 클래스입니다. 다음 절의 `ThrowIfCancellationRequested`는 `OperationCanceledException`을 던지므로, 기반 클래스로 받으면 두 경우를 한 `catch`로 처리할 수 있습니다.
+취소는 예외로 알려지므로 `try-catch`로 받습니다. 이때 `catch`에는 `TaskCanceledException` 대신 그 기반 클래스인 **`OperationCanceledException`**을 씁니다. `OperationCanceledException`은 "취소되어 작업을 그만두었다"는 뜻의 예외이고, `TaskCanceledException`은 그 파생 클래스입니다. 28-10의 `ThrowIfCancellationRequested`도 `OperationCanceledException`을 던지므로, 기반 클래스로 받으면 두 경우를 한 `catch`로 처리할 수 있습니다.
 
 ```text
 Exception

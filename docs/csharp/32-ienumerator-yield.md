@@ -615,7 +615,7 @@ scores[0]을 100으로 바꿈
 - **검사와 결과가 번갈아 나옵니다.** 조건에 맞는 요소를 하나 찾으면 `yield return`으로 넘기고 멈춥니다. `foreach` 본문이 실행된 뒤 다음 요소를 달라고 하면 그때 다음 검사를 합니다.
 - `passed`를 `foreach`로 한 번 더 돌면 `GetEnumerator()`가 새 열거자를 만들어 몸체를 처음부터 다시 실행합니다. 18-11에서 두 번째 `foreach`가 검사를 다시 한 까닭입니다.
 
-LINQ의 `Where`, `Select`, `Take`도 이와 같은 방식으로 동작합니다. 그래서 여러 개를 이어 붙여도 요소 하나가 체인 전체를 통과한 뒤에 다음 요소가 출발합니다.
+LINQ의 `Where`, `Select`, `Take`도 이와 같은 방식으로 동작합니다. 그래서 여러 개를 이어 붙여도 요소 하나가 체인 전체를 통과한 뒤에 다음 요소가 출발합니다. 18-11에서 본 대로 `OrderBy`처럼 전체를 봐야 하는 메서드만은 앞 단계의 요소를 모두 받은 뒤에 넘깁니다.
 
 ### 32-9 멈췄다 이어 가는 메서드
 
@@ -1294,11 +1294,7 @@ class Program
 }
 ```
 
-**입력 예**
-
-없음
-
-**출력 예**
+<details><summary>정답</summary>
 
 ```text
 시작
@@ -1306,36 +1302,6 @@ A
 값 1
 B
 끝
-```
-
-<details><summary>정답</summary>
-
-```csharp
-using System;
-using System.Collections;
-
-class Program
-{
-    static IEnumerator Steps()
-    {
-        Console.WriteLine("A");
-        yield return 1;
-        Console.WriteLine("B");
-        yield break;
-        Console.WriteLine("C");
-    }
-
-    static void Main()
-    {
-        IEnumerator s = Steps();
-        Console.WriteLine("시작");
-        while (s.MoveNext())
-        {
-            Console.WriteLine($"값 {s.Current}");
-        }
-        Console.WriteLine("끝");
-    }
-}
 ```
 
 - `Steps()`를 호출해도 몸체는 실행되지 않으므로 `시작`이 먼저 나옵니다.

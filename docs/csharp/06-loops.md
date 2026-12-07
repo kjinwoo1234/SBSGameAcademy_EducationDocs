@@ -789,7 +789,7 @@ class Program
 1번째 공격!
 ```
 
-출력은 멈추지 않고 같은 줄이 끝없이 이어지므로 앞부분만 옮겼습니다. `count`가 계속 1이라 `count <= 3`이 영원히 참이고, `공격 끝`은 나오지 않습니다.
+출력은 멈추지 않고 같은 줄이 끝없이 이어집니다. `count`가 계속 1이라 `count <= 3`이 영원히 참이고, `공격 끝`은 나오지 않습니다.
 
 **원인 2: 변화의 방향이 틀렸다**
 
@@ -961,7 +961,56 @@ class Program
 ```
 
 - 2회차에 0을 골랐지만 3회차가 이어졌습니다. `case 0:`의 `break`는 `switch`를 끝냈을 뿐입니다.
-- 반복문 안의 `switch`에서 반복까지 끝내려면, 반복을 계속할지 담는 `bool` 변수를 조건식에 씁니다. `bool isRunning = true;`를 만들고 `while (isRunning)`으로 돌리다가, `case 0:` 안에서 `isRunning = false;`를 실행한 뒤 `break`로 `switch`를 빠져나옵니다. 본문이 끝나 조건식으로 돌아가면 `isRunning`이 거짓이므로 반복이 끝납니다.
+- 반복문 안의 `switch`에서 반복까지 끝내려면, 반복을 계속할지 담는 `bool` 변수를 조건식에 씁니다.
+
+`bool isRunning = true;`를 만들고 `while (isRunning)`으로 돌리다가, `case 0:` 안에서 `isRunning = false;`를 실행한 뒤 `break`로 `switch`를 빠져나옵니다.
+
+```csharp
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        bool isRunning = true;
+        int round = 1;
+
+        while (isRunning)
+        {
+            Console.Write($"[{round}회차] 1: 공격, 0: 종료 > ");
+            int choice = int.Parse(Console.ReadLine());
+
+            switch (choice)
+            {
+                case 1:
+                    Console.WriteLine("공격!");
+                    break;
+                case 0:
+                    Console.WriteLine("종료를 골랐습니다.");
+                    isRunning = false;
+                    break;
+            }
+
+            round++;
+        }
+
+        Console.WriteLine("반복문이 끝났습니다.");
+    }
+}
+```
+
+**실행 결과** (입력: 1, 0)
+
+```text
+[1회차] 1: 공격, 0: 종료 > 1
+공격!
+[2회차] 1: 공격, 0: 종료 > 0
+종료를 골랐습니다.
+반복문이 끝났습니다.
+```
+
+- 2회차에 0을 고르면 `isRunning`이 `false`가 되고, `case 0:`의 `break`가 `switch`를 끝냅니다.
+- 본문의 남은 `round++;`까지 실행한 뒤 조건식으로 돌아가면 `isRunning`이 거짓이므로 반복이 끝납니다. 3회차는 나오지 않습니다.
 
 | `break`가 있는 곳 | 끝나는 것 |
 |---|---|
@@ -1152,7 +1201,47 @@ class Program
 - 2는 범위 안이라 안내도 나오지 않고 조건식도 거짓이 되어 반복이 끝납니다.
 - 반복문이 끝난 시점에는 `job`이 1, 2, 3 가운데 하나라는 것이 보장됩니다. 그래서 `switch`에 `default`를 두지 않았습니다.
 
-같은 일을 `while (true)`와 `break`로도 쓸 수 있습니다. 입력받은 직후 `if (job >= 1 && job <= 3)`이면 `break`로 나가고, 아니면 안내를 출력합니다. 조건식을 두 번 적지 않아도 되는 대신, `do-while` 쪽은 "틀린 값인가"를, `while (true)` 쪽은 "올바른 값인가"를 검사하므로 두 조건이 서로 반대라는 점에 주의합니다.
+같은 일을 `while (true)`와 `break`로도 쓸 수 있습니다. 입력받은 직후 올바른 값이면 `break`로 나가고, 아니면 안내를 출력합니다.
+
+```csharp
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int job = 0;
+
+        while (true)
+        {
+            Console.Write("직업을 고르세요. 1: 전사, 2: 마법사, 3: 궁수 > ");
+            job = int.Parse(Console.ReadLine());
+
+            if (job >= 1 && job <= 3)
+            {
+                break;
+            }
+
+            Console.WriteLine("1부터 3 사이의 번호를 입력하세요.");
+        }
+
+        Console.WriteLine($"고른 번호: {job}");
+    }
+}
+```
+
+**실행 결과** (입력: 5, 2)
+
+```text
+직업을 고르세요. 1: 전사, 2: 마법사, 3: 궁수 > 5
+1부터 3 사이의 번호를 입력하세요.
+직업을 고르세요. 1: 전사, 2: 마법사, 3: 궁수 > 2
+고른 번호: 2
+```
+
+- 범위 검사를 `if` 한 곳에만 적어서, `do-while` 쪽처럼 같은 조건식을 두 번 적지 않아도 됩니다.
+- `do-while` 쪽은 "틀린 값인가"(`job < 1 || job > 3`)를, `while (true)` 쪽은 "올바른 값인가"(`job >= 1 && job <= 3`)를 검사합니다. 두 조건은 서로 반대이므로 옮겨 쓸 때 섞지 않도록 주의합니다.
+- `job`은 반복이 끝난 뒤에도 쓰므로 `while` 앞에서 만듭니다.
 
 **숫자가 아닌 입력**
 
@@ -1256,7 +1345,7 @@ class Program
 
 **중첩 반복문 안의 `break`**
 
-06-10에서 `break`는 가장 가까운 반복문 하나만 끝낸다고 했습니다. 단마다 곱이 20을 넘으면 그 단의 출력을 멈춥니다.
+`break`는 가장 가까운 반복문 하나만 끝냅니다. 중첩 반복문의 안쪽에서 `break`를 실행해 봅니다. 단마다 곱이 20을 넘으면 그 단의 출력을 멈춥니다.
 
 ```csharp
 using System;

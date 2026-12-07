@@ -147,7 +147,7 @@ C       *
 
 `x`나 `y`가 음수이거나 창의 칸 수보다 크면 `SetCursorPosition`은 `ArgumentOutOfRangeException`을 던지고, 처리하지 않으면 프로그램이 멈춥니다. 메시지는 `The value must be greater than or equal to zero and less than the console's buffer size in that dimension.`로 시작합니다. 콘솔 창을 너무 작게 줄여도 같은 예외가 나므로, 게임 판은 창보다 작게 만듭니다.
 
-이 프로그램처럼 커서를 옮기는 프로그램은 Visual Studio에서 `Ctrl + F5`로 실행해 콘솔 창에서 봅니다. 출력을 파일로 보내는 실행 방식에서는 칸이라는 것이 없어 `SetCursorPosition`이 `IOException`을 던집니다. 그래서 이 장의 화면 그림은 "화면 예"로 표시합니다.
+이 프로그램처럼 커서를 옮기는 프로그램은 Visual Studio에서 `Ctrl + F5`로 실행해 콘솔 창에서 봅니다. 출력을 파일로 보내는 실행 방식에서는 칸이라는 것이 없어 `SetCursorPosition`이 `IOException`을 던집니다. 그래서 이런 프로그램의 결과는 "실행 결과" 대신 콘솔 창에 보이는 모습인 "화면 예"로 보입니다.
 
 ### 24-3 색과 지우기
 
@@ -2072,7 +2072,7 @@ class Program
 
 ## 연습문제
 
-입력을 받는 정답의 `Console.ReadLine()` 줄에 나오는 초록 물결선 경고(CS8604, CS8602)는 그대로 둡니다. 실시간으로 움직이는 부분은 규칙 메서드를 만들고 정해진 키나 값으로 확인하는 프로그램을 답으로 둡니다.
+입력을 받는 정답의 `Console.ReadLine()` 줄에 나오는 초록 물결선 경고(CS8604, CS8602)는 그대로 둡니다. 실시간으로 움직이는 부분은 24-9의 규칙 시험처럼 규칙 메서드를 만들고 정해진 키나 값으로 확인합니다.
 
 ### 쉬움
 

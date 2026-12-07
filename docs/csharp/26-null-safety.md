@@ -152,7 +152,7 @@ monsters[1].Name → 화살표를 따라가 "고블린"을 읽음
 monsters[0].Name → 따라갈 화살표가 없음 → NullReferenceException
 ```
 
-예외가 난 줄에 점이 여러 개 있으면 점 하나하나의 왼쪽을 의심합니다. `monsters[0].Name`에서 점 왼쪽은 `monsters[0]`이고, `monsters` 자체는 배열 객체를 가리키고 있으므로 `null`인 것은 0번 칸입니다. Chapter 14에서 본 대로 스택 추적의 `line 23`이 시작점입니다.
+예외가 난 줄에 점이 여러 개 있으면 점 하나하나의 왼쪽을 의심합니다. `monsters[0].Name`에서 점 왼쪽은 `monsters[0]`이고, `monsters` 자체는 배열 객체를 가리키고 있으므로 `null`인 것은 0번 칸입니다. Chapter 14에서 본 대로 호출 스택의 `line 23`이 시작점입니다.
 
 ### 26-3 `if`로 막기
 
@@ -244,7 +244,7 @@ class Program
 | `Monster target` | 항상 몬스터 객체를 가리킨다 |
 | `Monster? target` | 몬스터가 없을 수도 있다 |
 
-Visual Studio로 새로 만든 콘솔 프로젝트는 이 기능이 처음부터 켜져 있습니다. Chapter 03부터 보아 온 초록 물결선 경고가 모두 이 기능에서 나온 것입니다. 켜고 끄는 설정은 26-15에서 봅니다.
+Visual Studio로 새로 만든 콘솔 프로젝트는 이 기능이 처음부터 켜져 있습니다. Chapter 03부터 `Console.ReadLine()` 줄에서 보아 온 초록 물결선 경고가 이 기능에서 나온 것입니다. 켜고 끄는 설정은 26-15에서 봅니다.
 
 컴파일러는 변수마다 "`null`이 아님"인지 "`null`일 수 있음"인지를 코드 순서대로 따라갑니다. `null`을 넣은 직후에는 "`null`일 수 있음", 새 객체를 넣거나 `null` 검사를 통과한 뒤에는 "`null`이 아님"으로 바꿔 기억합니다.
 
@@ -325,7 +325,7 @@ Chapter 03부터 `Console.ReadLine()`을 쓰는 줄에는 초록 물결선이 �
 string? Console.ReadLine()
 ```
 
-반환형이 `string?`입니다. 입력이 끝나면 `null`을 돌려줄 수 있다는 뜻입니다. 이 값을 쓰는 방법에 따라 경고 번호가 달라집니다. 다음은 Chapter 26 이전의 모양 그대로 이름, 레벨, 가방 목록을 입력받는 프로그램입니다.
+반환형이 `string?`입니다. 입력이 끝나면 `null`을 돌려줄 수 있다는 뜻입니다. 이 값을 쓰는 방법에 따라 경고 번호가 달라집니다. 다음은 Chapter 25까지 써 온 모양 그대로 이름, 레벨, 가방 목록을 입력받는 프로그램입니다.
 
 ```csharp
 using System;
@@ -1258,7 +1258,7 @@ FindStrong(100): 0마리
 
 nullable 참조 형식은 프로젝트 파일의 설정 한 줄로 켜져 있습니다. Visual Studio에서 다음 순서로 확인합니다.
 
-1. **솔루션 탐색기**에서 프로젝트 이름 `NullStudy`를 두 번 클릭합니다.
+1. **솔루션 탐색기**에서 프로젝트 이름을 두 번 클릭합니다. 아래는 프로젝트 이름이 `NullStudy`일 때입니다.
 2. 편집기에 `NullStudy.csproj` 파일이 열립니다. 프로젝트의 설정을 적어 둔 파일입니다.
 3. `<Nullable>enable</Nullable>` 줄을 찾습니다.
 

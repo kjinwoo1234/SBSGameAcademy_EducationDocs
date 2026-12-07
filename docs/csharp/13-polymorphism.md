@@ -206,7 +206,7 @@ class Program
 
 ### 13-3 다형성
 
-Chapter 12에서 기반 타입 변수에 파생 객체를 담을 수 있다는 것을 보았습니다. `Monster m = new Goblin();`처럼 담은 뒤 `m.Act(player)`를 부르면 `Monster`의 `Act`와 `Goblin`의 `Act` 중 어느 쪽이 실행될까요? 답은 `Goblin`의 `Act`입니다. `virtual` 메서드는 변수의 타입이 아니라 **실제 객체의 타입**을 보고 실행할 메서드를 고릅니다.
+기반 타입 변수에는 파생 객체를 담을 수 있습니다. `Monster m = new Goblin();`처럼 담은 뒤 `m.Act(player)`를 부르면 `Monster`의 `Act`와 `Goblin`의 `Act` 중 어느 쪽이 실행될까요? 답은 `Goblin`의 `Act`입니다. `virtual` 메서드는 변수의 타입이 아니라 **실제 객체의 타입**을 보고 실행할 메서드를 고릅니다.
 
 같은 호출이 실제 객체에 따라 다른 동작을 하는 성질을 **다형성**이라고 합니다. 다형성 덕분에 여러 종류의 몬스터를 `Monster[]` 배열 하나에 담고 반복문에서 `Act`만 불러도 몬스터마다 자기 방식으로 공격합니다.
 
@@ -553,7 +553,7 @@ class Program
 
 ### 13-6 프로퍼티도 재정의할 수 있다
 
-`virtual`과 `override`는 프로퍼티에도 붙일 수 있습니다. 몬스터 목록을 출력할 때 일반 몬스터는 `[몬스터]`, 보스는 `[보스]`를 이름 앞에 붙여 봅니다. `Monster`에 `virtual` 프로퍼티 `Title`을 만들고, `BossMonster`에서 재정의합니다. Chapter 10의 계산된 프로퍼티처럼 `get`에서 값을 돌려줍니다.
+`virtual`과 `override`는 프로퍼티에도 붙일 수 있습니다. 몬스터 목록을 출력할 때 일반 몬스터는 `[몬스터]`, 보스는 `[보스]`를 이름 앞에 붙여 봅니다. `Monster`에 `virtual` 프로퍼티 `Title`을 만들고, `BossMonster`에서 재정의합니다. Chapter 10의 계산되는 프로퍼티처럼 `get`에서 값을 돌려줍니다.
 
 ```csharp
 using System;
@@ -693,7 +693,7 @@ Player
 슬라임 HP 20/20
 ```
 
-- `Player`는 `ToString()`을 재정의하지 않아서 `object`의 기본 동작대로 클래스 이름 `Player`가 출력되었습니다.
+- `Player`는 `ToString()`을 재정의하지 않아서 `object`의 기본 동작대로 클래스 이름 `Player`가 출력되었습니다. 클래스가 `namespace HelloCSharp` 안에 있으면 `HelloCSharp.Player`처럼 네임스페이스 이름이 앞에 붙습니다.
 - `Monster`는 `ToString()`을 재정의했으므로 `Console.WriteLine(slime)`이 `슬라임 HP 20/20`을 출력했습니다.
 - 문자열 보간 안의 `{slime}`도 같은 `ToString()`을 불렀습니다.
 - `object`는 모든 타입의 기반이라서 `object[]` 배열에 정수, 문자열, `Monster` 객체를 함께 담을 수 있습니다. `thing.ToString()`은 실제 객체의 `ToString()`을 실행하므로 각자 알맞은 문자열이 나왔습니다.
@@ -2335,7 +2335,7 @@ class Program
 }
 ```
 
-몬스터의 행동은 각 클래스의 `Act`에만 있고, 전투 반복문은 `m.Act(player)`를 부를 뿐입니다. 박쥐의 회복도 `Bat` 안에서 처리하므로 반복문은 박쥐가 회복한다는 것을 모릅니다. `IsDead`는 Chapter 10의 계산된 프로퍼티이고, `AllDead`는 몬스터가 하나라도 살아 있으면 바로 `false`를 돌려줍니다. 이미 쓰러진 몬스터를 고르면 `continue`로 `turn++`을 건너뛰므로 턴 번호가 그대로 다시 나옵니다.
+몬스터의 행동은 각 클래스의 `Act`에만 있고, 전투 반복문은 `m.Act(player)`를 부를 뿐입니다. 박쥐의 회복도 `Bat` 안에서 처리하므로 반복문은 박쥐가 회복한다는 것을 모릅니다. `IsDead`는 Chapter 10의 계산되는 프로퍼티이고, `AllDead`는 몬스터가 하나라도 살아 있으면 바로 `false`를 돌려줍니다. 이미 쓰러진 몬스터를 고르면 `continue`로 `turn++`을 건너뛰므로 턴 번호가 그대로 다시 나옵니다.
 
 </details>
 

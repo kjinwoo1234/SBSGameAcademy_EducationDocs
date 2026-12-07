@@ -1245,7 +1245,42 @@ class Program
 - 파생 객체를 기반 타입 변수에 담아 기반 클래스처럼 써도 문제가 없는가.
 - 공통 코드를 함께 쓰는 것이 목적일 뿐이라면, 상속보다 그 기능을 가진 객체를 필드로 가지는 쪽이 맞지 않은가.
 
-더 이상 파생 클래스를 만들지 못하게 막으려면 `sealed class Slime : Monster`처럼 클래스 앞에 **`sealed`**를 붙이며, 그 클래스를 상속받으려 하면 빌드 오류가 납니다.
+반대로 어떤 클래스는 더 이상 파생 클래스를 만들지 못하게 막고 싶을 때가 있습니다. 클래스 앞에 **`sealed`**를 붙이면 그 클래스는 기반 클래스가 될 수 없습니다. `sealed`는 "봉인된"이라는 뜻입니다. 슬라임을 봉인한 뒤 왕 슬라임을 슬라임에서 파생하려고 하면 빌드 오류가 납니다.
+
+```csharp
+using System;
+
+class Monster
+{
+}
+
+sealed class Slime : Monster
+{
+}
+
+class KingSlime : Slime
+{
+}
+
+class Program
+{
+    static void Main()
+    {
+        KingSlime king = new KingSlime();
+        Console.WriteLine("왕 슬라임");
+    }
+}
+```
+
+**빌드 오류**
+
+```text
+Program.cs(11,19): error CS0509: 'KingSlime': sealed 형식 'Slime'에서 파생될 수 없습니다.
+```
+
+- 11번 줄의 `class KingSlime : Slime`에서 `Slime`이 `sealed`이므로 오류가 납니다.
+- `sealed`가 붙은 `Slime`도 `Monster`를 상속받는 것은 그대로 됩니다. `sealed`는 "나를 상속받지 못한다"는 뜻이지 "내가 상속받지 못한다"는 뜻이 아닙니다.
+- 왕 슬라임이 정말 슬라임의 한 종류라면 `Slime`에서 `sealed`를 지우고, 슬라임과 별개의 몬스터라면 `class KingSlime : Monster`로 만듭니다.
 
 ### 12-11 상속으로 정리한 전투
 
@@ -2491,6 +2526,11 @@ class Inventory
 
     public void Add(Item item)
     {
+        if (count == items.Length)
+        {
+            Console.WriteLine("가방이 가득 찼습니다.");
+            return;
+        }
         items[count] = item;
         count++;
         Console.WriteLine($"가방에 {item.Name}을(를) 넣었습니다.");
@@ -2577,6 +2617,7 @@ class Program
 
 - 인벤토리는 캐릭터도 아이템도 아니므로 아무 클래스도 상속받지 않고, `Player`가 프로퍼티로 가집니다.
 - `Inventory.Add`의 매개변수가 `Item` 타입이므로 `Potion`과 `Weapon`을 모두 넣을 수 있고, 배열도 `Item[]` 하나로 충분합니다.
+- 배열 칸이 10개이므로 `count`가 `items.Length`와 같으면 더 넣지 않고 메시지만 출력합니다. 이 검사가 없으면 11번째 아이템을 넣을 때 배열 범위를 벗어나 프로그램이 멈춥니다.
 - 인벤토리 안에서는 `Item`에 있는 `Name`만 쓰므로 회복량과 공격력은 `potion`, `sword` 변수로 읽습니다.
 
 </details>

@@ -634,7 +634,7 @@ Enum.TryParse(문자열, out 타입 변수)          대소문자를 구분
 Enum.TryParse(문자열, true, out 타입 변수)    대소문자를 무시
 ```
 
-- 바꾸기에 성공하면 `true`를 돌려주고 `out` 변수에 결과를 담습니다. 실패하면 `false`를 돌려주고, `out` 변수에는 쓸 수 없는 값이 들어 있습니다.
+- 바꾸기에 성공하면 `true`를 돌려주고 `out` 변수에 결과를 담습니다. 실패하면 `false`를 돌려주고, `out` 변수에는 기본값인 숫자 `0`에 해당하는 값이 들어갑니다. 바꾼 결과가 아니므로 쓰지 않습니다.
 - `out Rank rank`처럼 `out` 뒤의 타입을 보고 어떤 `enum`으로 바꿀지 정합니다.
 - 둘째 인자 자리에 `true`를 넣으면 `"gold"`, `"GOLD"`도 `Gold`로 바꿉니다. 사용자가 직접 타이핑한 이름을 받을 때 씁니다.
 
@@ -710,7 +710,7 @@ ToString: Gold, 글자 수 4
 
 메뉴나 선택지 목록을 출력하려면 `enum`의 멤버를 하나씩 모두 꺼내야 합니다. **`Enum.GetValues(typeof(타입이름))`**은 그 `enum`의 모든 값을 배열로 돌려줍니다. 순서는 정수가 작은 것부터입니다.
 
-`Enum.GetValues`가 돌려주는 배열은 요소의 타입이 `Rank`라고 정해져 있지 않으므로, `foreach (Rank r in ...)`처럼 반복 변수의 타입을 직접 적어 하나씩 꺼냅니다.
+`Enum.GetValues`가 돌려주는 배열은 요소의 타입이 `MenuItem`이라고 정해져 있지 않으므로, `foreach (MenuItem item in ...)`처럼 반복 변수의 타입을 직접 적어 하나씩 꺼냅니다.
 
 ```csharp
 using System;
@@ -1185,7 +1185,7 @@ class Program
 - `Type`은 슬라임, 고블린, 오크 중 하나이므로 `MonsterType`입니다.
 - `Hp`는 피해를 받아 줄어드는 값이므로 `int`입니다. `boss.Hp -= 25;`처럼 계산합니다.
 
-> **Unity에서는** 아래 코드는 읽기만 합니다. 클래스 안에 `enum`을 선언하고 그 타입의 필드에 `[SerializeField]`를 붙이면, Inspector에 멤버 이름이 드롭다운 메뉴로 나옵니다. Unity 2D 과정 Chapter 26 「함정과 체크포인트」의 함정도 클래스 안에 이 `Phase`를 선언하고, 지금 상태를 `Phase` 타입 프로퍼티에 담아 `Phase.Active`인지 비교하는 상태 변수로 씁니다.
+> **Unity에서는** 아래 코드는 읽기만 합니다. 클래스 안에 `enum`을 선언하고 그 타입의 필드에 `[SerializeField]`를 붙이면, Inspector에 멤버 이름이 드롭다운 메뉴로 나옵니다. `[SerializeField]` 같은 대괄호 표시는 어트리뷰트라고 하며 Chapter 31에서 다룹니다. Unity 2D 과정 Chapter 26 「함정과 체크포인트」의 함정도 클래스 안에 이 `Phase`를 선언하고, 지금 상태를 `Phase` 타입 프로퍼티에 담아 `Phase.Active`인지 비교하는 상태 변수로 씁니다.
 >
 > ```csharp
 > using UnityEngine;

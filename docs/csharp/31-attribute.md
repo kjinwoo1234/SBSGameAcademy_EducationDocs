@@ -705,7 +705,7 @@ class Program
 
 ### 31-11 읽는 쪽이 동작을 정한다
 
-31-10의 `[Limit]`는 "범위 밖"이라고 알려 주기만 했습니다. 같은 `[Limit]`를 다르게 읽는 두 번째 읽는 쪽을 만들어, 범위 밖의 값을 범위 끝으로 **고쳐 넣어** 봅니다. 필드에 값을 넣을 때는 `GetValue`의 짝인 `SetValue`를 씁니다.
+31-10의 `[Limit]`은 "범위 밖"이라고 알려 주기만 했습니다. 같은 `[Limit]`을 다르게 읽는 두 번째 읽는 쪽을 만들어, 범위 밖의 값을 범위 끝으로 **고쳐 넣어** 봅니다. 필드에 값을 넣을 때는 `GetValue`의 짝인 `SetValue`를 씁니다.
 
 ```text
 field.GetValue(settings)              settings 객체에서 이 필드의 값을 꺼냄
@@ -837,9 +837,9 @@ class Program
 Secret: 99
 ```
 
-- `Clamp`는 `[Limit]`를 읽고 범위 밖의 값을 최솟값이나 최댓값으로 바꿔 넣었습니다. 12는 최댓값 10으로, 0.2는 최솟값 0.5로 바뀌었습니다.
+- `Clamp`는 `[Limit]`을 읽고 범위 밖의 값을 최솟값이나 최댓값으로 바꿔 넣었습니다. 12는 최댓값 10으로, 0.2는 최솟값 0.5로 바뀌었습니다.
 - `field.SetValue(settings, fixedValue)` 뒤에 `Show`로 다시 읽으면 바뀐 값이 나옵니다. 리플렉션으로 넣은 값이 진짜 필드에 들어간 것입니다.
-- `[Limit]`가 없는 `Secret`은 그대로 99입니다.
+- `[Limit]`이 없는 `Secret`은 그대로 99입니다.
 
 같은 설명표를 두 읽는 쪽이 다르게 썼습니다.
 
@@ -930,7 +930,7 @@ public class PlayerMover : MonoBehaviour
 
 #### 1. 쓰지 않을 메서드 표시하기
 
-공격력의 두 배를 돌려주는 `static int CalcDamage(int atk)`에 `[Obsolete]`를 붙이고, 대신 쓸 `static int Damage(int atk, int def)`를 만드세요. `Damage`는 공격력의 두 배에서 방어력을 뺀 값을 돌려줍니다. 경고 문구에는 대신 쓸 메서드를 적고, `Main`에서 두 메서드를 모두 불러 결과를 출력하세요. 그다음 `[Obsolete]`의 두 번째 인자로 `true`를 넣으면 어떻게 되는지 적으세요.
+공격력의 두 배를 돌려주는 `static int CalcDamage(int atk)`에 `[Obsolete]`를 붙이고, 대신 쓸 `static int Damage(int atk, int def)`를 만드세요. `Damage`는 공격력의 두 배에서 방어력을 뺀 값을 돌려줍니다. 경고 문구에는 대신 쓸 메서드를 적고, `Main`에서 공격력 5, 방어력 3으로 두 메서드를 모두 불러 결과를 출력하세요. 그다음 `[Obsolete]`의 두 번째 인자로 `true`를 넣으면 어떻게 되는지 적으세요.
 
 **입력 예**
 
@@ -1479,7 +1479,7 @@ class Program
 `Label`, `Limit`, `Required` 세 어트리뷰트를 만들고, 어떤 객체든 받아 검사하는 `static int Validate(object target)`를 작성하세요. `Validate`는 `target.GetType()`으로 타입을 알아내 다음을 출력하고, 찾은 문제 개수를 돌려줍니다.
 
 - 첫 줄에 `[타입이름 검사]`
-- `[Limit]`가 붙은 `float` 필드가 범위 밖이면 `  이름: 값은(는) 최소~최대 범위가 아닙니다.`
+- `[Limit]`이 붙은 `float` 필드가 범위 밖이면 `  이름: 값은(는) 최소~최대 범위가 아닙니다.`
 - `[Required]`가 붙은 `string` 필드가 비어 있으면 `  이름: 비어 있습니다.`
 - 이름은 `[Label]`이 있으면 이름표, 없으면 필드 이름
 - 문제가 하나도 없으면 `  문제 없음`

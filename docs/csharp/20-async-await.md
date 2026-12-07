@@ -178,7 +178,7 @@ class Program
 **빌드 오류**
 
 ```text
-Program.cs(9,9): error CS4033: await' 연산자는 비동기 메서드 내에서만 사용할 수 있습니다. 'async' 한정자로 이 메서드를 표시하고 해당 반환 형식을 'Task'로 변경하세요.
+Program.cs(9,9): error CS4033: 'await' 연산자는 비동기 메서드 내에서만 사용할 수 있습니다. 'async' 한정자로 이 메서드를 표시하고 해당 반환 형식을 'Task'로 변경하세요.
 ```
 
 - 오류 메시지가 고치는 방법까지 알려 줍니다. 메서드에 `async`를 붙이고 반환형을 `Task`로 바꿉니다.
@@ -772,7 +772,7 @@ class Program
 **빌드 오류**
 
 ```text
-Program.cs(8,9): error CS4008: void'에 대해 'void'를 사용할 수 없습니다.
+Program.cs(8,9): error CS4008: 'void'을(를) 대기할 수 없습니다.
 ```
 
 - `SaveAsync()`의 반환형이 `void`라서 `await`할 대상이 없습니다. 메시지의 뜻은 "`void`는 `await`할 수 없다"입니다.

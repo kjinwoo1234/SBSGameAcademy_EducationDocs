@@ -712,7 +712,7 @@ HP가 더 큰 몬스터: 고블린
 |---|---|---|
 | `where T : IComparable<T>` | 인터페이스를 구현한 타입만 | `CompareTo` 호출 |
 | `where T : Character` | `Character`이거나 그 파생 클래스만 | `Character`의 멤버 사용 |
-| `where T : class` | 클래스 같은 참조 형식만 | `T` 변수에 `null` 대입 |
+| `where T : class` | `string`, 클래스처럼 `null`을 담을 수 있는 타입만 | `T` 변수에 `null` 대입 |
 | `where T : new()` | 매개변수 없는 생성자가 있는 타입만 | 본문에서 `new T()`로 객체 생성 |
 
 여러 조건을 함께 적을 때는 `where T : Character, new()`처럼 쉼표로 잇습니다. 이 가운데 게임 코드에서 자주 쓰는 것은 기반 클래스 제약입니다.
@@ -1146,7 +1146,7 @@ class Program
 |---|---|---|
 | 크기 | 만들 때 정해지고 고정 | 넣고 뺄 때마다 바뀜 |
 | 개수 | `Length` | `Count` |
-| 만들면서 값 넣기 | `{ 1, 2, 3 }` | `Add`로 하나씩 |
+| 만들면서 값 넣기 | `{ 1, 2, 3 }` | `Add`로 하나씩, 만들면서 넣는 방법은 Chapter 25 |
 | 중간에 넣기, 빼기 | 할 수 없음 | `Insert`, `RemoveAt` |
 | 범위 밖 인덱스 | `IndexOutOfRangeException` | `ArgumentOutOfRangeException` |
 | 2차원 | `int[,]` | 없음 |

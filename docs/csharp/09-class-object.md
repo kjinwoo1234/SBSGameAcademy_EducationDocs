@@ -611,6 +611,8 @@ Program.cs(19,29): error CS7036: 'Monster.Monster(string, int)'의 필수 매개
 Program.cs(8,17): error CS0542: 'Monster': 멤버 이름은 바깥쪽 형식과 같을 수 없습니다.
 ```
 
+생성자가 사라졌으므로 `Main`의 `new Monster("슬라임", 20)` 줄에도 인자 두 개를 받는 생성자가 없다는 CS1729 오류가 함께 나옵니다. 두 오류 모두 `void`를 지우면 사라집니다.
+
 ### 09-8 `this`와 생성자 오버로딩
 
 `this`는 메서드나 생성자 안에서 **지금 다루고 있는 객체 자신**을 가리키는 예약어입니다. `slime.TakeDamage(5)`로 불렸다면 그 안의 `this`는 `slime`이 가리키는 객체이고, `goblin.TakeDamage(7)`로 불렸다면 `goblin`이 가리키는 객체입니다. 지금까지 쓴 `Hp`는 사실 `this.Hp`를 줄여 쓴 것입니다.
@@ -800,7 +802,7 @@ class Program
 **빌드 오류**
 
 ```text
-Program.cs(25,15): error CS0122: '보호 수준 때문에 'Monster.hp'에 액세스할 수 없습니다.
+Program.cs(25,15): error CS0122: 'Monster.hp'은(는) 보호 수준 때문에 액세스할 수 없습니다.
 ```
 
 - `hp`는 `private`이라서 `Monster` 클래스 밖인 `Main`에서는 쓸 수 없다는 오류입니다. "보호 수준"은 접근 제한자를 말합니다.
@@ -1392,6 +1394,7 @@ class Program
 - `Program.cs`에 `Monster`를 정의하지 않았는데도 쓸 수 있습니다. 한 프로젝트 안의 `.cs` 파일은 모두 함께 빌드되기 때문입니다.
 - `using HelloCSharp;`는 "`HelloCSharp` 주머니 안의 클래스를 주머니 이름 없이 짧게 쓰겠다"는 뜻입니다. 그래서 `HelloCSharp.Monster` 대신 `Monster`라고 쓸 수 있습니다.
 - 이 과정의 `Program.cs`는 Chapter 01에서 `namespace`를 지운 뼈대라서 `HelloCSharp` 주머니 밖에 있습니다. 그래서 `using HelloCSharp;`가 필요합니다.
+- Chapter 01의 템플릿에서 함께 지운 `string[] args`는 `Main`이 받는 문자열 배열 매개변수입니다. 프로그램을 실행할 때 명령줄에 적어 넘긴 값이 이 배열에 들어옵니다. 이 과정의 프로그램은 그 값을 쓰지 않으므로 `Main()`의 괄호를 비워 둡니다.
 
 `using HelloCSharp;` 줄을 지우면 `Monster`를 찾지 못합니다.
 

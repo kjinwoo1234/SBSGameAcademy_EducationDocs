@@ -16,7 +16,7 @@
 
 ### 22-1 `Func`과 `Action`의 정체
 
-Chapter 17에서 `Func<int, bool> isEven = IsEven;`처럼 메서드를 변수에 담았습니다. `int` 변수에는 정수가, `string` 변수에는 문자열이 담기듯 `Func<int, bool>` 변수에는 "`int`를 받아 `bool`을 돌려주는 메서드"가 담깁니다.
+Chapter 17에서 `Func<int, bool> check = IsEven;`처럼 메서드를 변수에 담았습니다. `int` 변수에는 정수가, `string` 변수에는 문자열이 담기듯 `Func<int, bool>` 변수에는 "`int`를 받아 `bool`을 돌려주는 메서드"가 담깁니다.
 
 이렇게 **메서드를 값으로 담는 타입**을 **델리게이트**(delegate)라고 합니다. delegate는 "대리인"이라는 뜻입니다. 델리게이트 변수를 호출하면 그 안에 담아 둔 메서드가 대신 불려 나옵니다.
 

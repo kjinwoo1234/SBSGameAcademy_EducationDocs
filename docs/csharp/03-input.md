@@ -1118,7 +1118,7 @@ class Program
 
 ### 03-13 `Contains`와 `Replace`
 
-**`Contains(찾을 문자열)`**은 문자열 안에 찾을 문자열이 들어 있는지 검사해 `bool` 값 `True` 또는 `False`를 돌려줍니다. Contains는 "포함하다"라는 뜻입니다. 채팅에 금지어가 있는지 검사해 보겠습니다.
+**`Contains(찾을 문자열)`**은 문자열 안에 찾을 문자열이 들어 있는지 검사해 `bool` 값 `true` 또는 `false`를 돌려줍니다. Contains는 "포함하다"라는 뜻입니다. 채팅에 금지어가 있는지 검사해 보겠습니다.
 
 ```csharp
 using System;

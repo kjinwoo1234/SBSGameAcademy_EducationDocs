@@ -1503,7 +1503,7 @@ class Program
 
 #### 8. 인벤토리에서 빼기
 
-칸이 3개인 `Inventory` 클래스를 만드세요. `Add(string name)`은 칸이 가득 차 있으면 `InvalidOperationException("인벤토리가 가득 찼습니다.")`를 던지고, 아니면 넣은 뒤 `이름 넣음`을 출력합니다. `Remove(string name)`은 그 아이템이 없으면 `InvalidOperationException("이름이(가) 인벤토리에 없습니다.")`를 던지고, 있으면 뒤의 아이템을 한 칸씩 앞으로 당긴 뒤 `이름 뺌`을 출력합니다. `Print()`는 남은 아이템을 출력합니다. `Main`에서 `"+포션", "+검", "+방패", "+열쇠", "-검", "-검"`을 차례로 처리하세요. `+`로 시작하면 넣고 `-`로 시작하면 뺍니다. 실패하면 `실패: `와 메시지를 출력하세요.
+칸이 3개인 `Inventory` 클래스를 만드세요. `Add(string name)`은 칸이 가득 차 있으면 `InvalidOperationException("인벤토리가 가득 찼습니다.")`를 던지고, 아니면 넣은 뒤 `이름 넣음`을 출력합니다. `Remove(string name)`은 그 아이템이 없으면 `InvalidOperationException("이름이(가) 인벤토리에 없습니다.")`를 던지고, 있으면 뒤의 아이템을 한 칸씩 앞으로 당긴 뒤 `이름 뺌`을 출력합니다. `Print()`는 `인벤토리:` 뒤에 남은 아이템을 한 칸씩 띄워 출력합니다. `Main`에서 `"+포션", "+검", "+방패", "+열쇠", "-검", "-검"`을 차례로 처리하세요. `+`로 시작하면 넣고 `-`로 시작하면 뺍니다. 실패하면 `실패: `와 메시지를 출력하고, 모두 처리한 뒤 `Print()`를 부르세요.
 
 **입력 예**
 
@@ -1622,7 +1622,7 @@ class Program
 
 - 사용자 정의 예외 `NotEnoughGoldException`과 `OutOfStockException`을 만듭니다. `NotEnoughGoldException`은 부족한 골드를 `Needed` 프로퍼티에 담고 메시지는 `골드가 N 부족합니다.`입니다. `OutOfStockException`의 메시지는 `이름의 재고가 없습니다.`입니다.
 - `Shop.Buy(Player player, int number)`는 번호가 1\~3이 아니면 `ArgumentOutOfRangeException`, 재고가 0이면 `OutOfStockException`, 골드가 모자라면 `NotEnoughGoldException`을 던집니다. 성공하면 골드와 재고를 줄이고 `이름 구매, 남은 골드 N`을 출력합니다.
-- `Main`은 `0`을 입력할 때까지 번호를 입력받습니다. 숫자가 아니면 `TryParse`로 걸러 `번호를 숫자로 입력하세요.`를 출력합니다. 잘못된 번호는 `없는 상품 번호입니다.`, 재고 없음은 메시지, 골드 부족은 메시지와 `N골드를 더 모으세요.`를 출력합니다.
+- `Main`은 `0`을 입력할 때까지 번호를 입력받습니다. 숫자가 아니면 `TryParse`로 걸러 `번호를 숫자로 입력하세요.`를 출력합니다. 잘못된 번호는 `없는 상품 번호입니다.`, 재고 없음은 메시지, 골드 부족은 메시지와 `N골드를 더 모으세요.`를 한 줄에 출력합니다. `0`을 받으면 `상점을 나갑니다. 골드 N`을 출력하고 끝냅니다.
 
 **입력 예**
 

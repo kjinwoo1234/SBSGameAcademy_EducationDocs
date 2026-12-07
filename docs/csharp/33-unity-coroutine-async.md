@@ -1361,7 +1361,7 @@ public class BossPatternAsync : MonoBehaviour
 ```
 
 - 두 코드의 `while (true)` 본문은 같고, `yield return new WaitForSeconds(...)`가 `await Awaitable.WaitForSecondsAsync(..., destroyCancellationToken)`으로 바뀌었을 뿐입니다.
-- 코루틴은 보스가 파괴되면 자동으로 멈춥니다. `async` 쪽은 `destroyCancellationToken`이 취소되어 `await`에서 `OperationCanceledException`이 나고 `catch`에서 끝납니다. 토큰을 빼면 보스가 파괴된 뒤에도 `while (true)`가 계속 돌며 예고 표시를 켜고 끕니다.
+- 코루틴은 보스가 파괴되면 자동으로 멈춥니다. `async` 쪽은 `destroyCancellationToken`이 취소되어 `await`에서 `OperationCanceledException`이 나고 `catch`에서 끝납니다. 토큰을 빼면 보스가 파괴된 뒤에도 `while (true)`가 계속 돕니다. 예고 표시가 보스와 함께 파괴되었다면 `warningMark.SetActive`에서 `MissingReferenceException`이 납니다.
 - `SetActive(false)`로 보스를 끄면 코루틴은 멈추고, 다시 켜도 저절로 이어지지 않습니다. 다시 시작하려면 `StartCoroutine`을 또 불러야 합니다.
 - `async` 쪽은 오브젝트를 꺼도 파괴가 아니므로 토큰이 취소되지 않습니다. 보스가 꺼져 있는 동안에도 기다림이 계속되고 예고 표시를 켜고 끄며 로그를 남깁니다. 꺼진 동안 멈춰야 한다면 코루틴이 더 어울리고, `async`로 쓰려면 반복할 때마다 오브젝트가 켜져 있는지 직접 확인해야 합니다.
 
