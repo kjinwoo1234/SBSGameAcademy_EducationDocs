@@ -11,7 +11,7 @@
 
 ### 08-1 게임 안에 데이터베이스 넣기
 
-Chapter 04~07에서는 DB Browser로 SQL을 직접 쳤습니다. 이 장에서는 **게임 코드가** SQLite 데이터베이스 파일을 열고 SQL을 실행합니다. 혼자 하는 게임도 기록이 많아지면 데이터베이스가 편합니다. 아이템 수백 종의 획득 기록, 몬스터 도감, 퀘스트 진행처럼 "조건으로 찾고 줄 세울" 일이 많은 데이터는 JSON 파일 하나보다 테이블이 다루기 쉽습니다.
+Chapter 04~07에서는 DB Browser로 SQL을 직접 쳤습니다. 이번에는 **게임 코드가** SQLite 데이터베이스 파일을 열고 SQL을 실행합니다. 혼자 하는 게임도 기록이 많아지면 데이터베이스가 편합니다. 아이템 수백 종의 획득 기록, 몬스터 도감, 퀘스트 진행처럼 "조건으로 찾고 줄 세울" 일이 많은 데이터는 JSON 파일 하나보다 테이블이 다루기 쉽습니다.
 
 Unity에는 SQLite를 쓰는 기능이 들어 있지 않습니다. 그래서 다른 사람이 만들어 둔 **플러그인**을 프로젝트에 넣습니다. 플러그인은 Unity 바깥에서 만든 기능 묶음을 프로젝트에 끼워 쓰는 파일이고, 보통 확장자가 `.dll`입니다. SQLite를 쓰려면 두 파일이 필요합니다.
 
@@ -20,7 +20,7 @@ Unity에는 SQLite를 쓰는 기능이 들어 있지 않습니다. 그래서 다
 | `Mono.Data.Sqlite.dll` | C# 코드에서 `SqliteConnection` 같은 클래스를 쓰게 해 주는 다리 | 내 PC의 Unity 설치 폴더 |
 | `sqlite3.dll` | SQLite 데이터베이스를 실제로 읽고 쓰는 본체 | SQLite 공식 다운로드 페이지 |
 
-앞의 것은 C#으로 만든 **관리 플러그인**이고, 뒤의 것은 Windows용 기계어로 만든 **네이티브 플러그인**입니다. C# 코드가 `Mono.Data.Sqlite`의 클래스를 부르면, 그 클래스가 안에서 `sqlite3.dll`에게 일을 시킵니다. 네이티브 플러그인은 운영체제와 CPU 종류마다 파일이 따로 있어서, 이 장에서는 64비트 Windows용만 다룹니다.
+앞의 것은 C#으로 만든 **관리 플러그인**이고, 뒤의 것은 Windows용 기계어로 만든 **네이티브 플러그인**입니다. C# 코드가 `Mono.Data.Sqlite`의 클래스를 부르면, 그 클래스가 안에서 `sqlite3.dll`에게 일을 시킵니다. 네이티브 플러그인은 운영체제와 CPU 종류마다 파일이 따로 있어서, 여기서는 64비트 Windows용만 다룹니다.
 
 ### 08-2 플러그인 넣기
 
@@ -276,6 +276,8 @@ using (SqliteConnection connection = new SqliteConnection(connectionString))
 
 Chapter 05에서 DB Browser의 Write Changes와 Revert Changes가 **트랜잭션**이라고 배웠습니다. 코드에서도 똑같이 할 수 있습니다. `connection.BeginTransaction()`으로 트랜잭션을 시작하고, 그 안에서 실행한 문은 **`Commit()`**을 불러야 한꺼번에 기록됩니다. `Commit()` 전에 예외가 나거나 게임이 꺼지면, 트랜잭션 안에서 한 일은 모두 없던 일이 됩니다.
 
+`SqliteTester`에서 08-6에 적은 부분을 지우고 그 자리에 아래를 적습니다. 롤백을 먼저 보기 위해 처음에는 `transaction.Commit();` 줄을 지운 채로 실행합니다.
+
 ```csharp
 using (SqliteConnection connection = new SqliteConnection(connectionString))
 {
@@ -309,7 +311,16 @@ using (SqliteConnection connection = new SqliteConnection(connectionString))
 - `connection.BeginTransaction()`: 트랜잭션을 시작합니다. `using`으로 감싸 두면, `Commit()`을 부르지 못하고 블록을 빠져나갈 때 저절로 롤백됩니다.
 - `command.Transaction = transaction;`: 이 명령이 그 트랜잭션 안의 일이라고 알려 줍니다. 트랜잭션 안의 모든 명령에 적습니다.
 - `DELETE FROM inventory_slots`: `WHERE` 없이 모든 행을 지웁니다. Chapter 05에서 위험하다고 했지만, 여기서는 "통째로 다시 쓰기"가 목적이고 바로 뒤에 새 행을 넣으므로 일부러 씁니다.
-- `transaction.Commit()`: 여기까지 한 일을 파일에 기록합니다. 이 줄을 지우고 실행해 보면 0번, 1번 칸이 그대로 남아 있어 롤백된 것을 확인할 수 있습니다.
+- `transaction.Commit()`: 여기까지 한 일을 파일에 기록합니다.
+
+**예상 결과** (플레이를 멈춘 뒤 `lantern.db`를 DB Browser의 Browse Data 탭에서 `inventory_slots`로 본 모습)
+
+| 실행 | 남은 행 |
+|---|---|
+| `Commit()` 줄을 지우고 실행 | `0, potion_small, 3`과 `1, temple_key, 1`. 지우기와 넣기가 모두 롤백되었다 |
+| `Commit()` 줄을 되돌리고 실행 | `2, coin, 40` 한 행. 지우기와 넣기가 한꺼번에 기록되었다 |
+
+확인한 뒤에는 DB Browser를 닫습니다.
 
 트랜잭션은 안전할 뿐 아니라 빠르기도 합니다. 트랜잭션 없이 `INSERT`를 12번 하면 파일에 12번 따로 기록하지만, 트랜잭션으로 묶으면 마지막에 한 번만 기록합니다.
 
@@ -487,42 +498,82 @@ namespace Lantern.Save
 2. 08-3의 `SqliteTester`로 테이블이 만들어지는지 확인한다. 오류가 나면 08-2의 표를 본다.
 3. 08-4, 08-5로 행을 넣고 읽고, 저장 폴더의 `lantern.db`를 DB Browser로 열어 같은 행이 보이는지 확인한 뒤 DB Browser를 닫는다.
 4. 08-6으로 이어 붙이기와 매개변수의 결과가 다른지 확인한다.
-5. 08-7에서 `transaction.Commit();` 줄을 잠시 지우고 실행해 아무것도 바뀌지 않는지 확인한 뒤 되돌린다.
+5. 08-7에서 `transaction.Commit();` 줄을 잠시 지우고 실행해 아무것도 바뀌지 않는지 확인한 뒤, 되돌리고 다시 실행해 `2, coin, 40` 한 행만 남는지 확인한다.
 6. `InventoryDatabase`, `InventoryDbTester`를 만들고 칸을 채운다. `SqliteTester`는 떼어 낸다.
 7. 숲길에서 아이템을 몇 개 주운 뒤 F5로 저장하고, 가방에서 칸을 끌어 옮긴 뒤 F9를 눌러 저장한 때로 돌아오는지 확인한다.
 8. 플레이를 멈췄다 다시 시작해 F9로 불러와도 같은지, DB Browser의 `inventory_slots`에 비어 있지 않은 칸만 행으로 있는지 확인한다.
 
-이 장에서는 Unity에서 SQLite 파일을 열고 SQL을 실행해 인벤토리를 저장하고 불러오는 데까지입니다. 이 데이터베이스는 플레이어의 PC 안에 있어서 다른 플레이어와 나눌 수 없습니다. 여러 사람의 점수를 한곳에 모으는 서버는 다음 장에서 만듭니다.
+여기까지 Unity에서 SQLite 파일을 열고 SQL을 실행해 인벤토리를 저장하고 불러왔습니다. 이 데이터베이스는 플레이어의 PC 안에 있어서 다른 플레이어와 나눌 수 없습니다. 여러 사람의 점수를 한곳에 모으는 서버는 다음 장에서 만듭니다.
+## 연습문제
 
-### 연습문제
+### 1. SQL 인젝션 위험과 수정
 
-**문제 1**
-- 문제: 아래 코드가 왜 위험한지 쓰고, 매개변수로 고친 코드를 쓰세요.
-  ```csharp
-  command.CommandText = "DELETE FROM inventory_slots WHERE item_id = '" + itemId + "'";
-  ```
+아래 코드가 왜 위험한지 쓰고, 매개변수로 고친 코드를 쓰세요.
+
+```csharp
+command.CommandText = "DELETE FROM inventory_slots WHERE item_id = '" + itemId + "'";
+```
+
 - 입력: `itemId`는 플레이어가 입력한 글자
 - 출력: 이유 한 줄과 고친 코드
 - 조건: `@itemId`와 `AddWithValue` 사용. 위험한 입력의 예를 하나 들 것
 
-**문제 2**
-- 문제: 데이터베이스에 저장된 칸이 몇 개인지 세어 `저장된 칸: N개`를 출력하는 함수 `public int CountSavedSlots()`를 `InventoryDatabase`에 더하세요.
+<details><summary>정답</summary>
+
+입력이 SQL의 일부가 되어 `x' OR '1'='1`을 넣으면 조건이 늘 참이 되어 모든 칸이 지워집니다. 고친 코드는 다음과 같습니다.
+
+```csharp
+command.CommandText = "DELETE FROM inventory_slots WHERE item_id = @itemId";
+command.Parameters.AddWithValue("@itemId", itemId);
+```
+
+</details>
+
+### 2. 저장된 칸 수 세기
+
+데이터베이스에 저장된 칸이 몇 개인지 세어 돌려주는 함수 `public int CountSavedSlots()`를 `InventoryDatabase`에 더하고, `InventoryDbTester`에서 불러 `저장된 칸: N개`를 출력하세요.
+
 - 입력: 08-9의 7번까지 마친 데이터베이스
 - 출력: 예 `저장된 칸: 3개`
 - 조건: `SELECT COUNT(*)`, `ExecuteScalar()`, `System.Convert.ToInt32` 사용. `using`으로 연결과 명령을 닫을 것
 
-**문제 3**
-- 문제: `Save`에서 `transaction.Commit();`을 빼고 F5를 누르면 어떻게 되는지, 그 뒤 F9를 누르면 가방이 어떻게 되는지 쓰세요.
+<details><summary>정답</summary>
+
+```csharp
+using (SqliteConnection connection = new SqliteConnection(connectionString))
+{
+    connection.Open();
+    using (SqliteCommand command = connection.CreateCommand())
+    {
+        command.CommandText = "SELECT COUNT(*) FROM inventory_slots";
+        return System.Convert.ToInt32(command.ExecuteScalar());
+    }
+}
+```
+
+부르는 쪽에서는 다음과 같이 씁니다.
+
+```csharp
+Debug.Log($"저장된 칸: {database.CountSavedSlots()}개");
+```
+
+</details>
+
+### 3. 커밋을 빼면 생기는 일
+
+`Save`에서 `transaction.Commit();`을 빼고 F5를 누르면 어떻게 되는지, 그 뒤 F9를 누르면 가방이 어떻게 되는지 쓰세요.
+
 - 입력: 없음
 - 출력: 두 줄
 - 조건: 08-7의 롤백 설명 기준
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 문제 1: 입력이 SQL의 일부가 되어 `x' OR '1'='1`을 넣으면 조건이 늘 참이 되어 모든 칸이 지워진다. 고친 코드는 `command.CommandText = "DELETE FROM inventory_slots WHERE item_id = @itemId"; command.Parameters.AddWithValue("@itemId", itemId);`
-- 문제 2: `using (SqliteConnection connection = new SqliteConnection(connectionString)) { connection.Open(); using (SqliteCommand command = connection.CreateCommand()) { command.CommandText = "SELECT COUNT(*) FROM inventory_slots"; return System.Convert.ToInt32(command.ExecuteScalar()); } }` 부르는 쪽에서 `Debug.Log($"저장된 칸: {database.CountSavedSlots()}개");`
-- 문제 3: `using`이 끝나며 트랜잭션이 롤백되어 지우기와 넣기가 모두 없던 일이 된다. F9를 누르면 F5 전에 마지막으로 제대로 저장한 인벤토리가 돌아온다.
-- 공통: 연결, 명령, 리더는 `using`으로 닫고, SQL에 들어갈 값은 늘 매개변수로 넘기며, 여러 문이 함께 성공해야 하는 저장은 트랜잭션으로 묶는다.
+`using`이 끝나며 트랜잭션이 롤백되어 지우기와 넣기가 모두 없던 일이 됩니다. F9를 누르면 F5 전에 마지막으로 제대로 저장한 인벤토리가 돌아옵니다.
+
+연결, 명령, 리더는 `using`으로 닫고, SQL에 들어갈 값은 늘 매개변수로 넘기며, 여러 문이 함께 성공해야 하는 저장은 트랜잭션으로 묶습니다.
+
+</details>
 
 ---
 

@@ -23,7 +23,7 @@
 | potion_large | 큰 물약 | 3 | Icon_PotionLarge | 체력을 많이 채워 주는 진한 물약. |
 | bone | 뼈 조각 | 20 | Icon_Bone | 해골이 떨어뜨린 뼈. |
 
-이렇게 게임의 정해진 값을 모아 둔 표를 **데이터 테이블**이라고 합니다. 이 장에서는 기획자가 고친 표를 Unity로 가져와 `ItemData` 에셋으로 바꾸는 흐름을 만듭니다. 기획자는 표만 고치고, 메뉴 하나를 누르면 에셋이 표와 똑같아집니다.
+이렇게 게임의 정해진 값을 모아 둔 표를 **데이터 테이블**이라고 합니다. 기획자가 고친 표를 Unity로 가져와 `ItemData` 에셋으로 바꾸는 흐름을 만듭니다. 기획자는 표만 고치고, 메뉴 하나를 누르면 에셋이 표와 똑같아집니다.
 
 Chapter 02의 저장 파일과 데이터 테이블은 하는 일이 다릅니다.
 
@@ -31,7 +31,7 @@ Chapter 02의 저장 파일과 데이터 테이블은 하는 일이 다릅니다
 |---|---|---|
 | 누가 정하나 | 플레이어가 플레이하며 바꾼다 | 개발자와 기획자가 만들 때 정한다 |
 | 어디에 있나 | 플레이어 PC의 `persistentDataPath` | 프로젝트의 `Assets` 안, 게임과 함께 빌드 |
-| 예 | 지금 체력, 가진 물약 3개 | 물약의 회복량, 최대 10개까지 겹침 |
+| 예 | 지금 체력, 가진 물약 3개 | 물약의 회복량, 최대 5개까지 겹침 |
 
 ### 03-2 CSV 형식
 
@@ -58,7 +58,7 @@ bone,뼈 조각,20,Icon_Bone,해골이 떨어뜨린 뼈.
 
 ### 03-3 문자열 나누기: Split
 
-CSV 한 줄을 읽으면 `"potion_small,작은 물약,5,..."` 같은 긴 문자열 하나입니다. 이것을 쉼표마다 잘라 칸 다섯 개로 만들어야 합니다. 문자열의 **`Split(',')`**은 괄호 안의 글자가 나올 때마다 문자열을 잘라, 조각들을 `string[]` 배열로 돌려줍니다. 작은따옴표 `','`는 글자 하나를 뜻합니다.
+CSV 한 줄을 읽으면 `"potion_small,작은 물약,5,..."` 같은 긴 문자열 하나입니다. 이것을 쉼표마다 잘라 칸 다섯 개로 만들어야 합니다. C# 과정 Chapter 07에서 공백으로 자를 때 쓴 문자열의 **`Split(',')`**은 괄호 안의 글자가 나올 때마다 문자열을 잘라, 조각들을 `string[]` 배열로 돌려줍니다. 작은따옴표 `','`는 글자 하나를 뜻합니다.
 
 C# 콘솔 프로젝트를 하나 만들어 아래를 실행해 보세요.
 
@@ -99,14 +99,14 @@ class Program
 **코드 해석**
 - `line.Split(',')`: 쉼표 네 개에서 잘라 조각 다섯 개를 만듭니다. 쉼표 자신은 조각에 들어가지 않습니다.
 - `cells[0]`이 id, `cells[2]`가 최대 개수입니다. 머리글의 열 순서와 배열 번호가 같습니다.
-- `cells[2]`는 숫자처럼 보여도 아직 글자 `"5"`입니다. 숫자로 바꾸는 일은 다음 소절에서 합니다.
+- `cells[2]`는 숫자처럼 보여도 아직 글자 `"5"`입니다. 숫자로 바꾸는 일은 03-4에서 합니다.
 - 설명 안에 쉼표가 하나 더 있으면 칸이 6개가 됩니다. 칸 수를 세어 보면 잘못된 줄을 찾을 수 있습니다.
 
 ### 03-4 다듬고 숫자로 바꾸기: Trim과 int.TryParse
 
-엑셀이나 메모장에서 저장한 파일은 줄 끝에 눈에 보이지 않는 글자가 붙어 있는 경우가 많습니다. Windows는 줄을 바꿀 때 `\r`과 `\n` 두 글자를 쓰는데, `\n`에서 줄을 나누면 `\r`이 줄 끝에 남습니다. 칸 앞뒤에 실수로 띄어쓰기가 들어가기도 합니다. 문자열의 **`Trim()`**은 앞뒤의 띄어쓰기와 줄바꿈 글자를 모두 떼어 낸 새 문자열을 돌려줍니다.
+엑셀이나 메모장에서 저장한 파일은 줄 끝에 눈에 보이지 않는 글자가 붙어 있는 경우가 많습니다. Windows는 줄을 바꿀 때 `\r`과 `\n` 두 글자를 쓰는데, `\n`에서 줄을 나누면 `\r`이 줄 끝에 남습니다. 칸 앞뒤에 실수로 띄어쓰기가 들어가기도 합니다. C# 과정 Chapter 03에서 입력을 다듬을 때 쓴 문자열의 **`Trim()`**은 앞뒤의 띄어쓰기와 줄바꿈 글자를 모두 떼어 낸 새 문자열을 돌려줍니다.
 
-숫자 칸은 C# 과정 Chapter 03의 `int.Parse`로 바꿀 수 있지만, 기획자가 `열`처럼 숫자가 아닌 글자를 적어 두면 예외가 나서 멈춥니다. **`int.TryParse(글자, out int 결과)`**는 바꾸기에 성공하면 `true`를 돌려주고 `결과`에 숫자를 넣습니다. 실패하면 멈추지 않고 `false`를 돌려줍니다. C# 과정 Chapter 29의 `Enum.TryParse`, Chapter 24의 `TryGetValue`와 같은 모양입니다.
+숫자 칸은 C# 과정 Chapter 03의 `int.Parse`로 바꿀 수 있지만, 기획자가 `열`처럼 숫자가 아닌 글자를 적어 두면 예외가 나서 멈춥니다. 그래서 C# 과정 Chapter 08에서 배운 **`int.TryParse(글자, out int 결과)`**를 씁니다. 바꾸기에 성공하면 `true`를 돌려주고 `결과`에 숫자를 넣습니다. 실패하면 멈추지 않고 `false`를 돌려줍니다. C# 과정 Chapter 29의 `Enum.TryParse`, Chapter 25의 `TryGetValue`와 같은 모양입니다.
 
 콘솔 프로젝트의 `Main`을 아래로 바꿔 실행해 보세요.
 
@@ -462,43 +462,155 @@ items.csv 9번째 줄: 칸이 4개입니다. 5개여야 합니다. 칸 안에 �
 6. 표에서 값을 하나 고치고 다시 가져와 에셋이 따라 바뀌는지 확인한다.
 7. 03-8의 잘못된 세 줄을 넣어 경고가 줄 번호와 함께 나오는지 확인하고 지운다.
 
-이 장에서는 CSV 표를 읽어 `ItemData` 에셋과 카탈로그로 바꾸는 데까지입니다. 표를 파일 하나로 다루는 방식은 행이 많아지거나 여러 사람이 함께 고치기 시작하면 한계가 옵니다. 다음 장에서는 표를 전문으로 저장하고 찾아 주는 데이터베이스를 배웁니다.
+표를 파일 하나로 다루는 방식은 행이 많아지거나 여러 사람이 함께 고치기 시작하면 한계가 옵니다. 표를 전문으로 저장하고 찾아 주는 데이터베이스는 Chapter 04에서 다룹니다.
 
-### 연습문제
+## 연습문제
 
-**문제 1**
-- 문제: 아래 CSV 줄을 `Split(',')`으로 나누면 칸이 몇 개가 되는지, `cells[2]`는 무엇인지 쓰세요.
-  ```text
-  key_gate,성문 열쇠,1,key_gate,
-  ```
+### 1. 마지막 쉼표 뒤의 칸
+
+아래 CSV 줄을 `Split(',')`으로 나누면 칸이 몇 개가 되는지, `cells[2]`는 무엇인지 쓰세요.
+
+```text
+key_gate,성문 열쇠,1,key_gate,
+```
+
 - 입력: 위 한 줄
 - 출력: 두 줄. 예 `칸 수: ...`
 - 조건: 마지막 쉼표 뒤가 비어 있어도 칸으로 센다는 점을 확인하려면 03-3 콘솔 예제에 넣어 실행해 볼 것
 
-**문제 2**
-- 문제: 아래 표의 각 줄이 03-8의 검사를 통과하는지 쓰고, 통과하지 못하면 어떤 경고가 나오는지 쓰세요. 표의 첫 줄은 머리글이고 줄 번호는 1부터 셉니다.
-  ```text
-  id,display_name,max_stack,icon,description
-  potion_small,작은 물약,5,Icon_PotionSmall,체력을 조금 채워 주는 붉은 물약.
-  ,이름 없는 물건,1,none,id가 없다
-  scroll_fire,불꽃 두루마리,0,scroll_fire,화염구를 한 번 쓴다
-  ```
+<details><summary>정답</summary>
+
+칸 수는 5입니다. 마지막 칸은 빈 문자열입니다. `cells[2]`는 `"1"`입니다.
+
+</details>
+
+### 2. 표의 줄 검사
+
+아래 표의 각 줄이 03-8의 검사를 통과하는지 쓰고, 통과하지 못하면 어떤 경고가 나오는지 쓰세요. 표의 첫 줄은 머리글이고 줄 번호는 1부터 셉니다.
+
+```text
+id,display_name,max_stack,icon,description
+potion_small,작은 물약,5,Icon_PotionSmall,체력을 조금 채워 주는 붉은 물약.
+,이름 없는 물건,1,none,id가 없다
+scroll_fire,불꽃 두루마리,0,scroll_fire,화염구를 한 번 쓴다
+```
+
 - 입력: 위 표
 - 출력: 줄마다 한 줄
 - 조건: 줄 번호를 경고 문장과 같은 방식으로 적을 것
 
-**문제 3**
-- 문제: 적 능력치 표 `enemies.csv`를 읽어 3D 과정 Chapter 20의 `EnemyData` 에셋을 고치는 메뉴 **Lantern > Import Enemy Table**을 만드세요. 표는 `id,chase_speed,attack_range,attack_damage` 네 칸이고, `id`는 `Assets/_Lantern/Data`에 있는 에셋 파일 이름입니다. 예 `SkeletonWarriorData,4,1.8,10`
+<details><summary>정답</summary>
+
+2번째 줄은 통과합니다. 3번째 줄은 `items.csv 3번째 줄: id가 비어 있습니다.`가 나옵니다. 4번째 줄은 숫자이지만 1보다 작으므로 `items.csv 4번째 줄: max_stack은 1 이상의 정수여야 합니다: 0`이 나옵니다.
+
+</details>
+
+### 3. 적 능력치 표 가져오기
+
+적 능력치 표 `enemies.csv`를 읽어 3D 과정 Chapter 20의 `EnemyData` 에셋을 고치는 메뉴 **Lantern > Import Enemy Table**을 만드세요. 표는 `id,chase_speed,attack_range,attack_damage` 네 칸이고, `id`는 `Assets/_Lantern/Data`에 있는 에셋 파일 이름입니다. 예 `SkeletonWarriorData,4,1.8,10`
+
 - 입력: `Assets/_Lantern/Data/Tables/enemies.csv`
 - 출력: 고친 에셋의 `ChaseSpeed`, `AttackRange`, `AttackDamage`가 표와 같아짐. Console에 `적 표 가져오기 끝: N개`
-- 조건: 에셋이 없으면 새로 만들지 말고 경고 후 건너뛸 것. 소수 칸은 `float.TryParse`, 정수 칸은 `int.TryParse`로 검사할 것
+- 조건: 에셋이 없으면 새로 만들지 말고 경고 후 건너뛸 것. 소수 칸은 `float.TryParse`, 정수 칸은 `int.TryParse`로 검사할 것. `float.TryParse(글자, out float 결과)`는 C# 과정 Chapter 08의 `double.TryParse`와 같은 모양이고 `float`로 돌려줍니다
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 문제 1: 칸 수 5. 마지막 칸은 빈 문자열이다. `cells[2]`는 `"1"`이다.
-- 문제 2: 2번째 줄은 통과한다. 3번째 줄은 `items.csv 3번째 줄: id가 비어 있습니다.`가 나온다. 4번째 줄은 숫자이지만 1보다 작으므로 `items.csv 4번째 줄: max_stack은 1 이상의 정수여야 합니다: 0`이 나온다.
-- 문제 3: `ItemTableImporter`를 복사해 `ColumnCount = 4`로 바꾸고, `LoadOrCreate` 대신 `EnemyData data = AssetDatabase.LoadAssetAtPath<EnemyData>($"Assets/_Lantern/Data/{id}.asset"); if (data == null) { Warn(...); continue; }`. `float.TryParse(cells[1].Trim(), out float chaseSpeed)` 등으로 검사한 뒤 `data.ChaseSpeed = chaseSpeed;`처럼 넣고 `EditorUtility.SetDirty(data);`, 끝에 `AssetDatabase.SaveAssets();`
-- 공통: 표는 사람이 고치므로 늘 틀릴 수 있다고 보고, `TryParse`와 칸 수 검사로 잘못된 줄만 건너뛴 뒤 줄 번호로 알린다. 에셋 파일 이름을 id로 정해 두면 다시 가져와도 겹치지 않는다.
+`ItemTableImporter`를 복사해 `ColumnCount = 4`로 바꾸고, `LoadOrCreate` 대신 `AssetDatabase.LoadAssetAtPath<EnemyData>`로 읽어 없으면 경고 후 건너뜁니다. 칸마다 `TryParse`로 검사한 뒤 값을 넣고 `SetDirty`, 끝에 `SaveAssets`를 부릅니다. `Scripts/Editor/EnemyTableImporter.cs`에 둡니다.
+
+```csharp
+using Lantern.Enemies;
+using UnityEditor;
+using UnityEngine;
+
+namespace Lantern.EditorTools
+{
+    /// <summary>enemies.csv를 읽어 기존 EnemyData 에셋의 값을 고친다.</summary>
+    public static class EnemyTableImporter
+    {
+        const string TablePath = "Assets/_Lantern/Data/Tables/enemies.csv";
+        const string DataFolder = "Assets/_Lantern/Data";
+        const int ColumnCount = 4;
+
+        [MenuItem("Lantern/Import Enemy Table")]
+        static void Import()
+        {
+            TextAsset table = AssetDatabase.LoadAssetAtPath<TextAsset>(TablePath);
+            if (table == null)
+            {
+                Debug.LogError($"표가 없습니다. {TablePath}를 확인하세요.");
+                return;
+            }
+
+            int count = 0;
+            string[] lines = table.text.Split('
+');
+
+            for (int i = 1; i < lines.Length; i++)
+            {
+                string line = lines[i].Trim();
+                if (line.Length == 0)
+                    continue;
+
+                int lineNumber = i + 1;
+                string[] cells = line.Split(',');
+                if (cells.Length != ColumnCount)
+                {
+                    Warn(lineNumber, $"칸이 {cells.Length}개입니다. {ColumnCount}개여야 합니다.");
+                    continue;
+                }
+
+                string id = cells[0].Trim();
+                if (id.Length == 0)
+                {
+                    Warn(lineNumber, "id가 비어 있습니다.");
+                    continue;
+                }
+
+                if (!float.TryParse(cells[1].Trim(), out float chaseSpeed))
+                {
+                    Warn(lineNumber, $"chase_speed는 숫자여야 합니다: {cells[1]}");
+                    continue;
+                }
+                if (!float.TryParse(cells[2].Trim(), out float attackRange))
+                {
+                    Warn(lineNumber, $"attack_range는 숫자여야 합니다: {cells[2]}");
+                    continue;
+                }
+                if (!int.TryParse(cells[3].Trim(), out int attackDamage))
+                {
+                    Warn(lineNumber, $"attack_damage는 정수여야 합니다: {cells[3]}");
+                    continue;
+                }
+
+                EnemyData data = AssetDatabase.LoadAssetAtPath<EnemyData>($"{DataFolder}/{id}.asset");
+                if (data == null)
+                {
+                    Warn(lineNumber, $"에셋을 찾지 못했습니다: {id}.asset");
+                    continue;
+                }
+
+                data.ChaseSpeed = chaseSpeed;
+                data.AttackRange = attackRange;
+                data.AttackDamage = attackDamage;
+                EditorUtility.SetDirty(data);
+                count++;
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log($"적 표 가져오기 끝: {count}개");
+        }
+
+        static void Warn(int lineNumber, string message)
+        {
+            Debug.LogWarning($"enemies.csv {lineNumber}번째 줄: {message}");
+        }
+    }
+}
+```
+
+표는 사람이 고치므로 늘 틀릴 수 있다고 보고, `TryParse`와 칸 수 검사로 잘못된 줄만 건너뛴 뒤 줄 번호로 알립니다. 에셋 파일 이름을 id로 정해 두면 다시 가져와도 겹치지 않습니다.
+
+</details>
 
 ---
 

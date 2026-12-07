@@ -15,7 +15,7 @@
 
 Chapter 04에서는 Browse Data 탭에서 손으로 칸을 채웠습니다. 게임 서버라면 새 캐릭터가 생길 때마다 프로그램이 행을 넣어야 하므로 SQL로 넣는 방법이 필요합니다. 행을 넣는 문은 **`INSERT INTO 테이블 (열들) VALUES (값들)`**입니다. 열 목록과 값 목록은 같은 순서로 하나씩 짝을 짓습니다.
 
-새 궁수 예린을 넣고, 들어갔는지 바로 꺼내 봅니다. 두 문을 하나씩 실행합니다.
+새 궁수 예린을 넣고, 들어갔는지 바로 꺼내 봅니다. 두 문을 하나씩 실행합니다. 한 문만 실행하려면 그 줄에 커서를 두고 **Execute current line** 버튼을 누르거나 `Shift + F5`를 누릅니다. **Execute all**로 여러 문을 한꺼번에 실행하면 결과 칸에는 마지막 문의 결과만 보입니다.
 
 ```sql
 INSERT INTO characters (id, name, job, level, gold) VALUES (7, '예린', '궁수', 1, 0);
@@ -135,14 +135,16 @@ SELECT id, name FROM characters WHERE id >= 7;
 
 ### 05-4 WHERE 없는 UPDATE와 DELETE
 
-`UPDATE`와 `DELETE`의 `WHERE`는 빼도 문법 오류가 아닙니다. 빼면 "조건 없음", 곧 **모든 행**이 대상이 됩니다. 실제로 어떤 일이 생기는지 일부러 해 봅니다. 아래 문은 도윤의 금화만 0으로 만들려다 `WHERE`를 깜빡한 경우입니다.
+`UPDATE`와 `DELETE`의 `WHERE`는 빼도 문법 오류가 아닙니다. 빼면 "조건 없음", 곧 **모든 행**이 대상이 됩니다. 실제로 어떤 일이 생기는지 일부러 해 봅니다. 그 전에 위쪽 도구 모음의 **Write Changes** 버튼을 누르거나 `Ctrl + S`를 눌러 05-1부터 05-3까지의 변경을 파일에 기록해 둡니다. 기록하지 않으면 아래에서 되돌릴 때 이 변경까지 함께 사라집니다. 이 버튼이 하는 일은 05-5에서 자세히 봅니다.
+
+아래 문은 도윤의 금화만 0으로 만들려다 `WHERE`를 깜빡한 경우입니다.
 
 ```sql
 UPDATE characters SET gold = 0;
 SELECT name, gold FROM characters;
 ```
 
-**예상 결과**: 메시지 칸에 바뀐 행이 9개라고 나오고, 아홉 명의 금화가 모두 0이 된다.
+**예상 결과**: `UPDATE` 줄을 실행하면 메시지 칸에 `9 rows affected`처럼 바뀐 행이 9개라고 나오고, `SELECT` 줄을 실행하면 아홉 명의 금화가 모두 0으로 보인다.
 
 게임 서버에서 이런 일이 일어나면 모든 플레이어의 금화가 한순간에 사라집니다. 실제 게임 회사에서도 종종 사고가 나는 실수입니다. 지금은 아직 파일에 쓰지 않았으므로 되돌릴 수 있습니다. 위쪽의 **Revert Changes** 버튼을 누르고 확인 창에서 **Yes**를 누른 뒤, 다시 `SELECT name, gold FROM characters;`를 실행하면 금화가 원래대로 돌아와 있습니다. 왜 되돌릴 수 있는지는 05-5에서 봅니다.
 
@@ -169,7 +171,7 @@ DB Browser에서 SQL로 바꾼 내용은 곧바로 `lantern.db` 파일에 들어
 
 트랜잭션이 왜 중요한지는 아이템 거래를 생각하면 알 수 있습니다. 아린이 도윤에게 금화 100을 건넨다면 "아린 −100"과 "도윤 +100" 두 `UPDATE`가 필요합니다. 첫 문만 실행되고 서버가 꺼지면 금화 100이 허공으로 사라집니다. 두 문을 한 트랜잭션으로 묶으면 둘 다 기록되거나 둘 다 버려지므로 이런 일이 생기지 않습니다. 게임 코드에서 트랜잭션을 직접 여닫는 방법은 Chapter 08에서 다룹니다.
 
-05-1부터 05-3까지의 변경을 지금 기록해 둡니다. **Write Changes**를 누릅니다. Write Changes를 누르지 않고 DB Browser를 닫으면 저장할지 묻는 창이 뜹니다. 여기서 저장하지 않으면 이번에 바꾼 내용은 모두 사라집니다.
+05-4에서 실험 전에 Write Changes를 누른 것도 05-1부터 05-3까지의 변경을 지키기 위해서였습니다. Write Changes를 누르지 않고 DB Browser를 닫으면 저장할지 묻는 창이 뜹니다. 여기서 저장하지 않으면 이번에 바꾼 내용은 모두 사라집니다.
 
 > **주의**: Write Changes를 누르지 않은 상태에서는 Unity 같은 다른 프로그램이 이 파일을 열어도 바뀐 내용이 보이지 않고, 파일이 잠겨 다른 프로그램이 쓰지 못하기도 합니다. 다른 프로그램과 함께 쓸 때는 Write Changes를 먼저 누르거나 DB Browser를 닫습니다.
 
@@ -270,12 +272,14 @@ ORDER BY total_gold DESC;
 - `ORDER BY total_gold DESC`: `AS`로 붙인 이름으로 줄 세울 수 있습니다.
 - SQL은 한 문을 여러 줄에 나눠 적어도 됩니다. `;`까지가 한 문입니다.
 
-이 장에서는 행을 넣고, 고치고, 지우고, 모아 보는 데까지입니다. 05-4에서 본 것처럼 지금 테이블은 같은 `id`를 두 번 넣는 것도 막지 못합니다. 행을 확실히 구별하는 방법과 테이블 두 개를 이어 보는 방법은 다음 장에서 다룹니다. 이 장을 마치면 **Write Changes**를 눌러 둡니다.
+지금 테이블은 같은 `id`를 가진 행을 두 번 넣어도 막지 못합니다. `id` 열에 아무 규칙도 정하지 않았기 때문입니다. 행을 확실히 구별하는 방법은 Chapter 06에서 다룹니다. 마지막으로 **Write Changes**를 눌러 둡니다.
 
-### 연습문제
+## 연습문제
 
-**문제 1**
-- 문제: 새 마법사 `유나`를 `id` 11, 레벨 2, 금화 15로 넣고, 마법사만 레벨 높은 순으로 꺼내 확인하세요.
+### 1. 마법사 추가와 확인
+
+새 마법사 `유나`를 `id` 11, 레벨 2, 금화 15로 넣고, 마법사만 레벨 높은 순으로 꺼내 확인하세요.
+
 - 입력: 05-3까지 마친 `characters`
 - 출력:
   | name | level |
@@ -286,14 +290,40 @@ ORDER BY total_gold DESC;
   | 유나 | 2 |
 - 조건: `INSERT` 한 문, `SELECT … WHERE … ORDER BY` 한 문
 
-**문제 2**
-- 문제: 레벨 5 이하인 캐릭터 모두에게 금화 100을 더하세요. 실행 전에 대상이 누구인지 먼저 확인하세요.
+<details><summary>정답</summary>
+
+```sql
+INSERT INTO characters (id, name, job, level, gold) VALUES (11, '유나', '마법사', 2, 15);
+SELECT name, level FROM characters WHERE job = '마법사' ORDER BY level DESC;
+```
+
+</details>
+
+### 2. 저레벨 금화 지급
+
+레벨 5 이하인 캐릭터 모두에게 금화 100을 더하세요. 실행 전에 대상이 누구인지 먼저 확인하세요.
+
 - 입력: 문제 1까지 마친 `characters`
 - 출력: 먼저 실행한 확인 결과에 하준, 예린, 태오, 나래, 유나 다섯 명. 바꾼 뒤 이들의 금화가 각각 100씩 늘어남
 - 조건: 같은 `WHERE`로 `SELECT`를 먼저 실행한 뒤 `UPDATE`. `gold = gold + 100` 모양 사용
 
-**문제 3**
-- 문제: 직업별로 레벨 10 이상인 캐릭터가 몇 명인지 세세요.
+<details><summary>정답</summary>
+
+```sql
+SELECT * FROM characters WHERE level <= 5;
+UPDATE characters SET gold = gold + 100 WHERE level <= 5;
+```
+
+`SELECT`로 다섯 명을 확인한 뒤 `UPDATE`를 실행하고, 메시지 칸의 바뀐 행 수가 5인지 봅니다.
+
+`UPDATE`, `DELETE`는 같은 조건의 `SELECT`로 먼저 확인하고, 다 됐으면 Write Changes로 기록합니다. 잘못했으면 기록 전에 Revert Changes로 되돌립니다.
+
+</details>
+
+### 3. 직업별 고레벨 인원
+
+직업별로 레벨 10 이상인 캐릭터가 몇 명인지 세세요.
+
 - 입력: 문제 2까지 마친 `characters`
 - 출력:
   | job | cnt |
@@ -303,12 +333,15 @@ ORDER BY total_gold DESC;
   | 전사 | 1 |
 - 조건: `WHERE`와 `GROUP BY`를 함께 쓸 것. `WHERE`는 `GROUP BY`보다 앞에 온다
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 문제 1: `INSERT INTO characters (id, name, job, level, gold) VALUES (11, '유나', '마법사', 2, 15);` 다음 `SELECT name, level FROM characters WHERE job = '마법사' ORDER BY level DESC;`
-- 문제 2: `SELECT * FROM characters WHERE level <= 5;`로 다섯 명을 확인한 뒤 `UPDATE characters SET gold = gold + 100 WHERE level <= 5;` 메시지 칸의 바뀐 행 수가 5인지 본다.
-- 문제 3: `SELECT job, COUNT(*) AS cnt FROM characters WHERE level >= 10 GROUP BY job;` 먼저 `WHERE`로 레벨 10 이상만 남기고, 남은 행을 직업으로 묶어 센다.
-- 공통: `UPDATE`, `DELETE`는 같은 조건의 `SELECT`로 먼저 확인하고, 다 됐으면 Write Changes로 기록한다. 잘못했으면 기록 전에 Revert Changes로 되돌린다.
+```sql
+SELECT job, COUNT(*) AS cnt FROM characters WHERE level >= 10 GROUP BY job;
+```
+
+먼저 `WHERE`로 레벨 10 이상만 남기고, 남은 행을 직업으로 묶어 셉니다.
+
+</details>
 
 ---
 

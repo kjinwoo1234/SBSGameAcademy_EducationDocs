@@ -9,7 +9,7 @@
 
 ## 본문
 
-이 과정은 3D 과정의 `MyLantern` 프로젝트에 이어서 만듭니다. 3D 과정 Chapter 29의 인벤토리까지 마친 상태에서 시작합니다. 이 장의 시험용 스크립트는 `Assets/_Lantern/Scripts`에 `Save` 폴더를 새로 만들어 넣고, 이름 공간은 `Lantern.Save`로 둡니다.
+이 과정은 3D 과정의 `MyLantern` 프로젝트에 이어서 만듭니다. 3D 과정 Chapter 29의 인벤토리까지 마친 상태에서 시작합니다. 시험용 스크립트는 `Assets/_Lantern/Scripts`에 `Save` 폴더를 새로 만들어 넣고, 이름 공간은 `Lantern.Save`로 둡니다.
 
 ### 01-1 껐다 켜면 사라지는 값
 
@@ -163,7 +163,7 @@ void Start()
 
 폴더 경로 뒤에 파일 이름을 붙여야 파일 경로가 됩니다. `persistentDataPath + "coins.txt"`처럼 그냥 더하면 가운데 구분 기호가 빠져 `.../Lanterncoins.txt`라는 엉뚱한 이름이 됩니다. 구분 기호를 직접 `"/"`로 넣을 수도 있지만, 폴더 경로가 이미 `/`로 끝나는지 매번 따져야 합니다.
 
-`System.IO`의 **`Path.Combine(앞 경로, 뒤 이름)`**은 두 조각 사이에 구분 기호를 알맞게 하나만 넣어 이어 줍니다. 아래처럼 써 봅니다.
+C# 과정 Chapter 15에서 쓴 **`Path.Combine(앞 경로, 뒤 이름)`**은 두 조각 사이에 구분 기호를 알맞게 하나만 넣어 이어 줍니다. `Path`는 `File`과 같은 `System.IO` 이름 공간에 있으므로, 스크립트 맨 위에 `using System.IO;`를 적어야 씁니다. 아래처럼 써 봅니다.
 
 ```csharp
 string path = Path.Combine(Application.persistentDataPath, "coins.txt");
@@ -290,36 +290,81 @@ namespace Lantern.Save
 4. 01-3의 한 줄로 저장 폴더 경로를 Console에 찍고, Company Name과 Product Name이 경로에 들어 있는지 확인한다.
 5. 01-5처럼 파일 저장으로 바꾸고 F5, F9를 시험한다.
 6. 01-6대로 탐색기에서 `coins.txt`를 열어 보고, 메모장으로 숫자를 고친 뒤 F9로 바뀐 값이 들어오는지 확인한다.
-7. 시험이 끝나면 PlayerPrefs의 시험 값이 남지 않도록 `CoinSaveTester`의 `Start`에서 `PlayerPrefs.DeleteKey("Lantern.Coins");`를 한 번 실행하고 지운다.
+7. 시험이 끝나면 01-2에서 남긴 PlayerPrefs 값을 지운다. `CoinSaveTester`에 `void Start() { PlayerPrefs.DeleteKey("Lantern.Coins"); }`를 잠시 넣어 한 번 실행한 뒤, 그 `Start`를 다시 지운다. `Edit > Clear All PlayerPrefs`는 `GameSettings`의 음량까지 모두 지우므로 쓰지 않는다.
 
-이 장에서는 값 하나를 텍스트 파일 하나에 저장하고 불러오는 데까지입니다. 위치, 체력, 인벤토리처럼 여러 값을 한 파일에 정리해 담는 방법은 다음 장에서 JSON으로 다룹니다.
+값 하나는 텍스트 파일 한 줄로 충분하지만, 위치, 체력, 인벤토리처럼 여러 값을 한 파일에 담으려면 정리하는 형식이 필요합니다. 그 형식인 JSON은 Chapter 02에서 다룹니다.
 
-### 연습문제
+## 연습문제
 
-**문제 1**
-- 문제: 아래 세 값이 각각 언제 사라지는지 쓰세요. (가) 컴포넌트의 `int` 필드, (나) `static int` 필드, (다) `persistentDataPath`에 저장한 파일
+### 1. 값이 사라지는 시점
+
+아래 세 값이 각각 언제 사라지는지 쓰세요. (가) 컴포넌트의 `int` 필드, (나) `static int` 필드, (다) `persistentDataPath`에 저장한 파일
 - 입력: 없음
 - 출력: 세 줄. 예 `(가) 플레이를 멈추거나 씬을 다시 불러오면`
 - 조건: 01-1, 01-5의 표 기준
 
-**문제 2**
-- 문제: `CoinSaveTester`에 G 키를 더해, 누르면 저장 파일을 지우고 `저장 파일을 지웠습니다`를 출력하게 하세요. 파일이 없으면 `지울 파일이 없습니다`를 출력합니다.
+<details><summary>정답</summary>
+
+- (가) 플레이를 멈추거나 씬을 다시 불러오면 사라집니다.
+- (나) 씬을 다시 불러와도 남지만 게임을 끄면 사라집니다.
+- (다) 파일을 지우기 전까지 게임을 껐다 켜도 남습니다.
+
+</details>
+
+### 2. 저장 파일 지우기
+
+`CoinSaveTester`에 G 키를 더해, 누르면 저장 파일을 지우고 `저장 파일을 지웠습니다`를 출력하게 하세요. 파일이 없으면 `지울 파일이 없습니다`를 출력합니다.
 - 입력: 키보드 G
 - 출력: `저장 파일을 지웠습니다` 또는 `지울 파일이 없습니다`
 - 조건: `File.Exists`와 `File.Delete(path)` 사용. `File.Delete`는 경로의 파일을 지우는 함수입니다
 
-**문제 3**
-- 문제: 동전 수와 플레이어 이름 두 값을 한 파일에 저장하세요. 파일 이름은 `profile.txt`, 첫 줄에 이름, 둘째 줄에 동전 수를 적고, 불러올 때 두 값을 모두 되돌립니다.
+<details><summary>정답</summary>
+
+```csharp
+if (keyboard.gKey.wasPressedThisFrame)
+{
+    if (File.Exists(path))
+    {
+        File.Delete(path);
+        Debug.Log("저장 파일을 지웠습니다");
+    }
+    else
+    {
+        Debug.Log("지울 파일이 없습니다");
+    }
+}
+```
+
+</details>
+
+### 3. 이름과 동전을 한 파일에
+
+동전 수와 플레이어 이름 두 값을 한 파일에 저장하세요. 파일 이름은 `profile.txt`, 첫 줄에 이름, 둘째 줄에 동전 수를 적고, 불러올 때 두 값을 모두 되돌립니다.
 - 입력: 이름은 코드에 `"Arin"`으로 고정, 동전은 C 키로 늘림
 - 출력: F9를 누르면 `Arin의 동전: 3`
-- 조건: 저장은 `File.WriteAllText`에 `\n`으로 두 줄, 불러오기는 C# 과정 Chapter 15의 `File.ReadAllLines` 사용. 경로는 `Path.Combine`으로 만들 것
+- 조건: 저장은 `File.WriteAllText`에 `
+`으로 두 줄, 불러오기는 C# 과정 Chapter 15의 `File.ReadAllLines` 사용. 경로는 `Path.Combine`으로 만들 것
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 문제 1: (가) 플레이를 멈추거나 씬을 다시 불러오면 사라진다. (나) 씬을 다시 불러와도 남지만 게임을 끄면 사라진다. (다) 파일을 지우기 전까지 게임을 껐다 켜도 남는다.
-- 문제 2: `if (keyboard.gKey.wasPressedThisFrame) { if (File.Exists(path)) { File.Delete(path); Debug.Log("저장 파일을 지웠습니다"); } else { Debug.Log("지울 파일이 없습니다"); } }`
-- 문제 3: 저장 `File.WriteAllText(path, playerName + "\n" + coins);`, 불러오기 `string[] lines = File.ReadAllLines(path); playerName = lines[0]; coins = int.Parse(lines[1]);`
-- 공통: 경로는 `Path.Combine(Application.persistentDataPath, 파일 이름)`으로 한곳에서 만들고, 읽기 전에 `File.Exists`로 확인한다. 값이 늘어날수록 줄 순서를 외워야 하는 불편이 생기는데, 이것을 다음 장의 JSON이 해결한다.
+저장은 다음과 같습니다.
+
+```csharp
+File.WriteAllText(path, playerName + "
+" + coins);
+```
+
+불러오기는 다음과 같습니다.
+
+```csharp
+string[] lines = File.ReadAllLines(path);
+playerName = lines[0];
+coins = int.Parse(lines[1]);
+```
+
+경로는 `Path.Combine(Application.persistentDataPath, 파일 이름)`으로 한곳에서 만들고, 읽기 전에 `File.Exists`로 확인합니다. 값이 늘어날수록 줄 순서를 외워야 하는 불편이 생기는데, 이것을 Chapter 02의 JSON이 해결합니다.
+
+</details>
 
 ---
 

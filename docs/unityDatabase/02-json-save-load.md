@@ -221,7 +221,7 @@ void Start()
 
 - `ItemCount`에도 `[System.Serializable]`을 붙여야 합니다. 빼면 `Bag`이 통째로 저장되지 않습니다.
 - `= new List<ItemCount>()`: 처음부터 빈 리스트를 만들어 둡니다. 그래야 `save.Bag.Add`가 오류 없이 되고, `Bag` 키가 없는 옛 JSON을 읽어도 빈 가방으로 시작합니다.
-- `new ItemCount { ItemId = ..., Count = ... }`: 객체를 만들면서 필드 값을 한꺼번에 넣는 모양입니다. 2D 과정과 C# 과정에서 여러 번 썼습니다.
+- `new ItemCount { ItemId = ..., Count = ... }`: 객체를 만들면서 필드 값을 한꺼번에 넣는 C# 과정 Chapter 10의 객체 이니셜라이저입니다. 프로퍼티뿐 아니라 `public` 필드에도 똑같이 쓸 수 있습니다.
 - `List<string>`처럼 글자만 담는 리스트라면 `["potion_small", "coin"]`처럼 저장됩니다.
 
 > **주의**: `JsonUtility.ToJson(save.Bag)`처럼 `List` 하나만 넘기면 원하는 글이 나오지 않습니다. JsonUtility는 맨 바깥이 늘 `{ }` 객체여야 합니다. 목록만 저장하고 싶어도 이 장의 `PlayerSave`처럼 `List` 필드 하나를 가진 클래스로 한 번 감쌉니다.
@@ -277,6 +277,7 @@ namespace Lantern.Save
 #### 코드 해석
 
 - `$"save_{slot}.json"`: 슬롯 0이면 `save_0.json`, 슬롯 2면 `save_2.json`입니다. 확장자 `.json`은 JSON이 들어 있다는 표시입니다.
+- `public static bool Exists(int slot) => ...;`: 본문이 식 하나뿐인 메서드를 C# 과정 Chapter 17의 식 본문 멤버로 줄여 적었습니다. `{ return File.Exists(GetPath(slot)); }`와 같습니다.
 - `Write<T>(int slot, T data)`: C# 과정 Chapter 16의 제네릭 메서드입니다. `PlayerSave`든 나중에 만들 다른 저장용 클래스든 같은 함수로 저장합니다.
 - `where T : class`: `T`는 클래스여야 한다는 제약 조건입니다. 파일이 없을 때 "없음"을 뜻하는 `null`을 돌려주려면 `T`가 `null`을 담을 수 있는 클래스여야 하기 때문입니다. `int` 같은 값 타입은 `null`을 담지 못합니다.
 - `Read<T>`는 파일이 없으면 `null`을 돌려줍니다. 부르는 쪽은 `null`인지 확인하고 "저장된 게임 없음"으로 처리합니다.
@@ -320,7 +321,7 @@ namespace Lantern.Save
                 PlayerSave loaded = SaveFiles.Read<PlayerSave>(slot);
                 if (loaded == null)
                 {
-                    Debug.Log($"슬롯 {slot}은 비어 있습니다");
+                    Debug.Log($"슬롯 {slot}에 저장된 게임이 없습니다");
                     return;
                 }
                 current = loaded;
@@ -347,7 +348,7 @@ namespace Lantern.Save
 금화: 30
 슬롯 1에 저장: C:/Users/사용자이름/AppData/LocalLow/DefaultCompany/Lantern\save_1.json
 슬롯 2 선택
-슬롯 2은 비어 있습니다
+슬롯 2에 저장된 게임이 없습니다
 슬롯 1 선택
 슬롯 1에서 불러옴: Arin, 금화 30
 ```
@@ -358,7 +359,7 @@ namespace Lantern.Save
 - `SaveFiles.Read<PlayerSave>(slot)`: 무엇으로 되돌릴지는 넘기는 값이 없어 컴파일러가 알 수 없으므로 `<PlayerSave>`를 직접 적습니다.
 - `current = loaded`: 불러온 객체로 통째로 바꿉니다. 이후 C를 누르면 불러온 금화에서 이어서 늘어납니다.
 
-Chapter 01의 01-6처럼 저장 폴더를 열어 `save_1.json`을 메모장으로 열어 보세요. 02-5에서 본 들여쓰기 모양의 JSON이 들어 있습니다.
+Chapter 01의 01-6처럼 저장 폴더를 열어 `save_1.json`을 메모장으로 열어 보세요. `ToJson(data, true)`로 만든 들여쓰기 모양의 JSON이 들어 있습니다.
 
 **예상 결과** (메모장으로 연 `save_1.json`)
 
@@ -411,7 +412,7 @@ if (keyboard.f9Key.wasPressedThisFrame)
     PlayerSave loaded = SaveFiles.Read<PlayerSave>(slot);
     if (loaded == null)
     {
-        Debug.Log($"슬롯 {slot}은 비어 있습니다");
+        Debug.Log($"슬롯 {slot}에 저장된 게임이 없습니다");
         return;
     }
     if (loaded.Version > PlayerSave.CurrentVersion)
@@ -435,6 +436,7 @@ if (keyboard.f9Key.wasPressedThisFrame)
 **예상 출력** (Console 창)
 
 ```text
+슬롯 1 선택
 1판 저장 파일을 2판 형식으로 고쳤습니다
 슬롯 1에서 불러옴: Arin, 금화 300
 ```
@@ -483,9 +485,10 @@ public static T Read<T>(int slot) where T : class
 **예상 출력** (Console 창, 경고 문장의 영어 부분은 Unity 버전에 따라 다를 수 있음)
 
 ```text
+슬롯 1 선택
 저장 파일을 읽지 못했습니다: C:/Users/사용자이름/AppData/LocalLow/DefaultCompany/Lantern\save_1.json
 JSON parse error: ...
-슬롯 1은 비어 있습니다
+슬롯 1에 저장된 게임이 없습니다
 ```
 
 | 상황 | `Read` 결과 | 게임이 할 일 |
@@ -505,21 +508,32 @@ JSON parse error: ...
 6. 02-8대로 `Read`에 `try-catch`를 넣고, 메모장으로 파일을 일부러 깨뜨려 경고만 나오고 게임이 멈추지 않는지 확인한다.
 7. 시험이 끝나면 `SaveTester` 오브젝트를 지운다. `SaveFiles`와 저장용 클래스는 Chapter 11에서 다시 쓴다.
 
-이 장에서는 JsonUtility로 객체 하나를 파일 하나에 저장하고, 슬롯과 버전과 깨진 파일을 다루는 데까지입니다. 저장할 데이터 가운데 아이템 이름과 최대 개수처럼 **게임을 만드는 사람이 정해 두는 값**을 표로 관리하는 방법은 다음 장에서 다룹니다.
+저장 파일에는 플레이하면서 바뀌는 값만 넣습니다. 아이템 이름과 최대 개수처럼 **게임을 만드는 사람이 정해 두는 값**은 데이터 표로 관리하며, 그 방법은 Chapter 03에서 다룹니다.
 
-### 연습문제
+## 연습문제
 
-**문제 1**
-- 문제: 아래 JSON을 읽고 물음에 답하세요. (가) 객체는 몇 개인가, (나) 배열의 칸은 몇 개인가, (다) `Count`가 가장 큰 아이템의 아이디는 무엇인가
-  ```json
-  { "Name": "Hajun", "Bag": [ { "ItemId": "coin", "Count": 40 }, { "ItemId": "bone", "Count": 7 } ] }
-  ```
+### 1. JSON 구조 읽기
+
+아래 JSON을 읽고 물음에 답하세요. (가) 객체는 몇 개인가, (나) 배열의 칸은 몇 개인가, (다) `Count`가 가장 큰 아이템의 아이디는 무엇인가
+
+```json
+{ "Name": "Hajun", "Bag": [ { "ItemId": "coin", "Count": 40 }, { "ItemId": "bone", "Count": 7 } ] }
+```
+
 - 입력: 위 JSON
-- 출력: 세 줄. 예 `(가) 3개`
+- 출력: 세 줄. 예 `(가) ○개`
 - 조건: 02-1의 표 기준. 바깥 `{ }`도 객체로 센다
 
-**문제 2**
-- 문제: 설정 화면에서 고른 난이도와 자막 켜기를 저장하는 `OptionSave` 클래스를 만들고, `Difficulty`가 `2`, `Subtitles`가 `true`인 객체를 들여쓰기한 JSON으로 출력하세요.
+<details><summary>정답</summary>
+
+(가) 바깥 객체 하나와 `Bag` 안의 객체 둘을 합쳐 3개, (나) 2개, (다) `coin`
+
+</details>
+
+### 2. 옵션 저장 클래스
+
+설정 화면에서 고른 난이도와 자막 켜기를 저장하는 `OptionSave` 클래스를 만들고, `Difficulty`가 `2`, `Subtitles`가 `true`인 객체를 들여쓰기한 JSON으로 출력하세요.
+
 - 입력: 없음
 - 출력:
   ```text
@@ -530,18 +544,27 @@ JSON parse error: ...
   ```
 - 조건: `[System.Serializable]`, `JsonUtility.ToJson(객체, true)` 사용
 
-**문제 3**
-- 문제: `PlayerSave`의 `Gold`를 속성 `public int Gold { get; set; }`로 바꾸면 저장 파일이 어떻게 달라지는지 쓰고, 다시 필드로 돌려야 하는 이유를 쓰세요.
+<details><summary>정답</summary>
+
+`[System.Serializable] public class OptionSave { public int Difficulty; public bool Subtitles; }`를 만들고 `Debug.Log(JsonUtility.ToJson(new OptionSave { Difficulty = 2, Subtitles = true }, true));`를 실행합니다.
+
+</details>
+
+### 3. 속성으로 바꾼 저장 값
+
+`PlayerSave`의 `Gold`를 속성 `public int Gold { get; set; }`로 바꾸면 저장 파일이 어떻게 달라지는지 쓰고, 다시 필드로 돌려야 하는 이유를 쓰세요.
+
 - 입력: 없음
 - 출력: 두 줄
 - 조건: 02-2의 표 기준
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 문제 1: (가) 바깥 객체 하나와 `Bag` 안의 객체 둘을 합쳐 3개, (나) 2개, (다) `coin`
-- 문제 2: `[System.Serializable] public class OptionSave { public int Difficulty; public bool Subtitles; }`를 만들고 `Debug.Log(JsonUtility.ToJson(new OptionSave { Difficulty = 2, Subtitles = true }, true));`
-- 문제 3: JsonUtility는 속성을 저장하지 않으므로 파일에서 `Gold` 키가 사라지고, 불러오면 금화가 늘 0이 된다. 저장용 클래스의 값은 `public` 필드로 둔다.
-- 공통: 저장용 클래스는 `[System.Serializable]` + `public` 필드로 만들고, 파일 읽기와 해석은 `try-catch`로 감싸며, 버전 번호로 옛 파일을 알아본다.
+JsonUtility는 속성을 저장하지 않으므로 파일에서 `Gold` 키가 사라지고, 불러오면 금화가 늘 0이 됩니다. 저장용 클래스의 값은 `public` 필드로 둡니다.
+
+공통으로, 저장용 클래스는 `[System.Serializable]`과 `public` 필드로 만들고, 파일 읽기와 해석은 `try-catch`로 감싸며, 버전 번호로 옛 파일을 알아봅니다.
+
+</details>
 
 ---
 

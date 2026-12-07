@@ -32,7 +32,7 @@ Chapter 02에서 플레이어 한 명의 진행 상황을 JSON 파일 하나에 
 | 5 | 지유 | 마법사 | 9 | 260 |
 | 6 | 민재 | 궁수 | 15 | 510 |
 
-가로 한 줄이 **행**입니다. 캐릭터 한 명이 행 하나입니다. 세로 한 칸 줄이 **열**입니다. `name`, `level`처럼 열마다 이름이 있고, 모든 행이 같은 열을 가집니다. 엑셀과 달리 테이블은 열마다 들어갈 값의 종류, 곧 **자료형**을 미리 정해 둡니다. SQLite가 쓰는 자료형은 넷입니다.
+가로 한 줄이 **행**입니다. 캐릭터 한 명이 행 하나입니다. 세로 한 칸 줄이 **열**입니다. `name`, `level`처럼 열마다 이름이 있고, 모든 행이 같은 열을 가집니다. 엑셀과 달리 테이블은 열마다 들어갈 값의 종류, 곧 **자료형**을 미리 정해 둡니다. SQLite에서 열에 붙이는 자료형은 주로 아래 넷입니다. 이 밖에 "값이 비어 있음"을 뜻하는 `NULL`이 있는데, Chapter 05에서 다룹니다.
 
 | 자료형 | 담는 값 | C#으로 치면 |
 |---|---|---|
@@ -50,7 +50,7 @@ SQLite 데이터베이스 파일을 열어 보고 SQL을 실행해 보려면 **D
 1. 공식 사이트 `https://sqlitebrowser.org/dl/`에서 Windows용 **Standard installer for 64-bit Windows**를 받아 설치한다.
 2. 시작 메뉴에서 **DB Browser (SQLite)**를 실행한다.
 3. 왼쪽 위 **New Database**를 누르고, 저장할 곳으로 바탕화면 같은 찾기 쉬운 폴더를 골라 파일 이름을 `lantern.db`로 정해 저장한다.
-4. 테이블 만들기 창이 저절로 뜨면 **Cancel**로 닫는다. 테이블은 다음 소절에서 SQL로 만든다.
+4. 테이블 만들기 창이 저절로 뜨면 **Cancel**로 닫는다. 테이블은 SQL로 만든다.
 
 ![DB Browser for SQLite 첫 화면: 1 New Database 버튼, 2 Write Changes 버튼, 3 Database Structure, Browse Data, Execute SQL 탭, 4 제목 표시줄의 lantern.db](./img/04-db-browser.png)
 
@@ -85,7 +85,7 @@ CREATE TABLE characters (
 
 ### 04-5 행 넣어 두기
 
-테이블은 생겼지만 아직 비어 있습니다. SQL로 행을 넣는 방법은 다음 장에서 배우고, 지금은 엑셀처럼 손으로 칸을 채웁니다.
+테이블은 생겼지만 아직 비어 있습니다. SQL로 행을 넣는 방법은 Chapter 05에서 배우고, 지금은 엑셀처럼 손으로 칸을 채웁니다.
 
 1. **Browse Data** 탭을 열고, 왼쪽 위 **Table** 목록에서 `characters`를 고른다.
 2. 위쪽의 **Insert a new record in the current table** 버튼을 누르면 빈 행이 하나 생긴다.
@@ -95,7 +95,7 @@ CREATE TABLE characters (
 
 ![Browse Data 탭: 1 Table 목록에서 고른 characters, 2 새 행 넣기 버튼, 3 여섯 행이 채워진 표, 4 Write Changes 버튼](./img/04-browse-data.png)
 
-**Write Changes**를 누르기 전까지는 바꾼 내용이 화면에만 있고 `lantern.db` 파일에는 아직 들어가지 않았습니다. 이것은 다음 장에서 자세히 봅니다. 지금은 "넣고 나면 Write Changes"만 기억합니다.
+**Write Changes**를 누르기 전까지는 바꾼 내용이 화면에만 있고 `lantern.db` 파일에는 아직 들어가지 않았습니다. 자세한 동작은 Chapter 05에서 다룹니다. 지금은 "넣고 나면 Write Changes"만 기억합니다.
 
 ### 04-6 SELECT
 
@@ -267,14 +267,28 @@ SELECT name, level FROM characters WHERE job != '마법사' ORDER BY level LIMIT
 | 하준 | 5 |
 | 도윤 | 8 |
 
-04-1에서 말한 "레벨 10 이상인 전사를 레벨 높은 순으로 열 명"이 이제 SQL 한 줄입니다. 파일 만 개를 여는 코드를 짤 필요가 없습니다.
+04-1의 "레벨 10 이상인 전사를 레벨 높은 순으로 열 명"도 SQL 한 줄입니다.
 
-이 장에서는 테이블을 만들고 `SELECT`로 행을 꺼내는 데까지입니다. SQL로 행을 넣고, 고치고, 지우는 방법과 합계·평균을 내는 방법은 다음 장에서 다룹니다. DB Browser를 닫을 때 저장할지 물으면 **Save**를 고릅니다.
+```sql
+SELECT name, job, level FROM characters WHERE job = '전사' AND level >= 10 ORDER BY level DESC LIMIT 10;
+```
 
-### 연습문제
+**예상 결과**
 
-**문제 1**
-- 문제: `characters` 테이블에서 궁수의 이름만 꺼내세요.
+| name | job | level |
+|---|---|---|
+| 아린 | 전사 | 12 |
+
+조건에 맞는 행이 열 개보다 적으면 있는 만큼만 나옵니다. 지금은 하준이 레벨 5라 아린 한 명뿐입니다. 플레이어가 만 명이어도 같은 한 줄이면 되고, 파일 만 개를 여는 코드를 짤 필요가 없습니다.
+
+DB Browser를 닫을 때 저장할지 물으면 **Save**를 고릅니다.
+
+## 연습문제
+
+### 1. 궁수 이름 꺼내기
+
+`characters` 테이블에서 궁수의 이름만 꺼내세요.
+
 - 입력: 04-5에서 넣은 여섯 행
 - 출력:
   | name |
@@ -283,18 +297,42 @@ SELECT name, level FROM characters WHERE job != '마법사' ORDER BY level LIMIT
   | 민재 |
 - 조건: `SELECT`에 `name` 열 하나, `WHERE` 사용
 
-**문제 2**
-- 문제: 레벨이 8 이상이고 금화가 300보다 적은 캐릭터의 이름을 이름 가나다순으로 꺼내세요.
+<details><summary>정답</summary>
+
+```sql
+SELECT name FROM characters WHERE job = '궁수';
+```
+
+글자 값은 작은따옴표로 감싸고, 같다는 `=` 하나로 씁니다.
+
+</details>
+
+### 2. 두 조건으로 거르고 정렬
+
+레벨이 8 이상이고 금화가 300보다 적은 캐릭터의 이름을 이름 가나다순으로 꺼내세요.
+
 - 입력: 04-5에서 넣은 여섯 행
 - 출력:
   | name |
   |---|
   | 도윤 |
   | 지유 |
-- 조건: `AND`와 `ORDER BY name` 사용. 글자 열의 오름차순은 가나다순이다
+- 조건: `AND`와 `ORDER BY name` 사용. 글자 열의 오름차순은 가나다순입니다
 
-**문제 3**
-- 문제: 금화가 100 이상인 캐릭터 가운데 금화가 가장 적은 세 명의 이름과 금화를 꺼내세요.
+<details><summary>정답</summary>
+
+```sql
+SELECT name FROM characters WHERE level >= 8 AND gold < 300 ORDER BY name;
+```
+
+아린은 금화 350, 하준은 레벨 5라 빠집니다.
+
+</details>
+
+### 3. 금화 적은 세 명
+
+금화가 100 이상인 캐릭터 가운데 금화가 가장 적은 세 명의 이름과 금화를 꺼내세요.
+
 - 입력: 04-5에서 넣은 여섯 행
 - 출력:
   | name | gold |
@@ -304,12 +342,15 @@ SELECT name, level FROM characters WHERE job != '마법사' ORDER BY level LIMIT
   | 아린 | 350 |
 - 조건: `WHERE`, `ORDER BY`, `LIMIT`을 모두 쓸 것
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 문제 1: `SELECT name FROM characters WHERE job = '궁수';`
-- 문제 2: `SELECT name FROM characters WHERE level >= 8 AND gold < 300 ORDER BY name;` 아린은 금화 350, 하준은 레벨 5라 빠진다.
-- 문제 3: `SELECT name, gold FROM characters WHERE gold >= 100 ORDER BY gold LIMIT 3;` 오름차순이므로 `DESC`를 붙이지 않는다.
-- 공통: 글자 값은 작은따옴표, 같다는 `=` 하나. 순서는 `WHERE`로 거르고 `ORDER BY`로 줄 세운 뒤 `LIMIT`으로 자른다.
+```sql
+SELECT name, gold FROM characters WHERE gold >= 100 ORDER BY gold LIMIT 3;
+```
+
+오름차순이므로 `DESC`를 붙이지 않습니다. 순서는 `WHERE`로 거르고 `ORDER BY`로 줄 세운 뒤 `LIMIT`으로 자릅니다.
+
+</details>
 
 ---
 

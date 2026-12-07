@@ -34,13 +34,18 @@ UPDATE characters SET gold = gold + 100 WHERE id = 7;
 SELECT * FROM characters WHERE id = 7;
 ```
 
-**예상 결과**: 메시지 칸에 바뀐 행이 2개라고 나오고, 두 행의 금화가 모두 100씩 늘어 있다.
+**예상 결과**: `UPDATE` 한 번에 두 행의 금화가 모두 100씩 늘어 있다.
+
+| id | name | job | level | gold |
+|---|---|---|---|---|
+| 7 | 예린 | 궁수 | 1 | 200 |
+| 7 | 예린2 | 전사 | 3 | 110 |
 
 게임에서 이것은 큰 사고입니다. 아이템을 산 사람과 다른 사람의 금화가 함께 깎이고, 7번 캐릭터의 인벤토리를 불러오면 누구의 것인지 알 수 없습니다. `id`는 "이 행을 다른 행과 구별하는 번호"로 쓰려고 만든 열인데, 테이블은 그 뜻을 모르고 같은 값을 받아 주었습니다. 테이블에 **"이 열은 행마다 달라야 한다"**고 알려 줄 방법이 필요합니다. 이 결과는 기록하지 않습니다. **Revert Changes**로 되돌립니다.
 
 ### 06-2 PRIMARY KEY
 
-열 뒤에 **`PRIMARY KEY`**를 붙이면 그 열은 **기본 키**가 됩니다. 기본 키는 행을 하나로 정해 주는 열이라, 같은 값을 두 번 넣을 수 없고 NULL도 넣을 수 없습니다. 사람으로 치면 주민등록번호처럼, 이름이 같은 두 사람도 번호로는 구별됩니다.
+열 뒤에 **`PRIMARY KEY`**를 붙이면 그 열은 **기본 키**가 됩니다. 기본 키는 행을 하나로 정해 주는 열이라, 같은 값을 두 번 넣을 수 없습니다. 사람으로 치면 주민등록번호처럼, 이름이 같은 두 사람도 번호로는 구별됩니다.
 
 이미 만든 테이블의 열에 기본 키를 나중에 붙이기는 번거로우므로, 테이블을 지우고 새로 만듭니다. 테이블을 통째로 지우는 문은 **`DROP TABLE 테이블`**입니다. 안의 행도 모두 사라지므로 연습용 테이블에만 씁니다.
 
@@ -63,13 +68,13 @@ INSERT INTO characters (id, name, job, level) VALUES (1, '복제', '전사', 1);
 - `DROP TABLE characters`: 테이블과 안의 행을 모두 지웁니다. Write Changes 전이라면 Revert Changes로 되돌릴 수 있지만, 기록한 뒤에는 되돌릴 수 없습니다.
 - `id INTEGER PRIMARY KEY`: `id`가 기본 키입니다. 같은 `id`를 넣으려 하면 데이터베이스가 거절합니다.
 - `UNIQUE constraint failed`: "겹치면 안 된다는 규칙을 어겼다"는 뜻입니다. 이렇게 테이블에 걸어 둔 규칙을 **제약 조건**이라고 합니다. 06-1의 사고는 이제 일어날 수 없습니다.
-- 이번 테이블은 금화 열을 뺐습니다. 이 장은 테이블을 잇는 연습에 집중합니다.
+- 이번 테이블은 금화 열을 뺐습니다. 테이블을 잇는 데 금화는 필요 없기 때문입니다.
 
 ### 06-3 AUTOINCREMENT
 
 새 캐릭터를 만들 때마다 "지금 가장 큰 번호가 몇이었지" 하고 찾아 1을 더하는 일은 귀찮고, 두 사람이 동시에 만들면 같은 번호를 고를 수도 있습니다. 번호 매기기는 데이터베이스에 맡기는 것이 안전합니다.
 
-`INTEGER PRIMARY KEY` 뒤에 **`AUTOINCREMENT`**를 붙이면, `INSERT`에서 `id`를 빼고 넣을 때 데이터베이스가 지금까지 쓴 가장 큰 번호보다 1 큰 번호를 알아서 붙입니다. 다음 소절에서 길드 테이블과 함께 쓰므로, 테이블을 한 번 더 새로 만듭니다.
+SQLite에서 `INTEGER PRIMARY KEY` 열은 `INSERT`에서 빼고 넣으면 데이터베이스가 번호를 알아서 붙입니다. 다만 그대로 두면 지금 남은 가장 큰 번호에 1을 더하므로, 가장 큰 번호의 행을 지운 뒤에는 그 번호를 새 행에 다시 줍니다. 뒤에 **`AUTOINCREMENT`**를 붙이면 지금까지 한 번이라도 쓴 가장 큰 번호보다 1 큰 번호를 붙이므로, 쓴 번호를 다시 쓰지 않습니다. 다음 소절에서 길드 테이블과 함께 쓰므로, 테이블을 한 번 더 새로 만듭니다.
 
 ```sql
 DROP TABLE characters;
@@ -97,7 +102,7 @@ SELECT id, name FROM characters;
 #### 명령어 해석
 
 - `INSERT INTO characters (name, job, level)`: 열 목록에서 `id`를 뺐습니다. 1, 2, 3, 4가 차례로 붙습니다.
-- 4번 하준을 지운 뒤 넣은 민재는 4번이 아니라 **5번**입니다. `AUTOINCREMENT`는 한 번 쓴 번호를 다시 쓰지 않습니다. 지운 캐릭터의 번호를 새 캐릭터가 물려받으면, 옛 번호로 남아 있던 기록이 엉뚱한 캐릭터에 붙을 수 있기 때문입니다.
+- 4번 하준을 지운 뒤 넣은 민재는 4번이 아니라 **5번**입니다. `AUTOINCREMENT`가 없었다면 남은 가장 큰 번호 3에 1을 더한 4번이 붙습니다. 지운 캐릭터의 번호를 새 캐릭터가 물려받으면, 옛 번호로 남아 있던 기록이 엉뚱한 캐릭터에 붙을 수 있기 때문입니다.
 - 번호가 중간에 비는 것은 정상입니다. 번호는 구별하는 데만 쓰고, 순서나 개수를 뜻한다고 생각하지 않습니다.
 
 ### 06-4 테이블 나누기와 FOREIGN KEY
@@ -165,7 +170,8 @@ DELETE FROM guilds WHERE id = 2;
 ```sql
 SELECT characters.name, guilds.name
 FROM characters
-INNER JOIN guilds ON characters.guild_id = guilds.id;
+INNER JOIN guilds ON characters.guild_id = guilds.id
+ORDER BY characters.id;
 ```
 
 **예상 결과**
@@ -181,7 +187,8 @@ INNER JOIN guilds ON characters.guild_id = guilds.id;
 ```sql
 SELECT c.name AS character_name, g.name AS guild_name
 FROM characters AS c
-INNER JOIN guilds AS g ON c.guild_id = g.id;
+INNER JOIN guilds AS g ON c.guild_id = g.id
+ORDER BY c.id;
 ```
 
 **예상 결과**
@@ -195,6 +202,7 @@ INNER JOIN guilds AS g ON c.guild_id = g.id;
 #### 명령어 해석
 
 - `INNER JOIN guilds ON c.guild_id = g.id`: 캐릭터 행마다, `guild_id`와 `id`가 같은 길드 행을 찾아 옆에 붙입니다.
+- `ORDER BY c.id`: 결과 순서는 정해져 있지 않으므로, 캐릭터 번호 순으로 정렬해 예상 결과와 같은 순서로 보이게 합니다.
 - `characters AS c`: 이 문 안에서만 쓰는 짧은 별명입니다. 별명을 붙였으면 이 문 안에서는 `characters.name` 대신 `c.name`으로 적습니다.
 - 민재는 빠졌습니다. `INNER JOIN`은 **양쪽 모두에 짝이 있는 행만** 남깁니다. 민재는 `guild_id`가 NULL이라 짝이 되는 길드가 없습니다. 은빛서약도 소속 캐릭터가 없어 나오지 않습니다.
 
@@ -265,22 +273,33 @@ ORDER BY g.id;
 | `INNER JOIN` | 양쪽 모두 짝이 있는 행 | 그 행이 빠진다 | 길드원 목록처럼 짝이 있는 것만 볼 때 |
 | `LEFT JOIN` | 왼쪽 테이블의 모든 행 | 오른쪽 칸이 NULL | 길드 없는 캐릭터, 길드원 0명인 길드까지 볼 때 |
 
-이 장에서는 테이블 두 개를 기본 키와 외래 키로 잇고 `JOIN`으로 합쳐 보는 데까지입니다. 계정, 캐릭터, 아이템, 인벤토리처럼 실제 게임에 필요한 테이블을 어떻게 나눌지는 다음 장에서 설계합니다. 이 장을 마치면 **Write Changes**를 눌러 둡니다.
+여기까지 실행했으면 **Write Changes**를 눌러 기록해 둡니다. 연습문제는 이 두 테이블로 풉니다.
 
-### 연습문제
+## 연습문제
 
-**문제 1**
-- 문제: 아래 두 `INSERT` 가운데 어느 것이 실패하는지, 그 이유가 무엇인지 쓰세요.
-  ```sql
-  INSERT INTO guilds (id, name) VALUES (3, '붉은방패');
-  INSERT INTO guilds (name) VALUES ('붉은방패');
-  ```
+### 1. 기본 키 중복 실패
+
+아래 두 `INSERT` 가운데 어느 것이 실패하는지, 그 이유가 무엇인지 쓰세요.
+
+```sql
+INSERT INTO guilds (id, name) VALUES (3, '붉은방패');
+INSERT INTO guilds (name) VALUES ('붉은방패');
+```
+
 - 입력: 06-4까지 마친 `guilds`
 - 출력: 실패하는 문과 오류 이름, 성공한 문으로 들어간 길드의 `id`
 - 조건: 06-2, 06-3 기준
 
-**문제 2**
-- 문제: 길드가 있는 캐릭터만, 캐릭터 이름·직업·길드 이름을 캐릭터 이름 가나다순으로 꺼내세요.
+<details><summary>정답</summary>
+
+첫 문이 `UNIQUE constraint failed: guilds.id`로 실패합니다. 3번은 은빛서약이 이미 쓰고 있습니다. 둘째 문은 `id`를 데이터베이스가 정하므로 4번으로 들어갑니다.
+
+</details>
+
+### 2. 길드원 이름과 길드 이름
+
+길드가 있는 캐릭터만, 캐릭터 이름, 직업, 길드 이름을 캐릭터 이름 가나다순으로 꺼내세요.
+
 - 입력: 06-4까지 마친 두 테이블
 - 출력:
   | name | job | guild_name |
@@ -290,8 +309,18 @@ ORDER BY g.id;
   | 아린 | 전사 | 새벽등불 |
 - 조건: `INNER JOIN`과 테이블 별명 사용
 
-**문제 3**
-- 문제: 민재를 은빛서약에 가입시킨 뒤, 길드마다 길드원 수를 다시 세세요.
+<details><summary>정답</summary>
+
+```sql
+SELECT c.name, c.job, g.name AS guild_name FROM characters AS c INNER JOIN guilds AS g ON c.guild_id = g.id ORDER BY c.name;
+```
+
+</details>
+
+### 3. 길드원 수 다시 세기
+
+민재를 은빛서약에 가입시킨 뒤, 길드마다 길드원 수를 다시 세세요.
+
 - 입력: 06-6까지 마친 두 테이블
 - 출력:
   | guild_name | members |
@@ -301,12 +330,13 @@ ORDER BY g.id;
   | 은빛서약 | 1 |
 - 조건: `UPDATE`로 민재의 `guild_id`를 바꿀 것. 은빛서약의 번호는 `guilds`를 `SELECT`해서 확인할 것
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 문제 1: 첫 문이 `UNIQUE constraint failed: guilds.id`로 실패한다. 3번은 은빛서약이 이미 쓰고 있다. 둘째 문은 `id`를 데이터베이스가 정하므로 4번으로 들어간다.
-- 문제 2: `SELECT c.name, c.job, g.name AS guild_name FROM characters AS c INNER JOIN guilds AS g ON c.guild_id = g.id ORDER BY c.name;`
-- 문제 3: `SELECT * FROM guilds;`로 은빛서약이 3번인 것을 확인하고 `UPDATE characters SET guild_id = 3 WHERE name = '민재';` 다음 06-6의 `LEFT JOIN … GROUP BY` 문을 다시 실행한다. 문제 1의 둘째 문을 실행했다면 붉은방패 0명 행이 하나 더 나온다.
-- 공통: 행을 구별하는 열에는 `PRIMARY KEY`, 다른 테이블을 가리키는 열에는 `FOREIGN KEY`를 건다. 짝이 있는 것만 보려면 `INNER JOIN`, 한쪽을 모두 남기려면 `LEFT JOIN`이다.
+`SELECT * FROM guilds;`로 은빛서약이 3번인 것을 확인하고 `UPDATE characters SET guild_id = 3 WHERE name = '민재';` 다음 06-6의 `LEFT JOIN ... GROUP BY` 문을 다시 실행합니다. 문제 1의 둘째 문을 실행했다면 붉은방패 0명 행이 하나 더 나옵니다.
+
+행을 구별하는 열에는 `PRIMARY KEY`, 다른 테이블을 가리키는 열에는 `FOREIGN KEY`를 겁니다. 짝이 있는 것만 보려면 `INNER JOIN`, 한쪽을 모두 남기려면 `LEFT JOIN`입니다.
+
+</details>
 
 ---
 

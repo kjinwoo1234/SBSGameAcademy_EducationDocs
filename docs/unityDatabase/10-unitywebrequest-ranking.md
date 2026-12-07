@@ -142,7 +142,7 @@ namespace Lantern.Ranking
 
 코루틴은 결과값을 돌려줄 수 없습니다. 그래서 10-3은 받은 랭킹을 코루틴 안에서 바로 찍었습니다. 하지만 랭킹을 받는 일과 화면에 그리는 일은 다른 스크립트가 맡는 편이 좋습니다. C# 과정 Chapter 33에서 본 것처럼 **`async Awaitable<T>`**는 기다린 뒤 결과를 돌려줄 수 있습니다. 결과가 필요한 서버 요청에 잘 맞습니다.
 
-`SendWebRequest()`를 `await`할 때는 **`Awaitable.FromAsyncOperation(작업, 토큰)`**으로 감쌉니다. 토큰으로 Chapter 32의 `destroyCancellationToken`을 넘기면, 응답을 기다리는 도중 씬이 바뀌어 이 컴포넌트가 사라졌을 때 기다림이 취소됩니다.
+`SendWebRequest()`를 `await`할 때는 **`Awaitable.FromAsyncOperation(작업, 토큰)`**으로 감쌉니다. 토큰으로 C# 과정 Chapter 33의 `destroyCancellationToken`을 넘기면, 응답을 기다리는 도중 씬이 바뀌어 이 컴포넌트가 사라졌을 때 기다림이 취소됩니다.
 
 `RankingClient`를 아래로 바꿉니다. 받기에 실패하면 `null`을 돌려주고, 무엇이 잘못됐는지는 `LastError`에 적어 둡니다.
 
@@ -221,7 +221,7 @@ async Awaitable Start()
 - `request.timeout = timeoutSeconds;`: 서버가 켜져 있지만 대답이 없을 때 끝없이 기다리지 않도록, 5초가 지나면 실패로 끝냅니다.
 - `Awaitable.FromAsyncOperation(…, destroyCancellationToken)`: 기다리는 도중 이 컴포넌트가 파괴되면 `OperationCanceledException`이 나서, 사라진 오브젝트를 건드리는 줄로 넘어가지 않습니다. 이 예외는 부르는 쪽에서 잡습니다. 10-7에서 봅니다.
 - `Parse<T>`: Chapter 02의 `SaveFiles.Read`처럼 JSON 해석 실패를 `try-catch`로 잡아 `null`로 바꿉니다. 서버가 JSON이 아닌 글을 보내도 게임이 멈추지 않습니다.
-- `async Awaitable Start()`: Chapter 32에서 본 것처럼 `Start`도 기다릴 수 있습니다.
+- `async Awaitable Start()`: C# 과정 Chapter 33에서 본 것처럼 `Start`도 기다릴 수 있습니다.
 
 | 방법 | 결과 돌려주기 | 오브젝트가 사라질 때 | 이 장에서 |
 |---|---|---|---|
@@ -292,7 +292,7 @@ async Awaitable Start()
 | `Success` | 2로 시작하는 응답을 받았다 | 200, 201 | 결과를 보여 준다 |
 | `ConnectionError` | 서버에 닿지 못했다 | 서버가 꺼짐, 인터넷 끊김, `timeout` 초과 | "서버에 연결할 수 없습니다. 잠시 뒤 다시 시도하세요" |
 | `ProtocolError` | 서버가 4나 5로 시작하는 코드로 대답했다 | 400, 404, 500 | 서버가 보낸 이유를 보여 준다 |
-| `DataProcessingError` | 받은 데이터를 처리하다 실패했다 | 응답이 중간에 끊김 | "응답을 처리하지 못했습니다" |
+| `DataProcessingError` | 받은 데이터를 처리하다 실패했다 | 받은 데이터가 깨졌거나 형식이 맞지 않음 | "응답을 처리하지 못했습니다" |
 
 `ProtocolError`일 때 Chapter 09의 서버는 본문에 `{"Error":"이름이나 점수가 올바르지 않습니다"}`처럼 이유를 적어 보냅니다. 상태 코드는 **`request.responseCode`**로 읽습니다. `RankingClient`에 실패 이유를 만드는 함수를 더하고, `GetTopAsync`와 `SubmitAsync`의 `LastError = …` 줄을 `LastError = ReadError(request);`로 바꿉니다.
 
@@ -490,34 +490,73 @@ namespace Lantern.Ranking
 6. 10-6의 `ReadError`를 더하고, 빈 이름과 서버 꺼짐 두 경우의 안내 문구를 확인한다. 시험용 `Start`는 지운다.
 7. 10-7의 화면을 만들고 `RankingView`를 연결한다. 실행해 점수를 올리면 등수가 나오고 목록이 새로 그려지는지, 서버를 끄고 새로고침하면 안내 문구가 나오는지 확인한다.
 
-이 장에서는 Unity에서 서버로 점수를 올리고 랭킹을 받아 화면에 보여 주는 데까지입니다. 다음 장에서는 이 과정의 마지막으로, Lantern의 진행 상황을 체크포인트에서 저장하고 타이틀 화면에서 이어하는 기능을 만듭니다.
+## 연습문제
 
-### 연습문제
+### 1. 요청 결과와 응답 코드
 
-**문제 1**
-- 문제: 아래 세 경우에 `request.result`와 `request.responseCode`가 각각 무엇인지 쓰세요. (가) 서버가 랭킹을 잘 돌려줌, (나) 주소를 `/scorez`로 잘못 적음, (다) 서버 창을 닫아 둠
+아래 세 경우에 `request.result`와 `request.responseCode`가 각각 무엇인지 쓰세요. (가) 서버가 랭킹을 잘 돌려줌, (나) 주소를 `/scorez`로 잘못 적음, (다) 서버 창을 닫아 둠
 - 입력: 10-6의 표와 Chapter 09의 서버
 - 출력: 세 줄. 예 `(가) Success, 200`
 - 조건: 서버에 닿지 못하면 `responseCode`가 0이라는 점을 쓸 것
 
-**문제 2**
-- 문제: 랭킹 목록에서 1등 줄만 앞에 `★ `를 붙여 보여 주세요.
+<details><summary>정답</summary>
+
+(가) `Success`, 200. (나) 서버가 404로 대답하므로 `ProtocolError`, 404. (다) 서버에 닿지 못해 `ConnectionError`, 0입니다.
+
+</details>
+
+### 2. 1등 줄에 별 붙이기
+
+랭킹 목록에서 1등 줄만 앞에 `★ `를 붙여 보여 주세요.
 - 입력: 10-7의 화면, 랭킹이 셋 이상인 서버
 - 출력: 목록 첫 줄이 `★ 1. Seoa  1500`
 - 조건: `RefreshListAsync`의 `for` 안에서 `i == 0`으로 나눌 것
 
-**문제 3**
-- 문제: Lantern의 `Stage01`에서 보스 골렘을 쓰러뜨리면 걸린 시간으로 점수를 계산해 서버에 올리는 `BossClearReporter`를 만드세요. 점수는 `10000 - 걸린 초 × 10`이고, 0보다 작으면 0입니다. 이름은 Inspector 칸으로 받습니다.
+<details><summary>정답</summary>
+
+```csharp
+string mark = i == 0 ? "★ " : "";
+text += $"{mark}{i + 1}. {list.Entries[i].Name}  {list.Entries[i].Score}
+";
+```
+
+</details>
+
+### 3. 보스 클리어 기록 올리기
+
+Lantern의 `Stage01`에서 보스 골렘을 쓰러뜨리면 걸린 시간으로 점수를 계산해 서버에 올리는 `BossClearReporter`를 만드세요. 점수는 `10000 - 걸린 초 × 10`이고, 0보다 작으면 0입니다. 이름은 Inspector 칸으로 받습니다.
 - 입력: 3D 과정 Chapter 21의 `GolemController`, 이 장의 `RankingClient`
 - 출력: 보스를 쓰러뜨리면 Console에 `보스 기록 N등`
-- 조건: `golem.Health.Died`를 `OnEnable`에서 구독, `OnDisable`에서 해지. 걸린 시간은 씬이 시작된 뒤 흐른 초인 `Time.timeSinceLevelLoad`를 쓸 것. `Stage01`에도 `RankingClient` 오브젝트를 하나 둘 것
+- 조건: 3D 과정 Chapter 21의 `BossArena`처럼 `golem.Health.Died`를 `Start`에서 구독, `OnDestroy`에서 해지. 걸린 시간은 씬이 시작된 뒤 흐른 초인 `Time.timeSinceLevelLoad`를 쓸 것. `Stage01`에도 `RankingClient` 오브젝트를 하나 둘 것
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 문제 1: (가) `Success`, 200. (나) 서버가 404로 대답하므로 `ProtocolError`, 404. (다) 서버에 닿지 못해 `ConnectionError`, 0.
-- 문제 2: `string mark = i == 0 ? "★ " : ""; text += $"{mark}{i + 1}. {list.Entries[i].Name}  {list.Entries[i].Score}\n";`
-- 문제 3: `[SerializeField] GolemController golem; [SerializeField] RankingClient client; [SerializeField] string playerName = "Arin";`를 두고, `void OnEnable() => golem.Health.Died += OnBossDied;`, `void OnDisable() => golem.Health.Died -= OnBossDied;`, `void OnBossDied() => ReportAsync();`, `async Awaitable ReportAsync() { int score = Mathf.Max(0, 10000 - (int)Time.timeSinceLevelLoad * 10); try { SubmitResult result = await client.SubmitAsync(playerName, score); Debug.Log(result != null ? $"보스 기록 {result.Rank}등" : client.LastError); } catch (OperationCanceledException) { } }`. 이 점수도 클라이언트가 계산했으므로 10-8의 조작 문제는 그대로 남는다.
-- 공통: 요청은 `using`으로 닫고, `Awaitable`로 기다린 뒤 `result`를 먼저 확인한다. 서버와 클라이언트의 JSON 키 이름은 대소문자까지 같게 맞춘다.
+```csharp
+[SerializeField] GolemController golem;
+[SerializeField] RankingClient client;
+[SerializeField] string playerName = "Arin";
+
+void Start() => golem.Health.Died += OnBossDied;
+void OnDestroy() => golem.Health.Died -= OnBossDied;
+void OnBossDied() => ReportAsync();
+
+async Awaitable ReportAsync()
+{
+    int score = Mathf.Max(0, 10000 - (int)Time.timeSinceLevelLoad * 10);
+    try
+    {
+        SubmitResult result = await client.SubmitAsync(playerName, score);
+        Debug.Log(result != null ? $"보스 기록 {result.Rank}등" : client.LastError);
+    }
+    catch (OperationCanceledException) { }
+}
+```
+
+`OnEnable`에서 구독하면 골렘의 `Awake`보다 먼저 불려 `golem.Health`가 아직 비어 있을 수 있으므로 `Start`에서 구독합니다. `OperationCanceledException`을 쓰려면 맨 위에 `using System;`이 필요합니다. 이 점수도 클라이언트가 계산했으므로 10-8의 조작 문제는 그대로 남습니다.
+
+공통으로, 요청은 `using`으로 닫고, `Awaitable`로 기다린 뒤 `result`를 먼저 확인합니다. 서버와 클라이언트의 JSON 키 이름은 대소문자까지 같게 맞춥니다.
+
+</details>
 
 ---
 

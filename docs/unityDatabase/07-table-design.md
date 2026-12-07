@@ -9,7 +9,7 @@
 
 ## 본문
 
-Chapter 06에서는 길드와 캐릭터 두 테이블을 이었습니다. 이 장은 온라인 Lantern이 있다면 서버가 가질 데이터베이스를 처음부터 설계합니다. 새 데이터베이스 파일 `game.db`를 DB Browser의 **New Database**로 만들고 진행합니다.
+온라인 Lantern이 있다면 서버에는 계정, 캐릭터, 인벤토리를 담은 데이터베이스가 필요합니다. 그 데이터베이스를 처음부터 설계합니다. 새 데이터베이스 파일 `game.db`를 DB Browser의 **New Database**로 만들고 진행합니다.
 
 ### 07-1 게임에 필요한 데이터 적어 보기
 
@@ -141,10 +141,15 @@ CREATE TABLE inventory_slots (
 );
 INSERT INTO items (id, display_name, max_stack) VALUES ('potion_small', '작은 물약', 10), ('coin', '금화', 99), ('temple_key', '사원 열쇠', 1);
 INSERT INTO inventory_slots (character_id, slot_index, item_id, count) VALUES (1, 0, 'potion_small', 3), (1, 1, 'temple_key', 1), (3, 0, 'coin', 40), (3, 1, 'potion_small', 1);
+```
+
+이어서 아린의 0번 칸에 금화를 하나 더 넣어 봅니다. 앞의 SQL과 따로, 이 한 줄만 실행합니다.
+
+```sql
 INSERT INTO inventory_slots (character_id, slot_index, item_id, count) VALUES (1, 0, 'coin', 5);
 ```
 
-**예상 결과**: 마지막 `INSERT`에서 `UNIQUE constraint failed: inventory_slots.character_id, inventory_slots.slot_index` 오류가 난다. 아린의 0번 칸에는 이미 작은 물약이 있다.
+**예상 결과**: `UNIQUE constraint failed: inventory_slots.character_id, inventory_slots.slot_index` 오류가 나고 행은 들어가지 않습니다. 아린의 0번 칸에는 이미 작은 물약이 있기 때문입니다.
 
 #### 명령어 해석
 
@@ -227,49 +232,75 @@ ORDER BY c.id;
 
 `UPDATE`가 바꾼 행은 하나뿐인데, 작은 물약을 가진 모든 캐릭터의 인벤토리에 새 이름이 보입니다. 한 가지 사실을 한 곳에만 둔 덕분입니다.
 
-이 장에서는 게임 데이터를 테이블로 나누고 관계를 잇는 설계까지입니다. 지금까지는 DB Browser로 SQL을 직접 실행했습니다. 다음 장에서는 Unity 게임 코드가 SQLite 데이터베이스를 열고 SQL을 실행해 인벤토리를 저장합니다. 이 장을 마치면 **Write Changes**를 눌러 둡니다.
+실습을 마치면 **Write Changes**를 눌러 바뀐 내용을 `game.db` 파일에 저장합니다. Unity 게임 코드가 SQLite 데이터베이스를 열고 SQL을 실행해 인벤토리를 저장하는 방법은 Chapter 08에서 다룹니다.
 
-### 연습문제
+## 연습문제
 
-**문제 1**
-- 문제: 아래 퀘스트 기록 표에서 07-2~07-4의 세 문제 가운데 무엇이 있는지 찾고, 어떻게 나눌지 테이블 이름과 열을 쓰세요.
+### 1. 퀘스트 기록 표 나누기
 
-  | character_name | quest1 | quest2 | quest3 | quest_reward |
-  |---|---|---|---|---|
-  | 아린 | 숲의 해골 | 사원 열쇠 찾기 | NULL | 금화 50, 작은 물약 2 |
+아래 퀘스트 기록 표에서 07-2~07-4의 세 문제 가운데 무엇이 있는지 찾고, 어떻게 나눌지 테이블 이름과 열을 쓰세요.
+
+| character_name | quest1 | quest2 | quest3 | quest_reward |
+|---|---|---|---|---|
+| 아린 | 숲의 해골 | 사원 열쇠 찾기 | NULL | 금화 50, 작은 물약 2 |
 
 - 입력: 위 표
 - 출력: 찾은 문제 두 가지와, 나눈 테이블 두세 개의 이름과 열
 - 조건: 퀘스트 이름과 보상은 `quests` 테이블에 한 번만 적을 것
 
-**문제 2**
-- 문제: 계정마다 캐릭터가 몇 개인지 세세요. 캐릭터가 없는 계정도 0개로 나와야 합니다.
-- 입력: 07-5까지 만든 테이블. 시험하려면 `INSERT INTO accounts (login_name, created_at) VALUES ('seoa', '2027-08-14');`로 캐릭터 없는 계정을 하나 더 넣는다
+<details><summary>정답</summary>
+
+`quest1`~`quest3`은 반복 열이고, `quest_reward`는 한 칸에 값이 여러 개입니다. `quests(id PK, name, reward_gold)`, 보상 아이템은 `quest_rewards(quest_id FK, item_id FK, count)`, 깬 기록은 `character_quests(character_id FK, quest_id FK, cleared_at)`로 나눕니다. 캐릭터와 퀘스트는 N:M이라 `character_quests`가 중간 테이블입니다.
+
+</details>
+
+### 2. 계정별 캐릭터 수 세기
+
+계정마다 캐릭터가 몇 개인지 세세요. 캐릭터가 없는 계정도 0개로 나와야 합니다.
+
+- 입력: 07-5까지 만든 테이블. 시험하려면 `INSERT INTO accounts (login_name, created_at) VALUES ('seoa', '2027-08-14');`로 캐릭터 없는 계정을 하나 더 넣습니다
 - 출력:
+
   | login_name | character_count |
   |---|---|
   | arin01 | 2 |
   | doyun | 1 |
   | seoa | 0 |
+
 - 조건: Chapter 06의 `LEFT JOIN`과 `COUNT(열)` 사용
 
-**문제 3**
-- 문제: 게임 전체에 아이템마다 몇 개가 풀려 있는지 많은 순으로 꺼내세요.
+<details><summary>정답</summary>
+
+```sql
+SELECT a.login_name, COUNT(c.id) AS character_count FROM accounts AS a LEFT JOIN characters AS c ON c.account_id = a.id GROUP BY a.id ORDER BY a.id;
+```
+
+</details>
+
+### 3. 아이템별 전체 수량 합계
+
+게임 전체에 아이템마다 몇 개가 풀려 있는지 많은 순으로 꺼내세요.
+
 - 입력: 07-6까지 넣은 행
 - 출력:
+
   | display_name | total |
   |---|---|
   | 금화 | 40 |
   | 작은 회복 물약 | 4 |
   | 사원 열쇠 | 1 |
-- 조건: `inventory_slots`와 `items`를 `INNER JOIN`하고 `SUM`, `GROUP BY` 사용. 07-8의 이름 바꾸기를 한 뒤라 이름이 `작은 회복 물약`이다
 
-### 정답 포인트
+- 조건: `inventory_slots`와 `items`를 `INNER JOIN`하고 `SUM`, `GROUP BY` 사용. 07-8의 이름 바꾸기를 한 뒤라 이름이 `작은 회복 물약`입니다
 
-- 문제 1: `quest1`~`quest3`은 반복 열, `quest_reward`는 한 칸에 값 여러 개다. `quests(id PK, name, reward_gold)`, 보상 아이템은 `quest_rewards(quest_id FK, item_id FK, count)`, 깬 기록은 `character_quests(character_id FK, quest_id FK, cleared_at)`로 나눈다. 캐릭터와 퀘스트는 N:M이라 `character_quests`가 중간 테이블이다.
-- 문제 2: `SELECT a.login_name, COUNT(c.id) AS character_count FROM accounts AS a LEFT JOIN characters AS c ON c.account_id = a.id GROUP BY a.id ORDER BY a.id;`
-- 문제 3: `SELECT i.display_name, SUM(s.count) AS total FROM inventory_slots AS s INNER JOIN items AS i ON s.item_id = i.id GROUP BY i.id ORDER BY total DESC;`
-- 공통: 한 칸에 값 하나, 반복 열 대신 행, 한 가지 사실은 한 곳에. 1:N은 N 쪽 외래 키, N:M은 중간 테이블로 만든다.
+<details><summary>정답</summary>
+
+```sql
+SELECT i.display_name, SUM(s.count) AS total FROM inventory_slots AS s INNER JOIN items AS i ON s.item_id = i.id GROUP BY i.id ORDER BY total DESC;
+```
+
+세 문제의 공통 원칙은 한 칸에 값 하나, 반복 열 대신 행, 한 가지 사실은 한 곳에 두는 것입니다. 1:N은 N 쪽에 외래 키를 두고, N:M은 중간 테이블로 만듭니다.
+
+</details>
 
 ---
 

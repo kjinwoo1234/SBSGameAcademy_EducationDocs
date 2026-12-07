@@ -9,7 +9,7 @@
 
 ## 본문
 
-이 장의 코드는 Unity가 아니라 C# 과정에서 쓴 **Visual Studio 콘솔 앱**입니다. 다음 장에서 Unity의 Lantern이 이 서버에 점수를 올립니다.
+랭킹 서버는 Unity가 아니라 C# 과정에서 쓴 **Visual Studio 콘솔 앱**으로 만듭니다. Unity의 Lantern이 이 서버에 점수를 올리는 일은 Chapter 10에서 합니다.
 
 ### 09-1 클라이언트와 서버
 
@@ -23,7 +23,7 @@ Lantern에 "보스를 가장 빨리 쓰러뜨린 사람" 순위표를 붙이고 
  Lantern (클라이언트 B) ◀──순위표──────  └────────────┘
 ```
 
-이 장에서는 서버와 클라이언트를 **한 PC에서** 돌립니다. 한 PC 안에서 나 자신을 가리키는 주소가 `localhost`입니다. 친구 PC에서 접속하는 일은 C# 소켓 과정과 유니티 멀티플레이 과정에서 다룹니다.
+서버와 클라이언트는 **한 PC에서** 돌립니다. 한 PC 안에서 나 자신을 가리키는 주소가 `localhost`입니다. 친구 PC에서 접속하는 일은 C# 소켓 과정과 유니티 멀티플레이 과정에서 다룹니다.
 
 ### 09-2 HTTP 요청과 응답
 
@@ -52,7 +52,7 @@ Lantern에 "보스를 가장 빨리 쓰러뜨린 사람" 순위표를 붙이고 
 
 ### 09-3 GET과 POST, 주소 정하기
 
-메서드는 여러 가지가 있지만 이 장은 둘만 씁니다. **GET**은 "가져다 달라"입니다. 본문 없이 주소만 보내고, 서버의 데이터를 바꾸지 않습니다. 브라우저 주소창에 주소를 치는 것이 GET입니다. **POST**는 "이것을 받아 달라"입니다. 본문에 데이터를 담아 보내고, 서버는 그것으로 무언가를 새로 만듭니다.
+메서드는 여러 가지가 있지만 랭킹 서버는 둘만 씁니다. **GET**은 "가져다 달라"입니다. 본문 없이 주소만 보내고, 서버의 데이터를 바꾸지 않습니다. 브라우저 주소창에 주소를 치는 것이 GET입니다. **POST**는 "이것을 받아 달라"입니다. 본문에 데이터를 담아 보내고, 서버는 그것으로 무언가를 새로 만듭니다.
 
 랭킹 서버가 받을 요청을 먼저 정해 둡니다. 클라이언트가 서버에 부탁할 수 있는 일의 목록을 **API**라고 하고, HTTP 주소로 부탁하는 API를 **웹 API**라고 합니다.
 
@@ -124,11 +124,11 @@ GET http://localhost:5000/scores?limit=3
 - `ContentType`: 응답 헤더입니다. `charset=utf-8`을 적어야 브라우저가 한글을 같은 방식으로 되돌려 읽습니다.
 - `OutputStream.Write(body, 0, body.Length)`와 `Close()`: 바이트를 처음부터 끝까지 보내고 응답을 끝냅니다. `Close()`를 빠뜨리면 브라우저가 계속 기다립니다.
 
-이 서버는 요청을 **한 번에 하나씩** 처리합니다. 한 요청에 응답하는 동안 들어온 다음 요청은 잠깐 줄을 섭니다. 이 장의 작은 서버는 이것으로 충분하고, 여러 요청을 동시에 처리하는 방법은 [C# 소켓 프로그래밍](../csharpSocket/README.md) 과정에서 다룹니다.
+이 서버는 요청을 **한 번에 하나씩** 처리합니다. 한 요청에 응답하는 동안 들어온 다음 요청은 잠깐 줄을 섭니다. 작은 랭킹 서버는 이것으로 충분하고, 여러 요청을 동시에 처리하는 방법은 [C# 소켓 프로그래밍](../csharpSocket/README.md) 과정에서 다룹니다.
 
 ### 09-5 JSON으로 랭킹 돌려주기
 
-이제 `GET /scores`에 랭킹을 JSON으로 돌려줍니다. Unity의 `JsonUtility`는 콘솔 앱에 없으므로, .NET에 들어 있는 **`System.Text.Json`**의 `JsonSerializer`를 씁니다. `JsonSerializer.Serialize(객체)`가 `JsonUtility.ToJson`과 같은 일을 합니다. 다른 점은 `JsonSerializer`가 필드가 아니라 **속성**을 JSON으로 바꾼다는 것입니다. 그래서 C# 과정 Chapter 10의 `{ get; set; }` 속성으로 클래스를 만듭니다.
+이제 `GET /scores`에 랭킹을 JSON으로 돌려줍니다. Unity의 `JsonUtility`는 콘솔 앱에 없으므로, .NET에 들어 있는 **`System.Text.Json`**의 `JsonSerializer`를 씁니다. `JsonSerializer.Serialize(객체)`가 `JsonUtility.ToJson`과 같은 일을 합니다. 다른 점은 `JsonSerializer`가 필드가 아니라 **프로퍼티**를 JSON으로 바꾼다는 것입니다. 그래서 C# 과정 Chapter 10의 `{ get; set; }` 프로퍼티로 클래스를 만듭니다.
 
 `Program.cs`를 아래로 바꿉니다. 아직 데이터베이스 없이, 코드에 적은 세 명으로 시험합니다.
 
@@ -216,7 +216,7 @@ class Program
 
 - `class ScoreEntry`, `class ScoreList`: 09-3에서 정한 JSON 모양과 같습니다. `Entries`가 배열이 됩니다. Chapter 02의 주의처럼, 맨 바깥을 `{ }` 객체로 감싸 두어야 Unity의 `JsonUtility`가 읽을 수 있습니다.
 - `= "";`와 `= new List<ScoreEntry>()`: 처음 값을 넣어 둡니다. 넣지 않으면 Visual Studio가 C# 과정 Chapter 26의 null 경고를 띄웁니다.
-- `JsonOptions`: `JsonSerializer`는 따로 정하지 않으면 한글을 `서아`처럼 번호로 바꿔 적습니다. 틀린 것은 아니지만 사람이 읽기 어려우므로 모든 글자를 그대로 쓰게 설정합니다. 이 설정은 바뀌지 않으므로 `static readonly`로 한 번만 만듭니다. `readonly`는 처음 넣은 뒤 다시 대입하지 못하게 막는 표시입니다.
+- `JsonOptions`: `JsonSerializer`는 따로 정하지 않으면 한글을 `\uC11C\uC544`처럼 번호로 바꿔 적습니다. 틀린 것은 아니지만 사람이 읽기 어려우므로 모든 글자를 그대로 쓰게 설정합니다. 이 설정은 바뀌지 않으므로 `static readonly`로 한 번만 만듭니다. `readonly`는 처음 넣은 뒤 다시 대입하지 못하게 막는 표시입니다.
 - `request.Url?.AbsolutePath ?? ""`: 주소에서 경로 `/scores`만 꺼냅니다. `?limit=3` 같은 쿼리 문자열은 빠집니다. `Url`이 `null`일 수 있다고 알려져 있어 C# 과정 Chapter 26의 `?.`와 `??`로 받습니다.
 - `Send`: 상태 코드와 JSON 본문을 보내는 일을 함수로 묶었습니다. 이제 `Content-Type`은 JSON이라는 뜻의 `application/json`입니다.
 - 404 본문의 `\"`: C# 문자열 안에서 JSON의 큰따옴표를 적는 방법입니다. Chapter 02와 같습니다.
@@ -627,36 +627,110 @@ GET /scores
 4. 09-6으로 바꿔 명령 프롬프트의 `curl`로 점수를 올리고, 잘못된 본문이 400으로 거절되는지 `-i`를 붙여 상태 코드까지 확인한다.
 5. NuGet으로 Microsoft.Data.Sqlite를 설치하고 09-7로 바꾼다. 점수 넷을 올리고 등수와 랭킹을 확인한다.
 6. 서버를 껐다 켜도 랭킹이 남는지 확인하고, `bin\Debug` 아래의 `ranking.db`를 DB Browser로 열어 `scores` 테이블을 본다. 본 뒤에는 DB Browser를 닫는다.
-7. 다음 장에서 Unity가 이 서버를 쓰므로 서버 프로젝트를 지우지 않는다.
+7. Chapter 10에서 Unity가 이 서버를 쓰므로 서버 프로젝트를 지우지 않는다.
 
-이 장에서는 브라우저와 `curl`로 요청을 보내는 작은 랭킹 서버까지입니다. Unity의 Lantern에서 요청을 보내고 받은 랭킹을 화면에 보여 주는 일은 다음 장에서 합니다.
+## 연습문제
 
-### 연습문제
+### 1. 요청별 상태 코드
 
-**문제 1**
-- 문제: 아래 요청마다 서버가 돌려주는 상태 코드를 쓰세요. (가) `GET /scores`, (나) `GET /score`, (다) 본문 `{"Name":"Arin","Score":-5}`인 `POST /scores`, (라) 본문 `{"Name":"Arin","Score":300}`인 `POST /scores`
+아래 요청마다 서버가 돌려주는 상태 코드를 쓰세요. (가) `GET /scores`, (나) `GET /score`, (다) 본문 `{"Name":"Arin","Score":-5}`인 `POST /scores`, (라) 본문 `{"Name":"Arin","Score":300}`인 `POST /scores`
+
 - 입력: 09-7의 서버
 - 출력: 네 줄. 예 `(가) 200`
 - 조건: 09-2의 상태 코드 표 기준
 
-**문제 2**
-- 문제: `GET /scores/count`를 보내면 저장된 점수의 개수를 `{"Count":4}`처럼 돌려주는 기능을 더하세요.
+<details><summary>정답</summary>
+
+(가) 200, (나) 경로가 달라 404, (다) 점수가 음수라 400, (라) 201
+
+</details>
+
+### 2. 점수 개수 알려 주기
+
+`GET /scores/count`를 보내면 저장된 점수의 개수를 `{"Count":4}`처럼 돌려주는 기능을 더하세요.
+
 - 입력: 브라우저 주소창에 `http://localhost:5000/scores/count`
 - 출력: 09-7의 네 명을 올렸다면 `{"Count":4}`
 - 조건: `class CountResult { public int Count { get; set; } }`를 만들고, `SELECT COUNT(*)`와 `ExecuteScalar()` 사용. `if`의 경로 비교를 하나 더할 것
 
-**문제 3**
-- 문제: 이름이 `admin`인 점수는 받지 않도록 POST 검사에 조건을 더하세요. 거절할 때는 400과 `{"Error":"쓸 수 없는 이름입니다"}`를 돌려줍니다.
+<details><summary>정답</summary>
+
+09-7의 `Program.cs`에서 세 곳을 고칩니다. 먼저 결과를 담을 클래스를 `SubmitResult` 아래에 더합니다.
+
+```csharp
+class CountResult
+{
+    public int Count { get; set; }
+}
+```
+
+다음으로 `Main`의 `if` 사슬에 경로 비교를 하나 더합니다.
+
+```csharp
+if (request.HttpMethod == "GET" && path == "/scores")
+{
+    HandleGet(context);
+}
+else if (request.HttpMethod == "POST" && path == "/scores")
+{
+    HandlePost(context);
+}
+else if (request.HttpMethod == "GET" && path == "/scores/count")
+{
+    HandleCount(context);
+}
+else
+{
+    Send(context.Response, 404, "{\"Error\":\"없는 주소입니다\"}");
+}
+```
+
+마지막으로 `HandlePost` 아래에 `HandleCount` 메서드를 더합니다.
+
+```csharp
+static void HandleCount(HttpListenerContext context)
+{
+    int count;
+    using (SqliteConnection connection = new SqliteConnection(ConnectionString))
+    {
+        connection.Open();
+        using (SqliteCommand command = connection.CreateCommand())
+        {
+            command.CommandText = "SELECT COUNT(*) FROM scores";
+            count = Convert.ToInt32(command.ExecuteScalar());
+        }
+    }
+    Send(context.Response, 200, JsonSerializer.Serialize(new CountResult { Count = count }, JsonOptions));
+}
+```
+
+네 명을 올린 상태에서 주소를 열면 `{"Count":4}`가 나옵니다.
+
+</details>
+
+### 3. 쓸 수 없는 이름 거절
+
+이름이 `admin`인 점수는 받지 않도록 POST 검사에 조건을 더하세요. 거절할 때는 400과 `{"Error":"쓸 수 없는 이름입니다"}`를 돌려줍니다.
+
 - 입력: `curl -X POST -d "{\"Name\":\"admin\",\"Score\":10}" http://localhost:5000/scores`
 - 출력: `{"Error":"쓸 수 없는 이름입니다"}`
 - 조건: 기존 검사 `if`와 따로 두어, 오류 문장이 구별되게 할 것
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 문제 1: (가) 200, (나) 경로가 달라 404, (다) 점수가 음수라 400, (라) 201
-- 문제 2: `Main`의 `if` 사슬에 `else if (request.HttpMethod == "GET" && path == "/scores/count") { … }`를 넣고, 그 안에서 `SELECT COUNT(*) FROM scores`를 `Convert.ToInt32(command.ExecuteScalar())`로 읽어 `Send(context.Response, 200, JsonSerializer.Serialize(new CountResult { Count = count }, JsonOptions));`
-- 문제 3: 기존 검사 `if` 다음에 `if (entry.Name == "admin") { Send(context.Response, 400, "{\"Error\":\"쓸 수 없는 이름입니다\"}"); return; }`
-- 공통: 서버는 요청마다 메서드와 경로로 갈래를 나누고, 받은 데이터는 늘 검사하며, 결과를 상태 코드와 JSON 본문으로 돌려준다.
+기존 검사 `if` 다음에 아래를 넣습니다.
+
+```csharp
+if (entry.Name == "admin")
+{
+    Send(context.Response, 400, "{\"Error\":\"쓸 수 없는 이름입니다\"}");
+    return;
+}
+```
+
+공통으로, 서버는 요청마다 메서드와 경로로 갈래를 나누고, 받은 데이터는 늘 검사하며, 결과를 상태 코드와 JSON 본문으로 돌려줍니다.
+
+</details>
 
 ---
 
