@@ -9,7 +9,7 @@
 
 ## 본문
 
-이 장은 Chapter 35를 마친 뒤 진행합니다. Chapter 35의 Player Settings와 Build Profiles를 그대로 이어서 씁니다. 준비물은 Android 휴대폰 한 대와, 충전만 되는 것이 아니라 **데이터도 주고받는** USB 케이블입니다.
+Chapter 35에서 정한 Player Settings와 Build Profiles를 그대로 이어서 씁니다. 준비물은 Android 휴대폰 한 대와, 충전만 되는 것이 아니라 **데이터도 주고받는** USB 케이블입니다.
 
 ### 36-1 휴대폰에서 돌리려면
 
@@ -17,7 +17,7 @@ Chapter 35에서 만든 `Bastion.exe`는 Windows에서만 실행됩니다. 휴�
 
 그런데 휴대폰에서 바로 막히는 곳이 셋 있습니다.
 
-| 막히는 곳 | 해결 | 이 장 |
+| 막히는 곳 | 해결 | 절 |
 |---|---|---|
 | 휴대폰용으로 빌드하는 기능이 설치되어 있지 않다 | Android 모듈을 더하고 플랫폼을 바꾼다 | 36-2 ~ 36-5 |
 | 키보드와 게임패드가 없다 | 화면에 조이스틱과 버튼을 그린다 | 36-6 ~ 36-8 |
@@ -25,14 +25,14 @@ Chapter 35에서 만든 `Bastion.exe`는 Windows에서만 실행됩니다. 휴�
 
 ### 36-2 Android Build Support 모듈 더하기
 
-Chapter 01에서 에디터를 설치할 때 **Windows Build Support** 모듈을 함께 넣었습니다. Android용으로 빌드하려면 같은 자리에서 Android 모듈을 더합니다.
+Chapter 01에서 에디터를 설치할 때 **Windows Build Support (IL2CPP)** 모듈을 함께 넣었습니다. Android용으로 빌드하려면 같은 자리에서 Android 모듈을 더합니다.
 
 1. Unity 에디터를 닫고 Unity Hub를 연다.
 2. 왼쪽 **설치**(Installs)를 누르고, 쓰고 있는 Unity 6000.6 오른쪽의 **관리**(Manage)를 눌러 **모듈 관리**(Manage modules)를 고른다.
 3. 목록에서 **Android Build Support**를 체크한다. 왼쪽 화살표로 펼쳐 **OpenJDK**와 **Android SDK & NDK Tools**도 체크되어 있는지 확인한다.
 4. 다음으로 넘어가 약관 화면이 나오면 내용을 읽고, 동의하면 동의 칸을 체크한 뒤 **설치**(Install)를 누른다.
 
-![Unity Hub의 모듈 추가 창: 1 Android Build Support 체크, 2 펼친 아래의 OpenJDK와 Android SDK & NDK Tools, 3 설치에 필요한 디스크 용량](./img/36-hub-android-module.png)
+![Unity Hub의 모듈 관리 창: 1 Android Build Support 체크, 2 펼친 아래의 OpenJDK와 Android SDK & NDK Tools, 3 설치에 필요한 디스크 용량](./img/36-hub-android-module.png)
 
 Android 앱을 만들려면 Google이 내놓은 개발 도구 묶음이 필요합니다. **Android SDK & NDK Tools**가 그 묶음이고, **OpenJDK**는 그 도구들이 돌아가는 데 필요한 프로그램입니다. 셋을 합치면 몇 GB가 되므로 내려받는 데 시간이 걸립니다. 다 끝나면 설치 목록의 6000.6 아래에 Android 아이콘이 붙습니다.
 
@@ -286,33 +286,49 @@ namespace Bastion.UI
 9. Run Device에 휴대폰을 고르고 Build And Run으로 `Builds/Android/Bastion.apk`를 만든다.
 10. 휴대폰에서 타이틀부터 보스까지 터치로 해 본다. 스틱을 끌면서 다른 손가락으로 점프가 되는지 확인한다.
 
-이 장에서는 Bastion을 Android 휴대폰에서 터치로 끝까지 할 수 있게 만드는 것까지입니다. Google Play 같은 앱 마켓에 올리는 일은 이 과정에서 다루지 않습니다.
+여기까지 하면 Bastion을 Android 휴대폰에서 터치로 끝까지 할 수 있습니다. Google Play 같은 앱 마켓에 올리는 일은 이 과정에서 다루지 않습니다.
 
-### 연습문제
+## 연습문제
 
-**문제 1**
-- 문제: 패키지 이름 후보 넷 가운데 쓸 수 있는 것을 고르고, 나머지가 안 되는 이유를 하나씩 쓰세요.
-- 입력: `com.myname.bastion`, `com.my-name.bastion`, `com.김기사.bastion`, `com.myname.2bastion`
-- 출력: 쓸 수 있는 이름 하나와, 나머지 셋이 안 되는 이유
-- 조건: 36-4의 규칙으로 판단할 것
+### 1. 쓸 수 있는 패키지 이름
 
-**문제 2**
-- 문제: 화면 버튼을 하나 더 만들어, 누르면 Chapter 06의 `Jump` 액션이 아니라 `Attack` 액션이 움직이게 하려면 무엇을 바꾸면 되는지 쓰세요. 코드를 고쳐야 하는지도 쓰세요.
-- 입력: On-Screen Button을 붙인 새 Image
-- 출력: 바꿀 칸 이름과 고를 값, 코드 수정 여부
-- 조건: 가짜 게임패드라는 생각으로 설명할 것
+패키지 이름 후보 넷 가운데 쓸 수 있는 것을 고르고, 나머지가 안 되는 이유를 하나씩 쓰세요. 36-4의 규칙으로 판단합니다.
 
-**문제 3**
-- 문제: 가로 2340, 세로 1080인 휴대폰에서 Canvas Scaler의 Match를 0으로 둘 때와 1로 둘 때 UI 화면의 높이를 각각 구하세요.
-- 입력: Reference Resolution 1920 × 1080
-- 출력: Match 0일 때와 1일 때의 UI 화면 높이(정수로 반올림)
-- 조건: Match 0은 너비 비율, Match 1은 높이 비율로 배율을 정한다
+- `com.myname.bastion`
+- `com.my-name.bastion`
+- `com.김기사.bastion`
+- `com.myname.2bastion`
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- 문제 1: `com.myname.bastion`만 된다. `-`는 쓸 수 없고, 한글도 쓸 수 없고, `2bastion`처럼 칸이 숫자로 시작하면 안 된다.
-- 문제 2: On-Screen Button의 Control Path를 `Button West [Gamepad]`로 고른다. `Attack` 액션에 이미 그 게임패드 버튼이 바인딩되어 있으므로 코드는 고치지 않는다.
-- 문제 3: Match 0이면 배율이 2340 ÷ 1920 ≈ 1.22라서 높이는 1080 ÷ 1.22 ≈ 886으로 줄고, Match 1이면 배율 1이라 높이 1080 그대로다.
+`com.myname.bastion`만 쓸 수 있습니다.
+
+- `com.my-name.bastion`: `-`는 쓸 수 없습니다.
+- `com.김기사.bastion`: 한글은 쓸 수 없습니다.
+- `com.myname.2bastion`: 점으로 나눈 칸마다 영어 소문자로 시작해야 하는데 `2bastion`은 숫자로 시작합니다.
+
+</details>
+
+### 2. 공격 버튼 하나 더 만들기
+
+On-Screen Button을 붙인 새 Image를 하나 더 만들어, 누르면 `Jump` 액션이 아니라 `Attack` 액션이 움직이게 하려고 합니다. 바꿀 칸 이름과 고를 값을 쓰고, 코드를 고쳐야 하는지도 가짜 게임패드라는 생각으로 설명하세요.
+
+<details><summary>정답</summary>
+
+On-Screen Button의 **Control Path**에서 **Gamepad > Button West**(`Button West [Gamepad]`)를 고릅니다. 버튼을 누르면 Input System은 게임패드의 West 버튼이 눌렸다고 알립니다. `Attack` 액션에는 Chapter 18에서 이미 `Button West [Gamepad]` 바인딩을 넣었으므로 그대로 `Attack`이 움직입니다. 코드는 고치지 않습니다.
+
+</details>
+
+### 3. Match에 따른 UI 화면 높이
+
+가로 2340, 세로 1080인 휴대폰에서 Canvas Scaler의 Reference Resolution이 1920 × 1080일 때, Match를 0으로 둘 때와 1로 둘 때 UI 화면의 높이를 각각 구하세요. Match 0은 너비 비율, Match 1은 높이 비율로 배율을 정하고, 높이는 정수로 반올림합니다.
+
+<details><summary>정답</summary>
+
+- Match 0: 배율이 2340 ÷ 1920 ≈ 1.22입니다. 높이는 1080 ÷ 1.22 ≈ 886으로 줄어듭니다.
+- Match 1: 배율이 1080 ÷ 1080 = 1입니다. 높이는 1080 그대로입니다.
+
+</details>
 
 ---
 

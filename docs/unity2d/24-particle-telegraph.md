@@ -39,7 +39,7 @@ Particle System의 설정은 **모듈**이라는 묶음으로 나뉩니다. 맨 
 
 `Assets/_Bastion/Prefabs/FX` 폴더에 예고용 입자를 만듭니다. 완성본의 `AttackTelegraph` 설정입니다.
 
-1. **+ > Effects > Particle System**으로 만들고 이름을 `AttackTelegraph`로 바꾼다.
+1. **+ > Effects > Particle System**으로 만들고 이름을 `AttackTelegraph`로 바꾼다. Transform의 Rotation X를 `-90`에서 `0`으로 바꾼다. 새 Particle System은 입자를 위로 뿜도록 X축으로 눕혀서 만들어지는데, 그대로 두면 Shape의 원이 화면 안쪽으로 누워 2D 화면에서는 가로 선처럼 보인다.
 2. **Main**: Duration 1, Looping 체크, Start Lifetime `0.45`, Start Speed `0`, Start Size `0.18 ~ 0.32`(오른쪽 화살표로 **Random Between Two Constants**), Start Color 연한 노랑에서 주황 사이, Simulation Space `Local`, **Play On Awake 끄기**.
 3. **Emission**: Rate over Time `110`.
 4. **Shape**: Shape `Circle`, Radius `1.1`, Radius Thickness `0`. 원의 테두리에서만 입자가 생긴다.
@@ -120,8 +120,10 @@ namespace Bastion.Combat
 #### 코드 해석
 
 - `Play(duration)`: 남아 있던 입자를 지우고(`Clear`) 새로 뿜기 시작해(`Play`), `duration`초 뒤에 멈춥니다. Chapter 20의 코루틴을 씁니다.
-- `Stop`: 기본은 **뿜기만 멈추고**(`StopEmitting`) 이미 나온 입자는 끝까지 살게 둡니다. 그래야 마지막 입자들이 중심으로 모여 사라지는 모습이 보입니다. `clearOnEnd`를 켜면 즉시 지웁니다.
+- `Stop`: 기본은 **뿜기만 멈추고**(`StopEmitting`) 이미 나온 입자는 끝까지 살게 둡니다. 그래야 마지막 입자들이 중심으로 모여 사라지는 모습이 보입니다. `clearOnEnd`를 켜면 즉시 지웁니다(`StopEmittingAndClear`). `Stop`의 첫 번째 값 `true`는 자식 Particle System도 함께 멈추라는 뜻입니다.
+- `IsPlaying`: `isEmitting`은 Particle System이 지금 새 입자를 뿜고 있으면 `true`입니다. 예고가 켜져 있는지 밖에서 확인할 때 씁니다.
 - `PlayCount`: 몇 번 예고했는지 셉니다. 게임에는 필요 없지만 Chapter 34의 테스트가 "공격 전에 예고가 나왔는가"를 확인할 때 씁니다.
+- `OnDisable`: 오브젝트가 꺼지면 예고도 멈춰, 꺼진 사이에 코루틴이 남지 않게 합니다.
 
 ### 24-5 적에 연결하기
 
@@ -148,7 +150,15 @@ void StopTelegraph()
 }
 ```
 
-맞거나 죽으면 공격이 취소되므로 예고도 멈춥니다. `OnDamaged`와 `OnDied`의 첫 줄에 `StopTelegraph();`를 넣습니다. 방패로 막을 때도 공격이 끊기므로, Chapter 22의 `OnBlocked`도 방어 상태로 바꾸기 전에 `StopTelegraph();`를 부르도록 고칩니다.
+맞거나 죽으면 공격이 취소되므로 예고도 멈춥니다. `OnDamaged`와 `OnDied`의 첫 줄에 `StopTelegraph();`를 넣습니다. 방패로 막을 때도 공격이 끊기므로, Chapter 22의 `OnBlocked`도 방어 상태로 바꾸기 전에 `StopTelegraph();`를 부르도록 고칩니다. 한 줄짜리 `=>` 함수였으므로 중괄호 본문으로 바꿉니다.
+
+```csharp
+void OnBlocked(DamageInfo info)
+{
+    StopTelegraph();
+    StateMachine.ChangeState(BlockState);
+}
+```
 
 마지막으로 공격을 시작하는 순간 예고를 켭니다. `MeleeEnemy`의 `AttackState.Enter`와 `RangedEnemy`의 `CastState.Enter` 끝에 한 줄씩 추가합니다.
 
@@ -169,15 +179,37 @@ Enemy.PlayTelegraph(Enemy.Data.Attack.ActiveStart);
 
 함정의 불기둥(Chapter 26)과 보스(다음 장)도 같은 예고 컴포넌트를 씁니다. 완성본의 `FireTelegraph`는 불티가 위로 뿜어지게, `AttackTelegraph_Boss`는 더 크고 분홍색으로 바꾼 같은 구조의 입자입니다. 두 프리팹은 완성본에서 가져오거나, `AttackTelegraph` 프리팹을 복제(`Ctrl + D`)해 이름을 바꾸고 색, 크기, 입자가 움직이는 방향을 고쳐 만듭니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 반지름 2인 원에서 태어나 0.5초 뒤에 중심에 모이게 하려면 Radial 값을 얼마로 해야 하는지 쓰세요.
-2. 문제: Simulation Space를 World로 바꾸면 달려오는 해골의 예고 입자가 어떻게 보이는지 쓰세요.
-3. 문제: 예고 시간을 공격 데이터의 `ActiveStart`로 넘기면 좋은 점을 쓰세요.
+### 1. Radial 값 계산
 
-### 정답 포인트
+반지름 2인 원에서 태어나 0.5초 뒤에 중심에 모이게 하려면 Radial 값을 얼마로 해야 하는지 쓰세요.
 
-- 2 ÷ 0.5 = 4이므로 Radial -4. 입자가 태어난 자리에 남아 해골 뒤쪽으로 흩어져 무기 주변에 모이지 않는다. 판정 시작 순간과 예고가 끝나는 순간이 항상 일치하고, 공격 수치를 바꿔도 예고를 따로 고칠 필요가 없다.
+<details><summary>정답</summary>
+
+`-4`입니다. 0.5초 동안 2만큼 움직여야 하므로 1초에 2 ÷ 0.5 = 4만큼 중심 쪽으로 가야 합니다. Radial은 바깥쪽이 양수이므로 음수로 둡니다.
+
+</details>
+
+### 2. Simulation Space World
+
+Simulation Space를 World로 바꾸면 달려오는 해골의 예고 입자가 어떻게 보이는지 쓰세요.
+
+<details><summary>정답</summary>
+
+입자가 태어난 자리에 남아 해골 뒤쪽으로 흩어집니다. 해골이 움직이는 동안 무기 주변에 모이지 않아 예고로 읽기 어려워집니다.
+
+</details>
+
+### 3. ActiveStart로 넘기는 이유
+
+예고 시간을 공격 데이터의 `ActiveStart`로 넘기면 좋은 점을 쓰세요.
+
+<details><summary>정답</summary>
+
+새 입자가 멎는 순간과 공격 판정이 시작되는 순간이 항상 일치합니다. 공격 수치를 바꿔도 예고 시간을 따로 고칠 필요가 없습니다.
+
+</details>
 
 ---
 

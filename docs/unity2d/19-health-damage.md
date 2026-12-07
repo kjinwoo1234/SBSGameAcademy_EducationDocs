@@ -84,10 +84,12 @@ namespace Bastion.Combat
 #### 코드 해석
 
 - `: MonoBehaviour, IDamageable`: 컴포넌트이면서 Chapter 18의 "맞을 수 있는 대상" 약속을 지킵니다. 그래서 `HitboxQuery`가 `Health`를 찾아 피해를 줄 수 있습니다.
-- `InvincibleUntil`: 이 시각까지는 무적입니다. 무적을 "남은 시간"이 아니라 "끝나는 시각"으로 저장하면 매 프레임 시간을 빼 줄 필요가 없고, 피격 무적과 구르기 무적이 겹쳐도 더 늦은 시각만 남기면 됩니다.
+- `InvincibleUntil`: 이 시각까지는 무적입니다. 무적을 "남은 시간"이 아니라 "끝나는 시각"으로 저장하면 매 프레임 시간을 빼 줄 필요가 없고, 피격 무적과 구르기 무적이 겹쳐도 더 늦은 시각만 남기면 됩니다. 처음 값 `float.NegativeInfinity`는 음의 무한대로, 어떤 시각보다도 이르므로 시작할 때는 무적이 아닙니다.
 - `TakeDamage`: 죽었거나 무적이면 무시하고, 방어(`BlockFilter`)에 걸리면 `Blocked`만 알리고, 아니면 체력을 줄이고 `Changed`, `Damaged`를 알린 뒤 0이 되면 `Died`까지 알립니다. 실제로 피해가 들어갔는지를 `bool`로 돌려줍니다.
 - `event Action<DamageInfo> Damaged`: **이벤트**는 "일이 생기면 알려 줄 테니 듣고 싶은 함수를 등록하라"는 통로입니다. `Action<T>`는 값 하나를 받는 함수 모양입니다. C# 과정에서 배운 `event`와 같습니다.
-- `BlockFilter`: 함수를 담는 칸입니다. 해골 병사가 "정면에서 온 공격이면 30% 확률로 막는다"는 함수를 넣어 둡니다(Chapter 22). `Health`는 방어 규칙을 몰라도 됩니다.
+- `event Action<int, int> Changed`: 체력이 바뀔 때마다 현재 체력과 최대 체력 두 값을 알립니다. Chapter 28의 체력바가 이 이벤트를 듣습니다.
+- `?.Invoke(...)`: 이벤트에 등록된 함수가 하나도 없으면 `null`이므로, `null`이 아닐 때만 부릅니다.
+- `BlockFilter`: 함수를 담는 칸입니다. `Func<DamageInfo, bool>`은 `DamageInfo` 하나를 받아 `bool`을 돌려주는 함수 모양입니다. 해골 병사가 "정면에서 온 공격이면 30% 확률로 막는다"는 함수를 넣어 둡니다(Chapter 22). `Health`는 방어 규칙을 몰라도 됩니다.
 - `ResetHealth`: 체크포인트에서 체력을 채울 때 씁니다(Chapter 26).
 
 Chapter 18의 허수아비에서 `TrainingDummy`를 떼고 `Health`를 붙여 보세요. Max Health를 30으로 두고 세 번 때리면 `IsDead`가 되어 더 이상 맞지 않습니다.
@@ -173,7 +175,7 @@ namespace Bastion.Player
 
 #### 코드 해석
 
-- `Begin`: 맞으면 0.3초 동안 피격 상태가 되고, 0.8초 동안 무적입니다. 공격이 온 방향(`info.Direction`)으로 비스듬히 위로 밀려납니다. 방향 정보가 없으면 바라보는 반대쪽으로 밀립니다.
+- `Begin`: Chapter 18의 `PlayerCombatData`에 미리 넣어 둔 Hurt 값(`HurtDuration` 0.3, `HurtInvincibleTime` 0.8, `HurtKnockback` 6)을 씁니다. 맞으면 0.3초 동안 피격 상태가 되고, 0.8초 동안 무적입니다. 공격이 온 방향(`info.Direction`)으로 비스듬히 위로 밀려납니다. 방향 정보가 없으면 바라보는 반대쪽으로 밀립니다.
 - 피격 상태에는 이동, 점프, 공격 코드가 없으므로 경직 동안 아무것도 못 합니다. 0.3초가 지나면 이동 상태로 돌아가지만 무적은 0.8초까지 남아, 연달아 맞지 않고 빠져나올 시간이 생깁니다.
 - 사망 상태는 가로 속도를 서서히 줄이고 중력만 받습니다. 다른 상태로 나가는 코드가 없으므로 다시 일어나지 않습니다. 재시작은 Chapter 29에서 만듭니다.
 
@@ -242,9 +244,20 @@ using Bastion.Core;   // 파일 맨 위의 using 줄에 추가 (IState)
 static readonly int HurtState = Animator.StringToHash("Hurt");
 static readonly int DeathState = Animator.StringToHash("Death");
 
-// OnEnable / OnDisable에 추가
-player.StateMachine.StateChanged += OnStateChanged;
-player.StateMachine.StateChanged -= OnStateChanged;
+// OnEnable / OnDisable에 한 줄씩 추가해 아래 모양이 되게 한다
+void OnEnable()
+{
+    player.AirJumped += OnAirJumped;
+    player.AttackStarted += OnAttackStarted;
+    player.StateMachine.StateChanged += OnStateChanged;
+}
+
+void OnDisable()
+{
+    player.AirJumped -= OnAirJumped;
+    player.AttackStarted -= OnAttackStarted;
+    player.StateMachine.StateChanged -= OnStateChanged;
+}
 
 void OnStateChanged(IState previous, IState next)
 {
@@ -270,16 +283,37 @@ animator.SetBool(InAction, state == player.AttackState || state == player.HurtSt
 
 맞고 때리는 판정은 완성되었지만 아직 손맛이 밋밋합니다. 다음 장에서 화면 멈춤, 흔들림, 깜빡임으로 타격감을 더합니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: `Health`가 피격 반응을 직접 처리하지 않고 이벤트로 알리기만 하는 이유를 쓰세요.
-2. 문제: 체력 100인 플레이어가 피해 20을 받은 직후 0.5초 뒤에 피해 20을 또 받으면 체력은 얼마인지 쓰세요.  
-   - 조건: HurtInvincibleTime은 0.8초
-3. 문제: 이벤트를 `OnEnable`에서 구독했는데 `OnDisable`에서 해제하지 않으면 생길 수 있는 문제를 쓰세요.
+### 1. 이벤트로 알리는 이유
 
-### 정답 포인트
+`Health`가 피격 반응을 직접 처리하지 않고 이벤트로 알리기만 하는 이유를 쓰세요.
 
-- 맞았을 때 반응이 오브젝트마다 달라서 `Health`는 공통 부분(체력, 무적)만 맡고 반응은 듣는 쪽에 맡기기 위해서다. 80. 두 번째는 무적 시간 안이라 무시된다. 오브젝트가 꺼지거나 사라진 뒤에도 이벤트가 그 함수를 불러 오류가 나거나 엉뚱하게 동작한다.
+<details><summary>정답</summary>
+
+맞았을 때의 반응이 오브젝트마다 다르기 때문입니다. `Health`는 공통 부분인 체력과 무적만 맡고, 밀려나기나 방어 같은 반응은 이벤트를 듣는 쪽 컴포넌트에 맡깁니다.
+
+</details>
+
+### 2. 무적 시간 안의 두 번째 피해
+
+체력 100인 플레이어가 피해 20을 받고, 0.5초 뒤에 피해 20을 또 받으면 체력은 얼마인지 쓰세요. `HurtInvincibleTime`은 0.8초입니다.
+
+<details><summary>정답</summary>
+
+80입니다. 첫 피해 뒤 0.8초 동안 무적이므로 0.5초 뒤의 두 번째 피해는 `TakeDamage`에서 무시되고 `false`가 돌아옵니다.
+
+</details>
+
+### 3. 구독 해제를 빠뜨리면
+
+이벤트를 `OnEnable`에서 구독했는데 `OnDisable`에서 해제하지 않으면 생길 수 있는 문제를 쓰세요.
+
+<details><summary>정답</summary>
+
+오브젝트가 꺼지거나 사라진 뒤에도 이벤트가 그 함수를 불러, 오류가 나거나 꺼진 오브젝트가 엉뚱하게 반응합니다.
+
+</details>
 
 ---
 

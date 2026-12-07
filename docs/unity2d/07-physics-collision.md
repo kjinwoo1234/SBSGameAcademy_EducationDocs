@@ -11,7 +11,7 @@
 
 ### 07-1 물리 엔진이 하는 일
 
-Chapter 06의 기사는 바닥 끝을 지나도 허공을 걷고, 벽도 그냥 통과합니다. 위치를 직접 바꾸기만 했기 때문입니다. 떨어지고, 부딪히고, 밀리는 계산을 매번 직접 하려면 끝이 없습니다.
+Chapter 06의 기사는 바닥 끝을 지나도 허공을 걷고, 앞에 벽을 세워도 그냥 통과합니다. 위치를 직접 바꾸기만 했기 때문입니다. 떨어지고, 부딪히고, 밀리는 계산을 매번 직접 하려면 끝이 없습니다.
 
 Unity에는 이런 계산을 대신하는 **물리 엔진**이 들어 있습니다. 물리 엔진에 맡길 오브젝트에는 두 종류의 컴포넌트를 붙입니다.
 
@@ -40,7 +40,7 @@ Unity에는 이런 계산을 대신하는 **물리 엔진**이 들어 있습니�
 
 ![콜라이더(흰 캡슐 선)가 기사 그림보다 오른쪽으로 치우친 모습](./img/07-collider-offset-before.png)
 
-기사 그림이 120×80 칸의 가운데가 아니라 조금 왼쪽에 그려져 있기 때문입니다. 그림을 고치는 대신 `Visual`의 Position X를 `0.34375`로 옮겨 그림을 콜라이더에 맞춥니다. 이 값은 그림이 치우친 5.5픽셀을 유닛으로 바꾼 것(5.5 ÷ 16)입니다. **판정(콜라이더)이 기준이고 그림은 그 위에 맞춰 얹는다**는 생각은 앞으로도 계속 씁니다.
+기사 그림이 120×80 칸의 가운데가 아니라 조금 왼쪽에 그려져 있기 때문입니다. 그림을 고치는 대신 `Visual`의 Position X를 `0.34375`로 옮겨 그림을 콜라이더에 맞춥니다. 이 값은 그림이 치우친 5.5픽셀을 유닛으로 바꾼 것입니다. Chapter 05에서 Pixels Per Unit을 16으로 두었으므로 5.5 ÷ 16 = 0.34375유닛입니다. **판정(콜라이더)이 기준이고 그림은 그 위에 맞춰 얹는다**는 생각은 앞으로도 계속 씁니다.
 
 ![충돌 범위: 1 기사 그림과 맞춘 캡슐 콜라이더, 2 바닥, 3 벽](./img/07-collider-gizmo.png)
 
@@ -103,9 +103,11 @@ namespace Bastion.Player
 
 #### 코드 해석
 
+- `[RequireComponent(typeof(Rigidbody2D), typeof(PlayerInputReader))]`: 꼭 함께 있어야 할 컴포넌트를 쉼표로 여러 개 적을 수 있습니다. 이제 `Rigidbody2D`도 반드시 붙어 있게 됩니다.
+- `body = GetComponent<Rigidbody2D>()`: `PlayerInputReader`를 찾을 때와 같은 방법으로, 같은 오브젝트의 Rigidbody 2D를 `Awake`에서 한 번 찾아 둡니다.
 - `body.linearVelocity`: Rigidbody의 속도입니다. `Vector2`로 (가로, 세로) 속도를 1초당 유닛 단위로 정합니다. 속도는 "1초에 이만큼"이라 `Time.deltaTime`을 곱하지 않습니다. 물리 엔진이 시간에 맞춰 위치를 옮깁니다.
 - `new Vector2(input.MoveX * moveSpeed, body.linearVelocity.y)`: 가로 속도는 입력으로 정하고, 세로 속도는 지금 값을 그대로 둡니다. 세로까지 0으로 덮어쓰면 중력으로 떨어지던 속도가 매번 지워져 공중에 둥둥 뜹니다.
-- `FixedUpdate()`: 물리 계산 직전에 실행되는 이벤트 함수입니다.
+- `FixedUpdate()`: 물리 계산 직전에 실행되는 이벤트 함수입니다. 위치를 직접 바꾸던 줄은 지웠고, `Update`에는 방향 바꾸기만 남았습니다.
 
 ### 07-4 Update와 FixedUpdate
 
@@ -132,7 +134,7 @@ Unity는 화면 그리기와 물리 계산을 서로 다른 박자로 돌립니�
 2. `Data`에서 **Create > 2D > Physics Material 2D**를 눌러 `NoFriction`을 만들고, Inspector에서 **Friction**을 `0`으로 둔다.
 3. `Player`의 Capsule Collider 2D **Material** 칸에 `NoFriction`을 넣는다.
 
-마지막으로 **Collision Detection**을 `Continuous`로 둡니다. 빠르게 움직이는 물체가 한 프레임 사이에 얇은 벽을 건너뛰어 통과하는 일을 막아 줍니다.
+마지막으로 **Collision Detection**을 `Continuous`로 둡니다. 빠르게 움직이는 물체가 물리 계산 한 번과 다음 한 번 사이에 얇은 벽을 건너뛰어 통과하는 일을 막아 줍니다.
 
 ![Player의 물리 설정: 1 Body Type Dynamic, 2 Gravity Scale, 3 Collision Detection Continuous, 4 Interpolate, 5 Constraints(Freeze Rotation Z), 6 콜라이더 Material NoFriction, 7 Offset과 Size](./img/07-rigidbody-collider.png)
 
@@ -153,19 +155,46 @@ Unity는 화면 그리기와 물리 계산을 서로 다른 박자로 돌립니�
 4. `PlayerController`를 속도 방식으로 고치고 실행해, 벽에 막히고 바닥 끝에서 떨어지는지 확인한다.
 5. Freeze Rotation Z를 잠깐 꺼서 벽 모서리에 부딪힐 때 넘어지는 것을 확인한 뒤 다시 켠다.
 
-이제 기사가 땅을 딛고 섰습니다. 다음 장에서는 점프를 만들고, "지금 바닥에 서 있는가"를 판단하는 방법을 배웁니다.
+이제 기사가 땅을 딛고 서고, 벽에 막히고, 바닥 끝에서 떨어집니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 바닥, 벽, 플레이어 중 Rigidbody 2D가 필요한 것과 Collider 2D가 필요한 것을 각각 쓰세요.
-2. 문제: 아래 코드의 문제를 찾아 고치세요.  
-   - 입력: `void FixedUpdate() { body.linearVelocity = new Vector2(input.MoveX * moveSpeed, 0f); }`
-   - 출력: 문제 설명 한 줄과 고친 코드
-3. 문제: 키 입력은 `Update`에서, 속도 변경은 `FixedUpdate`에서 하는 이유를 각각 한 문장으로 쓰세요.
+### 1. Rigidbody와 Collider 구분
 
-### 정답 포인트
+바닥, 벽, 플레이어 중 Rigidbody 2D가 필요한 것과 Collider 2D가 필요한 것을 각각 쓰세요.
 
-- Rigidbody 2D는 플레이어만, Collider 2D는 셋 다. 세로 속도를 0으로 덮어써 중력으로 떨어지지 않으므로 `body.linearVelocity.y`로 둔다. 입력은 매 화면 프레임 확인해야 놓치지 않고, 물리는 고정 간격으로 계산되므로 속도 변경도 그 박자에 맞춘다.
+<details><summary>정답</summary>
+
+Rigidbody 2D는 플레이어만 필요하고, Collider 2D는 셋 모두 필요합니다.
+
+</details>
+
+### 2. FixedUpdate 속도 코드 고치기
+
+아래 코드의 문제를 찾아 고치세요.
+
+- 입력: `void FixedUpdate() { body.linearVelocity = new Vector2(input.MoveX * moveSpeed, 0f); }`
+- 출력: 문제 설명 한 줄과 고친 코드
+
+<details><summary>정답</summary>
+
+세로 속도를 0으로 덮어써서 중력으로 떨어지지 않습니다. 세로 속도는 `body.linearVelocity.y`로 그대로 둡니다.
+
+```csharp
+void FixedUpdate() { body.linearVelocity = new Vector2(input.MoveX * moveSpeed, body.linearVelocity.y); }
+```
+
+</details>
+
+### 3. Update와 FixedUpdate 역할
+
+키 입력은 `Update`에서, 속도 변경은 `FixedUpdate`에서 하는 이유를 각각 한 문장으로 쓰세요.
+
+<details><summary>정답</summary>
+
+입력은 매 화면 프레임 확인해야 놓치지 않고, 물리는 고정 간격으로 계산되므로 속도 변경도 그 박자에 맞춥니다.
+
+</details>
 
 ---
 

@@ -39,7 +39,7 @@ IEnumerator Flash()
 StartCoroutine(Flash());
 ```
 
-- `IEnumerator`를 돌려주는 함수가 코루틴입니다.
+- `IEnumerator`를 돌려주는 함수가 코루틴입니다. `IEnumerator`는 `System.Collections`에 있으므로 파일 맨 위에 `using System.Collections;`를 적습니다.
 - `yield return new WaitForSeconds(0.12f);`에서 함수가 잠시 멈추고, 0.12초 뒤 Unity가 그 다음 줄부터 이어서 실행합니다.
 - `StartCoroutine(함수())`로 시작하고, `StopCoroutine`이나 `StopAllCoroutines`로 멈춥니다. 코루틴은 그것을 시작한 게임 오브젝트가 비활성화되거나 파괴되면 함께 멈춥니다. 컴포넌트의 체크만 끄는 것으로는 멈추지 않습니다.
 - `yield return null;`은 "다음 프레임까지 기다리기"입니다.
@@ -121,6 +121,7 @@ namespace Bastion.Combat
 
 - `static HitStop instance`: 히트스톱 오브젝트는 게임에 하나만 있으면 됩니다. 처음 요청이 올 때 직접 만들고(`new GameObject`, `AddComponent`), 이후에는 그것을 씁니다. 씬에 미리 놓아 둘 필요가 없습니다.
 - `DontDestroyOnLoad(go)`: 씬이 바뀌어도 이 오브젝트를 지우지 않습니다.
+- `IsStopped`: 다른 스크립트가 지금 히트스톱 중인지 물어볼 때 씁니다. `instance`가 아직 없으면 `false`입니다.
 - `Request(duration)`: 어디서든 `HitStop.Request(0.05f)`처럼 부릅니다. 이미 멈춘 중에 또 요청이 오면, 더 늦게 끝나는 쪽에 맞춥니다.
 - `Update`: `timeScale`이 0이어도 `Update`는 계속 불립니다. 멈추는 것은 시간 값과 물리 계산입니다. 그래서 여기서 실제 시간으로 끝났는지 확인할 수 있습니다.
 - `OnDestroy`: 멈춘 채로 사라지면 게임이 영원히 멈추므로 되돌려 둡니다.
@@ -194,6 +195,7 @@ namespace Bastion.Combat
 #### 코드 해석
 
 - `renderers`를 비워 두면 `GetComponentsInChildren`으로 자식의 Sprite Renderer를 모두 찾습니다. 그림이 `Visual` 자식에 있어도 됩니다.
+- `Coroutine routine`: `StartCoroutine`은 시작한 코루틴을 가리키는 `Coroutine` 값을 돌려줍니다. 이 값을 저장해 두어야 나중에 `StopCoroutine(routine)`으로 그 코루틴만 멈출 수 있습니다.
 - 이미 깜빡이는 중에 또 맞으면 앞의 코루틴을 멈추고 새로 시작합니다.
 - `WaitForSecondsRealtime`: 히트스톱으로 `timeScale`이 0이어도 실제 시간 기준으로 기다립니다. `WaitForSeconds`를 쓰면 히트스톱 동안 시간이 멈춰 깜빡임이 늘어납니다.
 - `OnDamaged(DamageInfo _)`: 받은 값을 쓰지 않을 때는 이름을 `_`로 둡니다.
@@ -278,7 +280,7 @@ namespace Bastion.Player
 - `OnAttackLanded`: 공격이 맞으면 그 동작의 `HitStop` 시간만큼 멈추고, 바라보는 방향으로 흔듭니다. 마지막 타는 더 세게 흔듭니다.
 - `OnDamaged`: 내가 맞으면 더 세게 흔들고 0.08초 멈춥니다. 맞은 쪽이 플레이어라는 것이 분명히 느껴집니다.
 - `GenerateImpulseWithVelocity(방향 × 세기)`: 그 방향으로 충격을 보냅니다. 카메라의 Listener가 받아 흔듭니다.
-- 주석의 "Awake 순서" 이야기: 여러 컴포넌트의 `Awake`가 어떤 순서로 불릴지는 정해져 있지 않습니다. 그래서 다른 컴포넌트가 `Awake`에서 채우는 값(예: `player.Health`)에 기대지 않고, 필요한 컴포넌트를 직접 `GetComponent`로 가져옵니다. 완성본 개발 중 실제로 이 문제로 오류가 났던 자리입니다.
+- 주석의 "Awake 순서" 이야기: 여러 컴포넌트의 `Awake`가 어떤 순서로 불릴지는 정해져 있지 않습니다. 그래서 다른 컴포넌트가 `Awake`에서 채우는 값(예: `player.Health`)에 기대지 않고, 필요한 컴포넌트를 직접 `GetComponent`로 가져옵니다.
 
 ![Player의 연출 컴포넌트: 1 Damage Flash(색, 시간), 2 Cinemachine Impulse Source, 3 Player Feedback(흔들림 세기, 피격 히트스톱)](./img/20-feedback-components.png)
 
@@ -290,17 +292,40 @@ namespace Bastion.Player
 4. 허수아비를 때려 보며 3타에서 멈춤과 흔들림이 가장 큰지 확인한다.
 5. `PlayerCombatData`의 HitStop을 모두 0으로 바꿔 차이를 느껴 보고 되돌린다.
 
-5번을 해 보면 숫자 몇 개가 손맛을 얼마나 바꾸는지 알 수 있습니다. 다음 장부터는 진짜 적을 만듭니다.
+5번을 해 보면 숫자 몇 개가 손맛을 얼마나 바꾸는지 알 수 있습니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: `Time.timeScale = 0`일 때 멈추는 것과 계속 실행되는 것을 하나씩 쓰세요.
-2. 문제: `DamageFlash`에서 `WaitForSecondsRealtime` 대신 `WaitForSeconds`를 쓰면 히트스톱과 겹칠 때 어떻게 되는지 쓰세요.
-3. 문제: 플레이어가 맞을 때 화면을 하얗게 번쩍이는 연출을 더하려면, 어떤 이벤트를 구독하는 새 컴포넌트를 만들면 되는지 쓰고, `PlayerController`를 고쳐야 하는지도 쓰세요.
+### 1. 멈추는 것과 계속되는 것
 
-### 정답 포인트
+`Time.timeScale = 0`일 때 멈추는 것과 계속 실행되는 것을 하나씩 쓰세요.
 
-- 멈춤: `Time.deltaTime`·물리 계산(`FixedUpdate`), 계속: `Update`·`Time.unscaledTime`. 히트스톱 동안 기다리는 시간이 흐르지 않아 그만큼 깜빡임이 길어진다. `Health.Damaged`를 구독하면 되고 `PlayerController`는 고칠 필요가 없다.
+<details><summary>정답</summary>
+
+- 멈추는 것: `Time.deltaTime`이 0이 되어 움직임이 멈추고, 물리 계산(`FixedUpdate`)도 멈춥니다.
+- 계속되는 것: `Update`는 계속 불리고, `Time.unscaledTime`도 계속 흐릅니다.
+
+</details>
+
+### 2. WaitForSeconds로 바꾸면
+
+`DamageFlash`에서 `WaitForSecondsRealtime` 대신 `WaitForSeconds`를 쓰면 히트스톱과 겹칠 때 어떻게 되는지 쓰세요.
+
+<details><summary>정답</summary>
+
+`WaitForSeconds`는 게임 시간으로 기다립니다. 히트스톱 동안은 게임 시간이 흐르지 않으므로, 실제 시간으로는 히트스톱 길이만큼 깜빡임이 길어집니다.
+
+</details>
+
+### 3. 하얀 번쩍임 더하기
+
+플레이어가 맞을 때 화면을 하얗게 번쩍이는 연출을 더하려면, 어떤 이벤트를 구독하는 새 컴포넌트를 만들면 되는지 쓰고, `PlayerController`를 고쳐야 하는지도 쓰세요.
+
+<details><summary>정답</summary>
+
+플레이어의 `Health.Damaged` 이벤트를 구독하는 새 컴포넌트를 만들면 됩니다. 로직은 이벤트만 알리고 연출은 이벤트를 듣는 구조이므로 `PlayerController`는 고칠 필요가 없습니다.
+
+</details>
 
 ---
 

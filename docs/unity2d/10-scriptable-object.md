@@ -133,8 +133,9 @@ void Jump()
 #### 코드 해석
 
 - `[SerializeField] PlayerMovementData data;`: Inspector에 에셋을 끌어다 넣는 칸이 생깁니다.
-- `public PlayerMovementData Data => data;`: 다른 스크립트(나중의 상태, 애니메이션)가 같은 수치를 읽을 수 있게 내보냅니다. 바꾸지는 못하게 읽기 전용으로 둡니다.
+- `public PlayerMovementData Data => data;`: 다른 스크립트(나중의 상태, 애니메이션)가 같은 수치를 읽을 수 있게 내보냅니다. `get`만 있는 속성이라 다른 스크립트가 연결된 에셋을 다른 에셋으로 바꿔 끼우지는 못합니다. 에셋 안의 필드는 `public`이라 값 자체는 고칠 수 있으니, 수치를 읽기만 하고 고치지 않습니다.
 - 나머지 함수도 같은 방법으로 `maxRunSpeed` → `data.MaxRunSpeed`, `Gravity` → `data.Gravity`처럼 바꿉니다. `ApplyHorizontalMovement`, `AirJump`, `ApplyGravity`, `UpdateGrounded`의 수치를 모두 `data.`으로 바꿨는지 확인합니다.
+- `PlayerController`에 있던 `Gravity`, `JumpVelocity`, `AirJumpVelocity` 세 속성도 지웁니다. 지운 필드(`jumpHeight` 등)를 쓰고 있어 그대로 두면 컴파일 오류가 납니다. 같은 계산은 이제 `PlayerMovementData`에 있습니다.
 
 코드를 바꾸고 나서 `Player`를 선택하면 PlayerController에 **Data** 칸 하나만 남습니다. 여기에 `PlayerMovementData` 에셋을 끌어다 넣습니다.
 
@@ -154,20 +155,59 @@ Chapter 01에서 플레이 모드 중 바꾼 값은 멈추면 되돌아간다고
 2. `PlayerController`의 수치 필드를 `data` 하나로 바꾸고, 수치를 쓰는 곳을 모두 `data.`으로 고친다.
 3. `Player`의 Data 칸에 에셋을 넣고 실행해, Chapter 09와 똑같이 움직이는지 확인한다.
 4. 플레이 중에 에셋의 Max Run Speed를 12로 바꾸고 멈춘다. 값이 남아 있는지 확인한 뒤 7로 되돌린다.
-5. 에셋을 복제(`Ctrl + D`)해 `PlayerMovementData_Floaty`를 만들고 Jump Height 5, Time To Jump Apex 0.6으로 바꾼다. Data 칸에 바꿔 끼워 보며 느낌을 비교한 뒤 원래 에셋으로 되돌린다.
+5. 에셋을 복제(`Ctrl + D`)하고 이름을 `PlayerMovementData_Floaty`로 바꾼 뒤 Jump Height 5, Time To Jump Apex 0.6으로 바꾼다. Data 칸에 바꿔 끼워 보며 느낌을 비교한 뒤 원래 에셋으로 되돌린다.
 
-5번처럼 에셋만 바꿔 끼우면 코드 수정 없이 전혀 다른 조작감을 시험할 수 있습니다. 이 게임은 앞으로 공격, 적, 보스의 수치도 모두 같은 방식으로 나눕니다. 다음 장부터는 레벨을 만듭니다.
+5번처럼 에셋만 바꿔 끼우면 코드 수정 없이 전혀 다른 조작감을 시험할 수 있습니다. 이 게임은 앞으로 공격, 적, 보스의 수치도 모두 같은 방식으로 나눕니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: MonoBehaviour와 ScriptableObject의 차이를 "붙는 곳"과 "용도" 기준으로 한 줄씩 쓰세요.
-2. 문제: 실행하자마자 `NullReferenceException`이 `PlayerController.FixedUpdate`에서 났습니다. 가장 먼저 의심할 곳을 쓰세요.
-3. 문제: 적의 수치를 담을 `EnemyData`를 만든다고 할 때, `[CreateAssetMenu]`의 `menuName`과 필드 두 개를 지어 코드로 쓰세요.  
-   - 조건: 필드 하나에는 `[Tooltip]`, 하나에는 `[Min]`을 붙일 것
+### 1. 두 클래스의 차이
 
-### 정답 포인트
+MonoBehaviour와 ScriptableObject의 차이를 "붙는 곳"과 "용도" 기준으로 한 줄씩 쓰세요.
 
-- MonoBehaviour는 게임 오브젝트에 붙어 동작을, ScriptableObject는 에셋 파일로 데이터를 담는다. PlayerController의 Data 칸이 비어 있는지 확인한다. 예: `[CreateAssetMenu(menuName = "Bastion/Enemy Data")] public sealed class EnemyData : ScriptableObject { [Tooltip("순찰 속도")] public float PatrolSpeed = 1.5f; [Min(0f)] public float DetectRange = 7f; }`
+<details><summary>정답</summary>
+
+- MonoBehaviour: 씬의 게임 오브젝트에 붙고, 이동이나 공격 같은 동작을 맡는다.
+- ScriptableObject: Project 창의 에셋 파일로 만들어지고, 수치나 설정 같은 데이터를 담는다.
+
+</details>
+
+### 2. 실행하자마자 나는 오류
+
+실행하자마자 `NullReferenceException`이 `PlayerController.FixedUpdate`에서 났습니다. 가장 먼저 의심할 곳을 쓰세요.
+
+<details><summary>정답</summary>
+
+`Player`를 선택해 PlayerController의 **Data** 칸이 비어 있는지 확인합니다. 칸이 비어 있으면 `data`가 null이라 `data.GroundAcceleration`을 읽는 순간 오류가 납니다.
+
+</details>
+
+### 3. 적 데이터 클래스
+
+적의 수치를 담을 `EnemyData`를 만든다고 할 때, `[CreateAssetMenu]`의 `menuName`과 필드 두 개를 지어 코드로 쓰세요.
+
+- 조건: 필드 하나에는 `[Tooltip]`, 하나에는 `[Min]`을 붙일 것
+
+<details><summary>정답</summary>
+
+```csharp
+using UnityEngine;
+
+namespace Bastion.Enemy
+{
+    [CreateAssetMenu(fileName = "EnemyData", menuName = "Bastion/Enemy Data")]
+    public sealed class EnemyData : ScriptableObject
+    {
+        [Tooltip("순찰할 때 이동 속도")]
+        public float PatrolSpeed = 1.5f;
+        [Min(0f)] public float DetectRange = 7f;
+    }
+}
+```
+
+이름과 값은 달라도 됩니다. Project 창에서 **Create > Bastion > Enemy Data**로 에셋을 만들 수 있으면 맞습니다.
+
+</details>
 
 ---
 

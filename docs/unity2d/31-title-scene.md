@@ -89,7 +89,7 @@ On Click () 목록의 **+** 를 눌러 Inspector에서 함수를 연결할 수�
 - `Automatic`: Unity가 화면 위치를 보고 위아래 버튼을 알아서 정한다.
 - `Explicit`: 위, 아래, 왼쪽, 오른쪽으로 갈 버튼을 직접 정한다.
 
-완성본은 `Explicit`로 두고 시작하기의 Select On Down에 설정, 설정의 Select On Up에 시작하기와 Select On Down에 종료를 넣었습니다. 버튼이 세 개뿐이라도 직접 정해 두면 설정 창처럼 다른 UI가 겹쳤을 때 엉뚱한 곳으로 가지 않습니다. Button의 Navigation 칸 아래 **Visualize** 버튼을 누르면 Scene 뷰에 버튼 사이의 이동이 노란 화살표로 보입니다.
+완성본은 `Explicit`로 두고 시작하기의 Select On Down에 설정, 설정의 Select On Up에 시작하기와 Select On Down에 종료, 종료의 Select On Up에 설정을 넣었습니다. 버튼이 세 개뿐이라도 직접 정해 두면 설정 창처럼 다른 UI가 겹쳤을 때 엉뚱한 곳으로 가지 않습니다. Button의 Navigation 칸 아래 **Visualize** 버튼을 누르면 Scene 뷰에 버튼 사이의 이동이 노란 화살표로 보입니다.
 
 마지막으로, **처음 선택된 버튼**이 없으면 방향키를 눌러도 아무것도 골라지지 않습니다. 화면이 열릴 때 코드에서 시작하기 버튼을 골라 둡니다.
 
@@ -173,7 +173,9 @@ namespace Bastion.UI
 - `string firstStageScene`: 불러올 씬 이름을 코드에 적지 않고 Inspector 칸으로 받습니다. 완성본은 `Stage1`을 적었습니다. 스테이지 이름이 바뀌거나 앞에 튜토리얼 씬을 넣어도 코드를 고치지 않아도 됩니다.
 - `CheckpointSystem.Clear()`: 이전 판의 체크포인트가 남아 있으면 새 게임이 중간부터 시작합니다. 새 게임은 기억을 비우고 시작합니다.
 - `SceneManager.LoadScene(이름)`: 지금 씬을 모두 내리고 그 씬을 불러옵니다. 지금 씬의 오브젝트는 모두 사라집니다.
-- `Time.timeScale = 1f`: 일시정지 메뉴에서 "타이틀로"를 고르면 `timeScale`이 0인 채로 이 씬에 올 수 있습니다. `timeScale`은 씬을 바꿔도 그대로 남는 값이라, 타이틀이 시작할 때 1로 되돌립니다.
+- `settingsPanel.Closed += OnSettingsClosed`: 설정 창이 닫힐 때 알리는 `event`에 함수를 등록합니다. `Closed`와 `Open()`은 Chapter 33의 `SettingsPanel`에 있습니다.
+- `Time.timeScale = 1f`: Chapter 33에서 만들 일시정지 메뉴에서 "타이틀로"를 고르면 `timeScale`이 0인 채로 이 씬에 올 수 있습니다. `timeScale`은 씬을 바꿔도 그대로 남는 값이라, 타이틀이 시작할 때 1로 되돌립니다.
+- `Select(Selectable selectable)`: **Selectable**은 Button, Slider, Toggle처럼 키보드와 패드로 고를 수 있는 UI 컴포넌트가 모두 물려받는 부모 클래스입니다. 그래서 이 함수에는 버튼뿐 아니라 고를 수 있는 UI를 무엇이든 넘길 수 있습니다.
 - `EventSystem.current.SetSelectedGameObject`: 처음 선택될 버튼을 정합니다. 설정 창을 닫고 돌아왔을 때도 설정 버튼을 다시 골라, 키보드 사용자가 길을 잃지 않게 합니다.
 - `#if UNITY_EDITOR ... #else ... #endif`: **조건부 컴파일**입니다. 에디터에서 실행할 때와 빌드한 게임에서 다른 코드가 들어갑니다. `Application.Quit()`은 빌드한 게임을 끄지만 에디터에서는 아무 일도 하지 않으므로, 에디터에서는 플레이 모드를 끝냅니다.
 
@@ -223,19 +225,47 @@ IEnumerator ClearAfterDelay()
 7. `GameFlow`에 31-7의 코드를 추가하고 Scene After Clear에 `Title`을 적는다. 보스를 쓰러뜨려 문구 4초 뒤 타이틀로 돌아오는지 확인한다.
 8. First Stage Scene에 일부러 `Stage2`처럼 없는 이름을 적어 Console에 나오는 오류를 읽어 보고 되돌린다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: Build Profiles의 씬 목록에서 `Stage1`이 0번, `Title`이 1번이면 빌드한 게임을 켰을 때 무엇이 보이는지 쓰세요.
-2. 문제: 일시정지 중(`timeScale` 0)에 타이틀로 돌아왔을 때 `TitleMenu.Start`에서 `timeScale`을 1로 되돌리지 않으면 어떤 문제가 생길 수 있는지 쓰세요.
-3. 문제: 타이틀 화면이 열렸을 때 아무 버튼도 선택하지 않으면 패드만 가진 사람에게 어떤 문제가 생기는지 쓰세요.
-4. 문제: 불러올 씬 이름을 `SceneManager.LoadScene("Stage1")`처럼 코드에 적는 대신 Inspector 칸으로 받으면 좋은 점을 쓰세요.
+### 1. 씬 목록 순서
 
-### 정답 포인트
+Build Profiles의 씬 목록에서 `Stage1`이 0번, `Title`이 1번이면 빌드한 게임을 켰을 때 무엇이 보이는지 쓰세요.
 
-- 0번 씬이 처음 열리므로 타이틀 없이 스테이지가 바로 시작한다.
-- `timeScale`은 씬을 바꿔도 남으므로 타이틀 이후 스테이지에서도 시간이 멈춘 채로 시작해 아무것도 움직이지 않는다.
-- 방향키나 스틱은 "지금 선택된 버튼"을 기준으로 다음 버튼을 고르므로, 선택된 버튼이 없으면 아무것도 고를 수 없고 시작할 수 없다.
-- 씬 이름이 바뀌거나 첫 스테이지 앞에 다른 씬을 넣을 때 코드를 고치고 다시 컴파일할 필요 없이 Inspector에서 바꾸면 된다. 같은 스크립트를 다른 게임 모드 메뉴에도 쓸 수 있다.
+<details><summary>정답</summary>
+
+0번 씬이 처음 열리므로 타이틀 없이 `Stage1`이 바로 시작합니다.
+
+</details>
+
+### 2. timeScale 되돌리기
+
+일시정지 중(`timeScale` 0)에 타이틀로 돌아왔을 때 `TitleMenu.Start`에서 `timeScale`을 1로 되돌리지 않으면 어떤 문제가 생길 수 있는지 쓰세요.
+
+<details><summary>정답</summary>
+
+`timeScale`은 씬을 바꿔도 남습니다. 그래서 타이틀에서 시작하기를 눌러 들어간 스테이지도 시간이 멈춘 채로 시작해 아무것도 움직이지 않습니다.
+
+</details>
+
+### 3. 처음 선택된 버튼
+
+타이틀 화면이 열렸을 때 아무 버튼도 선택하지 않으면 패드만 가진 사람에게 어떤 문제가 생기는지 쓰세요.
+
+<details><summary>정답</summary>
+
+방향키나 스틱은 "지금 선택된 버튼"을 기준으로 다음 버튼을 고릅니다. 선택된 버튼이 없으면 아무것도 고를 수 없어 게임을 시작할 수 없습니다.
+
+</details>
+
+### 4. 씬 이름을 Inspector 칸으로
+
+불러올 씬 이름을 `SceneManager.LoadScene("Stage1")`처럼 코드에 적는 대신 Inspector 칸으로 받으면 좋은 점을 쓰세요.
+
+<details><summary>정답</summary>
+
+씬 이름이 바뀌거나 첫 스테이지 앞에 다른 씬을 넣을 때 코드를 고치고 다시 컴파일할 필요 없이 Inspector에서 바꾸면 됩니다. 같은 스크립트를 다른 메뉴에도 다시 쓸 수 있습니다.
+
+</details>
 
 ---
 

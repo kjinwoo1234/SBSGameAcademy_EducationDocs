@@ -181,7 +181,8 @@ namespace Bastion.UI
 
 - Chapter 19의 이벤트 구독 모양 그대로 `OnEnable`에서 `Changed`를 구독하고 `OnDisable`에서 해제합니다. 체력바는 매 프레임 체력을 물어보지 않고, **체력이 바뀔 때만** 알림을 받아 다시 그립니다.
 - `(float)target.Current / target.Max`: 정수끼리 나누면 소수점이 버려져 70 / 100 = 0이 됩니다. 한쪽을 `float`로 바꿔 0.7을 얻습니다. C# 과정에서 배운 정수 나눗셈입니다.
-- `Target` 속성: 코드에서 대상을 바꿀 때 쓰는 통로입니다. 이전 대상의 구독을 끊고 새 대상을 구독합니다. 바꾸기 전에 끊지 않으면 이전 대상이 맞아도 체력바가 움직입니다.
+- `Target` 속성: 코드에서 대상을 바꿀 때 쓰는 통로입니다. `get`은 값을 읽을 때, `set`은 `bar.Target = bossHealth;`처럼 값을 넣을 때 실행되고, `value`는 넣은 값입니다. 이전 대상의 구독을 끊고 새 대상을 구독합니다. 바꾸기 전에 끊지 않으면 이전 대상이 맞아도 체력바가 움직입니다.
+- `isActiveAndEnabled`: 이 컴포넌트가 켜져 있고 붙은 오브젝트도 켜져 있으면 `true`인 `MonoBehaviour`의 속성입니다. 꺼진 체력바에 `Target`을 넣을 때는 구독하지 않고, 켜질 때 `OnEnable`이 구독하게 합니다. 이 검사가 없으면 꺼진 상태에서 한 번, 켜질 때 또 한 번 구독해 알림을 두 번 받습니다.
 - `Start`에서 한 번 더 `Refresh`: 씬이 시작될 때 `HealthBar`의 `OnEnable`이 기사 `Health`의 `Awake`(체력을 최대로 채우는 곳)보다 먼저 불릴 수 있습니다. 그러면 체력 0으로 그려지므로, 모든 `Awake`가 끝난 뒤인 `Start`에서 다시 맞춥니다.
 
 **잔상 (OnChanged, Update)**
@@ -201,7 +202,7 @@ namespace Bastion.UI
 | └ `Name` / `Text` | 앵커 위 가운데, 높이 44 | 보스 이름 "THE FALLEN WARDEN" (TextMeshPro) |
 | └ `BossHealth` | 앵커 아래 가운데, 1100×32 | `HealthBar`, Target은 보스의 `Health`. 속은 플레이어 체력바와 같고 Fill만 보라 `#8C2673` |
 
-글자는 **+ > UI > Text - TextMeshPro**로 만듭니다. 처음 만들 때 **Import TMP Essentials** 창이 뜨면 누릅니다. TextMeshPro와 한글 글꼴은 다음 장에서 자세히 다룹니다.
+글자는 **+ > UI > Text - TextMeshPro**로 만듭니다. 처음 만들 때 **Import TMP Essentials** 창이 뜨면 누릅니다. TextMeshPro와 한글 글꼴은 Chapter 29에서 다룹니다.
 
 보스 체력바는 보스방에 들어가기 전에는 보이면 안 됩니다. Chapter 25의 `BossArena`에 비워 두었던 **Boss Hud** 칸에 `BossHUD`를 넣습니다. `BossArena`는 시작할 때 `bossHud.SetActive(false)`로 끄고, 플레이어가 들어오면 켭니다.
 
@@ -227,19 +228,47 @@ void Awake()
 7. 28-7대로 보스 체력바를 만들고 `BossArena`의 Boss Hud에 연결한다. 보스방에 들어가야 나타나는지 확인한다.
 8. Game 뷰 해상도를 `Full HD`에서 `4K UHD`로 바꿔도 체력바가 같은 비율, 같은 자리에 보이는지 확인한다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: Canvas Scaler 없이(Constant Pixel Size) 너비 480인 체력바를 1920×1080 화면과 3840×2160 화면에서 볼 때 화면 너비 대비 비율을 각각 계산하세요.
-2. 문제: 체력바의 앵커를 화면 가운데에 두고 위치를 (-912, 500)으로 맞췄을 때 화면 크기가 바뀌면 어떤 문제가 생기는지 쓰세요.
-3. 문제: `fill.fillAmount = target.Current / target.Max;`로 쓰면 체력 70/100일 때 Fill Amount가 얼마가 되는지와 그 이유를 쓰세요.
-4. 문제: 체력바가 매 프레임 `Update`에서 체력을 읽어 그리는 방식과 `Changed` 이벤트를 듣는 방식의 차이를 쓰세요.
+### 1. 화면 너비 대비 비율
 
-### 정답 포인트
+Canvas Scaler를 Constant Pixel Size로 두었을 때, 너비 480인 체력바를 1920×1080 화면과 3840×2160 화면에서 볼 때 화면 너비 대비 비율을 각각 계산하세요.
 
-- 480 ÷ 1920 = 25%, 480 ÷ 3840 = 12.5%. Canvas Scaler(Scale With Screen Size)를 쓰면 둘 다 25%가 된다.
-- 위치가 화면 가운데에서 잰 거리라서 화면이 작아지면 체력바가 화면 밖으로 나가고, 커지면 모서리에서 멀어진다. 앵커를 왼쪽 위에 둬야 모서리에 붙는다.
-- `int`끼리 나누면 70 / 100 = 0이 되어 체력바가 비어 보인다. 한쪽을 `(float)`로 바꿔야 0.7이 된다.
-- `Update`는 바뀌지 않아도 매 프레임 계산한다. 이벤트는 바뀔 때만 계산하고, 체력바가 체력의 내부 구조를 몰라도 된다. 다만 구독 해제를 잊으면 꺼진 체력바가 계속 알림을 받는다.
+<details><summary>정답</summary>
+
+480 ÷ 1920 = 25%, 480 ÷ 3840 = 12.5%입니다. Scale With Screen Size로 두면 두 화면 모두 25%가 됩니다.
+
+</details>
+
+### 2. 가운데 앵커의 문제
+
+체력바의 앵커를 화면 가운데에 두고 위치를 (-912, 500)으로 맞췄을 때 화면 크기가 바뀌면 어떤 문제가 생기는지 쓰세요.
+
+<details><summary>정답</summary>
+
+위치가 화면 가운데에서 잰 거리라서 화면이 작아지면 체력바가 화면 밖으로 나가고, 커지면 모서리에서 멀어집니다. 앵커를 왼쪽 위에 둬야 모서리에 붙어 있습니다.
+
+</details>
+
+### 3. 정수 나눗셈
+
+`fill.fillAmount = target.Current / target.Max;`로 쓰면 체력 70/100일 때 Fill Amount가 얼마가 되는지와 그 이유를 쓰세요.
+
+<details><summary>정답</summary>
+
+0이 됩니다. `int`끼리 나누면 소수점이 버려져 70 / 100 = 0이 되고, 체력바가 비어 보입니다. 한쪽을 `(float)`로 바꿔야 0.7이 됩니다.
+
+</details>
+
+### 4. Update와 이벤트
+
+체력바가 매 프레임 `Update`에서 체력을 읽어 그리는 방식과 `Changed` 이벤트를 듣는 방식의 차이를 쓰세요.
+
+<details><summary>정답</summary>
+
+`Update` 방식은 체력이 바뀌지 않아도 매 프레임 계산합니다. 이벤트 방식은 체력이 바뀔 때만 다시 그립니다. 다만 `OnDisable`에서 구독 해제를 잊으면 꺼진 체력바가 계속 알림을 받습니다.
+
+</details>
 
 ---
 

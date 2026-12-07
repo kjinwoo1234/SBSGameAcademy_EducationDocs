@@ -16,7 +16,7 @@
 
 **자동 테스트**는 "이렇게 하면 이렇게 되어야 한다"를 코드로 적어 두고, 버튼 한 번으로 모두 확인하는 방법입니다. 완성본에는 44개의 테스트가 있고, 모두 도는 데 1분 남짓 걸립니다. 사람이 하면 30분이 넘게 걸릴 확인입니다.
 
-이 자료를 만드는 동안에도 테스트가 문제를 여러 번 잡았습니다. Chapter 30의 NPC 범위를 옮긴 뒤에는 "대화가 열린다" 테스트를, Chapter 29의 낙사를 추가한 뒤에는 기존 테스트 전체를 다시 돌려 다른 기능이 그대로인지 확인했습니다.
+예를 들어 Chapter 30의 NPC 대화 범위를 옮겼다면 "대화가 열린다" 테스트를 돌려 대화가 여전히 열리는지 봅니다. Chapter 29의 낙사처럼 새 기능을 넣었다면 기존 테스트 전체를 다시 돌려 다른 기능이 그대로인지 확인합니다.
 
 ### 34-2 EditMode와 PlayMode
 
@@ -46,7 +46,7 @@ Unity는 평소에 `Assets` 안의 모든 스크립트를 `Assembly-CSharp`라�
 1. `Scripts` 폴더에서 **Create > Scripting > Assembly Definition**으로 `Bastion.Runtime`을 만든다.
 2. Inspector의 **Assembly Definition References**에 위 표의 패키지 묶음을 추가하고 Apply를 누른다. 게임 코드가 쓰는 패키지를 하나라도 빠뜨리면 Console에 "형식을 찾을 수 없다"는 오류가 나므로, 오류에 나온 이름을 보고 추가한다.
 3. `Scripts/Editor`처럼 에디터 전용 스크립트가 있는 폴더에는 따로 asmdef를 만들고 **Platforms**에서 Editor만 체크한다.
-4. `Tests` 폴더를 만들어 선택하고 **Create > Testing > Test Assembly Folder**를 쓰면, 그 안에 새 폴더와 테스트용 asmdef가 자동으로 만들어진다. 새 폴더 이름을 `PlayMode`로 바꾼다. asmdef는 파일 이름과 Inspector의 **Name** 칸을 모두 `Bastion.Tests.PlayMode`로 바꾸고(파일 이름만 바꾸면 Name은 그대로 남는다), References에 `Bastion.Runtime`, `Unity.InputSystem`, `Unity.InputSystem.TestFramework`를 추가한다. Platforms가 **Any Platform**이어야 PlayMode 테스트가 된다.
+4. `Tests` 폴더를 만들어 선택하고 **Create > Testing > Tests Assembly Folder**를 쓰면, 그 안에 새 폴더와 테스트용 asmdef가 자동으로 만들어진다. 새 폴더 이름을 `PlayMode`로 바꾼다. asmdef는 파일 이름과 Inspector의 **Name** 칸을 모두 `Bastion.Tests.PlayMode`로 바꾸고(파일 이름만 바꾸면 Name은 그대로 남는다), References에 `Bastion.Runtime`, `Unity.InputSystem`, `Unity.InputSystem.TestFramework`를 추가한다. Platforms가 **Any Platform**이어야 PlayMode 테스트가 된다.
 
 asmdef를 나누면 덤으로 **컴파일이 빨라집니다.** 테스트 코드 한 줄을 고쳐도 게임 코드 묶음은 다시 컴파일하지 않습니다.
 
@@ -80,6 +80,7 @@ public void Health_HealIsCappedAtMax()
 }
 ```
 
+- 테스트 파일 맨 위에는 `using NUnit.Framework;`(`[Test]`, `Assert`)와 `using UnityEngine.TestTools;`(`[UnityTest]`), 34-6에서 쓸 `using System.Collections;`(`IEnumerator`)를 적습니다. 테스트 함수는 `public class FeatureTests` 같은 클래스 안에 둡니다.
 - `[Test]`: 이 함수가 테스트라는 표시입니다. 처음부터 끝까지 한 번에 실행됩니다.
 - 테스트는 보통 **준비 → 실행 → 확인** 세 단계입니다. 빈 오브젝트에 `Health`를 붙이고(준비), 30을 깎은 뒤 100을 회복하고(실행), 결과를 확인합니다.
 - `Assert.IsTrue(조건)`, `Assert.AreEqual(기대값, 실제값)`: 조건이 틀리면 그 자리에서 테스트가 **실패**합니다. 마지막 문자열은 실패했을 때 보일 설명입니다.
@@ -150,7 +151,8 @@ public IEnumerator FireTrap_NoDamageWhileIdleOrWarning()
 }
 ```
 
-- `Setup`: 클래스 안의 **모든 테스트 전에** 불립니다. 바닥과 기사를 깔아 둡니다. 짝이 되는 `TearDown`은 모든 테스트 뒤에 불려 지웁니다.
+- `Setup`: 클래스 안의 **테스트 하나가 시작될 때마다** 그 직전에 불립니다. 부모 클래스(34-8의 `InputTestFixture`)의 `Setup`에 NUnit의 `[SetUp]` 표시가 붙어 있어서, `override`로 덮어써도 그대로 불립니다. 바닥과 기사를 새로 깔아 두므로 테스트마다 같은 상태에서 시작합니다. 짝이 되는 `TearDown`은 테스트 하나가 끝날 때마다 불려 만든 것을 지웁니다.
+- `new GameObject("TestFloor") { layer = ... }`: 오브젝트를 만들면서 중괄호 안에서 속성 값까지 한 번에 넣는 C# 문법(개체 이니셜라이저)입니다. 만든 뒤 `floor.layer = ...;`를 따로 쓰는 것과 같습니다.
 - `LoadPrefab`은 `AssetDatabase.LoadAssetAtPath`로 프리팹 파일을 읽습니다. 에디터에서만 쓸 수 있는 기능이라 `#if UNITY_EDITOR`로 감쌌습니다(Chapter 31의 조건부 컴파일).
 - 기사 바로 위에 불기둥을 놓고 예고 단계가 될 때까지 기다린 뒤, **아직 체력이 그대로인지** 확인합니다. Chapter 26에서 "예고 중에는 피해가 없다"고 한 규칙입니다. 프리팹의 Active Frames를 실수로 바꾸면 이 테스트가 실패합니다.
 
@@ -192,6 +194,7 @@ public sealed class FeatureTests : BastionInputTestFixture
 ```
 
 - `InputSystem.AddDevice<Keyboard>()`: 테스트 전용 가짜 키보드를 붙입니다. 실제 키보드와 섞이지 않고, 테스트가 끝나면 원래 입력 설정으로 돌아갑니다.
+- `LoadStage()`와 `Frames(2)`: `FeatureTests` 안에 만들어 둔 도우미 함수입니다. `LoadStage()`는 34-7의 `EditorSceneManager.LoadSceneAsyncInPlayMode`로 `Stage1`을 불러와 다 열릴 때까지 기다리고, `Frames(n)`은 `yield return null`을 n번 되풀이해 n프레임을 기다립니다. 둘 다 `IEnumerator`를 돌려주므로 `yield return`으로 끝날 때까지 기다립니다.
 - `PressAndRelease(keyboard.escapeKey)`: Esc를 눌렀다 뗍니다. `Press`, `Release`로 누르고 있기도 할 수 있습니다.
 - Chapter 33의 "Esc를 누르면 멈추고, 다시 누르면 풀린다"가 그대로 테스트가 되었습니다.
 
@@ -220,19 +223,52 @@ Chapter 09에서 말로 정한 "누르고 있으면 3칸, 짧게 누르면 낮�
 6. `PauseMenu`에서 `Time.timeScale = 0f`를 주석으로 막고 일시정지 테스트가 실패하는지 확인한 뒤 되돌린다.
 7. 완성본의 나머지 테스트 파일을 가져와 전체를 돌려 본다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: `[Test]`와 `[UnityTest]`의 차이와 각각 알맞은 상황을 쓰세요.
-2. 문제: 테스트 코드를 Assembly Definition으로 따로 묶는 이유를 두 가지 쓰세요.
-3. 문제: 낙사 테스트에서 `for (t < 2f && !health.IsDead)`로 기다리는 대신 `yield return new WaitForSeconds(2f)`로 기다리면 어떤 차이가 있는지 쓰세요.
-4. 문제: Chapter 27의 "체력이 가득하면 물약이 남는다" 규칙을 확인하는 테스트의 준비, 실행, 확인 단계를 말로 쓰세요.
+### 1. `[Test]`와 `[UnityTest]`
 
-### 정답 포인트
+`[Test]`와 `[UnityTest]`의 차이와 각각 알맞은 상황을 쓰세요.
 
-- `[Test]`는 한 번에 끝나는 확인으로 시간이 필요 없는 계산에 알맞다. `[UnityTest]`는 `IEnumerator`로 프레임을 기다릴 수 있어 물리, `Update`, 코루틴이 필요한 기능에 알맞다.
-- 테스트 코드가 빌드한 게임에 들어가지 않는다. 테스트 도구(NUnit, Input System 테스트 도구)를 테스트 묶음에서만 참조할 수 있다. 한쪽만 고치면 그쪽만 다시 컴파일한다.
-- 무조건 2초를 기다려 테스트가 느려진다. 조건으로 기다리면 죽는 순간 바로 확인으로 넘어가고, 2초 제한은 끝없이 기다리는 것만 막는다.
-- 준비: 씬을 불러오고 기사의 체력이 가득한지 확인한다. 실행: 기사를 물약 위로 옮기고 잠시 기다린다. 확인: 물약이 아직 남아 있고 체력이 그대로인지 `Assert`로 확인한다. (완성본 `HealthPickup_StaysWhenHealthIsFull`)
+<details><summary>정답</summary>
+
+`[Test]`는 처음부터 끝까지 한 번에 끝나는 확인이라 시간이 필요 없는 계산에 알맞습니다. `[UnityTest]`는 `IEnumerator`를 돌려주고 `yield return`으로 프레임을 기다릴 수 있어 물리, `Update`, 코루틴이 필요한 기능에 알맞습니다.
+
+</details>
+
+### 2. 테스트용 Assembly Definition
+
+테스트 코드를 Assembly Definition으로 따로 묶는 이유를 두 가지 쓰세요.
+
+<details><summary>정답</summary>
+
+- 테스트 코드가 빌드한 게임에 들어가지 않습니다. 테스트 도구(NUnit, Input System 테스트 도구)도 테스트 묶음에서만 참조합니다.
+- 한쪽만 고치면 그쪽 묶음만 다시 컴파일하므로 컴파일이 빨라집니다.
+
+</details>
+
+### 3. 조건으로 기다리기
+
+낙사 테스트에서 `for (t < 2f && !health.IsDead)`로 기다리는 대신 `yield return new WaitForSeconds(2f)`로 기다리면 어떤 차이가 있는지 쓰세요.
+
+<details><summary>정답</summary>
+
+`WaitForSeconds(2f)`는 기사가 일찍 죽어도 무조건 2초를 기다려 테스트가 느려집니다. 조건으로 기다리면 죽는 순간 바로 확인으로 넘어가고, 2초 제한은 끝없이 기다리는 것만 막습니다.
+
+</details>
+
+### 4. 물약 테스트 설계
+
+Chapter 27의 "체력이 가득하면 물약이 남는다" 규칙을 확인하는 테스트의 준비, 실행, 확인 단계를 말로 쓰세요.
+
+<details><summary>정답</summary>
+
+- 준비: 씬을 불러오고 기사의 체력이 가득한지 확인합니다.
+- 실행: 기사를 물약 위로 옮기고 몇 프레임 기다립니다.
+- 확인: 물약이 아직 남아 있고 체력이 그대로인지 `Assert`로 확인합니다.
+
+완성본에서는 `HealthPickup_StaysWhenHealthIsFull` 테스트입니다.
+
+</details>
 
 ---
 

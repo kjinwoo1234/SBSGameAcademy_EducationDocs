@@ -15,7 +15,7 @@
 
 빌드하면 에디터에서 보이지 않던 문제가 드러나기도 합니다.
 
-- 씬 목록에 없는 씬은 빌드에 들어가지 않아 `LoadScene`이 실패한다 (Chapter 31).
+- 빌드는 씬 목록의 0번 씬부터 시작한다. 에디터처럼 지금 열어 둔 씬에서 시작하지 않는다 (Chapter 31).
 - `#if UNITY_EDITOR` 안의 코드는 빌드에 들어가지 않는다 (Chapter 31의 종료 버튼).
 - 에디터는 창 크기가 제각각이지만 빌드는 전체 화면 1920×1080 같은 정해진 크기로 돈다.
 
@@ -54,9 +54,9 @@ Company Name을 바꾸면 PlayerPrefs 저장 위치가 바뀌어 이전에 저�
 | `Bastion.exe` | 실행 파일 |
 | `Bastion_Data` | 씬, 그림, 소리 등 게임 데이터 |
 | `UnityPlayer.dll`, `MonoBleedingEdge` 등 | Unity 실행 엔진 |
-| `Bastion_BackUpThisFolder_ButDontShipItWithYourGame` | 오류 분석용 자료. **배포하지 않는다** |
+| `Bastion_BurstDebugInformation_DoNotShip` 등 | 이름에 `DoNotShip`이나 `DontShip`이 붙은 오류 분석용 자료. **배포하지 않는다** |
 
-`Bastion.exe` 하나만 복사하면 실행되지 않습니다. 다른 사람에게 줄 때는 마지막 폴더를 뺀 나머지를 **폴더째 압축**합니다. 완성본의 빌드 폴더는 약 120MB입니다.
+`Bastion.exe` 하나만 복사하면 실행되지 않습니다. 다른 사람에게 줄 때는 이름에 `DoNotShip`이나 `DontShip`이 붙은 폴더를 뺀 나머지를 **폴더째 압축**합니다. 이런 폴더는 Burst 패키지가 있거나 Scripting Backend를 IL2CPP로 바꿨을 때(`Bastion_BackUpThisFolder_ButDontShipItWithYourGame`) 생기고, 없으면 생기지 않습니다. 완성본의 빌드 폴더는 약 120MB입니다.
 
 `Builds` 폴더는 저장소에 올리지 않습니다. Unity용 `.gitignore`에 `/[Bb]uilds/`가 들어 있는지 확인합니다.
 
@@ -143,23 +143,51 @@ Bastion — 크레딧
 1. Player Settings에서 Company Name, Product Name `Bastion`, Version `1.0`, Fullscreen Window를 정한다.
 2. Build Profiles에서 씬 목록을 확인하고 `Builds/Windows`로 빌드한다.
 3. `Bastion.exe`를 실행해 35-4의 점검 목록을 모두 확인한다.
-4. 빌드 폴더에서 `..._BackUpThisFolder_ButDontShipItWithYourGame`을 뺀 나머지를 압축한다.
+4. 빌드 폴더에서 이름에 `DoNotShip`이나 `DontShip`이 붙은 폴더를 뺀 나머지를 압축한다.
 5. `.gitignore`에 재배포 금지 에셋과 `Builds`가 들어 있는지, `git status`에 그 파일들이 보이지 않는지 확인한다.
 6. README에 35-7의 항목과 35-5의 크레딧을 적는다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: `Bastion.exe` 파일 하나만 친구에게 보내면 실행되지 않는 이유를 쓰세요.
-2. 문제: 이미 커밋한 재배포 금지 에셋 폴더를 `.gitignore`에 추가했는데도 저장소에 계속 남아 있는 이유와 해결 방법을 쓰세요.
-3. 문제: Build Profiles의 씬 목록에서 `Title`의 체크를 끄고 빌드하면 어떤 일이 생기는지 쓰세요.
-4. 문제: 이 게임에서 쓴 에셋 가운데 크레딧 표기가 필수가 아닌 것과, 라이선스 문서를 함께 남겨야 하는 것을 하나씩 쓰세요.
+### 1. 실행 파일 하나만 보내기
 
-### 정답 포인트
+`Bastion.exe` 파일 하나만 친구에게 보내면 실행되지 않는 이유를 쓰세요.
 
-- 씬과 그림, 소리는 `Bastion_Data` 폴더에, 실행 엔진은 `UnityPlayer.dll` 등에 들어 있어 실행 파일만으로는 실행할 수 없다. 폴더째 압축해 보낸다.
-- `.gitignore`는 아직 추적하지 않는 파일에만 적용된다. `git rm -r --cached 폴더`로 추적을 끊고 커밋한다. 과거 커밋에는 남아 있으므로 처음부터 올리지 않는 것이 가장 좋다.
-- 체크한 씬 가운데 첫 번째인 `Stage1`이 0번이 되어 타이틀 없이 시작하고, `Title`을 불러오는 클리어와 "타이틀로"가 실패한다.
-- CC0 에셋(Monsters Creatures Fantasy, GothicVania Church Pack, Animated Traps)은 표기가 필수가 아니다. Galmuri는 OFL이라 라이선스 문서를 함께 둬야 한다.
+<details><summary>정답</summary>
+
+씬과 그림, 소리는 `Bastion_Data` 폴더에, 실행 엔진은 `UnityPlayer.dll` 등에 들어 있어 실행 파일만으로는 실행할 수 없습니다. 이름에 `DoNotShip`이나 `DontShip`이 붙은 폴더만 빼고 폴더째 압축해 보냅니다.
+
+</details>
+
+### 2. 빠지지 않는 에셋 폴더
+
+이미 커밋한 재배포 금지 에셋 폴더를 `.gitignore`에 추가했는데도 저장소에 계속 남아 있는 이유와 해결 방법을 쓰세요.
+
+<details><summary>정답</summary>
+
+`.gitignore`는 아직 추적하지 않는 파일에만 적용됩니다. `git rm -r --cached 폴더`로 추적을 끊고 커밋합니다. 과거 커밋에는 파일이 남아 있으므로 처음부터 올리지 않는 것이 가장 좋습니다.
+
+</details>
+
+### 3. Title 체크를 끈 빌드
+
+Build Profiles의 씬 목록에서 `Title`의 체크를 끄고 빌드하면 어떤 일이 생기는지 쓰세요.
+
+<details><summary>정답</summary>
+
+체크한 씬 가운데 첫 번째인 `Stage1`이 0번이 되어 타이틀 없이 게임이 시작합니다. `Title`은 빌드에 들어가지 않으므로 클리어 후 타이틀로 돌아가기와 일시정지 메뉴의 "타이틀로"처럼 `Title`을 불러오는 곳이 실패합니다.
+
+</details>
+
+### 4. 크레딧과 라이선스 문서
+
+이 게임에서 쓴 에셋 가운데 크레딧 표기가 필수가 아닌 것과, 라이선스 문서를 함께 남겨야 하는 것을 하나씩 쓰세요.
+
+<details><summary>정답</summary>
+
+CC0 에셋(Monsters Creatures Fantasy, GothicVania Church Pack, Animated Traps 등)은 표기가 필수가 아닙니다. Galmuri 글꼴은 SIL Open Font License라서 `LICENSE.txt`를 함께 남겨야 합니다.
+
+</details>
 
 ---
 

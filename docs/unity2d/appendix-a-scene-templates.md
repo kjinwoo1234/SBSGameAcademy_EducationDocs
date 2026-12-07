@@ -1,8 +1,8 @@
 # 부록 A New Scene 창과 씬 템플릿
 
-[Chapter 02](./02-scene-gameobject.md)에서 **File > New Scene**을 누르면 템플릿 여러 개가 있는 창이 열립니다. 본문에서는 **Lit 2D (URP)**를 고르라고만 했습니다. 이 부록에서는 나머지 템플릿이 무엇이고, 이름에 붙은 `Lit`, `URP`, `Built-in`, `Deprecated`가 무슨 뜻인지, 잘못 골랐을 때 어떻게 되는지를 설명합니다.
+[Chapter 02](./02-scene-gameobject.md)에서 **File > New Scene**을 누르면 템플릿 여러 개가 있는 창이 열립니다. Chapter 02에서는 **Lit 2D (URP)**를 골랐습니다. 나머지 템플릿이 무엇인지, 이름에 붙은 `Lit`, `URP`, `Built-in`, `Deprecated`가 무슨 뜻인지, 잘못 골랐을 때 어떻게 되는지를 정리합니다.
 
-본문을 따라가는 데 이 부록이 꼭 필요하지는 않습니다. "왜 Lit 2D여야 하지?", "다른 걸 고르면 안 되나?"가 궁금할 때 읽으세요.
+"왜 Lit 2D여야 하지?", "다른 걸 고르면 안 되나?"가 궁금할 때 읽으세요. Chapter 02를 따라가는 데 꼭 필요한 내용은 아닙니다.
 
 ## 학습 목표
 
@@ -172,19 +172,50 @@ Indoors와 Outdoors는 둘 다 3D용이고, 예시 오브젝트가 들어 있어
 
 자주 쓰는 구성이 생기면 템플릿으로 저장해 둘 수 있습니다. 예를 들어 이 과정 후반에는 스테이지 씬마다 카메라 설정, 배경, UI를 똑같이 넣게 됩니다. 이런 씬을 한 번 만든 뒤 **File > Save As Scene Template**을 누르면 그 씬이 New Scene 창에 새 템플릿으로 나타납니다. 지금 할 필요는 없고, "템플릿은 직접 만들 수도 있다"는 것만 알아 두면 됩니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 템플릿 이름 `Basic 2D (Built-in / Deprecated)`를 세 부분으로 나누어 각각의 뜻을 쓰세요.
-2. 문제: Orthographic과 Perspective 카메라의 차이를 "멀리 있는 물체"를 넣어 한 줄로 설명하세요.
-3. 문제: 친구가 이 과정의 프로젝트에서 Basic (URP)로 씬을 만들었습니다. Hierarchy에서 무엇을 보고 알 수 있는지, 어떻게 고치면 되는지 쓰세요.
-4. 문제: Empty 템플릿으로 만든 씬에서 Game 탭에 아무것도 보이지 않는 이유를 쓰세요.
+### 1. 템플릿 이름 읽기
 
-### 정답 포인트
+템플릿 이름 `Basic 2D (Built-in / Deprecated)`를 `Basic 2D`, `Built-in`, `Deprecated` 세 부분으로 나누어 각각의 뜻을 쓰세요.
 
-- `Basic 2D`는 2D 카메라만 든 기본 구성, `Built-in`은 옛 렌더 파이프라인용, `Deprecated`는 더 이상 권장하지 않고 없어질 예정이라는 뜻.
-- Orthographic은 멀리 있어도 크기가 같고, Perspective는 멀리 있을수록 작게 보인다.
-- `Directional Light`와 `Global Volume`이 있고 `Global Light 2D`가 없다. Lit 2D (URP)로 다시 만들거나, 3D 오브젝트를 지우고 카메라를 Orthographic으로 바꾼 뒤 Global Light 2D를 추가한다.
-- Empty에는 카메라가 없고, 화면은 카메라가 찍은 것만 그려지기 때문이다.
+<details><summary>정답</summary>
+
+- `Basic 2D`: 2D용 Orthographic 카메라만 든 기본 구성입니다.
+- `Built-in`: URP가 나오기 전부터 있던 옛 Built-in 렌더 파이프라인용입니다.
+- `Deprecated`: 더 이상 권장하지 않고 앞으로 없어질 예정이라는 뜻입니다.
+
+</details>
+
+### 2. Orthographic과 Perspective
+
+Orthographic과 Perspective 카메라의 차이를 "멀리 있는 물체"를 넣어 한 줄로 설명하세요.
+
+<details><summary>정답</summary>
+
+Orthographic은 멀리 있는 물체도 크기가 같게 보이고, Perspective는 멀리 있는 물체일수록 작게 보입니다.
+
+</details>
+
+### 3. Basic (URP)로 만든 씬 고치기
+
+친구가 이 과정의 프로젝트에서 Basic (URP)로 씬을 만들었습니다. Hierarchy에서 무엇을 보고 알 수 있는지, 어떻게 고치면 되는지 쓰세요.
+
+<details><summary>정답</summary>
+
+- 알아보는 법: Hierarchy에 `Directional Light`와 `Global Volume`이 있고 `Global Light 2D`가 없습니다.
+- 고치는 법: 저장하지 않고 **File > New Scene**에서 Lit 2D (URP)로 다시 만듭니다. 이미 오브젝트를 많이 올렸다면 `Directional Light`와 `Global Volume`을 지우고, `Main Camera`의 Projection을 Orthographic으로 바꾼 뒤, Hierarchy 우클릭 **Light > Global Light 2D**로 2D 조명을 추가합니다.
+
+</details>
+
+### 4. Empty 템플릿의 빈 화면
+
+Empty 템플릿으로 만든 씬에서 Game 탭에 아무것도 보이지 않는 이유를 쓰세요.
+
+<details><summary>정답</summary>
+
+Game 탭은 카메라가 찍은 것만 그립니다. Empty 템플릿에는 카메라가 없어서 그릴 것이 없고, 그래서 `No cameras rendering` 안내만 나옵니다.
+
+</details>
 
 ---
 

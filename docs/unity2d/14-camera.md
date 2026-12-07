@@ -23,7 +23,7 @@
 2. 왼쪽에서 **Unity Registry**를 고르고 검색창에 `Cinemachine`을 입력한다.
 3. **Cinemachine**을 고르고 **Install**을 누른다.
 
-설치가 끝나면 Install 버튼이 사라지고, 왼쪽 위 **Project** 목록에 Cinemachine이 체크 표시와 함께 나타납니다.
+설치가 끝나면 Install 버튼이 사라지고, 왼쪽 **Project > All Packages**를 누르면 가운데 목록에 Cinemachine이 체크 표시와 함께 나타납니다.
 
 ![설치를 마친 Package Manager: 1 패키지를 찾는 Unity Registry, 2 프로젝트에 들어온 Cinemachine(체크 표시), 3 패키지 이름과 버전](./img/14-package-manager.png)
 
@@ -53,9 +53,9 @@ Cinemachine은 실제 카메라(`Main Camera`)를 직접 움직이지 않습니�
 | 설정 | 값 | 뜻 |
 |---|---|---|
 | Target Offset | (0, 3.5, 0) | 기사 발밑보다 3.5유닛 위를 화면 중앙에 둔다. 발밑이 중앙이면 위쪽이 너무 안 보인다 |
-| Dead Zone | 0.1 × 0.2 | 화면 가운데 이 범위 안에서 움직이는 동안은 카메라가 움직이지 않는다. 점프할 때 화면이 덜 출렁인다 |
+| Dead Zone | 체크, Size 0.1 × 0.2 | 화면 가운데의 너비 10%, 높이 20% 범위 안에서 움직이는 동안은 카메라가 움직이지 않는다. 점프할 때 화면이 덜 출렁인다 |
 | Damping | (0.6, 0.8) | 따라가는 데 걸리는 시간. 클수록 늦게, 부드럽게 따라간다 |
-| Lookahead Time | 0.25 | 달리는 방향을 미리 조금 더 보여 준다 |
+| Lookahead | 체크, Time 0.25 | 달리는 방향을 미리 조금 더 보여 준다 |
 | Lookahead Ignore Y | 체크 | 위아래로는 미리 보지 않는다. 점프 때 화면이 튀지 않게 한다 |
 
 실행해 기사를 움직이면 카메라가 살짝 늦게 따라오고, 달리는 쪽으로 화면이 조금 더 열립니다.
@@ -96,16 +96,38 @@ Cinemachine은 실제 카메라(`Main Camera`)를 직접 움직이지 않습니�
 
 이것으로 레벨 만들기가 끝났습니다. 다음 장부터는 기사가 달리고 뛰는 모습을 애니메이션으로 보여 줍니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: Orthographic 카메라의 Size가 6.75일 때 화면 세로에 몇 유닛이 보이는지 쓰세요.
-2. 문제: Cinemachine Camera와 Cinemachine Brain이 각각 어디에 있고 무슨 일을 하는지 한 줄씩 쓰세요.
-3. 문제: 기준 해상도를 384×216으로 정한 이유를 쓰세요.  
-   - 조건: "1920×1080"을 포함할 것
+### 1. Size와 화면 높이
 
-### 정답 포인트
+Orthographic 카메라의 Size가 6.75일 때 화면 세로에 몇 유닛이 보이는지 쓰세요.
 
-- 13.5유닛. Cinemachine Camera는 별도 오브젝트로 "어떻게 찍을지" 지시를 담고, Brain은 Main Camera에 붙어 그 지시대로 실제 카메라를 움직인다. 384×216은 1920×1080의 정확히 1/5이라 픽셀이 5배로 고르게 커진다.
+<details><summary>정답</summary>
+
+13.5유닛입니다. Size는 화면 세로 길이의 절반이므로 6.75 × 2 = 13.5입니다.
+
+</details>
+
+### 2. Cinemachine Camera와 Cinemachine Brain
+
+Cinemachine Camera와 Cinemachine Brain이 각각 어디에 있고 무슨 일을 하는지 한 줄씩 쓰세요.
+
+<details><summary>정답</summary>
+
+- Cinemachine Camera: `CM PlayerCamera` 같은 별도 오브젝트에 있고, 무엇을 어떻게 찍을지 지시를 담습니다.
+- Cinemachine Brain: `Main Camera`에 붙어 있고, 그 지시대로 실제 카메라를 움직입니다.
+
+</details>
+
+### 3. 기준 해상도
+
+기준 해상도를 384×216으로 정한 이유를 "1920×1080"을 넣어 쓰세요.
+
+<details><summary>정답</summary>
+
+384×216은 1920×1080의 정확히 5분의 1이라, 1920×1080 모니터에서 그림의 1픽셀이 화면의 5×5픽셀로 고르게 커지기 때문입니다.
+
+</details>
 
 ---
 

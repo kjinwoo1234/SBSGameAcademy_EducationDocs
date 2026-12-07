@@ -15,7 +15,7 @@ Chapter 02에서 만든 `Visual`을 선택하면 Inspector에 **Transform**과 *
 
 게임 오브젝트 자체는 이름과 Transform만 가진 빈 상자에 가깝습니다. 여기에 Sprite Renderer를 끼우면 그림이 보이고, 카메라 컴포넌트를 끼우면 화면을 비추고, 앞으로 배울 물리 컴포넌트를 끼우면 중력을 받습니다. Unity로 게임을 만든다는 것은 **알맞은 컴포넌트를 골라 끼우고, 없는 기능은 직접 컴포넌트로 만드는 일**입니다.
 
-Inspector 맨 아래의 **Add Component** 버튼을 누르면 Unity가 미리 만들어 둔 컴포넌트 목록이 나옵니다. 지금은 구경만 하고 닫습니다. 이 장에서는 직접 만든 C# 코드를 컴포넌트로 끼워 봅니다.
+Inspector 맨 아래의 **Add Component** 버튼을 누르면 Unity가 미리 만들어 둔 컴포넌트 목록이 나옵니다. 지금은 구경만 하고 닫습니다. 목록에 없는 기능은 C# 코드로 직접 컴포넌트를 만들어 끼웁니다.
 
 ### 03-2 스크립트 만들기
 
@@ -54,7 +54,7 @@ public class Hello : MonoBehaviour
 - `Start()`: 게임이 시작되어 이 컴포넌트가 처음 동작할 때 **한 번** 실행됩니다.
 - `Update()`: 화면이 한 장 그려질 때마다 **매번** 실행됩니다.
 
-화면 한 장을 **프레임**이라고 합니다. 게임은 1초에 보통 60장 안팎의 프레임을 그리므로 `Update`도 1초에 60번 안팎 실행됩니다. `Start`와 `Update`는 우리가 부르지 않아도 Unity가 알맞은 때에 불러 줍니다. 이렇게 엔진이 정해진 때에 불러 주는 함수를 **이벤트 함수**라고 부릅니다.
+화면 한 장을 **프레임**이라고 합니다. 게임은 1초에 수십에서 수백 장의 프레임을 그리고, 그 수는 컴퓨터 성능과 설정에 따라 달라집니다. `Update`도 프레임 수만큼 1초에 수십에서 수백 번 실행됩니다. `Start`와 `Update`는 우리가 부르지 않아도 Unity가 알맞은 때에 불러 줍니다. 이렇게 엔진이 정해진 때에 불러 주는 함수를 **이벤트 함수**라고 부릅니다.
 
 ### 03-3 Debug.Log와 Console
 
@@ -143,11 +143,11 @@ public class Hello : MonoBehaviour
 
 ![Player의 Inspector에 Hello (Script) 컴포넌트가 붙어 Message와 Repeat 칸이 보이는 화면](./img/03-hello-component.png)
 
-Inspector에서 **Message**를 다른 문장으로, **Repeat**를 5로 바꾸고 실행하면 코드는 그대로인데 결과가 바뀝니다. 변수를 `public`으로 선언해도 Inspector에 나타나지만, 그러면 다른 스크립트도 마음대로 값을 바꿀 수 있게 됩니다. 이 과정에서는 Inspector에만 보이고 바깥에서는 못 고치는 `[SerializeField]` 방식을 씁니다.
+Inspector에서 **Message**를 다른 문장으로, **Repeat**를 5로 바꾸고 실행하면 코드는 그대로인데 결과가 바뀝니다. 변수를 `public`으로 선언해도 Inspector에 나타나지만, 그러면 다른 스크립트도 마음대로 값을 바꿀 수 있게 됩니다. 접근 제한자를 적지 않은 변수는 `private`이므로, `[SerializeField]`만 붙이면 Inspector에는 보이고 다른 스크립트에서는 못 고칩니다. 이 과정에서는 이 방식을 씁니다.
 
 ### 03-6 컴파일 오류 읽기
 
-코드에 문법 오류가 있으면 Unity는 스크립트를 컴파일하지 못하고, ▶ 버튼을 눌러도 실행되지 않습니다. 일부러 오류를 내 봅니다.
+코드에 문법 오류가 있으면 Unity는 스크립트를 컴파일하지 못하고, ▶ 버튼을 눌러도 실행되지 않습니다. 이때 Scene 뷰 위에 `All compiler errors have to be fixed before you can enter playmode!`라는 알림이 뜹니다. 일부러 오류를 내 봅니다.
 
 1. `Debug.Log(message);`의 마지막 `;`를 지우고 저장한다.
 2. 에디터로 돌아와 Console을 본다.
@@ -166,19 +166,44 @@ Inspector에서 **Message**를 다른 문장으로, **Repeat**를 5로 바꾸고
 4. `;`를 하나 지워 컴파일 오류를 내고, 오류 메시지의 줄 번호를 보고 고친다.
 5. 확인이 끝나면 `Player`의 `Hello` 컴포넌트 오른쪽 `⋮` 메뉴에서 **Remove Component**로 떼어 둔다.
 
-5번에서 떼어 낸 컴포넌트는 지워질 뿐, `Hello.cs` 파일은 Project 창에 그대로 남습니다. 다음 장에서는 `Update`를 이용해 오브젝트를 움직입니다.
+5번에서 떼어 낸 컴포넌트는 지워질 뿐, `Hello.cs` 파일은 Project 창에 그대로 남습니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: `Start`와 `Update`가 각각 언제, 몇 번 실행되는지 한 줄씩 쓰세요.
-2. 문제: 아래 변수 중 Inspector에 나타나는 것을 모두 고르세요.  
-   - 입력: (가) `[SerializeField] float speed = 5f;` (나) `float timer;` (다) `[SerializeField] string playerName;`
-   - 출력: 기호
-3. 문제: Console에 `Mover.cs(8,14): error CS0103: The name 'spead' does not exist in the current context`가 나왔습니다. 어느 파일의 몇 번째 줄을 봐야 하는지, 무엇이 문제일 가능성이 높은지 쓰세요.
+### 1. Start와 Update
 
-### 정답 포인트
+`Start`와 `Update`가 각각 언제, 몇 번 실행되는지 한 줄씩 쓰세요.
 
-- `Start`는 시작할 때 한 번, `Update`는 매 프레임. Inspector에는 (가)와 (다). Mover.cs의 8번째 줄이며, `spead`라는 이름이 없다는 뜻이므로 `speed`의 오타일 가능성이 높다.
+<details><summary>정답</summary>
+
+- `Start`: 컴포넌트가 처음 동작할 때, 첫 `Update` 전에 한 번 실행됩니다.
+- `Update`: 프레임마다 한 번씩, 게임이 도는 동안 계속 실행됩니다.
+
+</details>
+
+### 2. Inspector에 나타나는 변수
+
+아래 변수 중 Inspector에 나타나는 것을 모두 고르세요.
+
+- (가) `[SerializeField] float speed = 5f;`
+- (나) `float timer;`
+- (다) `[SerializeField] string playerName;`
+
+<details><summary>정답</summary>
+
+(가), (다). (나)는 `[SerializeField]`도 `public`도 없으므로 Inspector에 나타나지 않습니다.
+
+</details>
+
+### 3. 컴파일 오류 읽기
+
+Console에 `Mover.cs(8,14): error CS0103: The name 'spead' does not exist in the current context`가 나왔습니다. 어느 파일의 몇 번째 줄을 봐야 하는지, 무엇이 문제일 가능성이 높은지 쓰세요.
+
+<details><summary>정답</summary>
+
+`Mover.cs` 파일의 8번째 줄 14번째 칸을 봅니다. `spead`라는 이름이 없다는 뜻이므로 `speed`를 잘못 적었을 가능성이 높습니다.
+
+</details>
 
 ---
 

@@ -33,7 +33,8 @@ PlayerPrefs.Save();                                     // 바로 디스크에 �
 
 - 이름(키)과 값의 짝으로 저장합니다. 값은 `int`, `float`, `string` 세 종류입니다.
 - `Get`의 두 번째 값은 **저장된 것이 없을 때** 돌려줄 기본값입니다. 처음 켠 게임에도 알맞은 음량이 나옵니다.
-- Windows에서는 레지스트리의 `HKEY_CURRENT_USER\Software\회사 이름\제품 이름` 아래에 저장됩니다. 회사와 제품 이름은 **Edit > Project Settings > Player**에서 정합니다. 완성본은 제품 이름이 `Bastion`입니다.
+- `Set`으로 바꾼 값은 게임이 정상 종료될 때 저장됩니다. 게임이 멈추거나 강제로 꺼지면 바꾼 값을 잃을 수 있으므로, 바로 기록하려면 `Save`를 부릅니다.
+- Windows에서 만든 게임은 레지스트리의 `HKEY_CURRENT_USER\Software\회사 이름\제품 이름` 아래에 저장합니다. 에디터에서 플레이할 때는 `HKEY_CURRENT_USER\Software\Unity\UnityEditor\회사 이름\제품 이름` 아래에 따로 저장합니다. 회사와 제품 이름은 **Edit > Project Settings > Player**에서 정합니다. 완성본은 제품 이름이 `Bastion`입니다.
 - 키 앞에 `Bastion.`을 붙인 이유는 다른 값과 이름이 겹치지 않게 하기 위해서입니다.
 
 PlayerPrefs는 음량, 화면 설정처럼 **작은 설정값**에 알맞습니다. 세이브 파일처럼 크고 복잡한 데이터는 JSON 파일로 저장하는 방법을 쓰는데, 이 과정에서는 다루지 않습니다. PlayerPrefs는 사용자가 쉽게 고칠 수 있으므로 점수나 재화처럼 속이면 안 되는 값을 넣기에도 알맞지 않습니다.
@@ -174,7 +175,7 @@ namespace Bastion.UI
 
 #### 코드 해석
 
-- `onValueChanged.AddListener(value => GameSettings.MusicVolume = value)`: 슬라이더가 움직일 때마다 새 값을 받아 바로 저장합니다. `value => ...`는 이름 없는 짧은 함수(**람다**)입니다. C# 과정에서 배운 문법입니다. 따로 "저장" 버튼이 없어도 움직인 순간 저장되고 소리도 바로 바뀝니다.
+- `onValueChanged.AddListener(value => GameSettings.MusicVolume = value)`: 슬라이더가 움직일 때마다 새 값을 받아 바로 저장합니다. `value => ...`는 이름 없는 짧은 함수(**람다**)입니다. C# 과정 Chapter 17에서 배운 문법입니다. 따로 "저장" 버튼이 없어도 움직인 순간 저장되고 소리도 바로 바뀝니다.
 - `SetValueWithoutNotify`: 창이 열릴 때 저장된 값으로 슬라이더를 맞춥니다. 그냥 `value = ...`로 넣으면 `onValueChanged`가 불려 같은 값을 다시 저장하고, 효과음 미리듣기 소리까지 납니다. 알림 없이 값만 바꿉니다.
 - `previewSound`: 효과음 슬라이더를 움직이면 짧은 소리를 들려줘 지금 크기를 바로 알 수 있게 합니다. 배경음은 이미 나오고 있으므로 필요 없습니다.
 - `event Action Closed`: 닫혔다고 알립니다. 타이틀 메뉴(Chapter 31)와 일시정지 메뉴가 듣고 각자 알맞은 버튼을 다시 고릅니다. 설정 창은 누가 자신을 열었는지 몰라도 되므로 두 곳에서 같은 창을 씁니다.
@@ -340,21 +341,57 @@ namespace Bastion.UI
 7. 음량을 바꾸고 플레이를 끈 뒤 다시 켜서 슬라이더가 바꾼 값으로 열리는지 확인한다.
 8. 일시정지에서 타이틀로 간 뒤 다시 시작해 게임이 멈추지 않고 움직이는지 확인한다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: `static` 변수와 PlayerPrefs에 저장한 값이 각각 언제 사라지는지 쓰세요.
-2. 문제: `PlayerPrefs.GetFloat("Bastion.SfxVolume", 0.8f)`가 0.8을 돌려주는 경우를 쓰세요.
-3. 문제: 설정 창이 열릴 때 슬라이더 값을 `SetValueWithoutNotify` 대신 `value`로 넣으면 어떤 일이 생기는지 쓰세요.
-4. 문제: 대화 중에 일시정지를 허용하면 어떤 문제가 생기는지 `Time.timeScale`로 설명하세요.
-5. 문제: 기본 음량을 `SoundManager`와 `SettingsPanel`에 각각 적어 두면 어떤 문제가 생길 수 있는지 쓰세요.
+### 1. 값이 사라지는 때
 
-### 정답 포인트
+`static` 변수와 PlayerPrefs에 저장한 값이 각각 언제 사라지는지 쓰세요.
 
-- `static` 변수는 게임(또는 에디터 플레이)을 끄면 사라지고, PlayerPrefs는 컴퓨터에 저장되어 `DeleteKey`로 지우기 전까지 남는다.
-- 그 키로 저장된 값이 없을 때(처음 실행했거나 `ResetToDefaults`로 지운 뒤)이다.
-- `onValueChanged`가 불려 같은 값을 다시 저장하고, 효과음 슬라이더는 미리듣기 소리가 창을 열 때마다 난다.
-- 대화가 `timeScale`을 0으로 둔 상태에서 일시정지 후 계속하기를 누르면 `Resume`이 1로 바꿔, 대화창이 열린 채로 적과 함정이 움직인다.
-- 한쪽만 바꾸면 처음 실행할 때 들리는 음량과 슬라이더에 보이는 값이 달라진다. 기본값은 `GameSettings` 한 곳에만 둔다.
+<details><summary>정답</summary>
+
+`static` 변수는 게임을 끄면 사라집니다. PlayerPrefs에 저장한 값은 컴퓨터에 기록되어, `DeleteKey`로 지우기 전까지 게임을 껐다 켜도 남습니다.
+
+</details>
+
+### 2. 기본값이 돌아오는 경우
+
+`PlayerPrefs.GetFloat("Bastion.SfxVolume", 0.8f)`가 0.8을 돌려주는 경우를 쓰세요.
+
+<details><summary>정답</summary>
+
+그 키로 저장된 값이 없을 때입니다. 게임을 처음 실행했거나 `ResetToDefaults`로 지운 뒤가 그렇습니다. 0.8을 직접 저장해 둔 경우에도 0.8이 나옵니다.
+
+</details>
+
+### 3. SetValueWithoutNotify 대신 value
+
+설정 창이 열릴 때 슬라이더 값을 `SetValueWithoutNotify` 대신 `value`로 넣으면 어떤 일이 생기는지 쓰세요.
+
+<details><summary>정답</summary>
+
+`onValueChanged`가 불려 같은 값을 다시 저장합니다. 효과음 슬라이더는 `OnSfxChanged`까지 불려, 창을 열 때마다 미리듣기 소리가 납니다.
+
+</details>
+
+### 4. 대화 중 일시정지
+
+대화 중에 일시정지를 허용하면 어떤 문제가 생기는지 `Time.timeScale`로 설명하세요.
+
+<details><summary>정답</summary>
+
+대화가 `timeScale`을 0으로 둔 상태에서 일시정지한 뒤 계속하기를 누르면 `Resume`이 `timeScale`을 1로 바꿉니다. 그러면 대화창이 열린 채로 적과 함정이 움직입니다.
+
+</details>
+
+### 5. 기본값을 두 곳에 적으면
+
+기본 음량을 `SoundManager`와 `SettingsPanel`에 각각 적어 두면 어떤 문제가 생길 수 있는지 쓰세요.
+
+<details><summary>정답</summary>
+
+한쪽만 바꾸면 처음 실행할 때 들리는 음량과 슬라이더에 보이는 값이 달라집니다. 그래서 기본값은 `GameSettings` 한 곳에만 둡니다.
+
+</details>
 
 ---
 

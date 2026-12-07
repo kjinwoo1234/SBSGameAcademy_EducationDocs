@@ -51,7 +51,7 @@ Project 창에서 소리 파일을 고르면 Inspector에 가져오기 설정이
 | Compression Format | ADPCM | Vorbis |
 | Force To Mono | 켜도 됨 | 끔 (좌우 소리를 살린다) |
 
-- **Decompress On Load**: 게임을 켤 때 압축을 풀어 메모리에 올려 둡니다. 재생할 때 지연이 없어서, 칼을 휘두르는 순간 바로 소리가 나야 하는 효과음에 맞습니다. 대신 메모리를 많이 씁니다.
+- **Decompress On Load**: 클립을 불러올 때(그 소리를 쓰는 씬을 열 때) 압축을 풀어 메모리에 올려 둡니다. 재생할 때 지연이 없어서, 칼을 휘두르는 순간 바로 소리가 나야 하는 효과음에 맞습니다. 대신 메모리를 많이 씁니다.
 - **Streaming**: 파일을 조금씩 읽으며 재생합니다. 메모리를 거의 쓰지 않아 몇 분짜리 배경음에 맞습니다. 처음 재생할 때 아주 작은 지연이 있습니다.
 - **Vorbis**: 압축률이 높아 파일이 작습니다. 완성본의 32초 배경음은 원본 5.4MB가 약 48KB가 되었습니다. 압축을 푸는 계산이 들어서 효과음 수십 개를 동시에 쓰기에는 무겁습니다.
 - **ADPCM**: 압축률은 낮지만 풀기 가볍습니다. 짧은 효과음에 알맞습니다.
@@ -87,7 +87,7 @@ AudioSource로 소리를 내는 함수는 두 가지입니다.
 
 소리를 내야 하는 곳은 기사, 해골, 마법사, 보스, 함정, 체크포인트, 물약, 대화 상자, 메뉴로 아주 많습니다. 모두가 각자 AudioSource를 들고 음량을 따로 관리하면, 나중에 "효과음 음량" 설정(Chapter 33)을 만들 때 모든 곳을 고쳐야 합니다. 그래서 씬마다 **소리 관리자 하나**를 두고, 다른 스크립트는 관리자에게 "이 소리를 내 줘"라고만 부탁합니다.
 
-`Scripts/Audio/SoundManager.cs`입니다. 음량 값은 Chapter 33에서 만드는 `GameSettings`에서 읽습니다. 지금은 완성본의 `Scripts/Core/GameSettings.cs`를 그대로 가져와 넣어 두세요. 내용은 다음 장에서 설명합니다.
+`Scripts/Audio/SoundManager.cs`입니다. 음량 값은 Chapter 33에서 만드는 `GameSettings`에서 읽습니다. 지금은 완성본의 `Scripts/Core/GameSettings.cs`를 그대로 가져와 넣어 두세요. 내용은 Chapter 33에서 설명합니다.
 
 ```csharp
 using System.Collections;
@@ -215,7 +215,7 @@ namespace Bastion.Audio
 
 - `static SoundManager instance`: 씬에 있는 관리자 하나를 클래스 자체에 기억해 둡니다. `Awake`에서 자신을 넣고 `OnDestroy`에서 비웁니다.
 - `public static void PlaySfx(...)`: `static` 함수라서 다른 스크립트는 관리자를 찾거나 칸에 연결하지 않고 `SoundManager.PlaySfx(clip)`로 바로 부릅니다. 이렇게 "하나만 있고 어디서나 접근하는 객체"를 **싱글턴**(Singleton)이라고 합니다.
-- `instance == null`이나 `clip == null`이면 조용히 아무것도 하지 않습니다. 관리자가 없는 테스트 장면이나 소리 칸을 비워 둔 적도 오류 없이 동작합니다. 소리는 없어도 게임이 돌아가야 하는 부가 기능이기 때문입니다.
+- `instance == null`이나 `clip == null`이면 조용히 아무것도 하지 않습니다. 관리자가 없는 테스트 장면이나 소리 칸을 비워 둔 경우에도 오류 없이 동작합니다. 소리는 없어도 게임이 돌아가야 하는 부가 기능이기 때문입니다.
 - 씬마다 관리자를 따로 두므로 씬이 바뀌면 이전 관리자는 사라지고 새 씬의 관리자가 `instance`가 됩니다. 타이틀과 스테이지가 서로 다른 시작 음악을 갖게 하기 쉽습니다.
 
 **효과음 (PlaySfx)**
@@ -254,6 +254,8 @@ Chapter 19의 `PlayerAnimator`를 떠올려 보세요. 애니메이션은 로직
 | `Damaged`, `Blocked`, `Died`, `Healed` | Health | 19, 27 |
 | `AttackReleased` | EnemyController | 22 |
 | `ActionStarted` | BossController | 25 |
+
+`ActionStarted`는 Chapter 25에서 완성본으로 가져온 `BossController.cs`에 들어 있는 이벤트입니다. 보스가 행동을 시작할 때 그 행동의 이름(`string`)을 알립니다. 문서에는 싣지 않았으니 완성본 파일에서 `ActionStarted`를 검색해 확인하세요.
 
 이 이벤트를 듣는 소리 컴포넌트를 만듭니다. 먼저 `Health`가 있는 모두(기사, 적, 보스)에 공통으로 붙이는 `Scripts/Audio/HealthSounds.cs`입니다.
 
@@ -405,7 +407,7 @@ void OnActionStarted(string action)
 }
 ```
 
-`[Serializable]`을 붙인 구조체는 Inspector에서 칸 묶음으로 보입니다. 배열로 두면 짝을 여러 개 적는 표가 됩니다.
+`[Serializable]`은 Chapter 18의 `AttackStep`에서 본 것과 같고, 파일 위쪽에 `using System;`이 있어야 씁니다. `[Serializable]`을 붙인 구조체는 Inspector에서 칸 묶음으로 보입니다. 배열로 두면 짝을 여러 개 적는 표가 됩니다.
 
 ### 32-9 위치가 있는 소리
 
@@ -426,7 +428,7 @@ void OnActionStarted(string action)
 
 **Min Distance 11은 어디서 나왔을까요?** 2D 게임이지만 소리 거리는 3D로 잽니다. 카메라(귀)는 Z = -10에 있으므로 함정 바로 앞에 서도 거리가 **10**입니다. Min Distance를 기본값 1로 두면 화면 한가운데 함정도 거리 10이라 아주 작게 들립니다. Min Distance(이 거리까지는 최대 음량)를 10보다 조금 큰 11로 두면, 화면 가운데의 함정은 최대 음량으로 들립니다.
 
-화면 가로 반 폭은 12칸(Chapter 14의 384 ÷ 16 ÷ 2)이라, 화면 끝의 함정까지는 √(12² + 10²) ≈ 15.6입니다. Linear Rolloff는 Min과 Max 사이에서 음량이 곧게 줄어들므로 화면 끝에서는 약 58%, Max Distance 22(가로로 약 19칸)보다 멀면 들리지 않습니다. 화면 밖 멀리 있는 함정 소리는 나지 않게 됩니다.
+화면 가로 반 폭은 12칸(Chapter 14의 384 ÷ 16 ÷ 2)이라, 화면 끝의 함정까지는 √(12² + 10²) ≈ 15.6입니다. Linear Rolloff는 Min과 Max 사이에서 음량이 곧게 줄어들므로 화면 끝에서는 약 58%, Max Distance 22(가로로 약 20칸, √(22² − 10²) ≈ 19.6)보다 멀면 들리지 않습니다. 화면 밖 멀리 있는 함정 소리는 나지 않게 됩니다.
 
 `Trap`에 소리 칸을 추가합니다.
 
@@ -494,21 +496,58 @@ if (IsTyping)
 6. 32-10의 나머지 소리를 연결한다. 보스방에 들어가면 음악이 부드럽게 바뀌는지, 보스를 쓰러뜨리면 음악이 꺼지는지 확인한다.
 7. 3D AudioSource의 Min Distance를 1로 바꿔 함정 바로 앞에서도 소리가 작은지 확인하고 되돌린다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 효과음과 배경음의 Load Type을 각각 무엇으로 두는지와 그 이유를 쓰세요.
-2. 문제: 칼을 빠르게 세 번 휘두를 때 효과음을 `Play()`로 내면 어떻게 들리는지와 `PlayOneShot`과의 차이를 쓰세요.
-3. 문제: 점프 소리를 `PlayerController`의 점프 코드에 직접 넣지 않고 `PlayerSounds`가 `Jumped` 이벤트를 듣게 만든 이유를 쓰세요.
-4. 문제: 카메라가 Z = -10에 있을 때 3D 소리의 Min Distance를 1로 두면 함정 바로 앞에서 어떻게 들리는지와 그 이유를 쓰세요.
-5. 문제: 함정의 3D 소리가 Min 11, Max 22, Linear Rolloff일 때 카메라와 가로로 0칸, 14칸 떨어진 함정 소리의 음량을 계산하세요.
+### 1. 효과음과 배경음의 Load Type
 
-### 정답 포인트
+효과음과 배경음의 Load Type을 각각 무엇으로 두는지와 그 이유를 쓰세요.
 
-- 효과음은 Decompress On Load. 미리 풀어 두어 누르는 순간 지연 없이 나야 한다. 배경음은 Streaming. 길어서 통째로 메모리에 올리면 낭비이고, 조금 늦게 시작해도 티가 나지 않는다.
-- `Play()`는 재생 중인 소리를 끊고 처음부터 다시 재생해 앞 소리가 잘린다. `PlayOneShot`은 이전 소리를 그대로 두고 겹쳐 재생한다.
-- 로직 코드를 고치지 않고 소리를 바꾸거나 뺄 수 있고, 소리 관리자 없이도 로직만 테스트할 수 있다. 애니메이션처럼 연출은 로직의 이벤트를 듣기만 한다.
-- 함정 바로 앞이어도 Z 방향 거리가 10이라 Min Distance 1보다 훨씬 멀어서 소리가 많이 줄어든다.
-- 0칸: 거리 10 ≤ 11이므로 100%. 14칸: 거리 √(196 + 100) ≈ 17.2이므로 1 − (17.2 − 11) ÷ (22 − 11) ≈ 44%.
+<details><summary>정답</summary>
+
+효과음은 **Decompress On Load**입니다. 미리 풀어 두어 누르는 순간 지연 없이 나야 합니다. 배경음은 **Streaming**입니다. 길어서 통째로 메모리에 올리면 낭비이고, 조금 늦게 시작해도 티가 나지 않습니다.
+
+</details>
+
+### 2. Play와 PlayOneShot
+
+칼을 빠르게 세 번 휘두를 때 효과음을 `Play()`로 내면 어떻게 들리는지와 `PlayOneShot`과의 차이를 쓰세요.
+
+<details><summary>정답</summary>
+
+`Play()`는 재생 중인 소리를 끊고 처음부터 다시 재생하므로 앞 소리가 잘려 "칫칫칫"처럼 들립니다. `PlayOneShot`은 이전 소리를 그대로 두고 새 소리를 겹쳐 재생하므로 세 소리가 자연스럽게 이어집니다.
+
+</details>
+
+### 3. 소리를 이벤트로 붙이는 이유
+
+점프 소리를 `PlayerController`의 점프 코드에 직접 넣지 않고 `PlayerSounds`가 `Jumped` 이벤트를 듣게 만든 이유를 쓰세요.
+
+<details><summary>정답</summary>
+
+로직 코드를 고치지 않고 소리를 바꾸거나 뺄 수 있고, 소리 관리자 없이도 로직만 테스트할 수 있습니다. 애니메이션(`PlayerAnimator`)처럼 연출은 로직의 이벤트를 듣기만 합니다.
+
+</details>
+
+### 4. Min Distance를 1로 두면
+
+카메라가 Z = -10에 있을 때 3D 소리의 Min Distance를 1로 두면 함정 바로 앞에서 어떻게 들리는지와 그 이유를 쓰세요.
+
+<details><summary>정답</summary>
+
+아주 작게 들립니다. 함정 바로 앞이어도 카메라까지 Z 방향 거리가 10이라, 최대 음량이 나는 Min Distance 1보다 훨씬 멀기 때문입니다.
+
+</details>
+
+### 5. 거리에 따른 음량 계산
+
+함정의 3D 소리가 Min 11, Max 22, Linear Rolloff일 때 카메라와 가로로 0칸, 14칸 떨어진 함정 소리의 음량을 계산하세요. 카메라는 Z = -10에 있습니다.
+
+<details><summary>정답</summary>
+
+- 0칸: 거리 10이 Min 11 이하이므로 100%입니다.
+- 14칸: 거리 √(14² + 10²) = √296 ≈ 17.2입니다. 1 − (17.2 − 11) ÷ (22 − 11) ≈ 0.44이므로 약 44%입니다.
+
+</details>
 
 ---
 

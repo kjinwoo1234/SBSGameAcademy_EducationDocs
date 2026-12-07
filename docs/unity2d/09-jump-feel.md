@@ -21,7 +21,7 @@ Chapter 08의 점프를 해 보면 몇 가지가 거슬립니다.
 | 발판 끝에서 점프가 안 먹는다 | 발이 떨어진 바로 다음 순간에는 바닥 판정이 꺼져 있다 |
 | 착지 직전에 누른 점프가 무시된다 | 공중에서 누른 입력은 바로 버려진다 |
 
-잘 만든 플랫포머 게임들은 이 문제들을 모두 손봅니다. 하나씩 고쳐 봅니다. 이 장의 수치는 완성본과 같습니다.
+잘 만든 플랫포머 게임들은 이 문제들을 모두 손봅니다. 하나씩 고쳐 봅니다.
 
 ### 09-2 중력을 직접 계산하기
 
@@ -43,7 +43,7 @@ float JumpVelocity => Gravity * timeToJumpApex;
 float AirJumpVelocity => Mathf.Sqrt(2f * Gravity * airJumpHeight);
 ```
 
-`jumpHeight`와 `timeToJumpApex`만 바꾸면 중력과 점프 속도가 저절로 맞춰집니다. 공중에 있을 때만 매 물리 단계마다 중력만큼 세로 속도를 줄입니다. 바닥에 서 있을 때는 바닥이 받쳐 주므로 중력을 쌓지 않습니다.
+`Mathf.Sqrt(값)`은 제곱근(√)을 돌려줍니다. `jumpHeight`와 `timeToJumpApex`만 바꾸면 중력과 점프 속도가 저절로 맞춰집니다. 공중에 있을 때만 매 물리 단계마다 중력만큼 세로 속도를 줄입니다. 바닥에 서 있을 때는 바닥이 받쳐 주므로 중력을 쌓지 않습니다.
 
 ### 09-3 가변 점프와 빠른 낙하
 
@@ -102,7 +102,7 @@ void ApplyHorizontalMovement(float acceleration, float deceleration)
 bool IsInCoyoteTime => Time.time - LastGroundedTime <= coyoteTime;
 ```
 
-바닥에 서 있는 동안 매 물리 단계마다 `LastGroundedTime`에 지금 시각을 기록해 두고, 그 시각으로부터 0.1초 안이면 점프를 허락합니다. 점프하는 순간 `LastGroundedTime`을 아주 먼 과거(`float.NegativeInfinity`)로 돌려, 코요테 시간 안에 두 번 뛰는 일을 막습니다.
+`Time.time`은 게임이 시작된 뒤 흐른 시간(초)입니다. 바닥에 서 있는 동안 매 물리 단계마다 `LastGroundedTime`에 지금 시각을 기록해 두고, 그 시각으로부터 0.1초 안이면 점프를 허락합니다. 점프하는 순간 `LastGroundedTime`을 아주 먼 과거로 돌려, 코요테 시간 안에 두 번 뛰는 일을 막습니다. `float.NegativeInfinity`는 float가 나타낼 수 있는 "음의 무한대"라서, 여기서 `Time.time`을 빼면 항상 무한대가 되어 0.1초 안이라는 조건이 절대 참이 되지 않습니다.
 
 ### 09-6 점프 버퍼
 
@@ -126,7 +126,7 @@ public void ConsumeJump() => LastJumpPressedTime = NotPressed;
 bool HasBufferedJump => Time.time - input.LastJumpPressedTime <= jumpBufferTime;
 ```
 
-`Time.time`은 게임이 시작된 뒤 흐른 시간(초)입니다. 입력을 처리하면 `ConsumeJump()`로 시각을 지워 같은 입력으로 두 번 뛰지 않게 합니다. 앞으로 공격과 구르기 입력도 같은 방식으로 보관합니다.
+Chapter 08에서는 `JumpPressed`를 `true`로 세워 두었다가 `ConsumeJump()`로 내렸습니다. 이제는 눌린 시각을 지우는 것이 그 역할을 합니다. 입력을 처리하면 `ConsumeJump()`로 시각을 지워 같은 입력으로 두 번 뛰지 않게 합니다. 앞으로 공격과 구르기 입력도 같은 방식으로 보관합니다.
 
 ### 09-7 더블점프
 
@@ -381,19 +381,41 @@ namespace Bastion.Player
 4. 공중에서 한 번 더 뛰어지고, 세 번째는 안 되는지 확인한다.
 5. Jump Height를 5, Time To Jump Apex를 0.5로 바꿔 보고 느낌을 비교한 뒤 원래 값으로 돌린다.
 
-수치가 Inspector에 열 개 넘게 늘어났습니다. 다음 장에서는 이 수치들을 코드와 분리해 따로 저장하는 방법을 배웁니다.
+수치가 Inspector에 열 개 넘게 늘어났습니다. 이 수치들을 코드와 분리해 따로 저장하는 방법은 Chapter 10에서 다룹니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 점프 높이 4, 정점 시간 0.4초일 때 중력과 점프 속도를 계산하세요.  
-   - 출력: g와 v (소수 첫째 자리까지)
-2. 문제: 코요테 타임과 점프 버퍼가 각각 어떤 억울한 상황을 막는지 한 문장씩 쓰세요.
-3. 문제: 점프 버튼을 떼도 높이가 똑같다면 어느 부분을 확인해야 하는지 쓰세요.  
-   - 조건: 변수 이름 두 개 이상을 포함할 것
+### 1. 중력과 점프 속도 계산
 
-### 정답 포인트
+점프 높이 4, 정점 시간 0.4초일 때 중력과 점프 속도를 계산하세요.  
+- 출력: g와 v (소수 첫째 자리까지)
 
-- g = 2 × 4 ÷ 0.16 = 50.0, v = 50 × 0.4 = 20.0. 코요테 타임은 발판 끝에서 조금 늦게 누른 점프, 점프 버퍼는 착지 직전에 조금 일찍 누른 점프를 살린다. `ApplyGravity`의 `jumpCutGravityMultiplier`가 1보다 큰지, `input.JumpHeld`가 Jump 액션의 `IsPressed()`로 갱신되는지 확인한다.
+<details><summary>정답</summary>
+
+g = 2 × 4 ÷ 0.16 = 50.0, v = 50 × 0.4 = 20.0입니다.
+
+</details>
+
+### 2. 코요테 타임과 점프 버퍼
+
+코요테 타임과 점프 버퍼가 각각 어떤 억울한 상황을 막는지 한 문장씩 쓰세요.
+
+<details><summary>정답</summary>
+
+코요테 타임은 발판 끝에서 조금 늦게 누른 점프를 살리고, 점프 버퍼는 착지 직전에 조금 일찍 누른 점프를 살립니다.
+
+</details>
+
+### 3. 점프 컷이 안 되는 원인
+
+점프 버튼을 떼도 높이가 똑같다면 어느 부분을 확인해야 하는지 쓰세요.  
+- 조건: 변수 이름 두 개 이상을 포함할 것
+
+<details><summary>정답</summary>
+
+`ApplyGravity`의 `jumpCutGravityMultiplier`가 1보다 큰지, `input.JumpHeld`가 Jump 액션의 `IsPressed()`로 갱신되는지 확인합니다.
+
+</details>
 
 ---
 

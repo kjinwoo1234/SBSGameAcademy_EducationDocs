@@ -27,7 +27,7 @@
 
 ### 17-2 상태 인터페이스와 상태 머신
 
-플레이어뿐 아니라 적과 보스도 같은 장치를 쓰도록, 공용 코드는 `Scripts/Core` 폴더에 둡니다.
+플레이어뿐 아니라 적과 보스도 같은 장치를 쓰도록, 공용 코드는 `Scripts/Core` 폴더에 둡니다. 아래 두 코드를 각각 `IState.cs`, `StateMachine.cs` 파일로 만듭니다.
 
 ```csharp
 namespace Bastion.Core
@@ -85,7 +85,9 @@ namespace Bastion.Core
 
 - `IState`: 모든 상태가 갖춰야 할 네 함수입니다. `Enter`는 상태에 들어올 때 한 번, `Exit`는 나갈 때 한 번, `Tick`은 `Update`마다, `FixedTick`은 `FixedUpdate`마다 불립니다.
 - `ChangeState`: 이전 상태의 `Exit` → 새 상태의 `Enter` 순서로 부르고, 바뀌었다고 `StateChanged` 이벤트로 알립니다. 애니메이션처럼 상태 변화를 알아야 하는 다른 스크립트가 이 이벤트를 구독합니다.
-- `?? throw`: 시작 상태가 `null`이면 바로 오류를 내 실수를 일찍 알립니다.
+- `event Action<IState, IState>`: C# Chapter 22의 `Action<string>`처럼 반환값 없는 메서드를 담는데, 매개변수가 둘(이전 상태, 새 상태)입니다.
+- `?? throw`: `a ?? b`는 `a`가 `null`이 아니면 `a`, `null`이면 `b`를 씁니다. 여기서는 `b` 자리에 `throw`(C# Chapter 14)를 두어, 시작 상태가 `null`이면 바로 예외를 내 실수를 일찍 알립니다. `ArgumentNullException`은 "인수가 null이다"를 뜻하는 예외이고, `nameof(startState)`는 변수 이름을 문자열 `"startState"`로 바꿔 오류 메시지에 넣습니다.
+- `previous?.Exit()`, `StateChanged?.Invoke(...)`: `?.`는 앞의 값이 `null`이면 호출을 건너뜁니다. 맨 처음에는 이전 상태가 없고, 이벤트에 구독자가 없을 수도 있기 때문입니다. `?.`와 `??`는 C# Chapter 26에서 자세히 다룹니다.
 - 상태 객체는 MonoBehaviour가 아닌 **일반 C# 클래스**입니다. 게임 오브젝트에 붙이지 않고, 컨트롤러가 `new`로 한 번 만들어 계속 재사용합니다.
 
 ### 17-3 플레이어 상태의 기반 클래스
@@ -441,6 +443,7 @@ namespace Bastion.Player
 
 - `StateMachine.Initialize(AirborneState)`: 처음에는 공중 상태로 시작합니다. 바닥 위에서 시작했다면 첫 물리 단계에서 바로 지상 상태로 넘어갑니다.
 - `public StateMachine StateMachine { get; } = new StateMachine();`: 상태들과 애니메이션 스크립트가 상태 머신을 읽을 수 있게 열어 둡니다.
+- `Input`, `Data`: Chapter 13까지 `private` 필드 `input`, `data`로만 쓰던 것을 상태 클래스가 읽을 수 있게 `public` 프로퍼티로 열었습니다. 상태 코드의 `Player.Input.MoveX`, `Player.Data.DashSpeed`가 이 프로퍼티를 읽습니다.
 - `Jumped`, `AirJumped` 이벤트: 점프했다는 사실을 다른 스크립트(애니메이션, Chapter 32의 소리)에 알립니다. 컨트롤러는 누가 듣는지 모릅니다.
 - `HasBufferedDash`: 구르기 입력도 점프처럼 0.12초 보관합니다.
 
@@ -479,7 +482,7 @@ public void ConsumeDash() => LastDashPressedTime = NotPressed;
 [Min(0f)] public float DashInvincibleTime = 0.32f;
 ```
 
-**애니메이션.** Animator에 `IsDashing`(Bool) 파라미터를 만들고, **Any State → Dash**(조건 `IsDashing` = true), **Dash → Idle**(조건 `IsDashing` = false) 전이를 만듭니다. Any State에서 Dash로 가는 전이는 Inspector에서 **Can Transition To Self**를 꺼야 구르는 동안 매 프레임 처음부터 다시 시작하지 않습니다. `PlayerAnimator`를 아래처럼 고칩니다.
+**애니메이션.** Animator에 `IsDashing`(Bool) 파라미터를 만들고, **Any State → Dash**(조건 `IsDashing` = true), **Dash → Idle**(조건 `IsDashing` = false) 전이를 만듭니다. 두 전이 모두 Chapter 16처럼 Has Exit Time을 끄고 Transition Duration을 0으로 둡니다. 공중에서 구르기가 끝나 Idle로 가도, Idle에서 Fall로 가는 전이가 이어서 처리합니다. Any State에서 Dash로 가는 전이는 Inspector에서 **Can Transition To Self**를 꺼야 구르는 동안 매 프레임 처음부터 다시 시작하지 않습니다. `PlayerAnimator`를 아래처럼 고칩니다.
 
 ```csharp
 static readonly int IsDashing = Animator.StringToHash("IsDashing");
@@ -512,19 +515,42 @@ Chapter 16 끝에서 남겨 둔 "공중 점프 때 애니메이션이 처음부�
 4. 실행해 X 키로 구르기를 해 본다. 바닥에서는 쿨다운 0.3초마다, 공중에서는 착지 전까지 한 번만 구를 수 있는지 확인한다.
 5. 이동, 점프, 더블점프, 코요테 타임이 Chapter 13과 똑같이 동작하는지 확인한다.
 
-5번처럼 겉으로 보이는 동작은 그대로 두고 코드의 구조만 바꾸는 일을 **리팩터링**이라고 합니다. 이제 다음 장에서 공격 상태를 추가할 때 다른 상태는 거의 건드리지 않아도 됩니다.
+5번처럼 겉으로 보이는 동작은 그대로 두고 코드의 구조만 바꾸는 일을 **리팩터링**이라고 합니다. Chapter 18에서 공격 상태를 추가할 때 다른 상태는 거의 건드리지 않아도 됩니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: `IState`의 네 함수가 각각 언제 불리는지 쓰세요.
-2. 문제: 구르기 도중에 점프 키를 눌러도 점프하지 않는 이유를 상태 패턴의 관점에서 쓰세요.
-3. 문제: 구르기 거리를 4유닛으로 늘리되 걸리는 시간은 그대로 두려면 어느 수치를 얼마로 바꿔야 하는지 쓰세요.  
-   - 입력: DashDuration 0.4초
-   - 출력: 바꿀 수치 이름과 값
+### 1. IState 함수가 불리는 때
 
-### 정답 포인트
+`IState`의 네 함수 `Enter`, `Exit`, `Tick`, `FixedTick`이 각각 언제 불리는지 쓰세요.
 
-- Enter는 들어올 때 한 번, Exit는 나갈 때 한 번, Tick은 Update마다, FixedTick은 FixedUpdate마다. 지금 동작하는 것은 구르기 상태 하나뿐이고 그 안에 점프 처리 코드가 없기 때문이다. 4 ÷ 0.4 = 10이므로 DashSpeed를 10으로 바꾼다.
+<details>
+<summary>정답</summary>
+
+`Enter`는 상태에 들어올 때 한 번, `Exit`는 상태에서 나갈 때 한 번, `Tick`은 `Update`마다, `FixedTick`은 `FixedUpdate`마다 불립니다.
+
+</details>
+
+### 2. 구르는 중에 점프하지 않는 이유
+
+구르기 도중에 점프 키를 눌러도 점프하지 않는 이유를 상태 패턴의 관점에서 쓰세요.
+
+<details>
+<summary>정답</summary>
+
+상태 머신은 한 번에 한 상태만 돌립니다. 구르는 동안에는 `PlayerDashState`만 동작하고, 이 클래스에는 점프를 확인하는 코드가 없기 때문입니다.
+
+</details>
+
+### 3. 구르기 거리 늘리기
+
+지금 구르기는 `DashSpeed` 8.5로 `DashDuration` 0.4초 동안 움직여 3.4유닛을 갑니다. 걸리는 시간은 0.4초 그대로 두고 4유닛을 가게 하려면 어느 수치를 얼마로 바꿔야 하는지 쓰세요.
+
+<details>
+<summary>정답</summary>
+
+거리는 속도 × 시간이므로 4 ÷ 0.4 = 10입니다. `DashSpeed`를 10으로 바꿉니다.
+
+</details>
 
 ---
 

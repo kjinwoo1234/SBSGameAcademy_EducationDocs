@@ -26,12 +26,12 @@
 ### 11-2 타일셋 자르기
 
 1. 강사가 나눠 준 `gothicvania church files` 폴더를 `Assets/ThirdParty`에 넣는다.
-2. `ENVIRONMENT/tileset.png`를 선택하고 Import Settings를 Chapter 05와 같이 PPU `16`, Filter Mode `Point`, Compression `None`으로 두고, Sprite Mode가 `Multiple`인지 확인한 뒤 Apply를 누른다.
-3. **Open Sprite Editor**를 누르고 **Slice**에서 Type `Grid By Cell Size`, Pixel Size `16 × 16`, Pivot `Center`로 자른 뒤 Apply를 누른다.
+2. `ENVIRONMENT/tileset.png`를 선택하고 Import Settings를 Chapter 05와 같이 PPU `16`, Filter Mode `Point`, Compression `None`으로 두고, Sprite Mode를 `Multiple`로 바꾼 뒤 Apply를 누른다. `Single`이면 Slice를 쓸 수 없다.
+3. **Open Sprite Editor**를 누르고 **Slice**에서 Type `Grid By Cell Size`, Pixel Size `16 × 16`, Pivot `Center`로 두고, **Keep Empty Rects**가 꺼져 있는지 확인한 뒤 **Slice** 버튼을 누르고 Apply를 누른다.
 
 ![tileset.png를 16×16으로 자른 Sprite Editor: 1 3×3 바닥 덩어리 조각, 2 어둠 타일, 3 한 칸의 크기 W 16, H 16](./img/11-tileset-slices.png)
 
-자르고 나면 바닥, 기둥, 창문, 촛대 같은 조각이 16픽셀 칸으로 나뉩니다. 빈 칸(완전히 투명한 곳)은 자르지 않습니다. Slice 창의 **Keep Empty Rects**가 꺼져 있는지 확인합니다.
+자르고 나면 바닥, 기둥, 창문, 촛대 같은 조각이 16픽셀 칸으로 나뉩니다. Keep Empty Rects가 꺼져 있으면 빈 칸(완전히 투명한 곳)은 자르지 않아, 쓸모없는 빈 조각이 생기지 않습니다.
 
 ### 11-3 스테이지 씬과 Grid 만들기
 
@@ -42,7 +42,7 @@
 3. Hierarchy의 **+ > 2D Object > Tilemap > Rectangular**를 누른다. `Grid` 아래에 `Tilemap`이 생긴다.
 4. `Tilemap`의 이름을 `Level`로 바꾼다.
 
-`Grid`는 칸의 크기(Cell Size, 기본 1×1)를 정하고, 그 아래의 `Level`이 실제로 타일을 담는 층입니다. 한 Grid 아래에 타일맵을 여러 장 겹쳐 둘 수 있는데, 다음 장에서 배경과 장식을 다른 층으로 나눕니다.
+`Grid`는 칸의 크기(Cell Size, 기본 1×1)를 정하고, 그 아래의 `Level`이 실제로 타일을 담는 층입니다. 한 Grid 아래에 타일맵을 여러 장 겹쳐 둘 수 있는데, Chapter 12에서 배경과 장식을 다른 층으로 나눕니다.
 
 ### 11-4 타일 팔레트 만들기
 
@@ -93,18 +93,43 @@
 4. 중간에 2~3칸 높은 땅과 구덩이 하나를 만든다. 덩어리 아래는 어둠 타일로 채운다.
 5. `Player`를 바닥 위에 놓고 실행한다. 기사가 타일 바닥을 그대로 뚫고 떨어진다.
 
-5번처럼 타일맵은 아직 그림일 뿐 충돌이 없습니다. 충돌은 Chapter 13에서 붙입니다. 그 전에 다음 장에서 배경과 장식 층을 나누고 그리기 순서를 정리합니다.
+5번처럼 타일맵은 아직 그림일 뿐 충돌이 없습니다. 충돌은 Chapter 13에서 붙입니다. 그 전에 Chapter 12에서 배경과 장식 층을 나누고 그리기 순서를 정리합니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 타일, 타일셋, 타일맵, 타일 팔레트를 각각 한 줄로 설명하세요.
-2. 문제: 타일 한 칸이 16픽셀이고 PPU가 16일 때, 가로 30칸 바닥의 길이는 몇 유닛인지 쓰세요.
-3. 문제: 바닥을 칠했는데 Scene 뷰에 아무것도 보이지 않습니다. 확인할 곳 두 가지를 쓰세요.  
-   - 조건: "Active Tilemap"이라는 말을 포함할 것
+### 1. 용어 설명
 
-### 정답 포인트
+타일, 타일셋, 타일맵, 타일 팔레트를 각각 한 줄로 설명하세요.
 
-- 타일은 한 칸 조각, 타일셋은 조각 모음 그림, 타일맵은 칠해 둔 층, 팔레트는 칠할 타일을 고르는 판. 30유닛. Active Tilemap이 의도한 타일맵인지, 그 타일맵(또는 Grid)이 꺼져 있거나 카메라 밖에 있지 않은지 확인한다.
+<details><summary>정답</summary>
+
+- 타일: 바둑판 한 칸에 놓는 그림 조각
+- 타일셋: 타일로 쓸 조각들을 한 장에 모아 그린 그림
+- 타일맵: 그리드 위에 타일을 칠해 둔 한 장의 층
+- 타일 팔레트: 칠할 타일을 골라 쓰는 물감 판
+
+</details>
+
+### 2. 바닥 길이
+
+타일 한 칸이 16픽셀이고 PPU가 16일 때, 가로 30칸 바닥의 길이는 몇 유닛인지 쓰세요.
+
+<details><summary>정답</summary>
+
+30유닛. PPU 16이면 16픽셀이 1유닛이므로 타일 한 칸이 1유닛이고, 30칸은 30유닛입니다.
+
+</details>
+
+### 3. 칠한 타일이 보이지 않을 때
+
+바닥을 칠했는데 Scene 뷰에 아무것도 보이지 않습니다. 확인할 곳 두 가지를 쓰세요. 답에 "Active Tilemap"이라는 말을 넣으세요.
+
+<details><summary>정답</summary>
+
+- Active Tilemap이 의도한 타일맵(`Level`)인지 확인한다. 다른 타일맵에 칠했을 수 있다.
+- 칠한 타일맵이나 `Grid` 오브젝트가 Inspector에서 꺼져 있지 않은지 확인한다.
+
+</details>
 
 ---
 

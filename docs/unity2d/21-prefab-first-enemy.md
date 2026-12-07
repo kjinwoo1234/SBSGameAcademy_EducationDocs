@@ -26,7 +26,7 @@
 
 ![완성본의 프리팹 편집 모드: 1 위쪽의 경로 표시(Scenes > Skeleton), 2 프리팹 안의 오브젝트 구조, 3 파란 배경의 편집 화면과 공격 범위, 4 루트의 컴포넌트, 5 Prefabs 폴더의 프리팹들](./img/21-prefab-mode.png)
 
-그림은 뒤 장까지 마친 완성본입니다. 자식 `Telegraph`(Chapter 24), Health Sounds와 Enemy Sounds(Chapter 32), Prefabs 폴더의 다른 프리팹들은 아직 없어도 됩니다. 이 장에서 만드는 해골은 자식 `Visual` 하나와 21-7의 컴포넌트만 가집니다.
+그림은 뒤 장까지 마친 완성본입니다. 자식 `Telegraph`(Chapter 24), Health Sounds와 Enemy Sounds(Chapter 32), Prefabs 폴더의 다른 프리팹들은 아직 없어도 됩니다. 지금 만드는 해골은 자식 `Visual` 하나와 21-7의 컴포넌트만 가집니다.
 
 프리팹 편집 모드에서는 배경이 파랗게 바뀌고, 위쪽에 지금 어느 프리팹을 고치는지 경로가 보입니다. 왼쪽 화살표나 경로의 `Scenes`를 누르면 씬으로 돌아갑니다. **Auto Save**가 켜져 있으면 고치는 즉시 저장됩니다.
 
@@ -44,7 +44,7 @@
 
 ### 21-3 적 수치
 
-`Scripts/Enemy/EnemyData.cs`입니다. 해골과 마법사가 같은 클래스를 쓰고, 에셋만 두 개 만듭니다. 원거리와 방어 묶음은 다음 장들에서 씁니다.
+`Scripts/Enemy/EnemyData.cs`입니다. 해골과 마법사가 같은 클래스를 쓰고, 에셋만 두 개 만듭니다. 방어 묶음은 Chapter 22, 원거리 묶음은 Chapter 23에서 씁니다.
 
 ```csharp
 using Bastion.Combat;
@@ -121,7 +121,7 @@ namespace Bastion.Enemy
 }
 ```
 
-다음은 `EnemyController.cs`입니다. 이 장에서는 순찰과 피격, 사망까지 다루고, 시야 감지와 방어, 공격 예고는 이어지는 장에서 추가합니다.
+다음은 `EnemyController.cs`입니다. 여기서는 순찰과 피격, 사망까지 다룹니다. 시야 감지와 방어는 Chapter 22, 공격 예고는 Chapter 24에서 추가합니다.
 
 ```csharp
 using Bastion.Combat;
@@ -246,8 +246,9 @@ namespace Bastion.Enemy
 - `public abstract IState CombatState { get; }`: 자식 클래스가 반드시 채워야 하는 칸입니다. "맞고 나서 돌아갈 상태"는 적마다 다르기 때문입니다.
 - `protected virtual void Awake()`: 자식 클래스가 `override`해서 자기 상태를 더 만들 수 있게 열어 둡니다. 자식에서는 `base.Awake()`를 먼저 불러 부모의 준비도 하게 합니다.
 - `GameObject.FindGameObjectWithTag("Player")`: **태그**(Tag)가 `Player`인 오브젝트를 찾습니다. 태그는 레이어와 비슷한 이름표인데, 물리 계산이 아니라 "이 오브젝트가 무엇인지" 찾을 때 씁니다. `Player` 오브젝트의 Inspector 맨 위 **Tag**를 `Player`로 바꿔 둡니다.
+- `bodyCollider.bounds`: 콜라이더를 감싸는 사각형(`Bounds`)입니다. `b.min`은 왼쪽 아래 모서리, `b.max`는 오른쪽 위 모서리의 월드 좌표라서, 오른쪽을 볼 때는 `b.max.x`, 왼쪽을 볼 때는 `b.min.x`가 몸의 앞쪽 끝입니다. `front`는 그 앞쪽 끝의 발 높이(`b.min.y`) 점입니다.
 - `IsBlockedAhead`: 콜라이더 앞쪽 끝에서 레이캐스트를 두 번 쏩니다. 하나는 앞으로 0.2만큼 쏘아 벽이 있는지, 하나는 앞 발밑에서 아래로 0.6만큼 쏘아 바닥이 있는지 봅니다. 벽이 있거나 바닥이 없으면 막힌 것입니다. `Physics2D.Raycast`는 맞은 것이 있으면 참으로 쓸 수 있는 결과를 돌려줍니다.
-- `OnDied`: 죽으면 콜라이더를 꺼서 더 맞지 않게 하고, 물리를 멈추고, `Destroy(gameObject, 2초)`로 2초 뒤 오브젝트를 지웁니다. **Destroy**는 게임 오브젝트를 없애는 함수이고, 두 번째 값은 지연 시간입니다.
+- `OnDied`: 죽으면 콜라이더를 꺼서 더 맞지 않게 하고, `Kinematic`으로 바꿔 중력과 밀림을 멈춘 뒤, `Destroy(gameObject, data.CorpseLifetime)`로 `CorpseLifetime`(2초) 뒤 오브젝트를 지웁니다. **Destroy**는 게임 오브젝트를 없애는 함수이고, 두 번째 값은 지연 시간입니다.
 
 ### 21-5 피격과 사망 상태
 
@@ -303,7 +304,7 @@ namespace Bastion.Enemy
 
 ### 21-6 순찰하는 해골
 
-`Scripts/Enemy/MeleeEnemy.cs`입니다. 이 장에서는 순찰 상태 하나만 만듭니다.
+`Scripts/Enemy/MeleeEnemy.cs`입니다. 지금은 순찰 상태 하나만 만들고, 추적과 공격 상태는 Chapter 22에서 더합니다.
 
 ```csharp
 using Bastion.Core;
@@ -349,7 +350,8 @@ namespace Bastion.Enemy
 #### 코드 해석
 
 - 상태 클래스를 `MeleeEnemy` 안에 **중첩 클래스**로 두었습니다. 이 적만 쓰는 상태라 바깥에 드러낼 필요가 없습니다.
-- 시작 위치에서 순찰 반경(3)보다 멀어지면, 또는 앞이 막히면 뒤돌아섭니다. Chapter 04의 `Mover`와 같은 생각에 벽과 낭떠러지 감지를 더한 것입니다.
+- 시작 위치에서 순찰 반경(3)보다 멀어지면, 또는 앞이 막히면 뒤돌아섭니다. 반경 검사에 `Mathf.Sign(offset) == Enemy.FacingDirection`을 함께 거는 까닭은, 반경 밖에서 이미 집 쪽으로 돌아선 해골이 다음 물리 단계에 또 뒤돌지 않게 하기 위해서입니다. `Mathf.Sign`은 양수면 1, 음수면 -1을 돌려줍니다.
+- `MoveHorizontal`은 바라보는 방향(1 또는 -1)에 순찰 속도를 곱해 가로 속도만 정합니다. 세로 속도는 그대로 두므로 중력은 계속 받습니다.
 
 ### 21-7 해골 프리팹 만들기
 
@@ -381,18 +383,42 @@ namespace Bastion.Enemy
 5. 레이어 충돌 표를 고쳐 몸끼리 통과하게 하고, 기사의 콤보로 해골을 쓰러뜨린다. 2초 뒤 사라지는지 확인한다.
 6. 프리팹 편집 모드에서 Health의 Max Health를 30으로 바꾸고, 레벨의 해골 모두가 바뀌는지 확인한 뒤 50으로 되돌린다.
 
-Chapter 18의 허수아비는 이제 지워도 됩니다. 다음 장에서 해골이 기사를 발견해 쫓아오고 공격하게 만듭니다.
+Chapter 18의 허수아비는 이제 지워도 됩니다. 해골이 기사를 발견해 쫓아오고 공격하는 부분은 Chapter 22에서 만듭니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 프리팹의 설계도를 고치는 것과 인스턴스 하나만 고치는 것의 차이를 쓰고, 인스턴스의 변경을 설계도에 반영하는 메뉴 이름을 쓰세요.
-2. 문제: `IsBlockedAhead`가 쏘는 레이캐스트 두 개가 각각 무엇을 확인하는지 쓰세요.
-3. 문제: 기사와 해골이 서로 밀치지 않으면서도 기사의 공격은 해골에게 맞는 이유를 쓰세요.  
-   - 조건: "레이어 충돌 표"와 "OverlapBox"를 포함할 것
+### 1. 설계도와 인스턴스
 
-### 정답 포인트
+프리팹의 설계도를 고치는 것과 인스턴스 하나만 고치는 것의 차이를 쓰고, 인스턴스의 변경을 설계도에 반영하는 메뉴 이름을 쓰세요.
 
-- 설계도를 고치면 모든 인스턴스가 바뀌고 인스턴스만 고치면 그 하나만 다르다(오버라이드). Overrides > Apply All. 앞쪽 벽 유무와 앞 발밑 바닥 유무. 레이어 충돌 표에서 Player와 Enemy가 서로 통과하도록 꺼도, OverlapBox는 표와 관계없이 지정한 Enemy 레이어의 콜라이더를 찾기 때문이다.
+<details><summary>정답</summary>
+
+설계도를 고치면 그 프리팹으로 놓은 모든 인스턴스가 함께 바뀝니다. 인스턴스 하나만 고치면 그 하나만 설계도와 달라지고, 바뀐 칸 왼쪽에 파란 줄이 생깁니다(오버라이드). 인스턴스의 변경을 설계도에 반영하는 메뉴는 Inspector 위쪽 **Overrides > Apply All**입니다.
+
+</details>
+
+### 2. 레이캐스트 두 개
+
+`IsBlockedAhead`가 쏘는 레이캐스트 두 개가 각각 무엇을 확인하는지 쓰세요.
+
+<details><summary>정답</summary>
+
+- 첫 번째는 몸 앞쪽 끝에서 바라보는 방향으로 0.2만큼 쏘아, 바로 앞에 벽(Ground 레이어)이 있는지 확인합니다.
+- 두 번째는 앞쪽 끝에서 조금 더 앞의 발밑에서 아래로 0.6만큼 쏘아, 다음 걸음 자리에 바닥이 있는지 확인합니다.
+
+벽이 있거나 바닥이 없으면 `true`를 돌려주고, 해골은 뒤돌아섭니다.
+
+</details>
+
+### 3. 몸은 통과, 공격은 명중
+
+기사와 해골이 서로 밀치지 않으면서도 기사의 공격은 해골에게 맞는 이유를 쓰세요. "레이어 충돌 표"와 "OverlapBox"를 넣어 쓰세요.
+
+<details><summary>정답</summary>
+
+레이어 충돌 표에서 Player와 Enemy의 체크를 꺼서 두 몸이 서로 통과합니다. 기사의 공격 판정은 `OverlapBox`로 하는데, `OverlapBox`는 레이어 충돌 표와 관계없이 지정한 레이어(Enemy)의 콜라이더를 찾으므로 몸이 통과해도 공격은 맞습니다.
+
+</details>
 
 ---
 

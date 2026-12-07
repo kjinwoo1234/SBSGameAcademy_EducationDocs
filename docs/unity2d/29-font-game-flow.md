@@ -143,7 +143,7 @@ namespace Bastion.Core
 - `WaitForSecondsRealtime`: Chapter 20의 `WaitForSeconds`는 `Time.timeScale`을 따릅니다. 기사가 죽는 순간 히트 스톱으로 `timeScale`이 잠깐 0이 될 수 있고, Chapter 33의 일시정지도 0으로 만듭니다. 연출 대기는 실제 시간을 따르는 `Realtime`으로 기다려야 멈추지 않습니다.
 - `static event Action PlayerDied`, `StageCleared`: 화면 문구(`ScreenMessage`)가 이 이벤트를 듣습니다. `GameFlow`는 누가 듣는지 모르고, 문구를 바꾸거나 소리를 더하고 싶으면 듣는 쪽만 고치면 됩니다.
 
-`SceneManager.LoadScene`으로 불러올 씬은 **Build Profiles의 씬 목록**에 들어 있어야 합니다. 지금 열린 씬은 목록에 없어도 에디터에서는 다시 불러올 수 있지만, Chapter 31에서 씬 목록을 정리합니다.
+`SceneManager`는 맨 위의 `using UnityEngine.SceneManagement;`가 있어야 쓸 수 있는 씬 관리 클래스입니다. `LoadScene`으로 불러올 씬은 **Build Profiles의 씬 목록**에 들어 있어야 합니다. 목록에 없으면 에디터에서 플레이할 때도 Console에 `Scene '...' couldn't be loaded because it has not been added to the build settings` 오류가 나고 씬이 다시 불러와지지 않습니다. **File > Build Profiles**를 열어 왼쪽 **Scene List**에 지금 씬이 있는지 보고, 없으면 **Add Open Scenes**를 눌러 넣습니다. 씬 목록의 순서는 Chapter 31에서 정리합니다.
 
 ### 29-6 낙사 처리
 
@@ -286,28 +286,65 @@ Canvas Group의 **Interactable**과 **Blocks Raycasts**는 끕니다. 켜 두면
 
 1. `Galmuri11.ttf`와 `LICENSE.txt`를 `Assets/ThirdParty/Galmuri`에 넣고 29-3대로 `Galmuri11 Pixel` 폰트 에셋을 만든다.
 2. 보스 이름 글자의 Font Asset을 `Galmuri11 Pixel`로 바꾸고 이름을 한글로 바꿔 네모가 아닌 글자로 보이는지 확인한 뒤 되돌린다.
-3. Hierarchy에 빈 오브젝트 `Systems`를 만든다. `GameFlow.cs`를 만들어 `Systems`에 붙이고 Player에 기사의 `Health`, Boss에 보스의 `Health`를 넣는다.
+3. Hierarchy에 빈 오브젝트 `Systems`를 만든다. `GameFlow.cs`를 만들어 `Systems`에 붙이고 Player에 기사의 `Health`, Boss에 보스의 `Health`를 넣는다. **File > Build Profiles**의 Scene List에 지금 씬이 없으면 **Add Open Scenes**로 넣는다.
 4. `ScreenMessage`를 29-7대로 만든다.
 5. 함정에 일부러 죽어 YOU DIED가 나타나고 2.5초 뒤 처음 자리에서 다시 시작하는지 확인한다.
 6. 체크포인트를 켠 뒤 죽어서 체크포인트에서 다시 시작하는지, 촛불이 켜진 채인지 확인한다.
 7. `Health`에 `Kill`을, `KillZone.cs`를 만들어 레벨 아래에 깔고, 구덩이로 떨어져 다시 시작하는지 확인한다.
 8. 보스를 쓰러뜨려 2초 뒤 OATH FULFILLED가 나타나는지 확인한다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 기본 폰트 에셋으로 한글을 쓰면 네모로 보이는 이유를 쓰세요.
-2. 문제: 한글 폰트 에셋을 Dynamic으로 만드는 이유를 쓰세요.
-3. 문제: 사망 후 대기를 `WaitForSeconds`로 바꾸면 어떤 상황에서 씬이 다시 불러와지지 않을 수 있는지 쓰세요.
-4. 문제: 죽었을 때 적과 함정을 하나하나 되돌리지 않고 씬을 다시 불러오는 방식의 장점과, 이 방식에서 주의할 점을 쓰세요.
-5. 문제: 낙사 처리에 `TakeDamage` 대신 `Kill`을 만든 이유를 쓰세요.
+### 1. 한글이 네모로 보이는 이유
 
-### 정답 포인트
+기본 폰트 에셋 `LiberationSans SDF`로 한글을 쓰면 네모(□)로 보이는 이유를 쓰세요.
 
-- 폰트 에셋은 글자를 그림으로 모아 둔 아틀라스를 쓰는데, 기본 폰트 에셋에는 영문과 숫자만 들어 있어 한글 글자 그림이 없다.
-- 한글은 조합 가능한 글자가 11,172자라 모두 미리 그리면 아틀라스가 너무 커진다. Dynamic은 실제로 쓰인 글자만 그려 넣는다.
-- `WaitForSeconds`는 `Time.timeScale`을 따르므로 사망 순간이나 그 뒤에 `timeScale`이 0으로 남으면(히트 스톱, 일시정지) 대기가 끝나지 않는다.
-- 모든 오브젝트가 씬 파일에 저장된 처음 상태로 돌아가므로 되돌리는 코드가 필요 없고 빠뜨릴 일도 없다. 대신 씬 안의 값이 모두 사라지므로 체크포인트처럼 남겨야 하는 값은 `static` 같은 씬 밖에 둬야 한다.
-- `TakeDamage`는 무적 시간이나 방어에 막혀 피해가 들어가지 않을 수 있다. 구르는 중에 떨어지면 죽지 않고 끝없이 떨어진다. `Kill`은 이를 무시하고 바로 사망시킨다.
+<details><summary>정답</summary>
+
+폰트 에셋은 글자를 그림으로 모아 둔 아틀라스를 쓰는데, 기본 폰트 에셋에는 영문과 숫자만 들어 있어 한글 글자 그림이 없습니다.
+
+</details>
+
+### 2. Dynamic 폰트 에셋
+
+한글 폰트 에셋의 Atlas Population Mode를 Dynamic으로 만드는 이유를 쓰세요.
+
+<details><summary>정답</summary>
+
+한글은 조합 가능한 글자가 11,172자라 모두 미리 그리면 아틀라스가 너무 커집니다. Dynamic은 실제로 쓰인 글자만 실행 중에 그려 넣어 아틀라스를 작게 유지합니다.
+
+</details>
+
+### 3. WaitForSeconds로 바꾸면
+
+`GameFlow`의 사망 후 대기를 `WaitForSecondsRealtime` 대신 `WaitForSeconds`로 바꾸면 어떤 상황에서 씬이 다시 불러와지지 않을 수 있는지 쓰세요.
+
+<details><summary>정답</summary>
+
+`WaitForSeconds`는 `Time.timeScale`을 따릅니다. 사망 순간의 히트 스톱이나 일시정지로 `timeScale`이 0으로 남으면 게임 시간이 흐르지 않아 대기가 끝나지 않고, 씬도 다시 불러와지지 않습니다.
+
+</details>
+
+### 4. 씬을 다시 불러오는 방식
+
+죽었을 때 적과 함정을 하나하나 되돌리지 않고 씬을 다시 불러오는 방식의 장점과, 이 방식에서 주의할 점을 쓰세요.
+
+<details><summary>정답</summary>
+
+- 장점: 모든 오브젝트가 씬 파일에 저장된 처음 상태로 돌아가므로 되돌리는 코드가 필요 없고 빠뜨릴 일도 없습니다.
+- 주의할 점: 씬 안의 값이 모두 사라지므로 체크포인트처럼 남겨야 하는 값은 `static` 같은 씬 밖에 둬야 합니다. 불러올 씬은 Build Profiles의 씬 목록에 들어 있어야 합니다.
+
+</details>
+
+### 5. Kill을 만든 이유
+
+낙사 처리에 `TakeDamage` 대신 `Kill`을 만든 이유를 쓰세요.
+
+<details><summary>정답</summary>
+
+`TakeDamage`는 무적 시간이나 방어에 막혀 피해가 들어가지 않을 수 있습니다. 구르는 중에 떨어지면 죽지 않고 끝없이 떨어집니다. `Kill`은 무적과 방어를 무시하고 바로 사망시킵니다.
+
+</details>
 
 ---
 

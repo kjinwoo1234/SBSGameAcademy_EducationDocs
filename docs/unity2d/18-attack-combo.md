@@ -114,7 +114,7 @@ namespace Bastion.Combat
 #### 코드 해석
 
 - `IDamageable`: 맞을 수 있는 대상의 약속입니다. 죽었는지 알려 주고, 피해를 받는 함수가 있어야 합니다.
-- `DamageInfo`: 피해 한 번에 필요한 정보(양, 방향, 넉백, 때린 오브젝트)를 묶은 값입니다. `readonly struct`는 만든 뒤 바꿀 수 없는 작은 값 묶음입니다. 피해 정보가 전달되는 도중에 바뀌지 않게 막습니다.
+- `DamageInfo`: 피해 한 번에 필요한 정보(양, 방향, 넉백, 때린 오브젝트)를 묶은 값입니다. `struct`(C# Chapter 30)는 클래스와 비슷하지만 넘길 때 통째로 복사되는 값 형식입니다. `readonly struct`는 만든 뒤 바꿀 수 없는 작은 값 묶음입니다. 피해 정보가 전달되는 도중에 바뀌지 않게 막습니다.
 - `in DamageInfo info`: 구조체를 복사하지 않고 읽기 전용으로 넘깁니다.
 
 ### 18-4 판정 질의
@@ -175,12 +175,12 @@ namespace Bastion.Combat
 - `WorldCenter`: 오른쪽 기준으로 적은 Offset을, 왼쪽을 볼 때(`facing` = -1)는 x를 뒤집어 실제 위치를 계산합니다.
 - `Physics2D.OverlapBox(중심, 크기, 각도, 조건, 결과배열)`: 상자와 겹치는 콜라이더를 찾아 배열에 채우고 개수를 돌려줍니다. Chapter 08의 Cast처럼 결과 배열을 재사용합니다.
 - `GetComponentInParent<IDamageable>()`: 맞은 콜라이더나 그 부모에서 약속을 지키는 컴포넌트를 찾습니다. 인터페이스로도 찾을 수 있습니다.
-- `alreadyHit.Add(target)`: `HashSet`은 같은 값을 두 번 넣으면 `false`를 돌려줍니다. 판정 구간 동안 매 물리 단계마다 검사하지만, 한 번 휘두를 때 같은 대상은 한 번만 맞습니다.
+- `alreadyHit.Add(target)`: `HashSet`(C# Chapter 25)은 같은 값을 두 번 넣으면 `false`를 돌려줍니다. 판정 구간 동안 매 물리 단계마다 검사하지만, 한 번 휘두를 때 같은 대상은 한 번만 맞습니다.
 - `DrawGizmo`: Scene 뷰에 판정 상자를 선으로 그립니다. **Gizmos**는 Scene 뷰에서만 보이는 개발용 그림입니다.
 
 ### 18-5 공격 수치
 
-`Scripts/Player`에 `PlayerCombatData.cs`를 만듭니다. Hurt 묶음은 다음 장에서 씁니다.
+`Scripts/Player`에 `PlayerCombatData.cs`를 만듭니다. Hurt 묶음은 Chapter 19에서 씁니다.
 
 ```csharp
 using Bastion.Combat;
@@ -385,14 +385,23 @@ void OnDrawGizmosSelected()
 
 **입력.** `Attack` 액션(Button, `Z [Keyboard]`, `Button West [Gamepad]`)을 만들고, `PlayerInputReader`에 구르기와 같은 방식으로 `attackAction`, `LastAttackPressedTime`, `OnAttackPerformed`, `ConsumeAttack`을 추가합니다. `Player`의 PlayerInputReader에 생긴 **Attack Action** 칸에 `Gameplay/Attack`을 끌어다 넣습니다.
 
-**애니메이션.** `_AttackNoMovement`(4장), `_Attack2NoMovement`(6장), `_AttackComboNoMovement`(10장)로 `Player_Attack1~3` 클립을 만들고 반복은 끕니다. 세 그림은 먼저 Chapter 05와 같은 방법으로 자릅니다. 클립의 Samples는 그림 장수 ÷ 동작 길이(Duration)에 가깝게 맞춥니다. 1타는 4 ÷ 0.27 ≈ 15입니다. Animator에서는 세 상태의 이름을 `Attack1`, `Attack2`, `Attack3`으로 바꿉니다. 18-5의 Animation State에 적은 이름과 같아야 코드가 상태를 찾습니다. 이어서 `InAction`(Bool) 파라미터와 각 공격 상태에서 Idle로 가는 전이(`InAction` = false)를 만듭니다. `PlayerAnimator`에 추가합니다.
+**애니메이션.** `_AttackNoMovement`(그림 4장), `_Attack2NoMovement`(그림 6장), `_AttackComboNoMovement`(그림 10장)로 `Player_Attack1~3` 클립을 만들고 반복은 끕니다. 세 그림은 먼저 Chapter 05와 같은 방법으로 자릅니다. 클립의 Samples는 그림 장수 ÷ 동작 길이(Duration)에 가깝게 맞춥니다. 1타는 4 ÷ 0.27 ≈ 15입니다. Animator에서는 세 상태의 이름을 `Attack1`, `Attack2`, `Attack3`으로 바꿉니다. 18-5의 Animation State에 적은 이름과 같아야 코드가 상태를 찾습니다. 이어서 `InAction`(Bool) 파라미터와 각 공격 상태에서 Idle로 가는 전이(`InAction` = false)를 만듭니다. `PlayerAnimator`에 추가합니다.
 
 ```csharp
 static readonly int InAction = Animator.StringToHash("InAction");
 
-// OnEnable / OnDisable에 추가
-player.AttackStarted += OnAttackStarted;
-player.AttackStarted -= OnAttackStarted;
+// Chapter 17의 한 줄짜리 OnEnable, OnDisable을 중괄호 블록으로 바꾸고 한 줄씩 추가
+void OnEnable()
+{
+    player.AirJumped += OnAirJumped;
+    player.AttackStarted += OnAttackStarted;
+}
+
+void OnDisable()
+{
+    player.AirJumped -= OnAirJumped;
+    player.AttackStarted -= OnAttackStarted;
+}
 
 void OnAttackStarted(int comboIndex) =>
     animator.Play(player.CombatData.Combo[comboIndex].AnimationState, 0, 0f);
@@ -426,10 +435,19 @@ namespace Bastion.Combat
 }
 ```
 
-1. Square로 `Dummy`를 만들어 바닥 위에 세우고 Scale (1, 2, 1), Layer `Enemy`로 둔다.
+1. Hierarchy의 **+ > 2D Object > Sprites > Square**로 사각형을 만들고 이름을 `Dummy`로 바꾼다. 바닥 위에 세우고 Scale (1, 2, 1), Layer `Enemy`로 둔다.
 2. `Box Collider 2D`와 `TrainingDummy`를 붙인다.
-3. 기사 앞에서 Z를 한 번, 세 번 연타해 Console에 `10`, `12`, `22` 피해가 찍히는지 확인한다.
-4. 허수아비 뒤를 향해 공격하면 찍히지 않는지 확인한다.
+3. 기사를 허수아비 앞에 세우고 Z를 한 번 누른다. Console에 1타 피해가 한 줄 찍히는지 확인한다.
+4. 이번에는 Z를 빠르게 세 번 누른다. 아래처럼 피해가 10, 12, 22 순서로 찍히는지 확인한다.
+5. 허수아비를 등지고 공격하면 아무것도 찍히지 않는지 확인한다.
+
+```text
+Dummy: 10 피해, 넉백 3
+Dummy: 12 피해, 넉백 3.5
+Dummy: 22 피해, 넉백 8
+```
+
+한 번 휘두를 때 판정 구간 동안 여러 물리 단계에서 검사하지만, 각 타마다 한 줄씩만 찍힙니다. `HashSet`이 같은 대상을 두 번 맞히지 않게 막기 때문입니다.
 
 `$"..."`는 문자열 안에 `{}`로 값을 끼워 넣는 C# 문법입니다. 허수아비는 Chapter 21에서 진짜 적이 생기면 지웁니다.
 
@@ -441,18 +459,39 @@ namespace Bastion.Combat
 4. 입력과 애니메이션을 연결하고, 허수아비로 콤보 피해가 10 → 12 → 22로 들어가는지 확인한다.
 5. 공격 도중 X를 눌러 캔슬 시점 이후에 구르기로 끊기는지 확인한다.
 
-허수아비는 맞아도 아무 반응이 없습니다. 다음 장에서 체력과 피격 반응을 만듭니다.
+허수아비는 맞아도 아무 반응이 없습니다. 체력과 피격 반응은 Chapter 19에서 만듭니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 공격 판정을 콜라이더 충돌 대신 `OverlapBox` 질의로 하는 이유를 쓰세요.
-2. 문제: 판정 구간이 0.06~0.18초이고 물리 단계가 0.02초마다 돌 때, 한 번 휘두르는 동안 같은 적이 몇 번 맞는지와 그 이유를 쓰세요.
-3. 문제: 2타의 판정 상자를 1.5배 넓히고 피해를 15로 올리려면 어디를 고쳐야 하는지 쓰세요.  
-   - 조건: 코드를 고쳐야 하는지 여부를 함께 쓸 것
+### 1. OverlapBox로 판정하는 이유
 
-### 정답 포인트
+공격 판정을 콜라이더 충돌 대신 `OverlapBox` 질의로 하는 이유를 쓰세요.
 
-- 판정 시간을 코드가 정확히 정하고 프레임 타이밍에 따라 놓치지 않으며 테스트하기 쉽다. 한 번. 구간 동안 여러 번 검사하지만 `HashSet`에 이미 맞은 대상이 들어 있어 건너뛴다. PlayerCombatData 에셋의 Combo[1](Attack2)에서 Hitbox Size와 Damage만 바꾸면 되고 코드는 고치지 않는다.
+<details><summary>정답</summary>
+
+판정 구간 동안 매 물리 단계마다 직접 물어보므로 판정 시간을 코드가 정확히 정합니다. 콜라이더의 "들어온 순간" 알림처럼 프레임 타이밍에 따라 놓치지 않고, 테스트하기도 쉽습니다.
+
+</details>
+
+### 2. 한 번 휘두를 때 맞는 횟수
+
+판정 구간이 0.06~0.18초이고 물리 단계가 0.02초마다 돌 때, 한 번 휘두르는 동안 같은 적이 몇 번 맞는지와 그 이유를 쓰세요.
+
+<details><summary>정답</summary>
+
+한 번 맞습니다. 판정 구간 동안 여러 물리 단계에서 검사하지만, 처음 맞은 대상이 `hitThisSwing`(`HashSet`)에 들어가고 그 뒤에는 `Add`가 `false`를 돌려주어 건너뜁니다.
+
+</details>
+
+### 3. 2타 고치기
+
+2타의 판정 상자를 1.5배 넓히고 피해를 15로 올리려면 어디를 고쳐야 하는지 쓰세요. 코드를 고쳐야 하는지도 함께 쓰세요.
+
+<details><summary>정답</summary>
+
+`PlayerCombatData` 에셋의 Combo 목록에서 두 번째 항목(Element 1, `Attack2`)을 고칩니다. **Hitbox Size**를 (2.2, 1.8)에서 (3.3, 2.7)로, **Damage**를 12에서 15로 바꿉니다. 수치는 에셋에 있으므로 코드는 고치지 않습니다.
+
+</details>
 
 ---
 

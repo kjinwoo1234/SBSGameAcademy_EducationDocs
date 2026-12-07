@@ -11,16 +11,16 @@
 
 ### 12-1 무엇이 앞에 그려질까
 
-3D 게임은 카메라와의 거리로 앞뒤가 정해지지만, 2D 게임은 모든 그림이 같은 평면(Z = 0)에 있습니다. 그래서 겹친 그림 중 무엇을 위에 그릴지 따로 알려 줘야 합니다. 정하지 않으면 Unity가 마음대로 그려서, 실행할 때마다 기사가 벽 뒤로 숨거나 배경이 바닥을 덮는 일이 생깁니다.
+3D 게임은 카메라와의 거리로 앞뒤가 정해지지만, 2D 게임은 모든 그림이 같은 평면(Z = 0)에 있습니다. 그래서 겹친 그림 중 무엇을 위에 그릴지 따로 알려 줘야 합니다. 정하지 않으면 Unity가 고르는 순서는 보장되지 않아서, 기사가 벽 뒤로 숨거나 배경이 바닥을 덮는 일이 생길 수 있습니다.
 
-Sprite Renderer와 Tilemap Renderer에는 순서를 정하는 칸이 두 개 있습니다.
+Sprite Renderer와 Tilemap Renderer에는 순서를 정하는 칸이 두 개 있습니다. Inspector에서 컴포넌트의 **Additional Settings**를 펼치면 보입니다.
 
 | 칸 | 뜻 |
 |---|---|
 | Sorting Layer | 큰 묶음. 묶음 목록에서 아래에 있을수록 앞에 그린다 |
 | Order in Layer | 같은 묶음 안의 순서. 숫자가 클수록 앞에 그린다 |
 
-먼저 Sorting Layer로 비교하고, 같으면 Order in Layer로 비교합니다. 이 게임은 그림 종류가 많지 않아 Sorting Layer는 기본값(`Default`) 하나만 쓰고 **Order in Layer 숫자만으로** 순서를 정합니다. 숫자 하나로 전체 순서가 한눈에 보여서 관리하기 쉽습니다.
+먼저 Sorting Layer로 비교하고, 같으면 Order in Layer로 비교합니다. 이 게임은 그림 종류가 많지 않아 Sorting Layer는 기본값(`Default`) 하나만 쓰고 **Order in Layer 숫자만으로** 순서를 정합니다. 숫자 하나로 전체 순서가 한눈에 보여서 관리하기 쉽습니다. Sorting Layer 묶음을 새로 만들 때는 **Edit > Project Settings > Tags and Layers**의 Sorting Layers 목록에 추가합니다.
 
 ![Tilemap Renderer의 Additional Settings: 1 Sorting Layer와 Order in Layer](./img/12-tilemap-renderer-order.png)
 
@@ -48,7 +48,7 @@ Sprite Renderer와 Tilemap Renderer에는 순서를 정하는 칸이 두 개 있
 한 장의 타일맵에는 한 칸에 타일 하나만 놓을 수 있습니다. 바닥 뒤로 벽돌 벽이 보이게 하려면 벽돌 벽을 **다른 타일맵**에 칠해야 합니다.
 
 1. Hierarchy에서 `Grid`를 우클릭하고 **2D Object > Tilemap > Rectangular**를 눌러 타일맵을 하나 더 만든다. 이름을 `BackgroundWall`로 바꾼다.
-2. `BackgroundWall`의 Tilemap Renderer에서 **Order in Layer**를 `-100`으로 둔다.
+2. `BackgroundWall`의 Tilemap Renderer에서 **Additional Settings**를 펼치고 **Order in Layer**를 `-100`으로 둔다.
 3. 같은 방법으로 `LevelDecor`(0), `LevelFront`(1), `LevelUnder`(-1)를 만든다.
 4. Tile Palette의 **Active Tilemap**을 `BackgroundWall`로 바꾸고, 벽돌 타일을 Box Fill(`U`)로 화면 전체에 채운다.
 5. 벽돌 위에 아치 창문과 촛대 벽 타일을 군데군데 덮어 칠한다.
@@ -67,7 +67,7 @@ Sprite Renderer와 Tilemap Renderer에는 순서를 정하는 칸이 두 개 있
 | `LevelDecor` | 0 | 떠 있는 발판 밑으로 흩어지는 돌 조각 |
 | `LevelFront` | 1 | 지형 앞에 겹쳐 그리는 벽 옆면 |
 
-`Level`과 `LevelDecor`는 순서가 같은 0이지만 서로 겹치는 칸에 칠하지 않으므로 문제가 없습니다. 층을 나눠 두면 다음 장에서 "어느 층에만 충돌을 줄지"도 층 단위로 정할 수 있습니다.
+`Level`과 `LevelDecor`는 순서가 같은 0이지만 서로 겹치는 칸에 칠하지 않으므로 문제가 없습니다. 층을 나눠 두면 Chapter 13에서 "어느 층에만 충돌을 줄지"도 층 단위로 정할 수 있습니다.
 
 ### 12-4 스프라이트 장식과 피벗
 
@@ -87,18 +87,39 @@ Sprite Renderer와 Tilemap Renderer에는 순서를 정하는 칸이 두 개 있
 4. `Player`의 `Visual`(Sprite Renderer)의 Order in Layer를 `10`으로 둔다.
 5. Game 뷰에서 기사가 벽 앞에 그려지는지, 발판 뒤로 숨지 않는지 확인한다.
 
-이제 레벨이 그럴듯해 보이지만 아직 기사는 바닥을 뚫고 떨어집니다. 다음 장에서 타일맵에 충돌을 붙입니다.
+이제 레벨이 그럴듯해 보이지만 아직 기사는 바닥을 뚫고 떨어집니다. 타일맵에 충돌을 붙이는 방법은 Chapter 13에서 다룹니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: Sorting Layer가 같은 두 그림 A(Order 3)와 B(Order 7)가 겹칠 때 어느 쪽이 앞에 보이는지 쓰세요.
-2. 문제: 적(5)보다 앞, 플레이어(10)보다 뒤에 그려야 하는 "적의 무기 잔상"의 Order in Layer를 정하고 이유를 쓰세요.
-3. 문제: 배경 벽돌을 바닥과 같은 `Level` 타일맵에 칠하면 생기는 문제를 쓰세요.  
-   - 조건: "한 칸"이라는 말을 포함할 것
+### 1. 같은 레이어의 앞뒤 판단
 
-### 정답 포인트
+Sorting Layer가 같은 두 그림 A(Order 3)와 B(Order 7)가 겹칠 때 어느 쪽이 앞에 보이는지 쓰세요.
 
-- B가 앞. 6~9 중 하나(예: 7), 순서 표의 빈 자리라 다른 값을 고치지 않아도 된다. 한 칸에 타일은 하나만 놓을 수 있어 벽돌을 칠하면 그 칸의 바닥이 지워지고, 바닥 뒤로 벽이 보이게 겹칠 수 없다.
+<details><summary>정답</summary>
+
+B가 앞에 보입니다. Sorting Layer가 같으면 Order in Layer가 큰 쪽이 앞에 그려집니다.
+
+</details>
+
+### 2. 적 무기 잔상의 Order
+
+적(5)보다 앞, 플레이어(10)보다 뒤에 그려야 하는 "적의 무기 잔상"의 Order in Layer를 정하고 이유를 쓰세요.
+
+<details><summary>정답</summary>
+
+7, 8, 9 중 하나(예: 7)를 정합니다. 적이 5와 6을 쓰므로 그보다 크고 플레이어 10보다 작은 빈 자리라 다른 값을 고치지 않아도 됩니다.
+
+</details>
+
+### 3. 배경 벽돌을 같은 타일맵에 칠할 때
+
+배경 벽돌을 바닥과 같은 `Level` 타일맵에 칠하면 생기는 문제를 쓰세요. "한 칸"이라는 말을 포함할 것.
+
+<details><summary>정답</summary>
+
+한 칸에 타일은 하나만 놓을 수 있어 벽돌을 칠하면 그 칸의 바닥이 지워집니다. 바닥 뒤로 벽이 보이게 겹칠 수 없으므로 배경은 별도 타일맵 층으로 나눕니다.
+
+</details>
 
 ---
 

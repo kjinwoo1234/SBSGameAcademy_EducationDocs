@@ -45,7 +45,7 @@ namespace Bastion.Dialogue
 
 #### 코드 해석
 
-- `[CreateAssetMenu]`: Project 창의 **Create > Bastion > Dialogue Data** 메뉴로 에셋을 만들 수 있게 합니다. Chapter 10의 `PlayerData`와 같습니다.
+- `[CreateAssetMenu]`: Project 창의 **Create > Bastion > Dialogue Data** 메뉴로 에셋을 만들 수 있게 합니다. Chapter 10의 `PlayerMovementData`와 같습니다.
 - `[TextArea(2, 4)]`: 한 줄 입력칸 대신 여러 줄 입력칸으로 보여 줍니다. 최소 2줄, 내용이 길면 4줄까지 늘어나고 그 뒤로는 스크롤됩니다. 긴 대사를 읽고 고치기 편합니다.
 - `string[] Lines`: 배열은 Inspector에서 목록으로 보이고, 오른쪽 아래 **+**, **-** 로 문장을 늘리고 줄입니다.
 
@@ -359,7 +359,7 @@ namespace Bastion.Dialogue
 
 - `OnTriggerEnter2D`, `OnTriggerExit2D`: 기사가 범위에 들어오면 입력 컴포넌트를 기억하고 안내를 켜며, 나가면 잊고 끕니다. 범위 밖에서는 `playerInput`이 `null`이라 ↓ 키를 눌러도 아무 일도 없습니다.
 - `playerInput.enabled = false`: 대화 중에는 기사의 입력 컴포넌트를 꺼 둡니다. 대화를 넘기려고 누른 공격 키가 대화가 끝난 뒤 기사의 공격으로 남지 않게 합니다. `PlayerInputReader`의 `OnDisable`은 이동 값도 0으로 비워서, 걷던 중에 말을 걸어도 대화가 끝난 뒤 저절로 걸어가지 않습니다.
-- `dialogueBox.Open(dialogue, OnDialogueClosed)`: 대화가 끝나면 불러 달라고 함수를 넘깁니다. 이렇게 "끝나면 이것을 해 줘"라고 넘기는 함수를 **콜백**(Callback)이라고 합니다. 대화 상자는 누가 열었는지 몰라도 되고, NPC는 대화가 언제 끝나는지 매 프레임 확인하지 않아도 됩니다.
+- `dialogueBox.Open(dialogue, OnDialogueClosed)`: 대화가 끝나면 불러 달라고 함수를 넘깁니다. 이렇게 "끝나면 이것을 해 줘"라고 넘기는 함수를 **콜백**(Callback)이라고 합니다. 대화 상자는 누가 열었는지 몰라도 되고, NPC는 대화가 언제 끝나는지 매 프레임 확인하지 않아도 됩니다. 받는 쪽 `Open`의 매개변수 `Action closed`는 Chapter 17의 `event Action`과 같은 `Action` 형식이라, 반환값과 매개변수가 없는 메서드를 하나 담습니다. `= null`은 넘기지 않아도 되는 기본값입니다.
 - `!playerInput.enabled` 확인: 일시정지(Chapter 33)처럼 다른 곳에서 입력을 꺼 둔 동안에는 말을 걸지 않습니다. 대화 중에 누른 ↓ 키로 같은 대화가 다시 열리지 않는 것은, 입력 컴포넌트가 꺼져 있는 동안 `LastInteractPressedTime`이 바뀌지 않기 때문입니다.
 - `HitStop.IsStopped` 확인: 히트 스톱(Chapter 20)으로 시간이 멈춘 순간에는 대화를 열지 않습니다. 그 순간에 열면 대화 상자가 "열기 전의 `Time.timeScale`"로 0을 기억했다가 닫을 때 0으로 되돌려, 게임이 멈춘 채 남습니다. 보관해 둔 입력은 히트 스톱이 풀린 다음 프레임에 처리됩니다.
 
@@ -389,19 +389,51 @@ namespace Bastion.Dialogue
 7. 마지막 문장 뒤에 대화가 닫히고 기사가 다시 움직이는지 확인한다.
 8. Characters Per Second를 10과 60으로 바꿔 보고 읽기 편한 값을 고른다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 대사를 `DialogueNpc` 코드 안에 문자열 배열로 적지 않고 `DialogueData` 에셋으로 분리하면 좋은 점을 두 가지 쓰세요.
-2. 문제: 대화 중 `Time.timeScale`이 0일 때 `Update`, `FixedUpdate`, `Time.deltaTime`, `Time.unscaledDeltaTime`이 각각 어떻게 되는지 쓰세요.
-3. 문제: 초당 30글자, 프레임 시간 1/60초일 때 `visibleCount`를 `int`로 두고 `(int)(30 * 1/60f)`씩 더하면 어떻게 되는지 쓰세요.
-4. 문제: `openedFrame` 확인을 빼면 어떤 일이 생기는지 쓰세요.
+### 1. 대사를 에셋으로 나누는 이유
 
-### 정답 포인트
+대사를 `DialogueNpc` 코드 안에 문자열 배열로 적지 않고 `DialogueData` 에셋으로 분리하면 좋은 점을 두 가지 쓰세요.
 
-- 코드를 몰라도 Inspector에서 대사를 고칠 수 있고, 대사를 고쳐도 코드를 다시 컴파일하지 않는다. 같은 NPC 스크립트에 다른 대화 에셋을 넣어 여러 NPC를 만들 수 있다.
-- `Update`는 계속 불리고 `FixedUpdate`는 불리지 않는다. `Time.deltaTime`은 0, `Time.unscaledDeltaTime`은 실제로 흐른 시간이다.
-- 30 × 1/60 = 0.5를 정수로 자르면 0이라 매 프레임 0을 더해 글자가 영원히 나오지 않는다. `float`로 모아야 2프레임마다 1글자씩 늘어난다.
-- 대화를 연 ↓ 키를 대화 상자가 같은 프레임에 넘기기로 읽어 첫 문장이 타자 효과 없이 한 번에 나온다.
+<details><summary>정답</summary>
+
+- 코드를 몰라도 Inspector에서 대사를 고칠 수 있고, 대사를 고쳐도 코드를 다시 컴파일하지 않습니다.
+- 같은 NPC 스크립트에 다른 대화 에셋을 넣어 여러 NPC를 만들 수 있습니다.
+
+</details>
+
+### 2. 멈춘 시간에서 도는 것
+
+대화 중 `Time.timeScale`이 0일 때 `Update`, `FixedUpdate`, `Time.deltaTime`, `Time.unscaledDeltaTime`이 각각 어떻게 되는지 쓰세요.
+
+<details><summary>정답</summary>
+
+- `Update`는 매 프레임 계속 불립니다.
+- `FixedUpdate`는 불리지 않습니다.
+- `Time.deltaTime`은 0입니다.
+- `Time.unscaledDeltaTime`은 실제로 흐른 시간입니다.
+
+</details>
+
+### 3. 정수로 센 글자 수
+
+초당 30글자, 프레임 시간 1/60초일 때 `visibleCount`를 `int`로 두고 `(int)(30 * 1/60f)`씩 더하면 어떻게 되는지 쓰세요.
+
+<details><summary>정답</summary>
+
+30 × 1/60 = 0.5를 정수로 자르면 0입니다. 매 프레임 0을 더하므로 글자가 영원히 나오지 않습니다. `float`로 모아야 2프레임마다 1글자씩 늘어납니다.
+
+</details>
+
+### 4. 연 프레임 건너뛰기
+
+`openedFrame` 확인을 빼면 어떤 일이 생기는지 쓰세요.
+
+<details><summary>정답</summary>
+
+대화를 연 ↓ 키를 대화 상자가 같은 프레임에 넘기기로 읽습니다. 그래서 첫 문장이 한 글자씩 나오지 않고 한 번에 나옵니다.
+
+</details>
 
 ---
 

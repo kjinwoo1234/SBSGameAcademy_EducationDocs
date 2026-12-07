@@ -2,7 +2,7 @@
 
 ## 학습 목표
 
-- 거리와 시야(벽 너머는 못 봄)로 플레이어를 감지할 수 있다.
+- 거리와 벽 가림을 따져 플레이어를 감지할 수 있다.
 - 순찰 → 추적 → 공격으로 이어지는 적의 상태 흐름을 만들 수 있다.
 - 공격 시간표(`AttackStep`)와 쿨다운으로 적의 근접 공격을 만들 수 있다.
 - `Health.BlockFilter`로 정면 공격을 확률적으로 막는 방패 방어를 만들 수 있다.
@@ -47,7 +47,8 @@ public bool CanSeeTarget(float range)
 
 #### 코드 해석
 
-- `Vector2.Distance(a, b)`: 두 점 사이의 거리입니다.
+- `Vector2.Distance(a, b)`: 두 점 사이의 거리입니다. 대상이 없으면 `float.PositiveInfinity`(무한히 큰 수)를 돌려주어, 어떤 감지 거리와 비교해도 "멀다"가 나오게 합니다. Chapter 17의 `float.NegativeInfinity`와 짝인 값입니다.
+- `HorizontalDirectionToTarget`: 기사가 오른쪽에 있으면 1, 왼쪽에 있으면 -1입니다. `Mathf.Sign`은 수의 부호를 1이나 -1로 돌려줍니다. 대상이 없으면 지금 바라보는 방향을 그대로 씁니다.
 - `eye`와 `to`: 적의 눈높이(발밑에서 1 위)에서 기사의 눈높이까지 가는 벡터입니다. `to.normalized`는 길이 1인 방향, `to.magnitude`는 길이입니다.
 - 그 사이로 `Ground` 레이어만 보는 레이캐스트를 쏘아 맞는 것이 **없으면** 보이는 것입니다. 죽은 기사는 보이지 않는 것으로 칩니다.
 
@@ -225,8 +226,10 @@ public EnemyBlockState BlockState { get; private set; }
 BlockState = new EnemyBlockState(this);
 Health.BlockFilter = ShouldBlock;
 
-// OnEnable / OnDisable에 추가
+// OnEnable에 추가
 Health.Blocked += OnBlocked;
+
+// OnDisable에 추가
 Health.Blocked -= OnBlocked;
 
 bool ShouldBlock(DamageInfo info)
@@ -294,24 +297,46 @@ protected virtual void OnDrawGizmosSelected()
 
 ### 22-6 따라하기 — 쫓아와 공격하는 해골
 
-1. `EnemyController`에 시야 감지, `AttackReleased` 이벤트, 방어, Gizmos를 추가한다.
-2. `MeleeEnemy`에 추적, 공격 상태를 추가한다.
-3. `SkeletonData`의 수치를 완성본 화면(Chapter 21)대로 맞춘다. Attack은 Active Start 0.58, Damage 15 정도로 둔다. Active Start를 올릴 때는 Active End도 그보다 큰 값(예: 0.7)으로 함께 올린다. 코드 기본값 0.55를 그대로 두면 Active End가 Active Start보다 작아 공격 판정이 한 번도 켜지지 않는다.
-4. 벽 뒤에 숨으면 해골이 쫓아오지 않는지, 멀리 달아나면 순찰로 돌아가는지 확인한다.
-5. 정면에서 때리면 가끔 방패로 막고, 뒤에서 때리면 항상 맞는지 확인한다.
+1. `EnemyController`에 시야 감지, `AttackReleased` 이벤트, 방어, Gizmos를 추가합니다.
+2. `EnemyCommonStates.cs`에 `EnemyBlockState`를 추가합니다.
+3. `MeleeEnemy`에 추적, 공격 상태를 추가합니다.
+4. `SkeletonData`의 수치를 완성본 화면(Chapter 21)대로 맞춥니다. Attack은 Active Start 0.58, Damage 15 정도로 둡니다. Active Start를 올릴 때는 Active End도 그보다 큰 값(예: 0.7)으로 함께 올립니다. 코드 기본값 0.55를 그대로 두면 Active End가 Active Start보다 작아 공격 판정이 한 번도 켜지지 않습니다.
+5. 벽 뒤에 숨으면 해골이 쫓아오지 않는지, 멀리 달아나면 순찰로 돌아가는지 확인합니다.
+6. 정면에서 때리면 가끔 방패로 막고, 뒤에서 때리면 항상 맞는지 확인합니다.
 
-해골의 칼이 언제 날아올지 미리 알기 어렵다는 느낌이 들었다면 정상입니다. Chapter 24에서 공격 직전에 입자를 모아 예고합니다. 다음 장에서는 거리를 두고 화염구를 쏘는 마법사를 만듭니다.
+해골의 칼이 언제 날아올지 미리 알기 어렵다는 느낌이 들었다면 정상입니다. Chapter 24에서 공격 직전에 입자를 모아 예고합니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 추적을 포기하는 거리를 감지 거리보다 길게 두는 이유를 쓰세요.  
-   - 조건: "경계"라는 말을 포함할 것
-2. 문제: `CanSeeTarget`이 벽 너머의 기사를 보지 못하게 하는 방법을 쓰세요.
-3. 문제: 방어 확률을 50%로 올리되, 이미 맞고 있는 중에는 막지 않게 하려면 무엇을 바꾸고 무엇을 그대로 두는지 쓰세요.
+### 1. 추적 포기 거리
 
-### 정답 포인트
+추적을 포기하는 거리를 감지 거리보다 길게 두는 이유를 "경계"라는 말을 넣어 쓰세요.
 
-- 같은 거리면 경계선에서 추적과 순찰이 계속 바뀌며 떨기 때문이다. 적과 기사의 눈높이 사이로 Ground 레이어만 보는 레이캐스트를 쏘아 벽에 맞으면 보이지 않는 것으로 친다. SkeletonData의 Block Chance만 0.5로 바꾸고, `ShouldBlock`의 `HurtState` 검사는 그대로 둔다.
+<details><summary>정답</summary>
+
+두 거리가 같으면 기사가 경계선에서 한 발짝씩 움직일 때마다 추적과 순찰이 번갈아 바뀌어 적이 덜덜 떱니다. 포기 거리를 더 길게 두면 한 번 추적을 시작한 뒤에는 경계를 조금 넘나들어도 상태가 바뀌지 않습니다.
+
+</details>
+
+### 2. 벽 너머 감지 막기
+
+`CanSeeTarget`이 벽 너머의 기사를 보지 못하게 하는 방법을 쓰세요.
+
+<details><summary>정답</summary>
+
+적의 눈높이에서 기사의 눈높이까지 `Ground` 레이어만 보는 레이캐스트를 쏩니다. 무언가에 맞으면 사이에 벽이 있다는 뜻이므로 보이지 않는 것으로 치고 `false`를 돌려줍니다.
+
+</details>
+
+### 3. 방어 확률 바꾸기
+
+방어 확률을 50%로 올리되, 이미 맞고 있는 중에는 막지 않게 하려면 무엇을 바꾸고 무엇을 그대로 두는지 쓰세요.
+
+<details><summary>정답</summary>
+
+`SkeletonData`의 Block Chance만 0.5로 바꿉니다. `ShouldBlock`의 `StateMachine.CurrentState == HurtState` 검사는 그대로 둡니다. 확률은 데이터에, 막지 않는 조건은 코드에 있으므로 코드를 고칠 필요가 없습니다.
+
+</details>
 
 ---
 

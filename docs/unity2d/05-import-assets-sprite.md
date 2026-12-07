@@ -38,7 +38,7 @@
 
 1. Project 창의 `Assets`에 `ThirdParty` 폴더를 만든다.
 2. 받은 Fantasy Knight 압축 파일을 풀어 나온 폴더 이름을 `FreeKnight_v1`로 맞춘다.
-3. 윈도우 탐색기에서 `FreeKnight_v1` 폴더를 Unity의 Project 창 `ThirdParty` 폴더 위로 끌어다 놓는다.
+3. Windows 파일 탐색기에서 `FreeKnight_v1` 폴더를 Unity의 Project 창 `ThirdParty` 폴더 위로 끌어다 놓는다.
 
 Unity는 폴더에 들어온 파일을 자기가 쓸 수 있는 형태로 바꿔 둡니다. 이 과정을 **임포트**(Import)라고 합니다. 파일이 많으면 진행 막대가 잠시 나타납니다.
 
@@ -62,7 +62,7 @@ Unity는 폴더에 들어온 파일을 자기가 쓸 수 있는 형태로 바꿔
 
 폴더 안의 그림을 한꺼번에 바꾸면 편합니다.
 
-1. `120x80_PNGSheets` 폴더 안의 그림을 첫 번째 것을 누르고 `Shift`를 누른 채 마지막 것을 눌러 모두 고른다.
+1. `120x80_PNGSheets` 폴더에서 첫 번째 그림을 누르고 `Shift`를 누른 채 마지막 그림을 눌러 모두 고른다.
 2. Inspector에서 Pixels Per Unit을 `16`, Filter Mode를 `Point (no filter)`, Compression을 `None`으로 바꾼다.
 3. 오른쪽 아래의 **Apply**를 누른다.
 
@@ -72,11 +72,12 @@ Unity는 폴더에 들어온 파일을 자기가 쓸 수 있는 형태로 바꿔
 
 스프라이트 시트는 아직 그림 한 장입니다. 프레임 하나하나를 따로 쓰려면 잘라야 합니다. 이 기사 그림은 프레임 하나가 가로 120, 세로 80픽셀입니다.
 
-1. `_Idle`을 선택하고 Inspector의 **Open Sprite Editor**를 누른다.
-2. Sprite Editor 창 왼쪽 위의 **Slice**를 누른다.
-3. **Type**을 `Grid By Cell Size`로 바꾸고 **Pixel Size**를 X `120`, Y `80`으로 적는다.
-4. **Pivot**을 `Bottom Center`로 고르고 **Slice** 버튼을 누른다.
-5. 창 오른쪽 위의 **Apply**를 눌러 저장한다.
+1. `_Idle`을 선택하고 Inspector의 **Sprite Mode**가 `Multiple`인지 확인한다. 한 장에서 여러 스프라이트를 잘라 내는 모드라서, `Single`이면 Slice를 쓸 수 없다. `Single`이면 `Multiple`로 바꾸고 **Apply**를 누른다.
+2. Inspector의 **Open Sprite Editor**를 누른다.
+3. Sprite Editor 창 왼쪽 위의 **Slice**를 누른다.
+4. **Type**을 `Grid By Cell Size`로 바꾸고 **Pixel Size**를 X `120`, Y `80`으로 적는다.
+5. **Pivot**을 `Bottom Center`로 고르고 **Slice** 버튼을 누른다.
+6. 창 오른쪽 위의 **Apply**를 눌러 저장한다.
 
 ![Sprite Editor: 1 Slice 메뉴, 2 잘린 첫 프레임, 3 Pivot이 Bottom Center, 4 Apply 버튼, 5 프레임 이름 _Idle_0](./img/05-sprite-editor.png)
 
@@ -93,7 +94,7 @@ Unity는 폴더에 들어온 파일을 자기가 쓸 수 있는 형태로 바꿔
 이제 노란 사각형을 기사로 바꿉니다.
 
 1. Hierarchy에서 `Player`의 자식 `Visual`을 선택한다.
-2. Project 창에서 `_Idle` 왼쪽의 작은 화살표를 눌러 잘린 프레임을 펼친다.
+2. Project 창에서 `_Idle` 옆의 작은 화살표(▶)를 눌러 잘린 프레임을 펼친다.
 3. `_Idle_0`을 Inspector의 Sprite Renderer **Sprite** 칸으로 끌어다 놓는다.
 4. **Color**를 흰색으로 되돌린다. 색은 그림에 곱해지므로 흰색이어야 원래 색이 나온다.
 5. `Visual`의 Position을 (0, 0, 0)으로 둔다. 피벗이 발밑이므로 더 올릴 필요가 없다.
@@ -111,19 +112,43 @@ Unity는 폴더에 들어온 파일을 자기가 쓸 수 있는 형태로 바꿔
 4. `Visual`의 스프라이트를 `_Idle_0`으로 바꾸고 기사가 바닥 위에 서게 위치를 맞춘다.
 5. Game 탭에서 기사가 또렷한 픽셀로 보이는지 확인하고 씬을 저장한다.
 
-기사는 아직 그림일 뿐이라 움직이지 않습니다. 다음 장에서 키보드 입력을 받아 좌우로 움직입니다.
+기사는 아직 그림일 뿐이라 움직이지 않습니다. 키보드 입력으로 좌우로 움직이는 방법은 Chapter 06에서 다룹니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: 높이 80픽셀인 그림의 Pixels Per Unit이 16일 때와 100일 때, Unity에서의 높이를 각각 쓰세요.  
-   - 출력: 유닛 단위 숫자 두 개
-2. 문제: 픽셀 아트가 흐릿하게 보일 때 바꿔야 하는 설정 이름과 값을 쓰세요.
-3. 문제: 피벗을 Bottom Center로 둔 기사와 Center로 둔 기사를 똑같이 Position Y `-2.5`에 놓으면 화면에서 어떻게 다른지 설명하세요.  
-   - 조건: "발"이라는 말을 포함할 것
+### 1. 유닛 단위 높이
 
-### 정답 포인트
+높이 80픽셀인 그림의 Pixels Per Unit이 16일 때와 100일 때, Unity에서의 높이를 각각 쓰세요.
 
-- 80 ÷ 16 = 5유닛, 80 ÷ 100 = 0.8유닛. Filter Mode를 Point (no filter)로. Bottom Center는 발이 -2.5 바닥에 닿고, Center는 그림 가운데가 -2.5에 오므로 발이 바닥 아래로 파묻힌다.
+- 출력: 유닛 단위 숫자 두 개
+
+<details><summary>정답</summary>
+
+80 ÷ 16 = 5유닛, 80 ÷ 100 = 0.8유닛입니다.
+
+</details>
+
+### 2. 흐릿한 픽셀 아트 설정
+
+픽셀 아트가 흐릿하게 보일 때 바꿔야 하는 설정 이름과 값을 쓰세요.
+
+<details><summary>정답</summary>
+
+Filter Mode를 Point (no filter)로 바꿉니다.
+
+</details>
+
+### 3. 피벗 위치 비교
+
+피벗을 Bottom Center로 둔 기사와 Center로 둔 기사를 똑같이 Position Y `-2.5`에 놓으면 화면에서 어떻게 다른지 설명하세요.
+
+- 조건: "발"이라는 말을 포함할 것
+
+<details><summary>정답</summary>
+
+Bottom Center는 발이 -2.5 바닥에 닿습니다. Center는 그림 가운데가 -2.5에 오므로 발이 바닥 아래로 파묻힙니다.
+
+</details>
 
 ---
 

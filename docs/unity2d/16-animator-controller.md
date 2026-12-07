@@ -70,7 +70,7 @@
 
 파라미터에 값을 넣는 일은 별도 스크립트가 맡습니다. 이동 코드와 애니메이션 코드를 나눠 두면, 애니메이션을 바꿔도 이동 코드는 그대로입니다.
 
-먼저 `PlayerController`에 지금 속도를 읽을 수 있는 프로퍼티를 하나 추가합니다.
+먼저 `PlayerController` 클래스 안, `IsGrounded` 프로퍼티 아래에 지금 속도를 읽을 수 있는 프로퍼티를 하나 추가합니다. `=>`로 쓴 프로퍼티라서 읽을 때마다 Rigidbody의 지금 속도를 돌려줍니다.
 
 ```csharp
 public Vector2 Velocity => body.linearVelocity;
@@ -111,10 +111,10 @@ namespace Bastion.Player
 
 #### 코드 해석
 
-- `Animator.StringToHash("SpeedX")`: 파라미터 이름을 숫자로 바꿔 둡니다. 매 프레임 글자를 비교하는 것보다 빠르고, 이름 오타를 한곳에서만 고치면 됩니다. `static readonly`라서 프로그램 전체에서 한 번만 계산합니다.
+- `Animator.StringToHash("SpeedX")`: 파라미터 이름을 숫자로 바꿔 둡니다. 매 프레임 글자를 비교하는 것보다 빠르고, 이름 오타를 한곳에서만 고치면 됩니다. `static`(C# 과정 Chapter 11)이라 객체마다가 아니라 클래스에 하나만 있어 처음 한 번만 계산하고, `readonly`(C# 과정 Chapter 30)라서 그 뒤로 값이 바뀌지 않습니다.
 - `animator.SetFloat(이름, 값)`, `SetBool(이름, 값)`: 파라미터 값을 바꿉니다.
 - `Mathf.Abs(...)`: 왼쪽으로 달릴 때 속도가 음수이므로 크기만 넘깁니다. 방향은 Chapter 06의 회전이 처리합니다.
-- `LateUpdate()`: 모든 `Update`가 끝난 뒤에 실행되는 이벤트 함수입니다. 이번 프레임의 이동 결과가 다 정해진 뒤에 애니메이션 값을 넘깁니다.
+- `LateUpdate()`: 모든 `Update`가 끝난 뒤에 실행되는 이벤트 함수입니다. 이번 프레임의 이동과 상태 변화가 다 정해진 뒤에 애니메이션 값을 넘깁니다. Animator는 `Update`와 `LateUpdate` 사이에 상태를 계산하므로, 여기서 넘긴 값은 다음 프레임에 반영됩니다. 한 프레임 차이라 눈으로는 구분되지 않습니다.
 
 `Player`에 `PlayerAnimator`를 붙이고 **Animator** 칸에 `Player`의 Animator 컴포넌트를 넣습니다. 실행하면 달릴 때 Run, 뛰면 Jump, 떨어질 때 Fall이 재생됩니다. 실행 중에 Animator 창을 열어 두면 지금 재생 중인 상태에 파란 진행 막대가 보여 확인하기 좋습니다.
 
@@ -132,7 +132,7 @@ animator.Play("Hurt", 0, 0f);
 
 ### 16-7 블렌드 트리
 
-**블렌드 트리**(Blend Tree)는 파라미터 값에 따라 여러 클립 중 하나를 고르거나 섞어 재생하는 특별한 상태입니다. 예를 들어 `SpeedX` 값으로 0~1이면 걷기, 1 이상이면 달리기를 고르는 상태 하나를 만들 수 있습니다. 상태 화면 빈 곳을 우클릭해 **Create State > From New Blend Tree**로 만들고, 더블클릭해 클립과 기준 값을 넣습니다.
+**블렌드 트리**(Blend Tree)는 파라미터 값에 따라 여러 클립 중 하나를 고르거나 섞어 재생하는 특별한 상태입니다. 예를 들어 `SpeedX` 값으로 0\~1이면 걷기, 1 이상이면 달리기를 고르는 상태 하나를 만들 수 있습니다. 상태 화면 빈 곳을 우클릭해 **Create State > From New Blend Tree**로 만들고, 더블클릭해 클립과 기준 값을 넣습니다.
 
 3D 캐릭터는 걷기와 달리기를 섞어 자연스럽게 속도를 바꾸는 데 많이 씁니다. 스프라이트는 섞을 수 없어서, 이 게임처럼 동작 수가 적으면 전이로 나누는 쪽이 더 알기 쉽습니다. 걷기·달리기·전력 질주처럼 속도별 그림이 여러 개라면 블렌드 트리로 정리하는 것도 좋은 방법입니다.
 
@@ -144,17 +144,39 @@ animator.Play("Hurt", 0, 0f);
 4. 실행해 서기, 달리기, 점프, 낙하가 알맞게 바뀌는지 확인한다.
 5. 일부러 Idle → Run 전이의 Has Exit Time을 켜고 실행해, 달리기 시작이 늦어지는 것을 확인한 뒤 다시 끈다.
 
-공중 점프를 하면 이미 Jump 상태라 애니메이션이 처음부터 다시 나오지 않는 문제가 있습니다. 다음 장에서 구르기를 넣으며 이 문제도 함께 해결합니다.
+공중 점프를 하면 이미 Jump 상태라 애니메이션이 처음부터 다시 나오지 않는 문제가 있습니다. 이 문제는 Chapter 17에서 구르기를 넣으며 `Animator.Play`로 해결합니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: Run에서 Jump로 넘어가는 조건 두 개를 쓰고, 둘 다 필요한 이유를 쓰세요.
-2. 문제: 픽셀 아트 게임에서 Has Exit Time과 Transition Duration을 끄는 이유를 각각 쓰세요.
-3. 문제: `PlayerAnimator`가 `Update`가 아니라 `LateUpdate`에서 값을 넘기는 이유를 쓰세요.
+### 1. Run에서 Jump로 가는 조건
 
-### 정답 포인트
+Run에서 Jump로 넘어가는 조건 두 개를 쓰고, 둘 다 필요한 이유를 쓰세요.
 
-- `IsGrounded` = false 와 `VelocityY` > 0.01. 공중인 것과 올라가는 중인 것을 함께 확인해야 떨어지는 중(Fall)과 구분된다. Has Exit Time은 입력 반응을 늦추고, Duration은 그림을 섞지 못해 전환만 늦어진다. 이번 프레임의 이동이 끝난 뒤의 값을 넘기기 위해서다.
+<details><summary>정답</summary>
+
+`IsGrounded` = false 와 `VelocityY` > 0.01입니다. 공중에 있다는 것만으로는 올라가는 중인지 떨어지는 중인지 모릅니다. 올라가는 중인 것까지 함께 확인해야 떨어지는 중(Fall)과 구분됩니다.
+
+</details>
+
+### 2. 픽셀 아트 게임의 전이 설정
+
+픽셀 아트 게임에서 Has Exit Time과 Transition Duration을 끄는 이유를 각각 쓰세요.
+
+<details><summary>정답</summary>
+
+Has Exit Time은 클립이 정해진 시점까지 재생된 뒤에야 넘어가게 해서 입력 반응을 늦춥니다. Transition Duration은 두 클립을 섞는 시간인데, 스프라이트 그림은 섞을 수 없어 전환만 늦어집니다.
+
+</details>
+
+### 3. LateUpdate에서 값 넘기기
+
+`PlayerAnimator`가 `Update`가 아니라 `LateUpdate`에서 값을 넘기는 이유를 쓰세요.
+
+<details><summary>정답</summary>
+
+`LateUpdate`는 모든 `Update`가 끝난 뒤에 실행됩니다. 이번 프레임의 이동과 상태 변화가 다 정해진 뒤의 값을 넘기기 위해서입니다.
+
+</details>
 
 ---
 

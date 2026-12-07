@@ -13,7 +13,7 @@
 
 Chapter 03에서 `Update`는 매 프레임 실행된다고 배웠습니다. 매 프레임 위치를 조금씩 옮기면 화면에서는 오브젝트가 움직이는 것처럼 보입니다. 만화를 한 장씩 넘기면 그림이 움직여 보이는 것과 같은 원리입니다.
 
-스크립트가 붙은 오브젝트의 Transform은 `transform`이라는 이름으로 바로 쓸 수 있습니다. `transform.position`은 Inspector의 Position 값과 같습니다.
+스크립트가 붙은 오브젝트의 Transform은 `transform`이라는 이름으로 바로 쓸 수 있습니다. `transform.position`은 씬 전체를 기준으로 한 위치입니다. `Player`처럼 부모가 없는 오브젝트에서는 Inspector의 Position 값과 같습니다. 자식의 Inspector 값은 부모 기준이라 `transform.position`과 다를 수 있습니다.
 
 `Assets/_Bastion/Scripts`에 `Mover` 스크립트를 만들고 아래처럼 적어 `Player`에 붙여 봅니다. Chapter 03에서 쓴 `Hello`는 떼어 둔 상태여야 합니다.
 
@@ -87,7 +87,7 @@ public class Mover : MonoBehaviour
 
 - `speed`: 1초에 움직일 유닛 수입니다. `[SerializeField]`로 Inspector에서 바꿀 수 있게 했습니다.
 - `Vector3.right`: (1, 0, 0)을 줄여 쓴 이름입니다. 오른쪽을 가리키는 길이 1짜리 방향입니다. `Vector3.left`, `Vector3.up`, `Vector3.down`도 있습니다.
-- `Vector3.right * (speed * Time.deltaTime)`: 방향에 거리를 곱해 이번 프레임의 이동량을 만듭니다. Vector3에 숫자를 곱하면 x, y, z가 모두 그만큼 커집니다.
+- `Vector3.right * (speed * Time.deltaTime)`: 방향에 거리를 곱해 이번 프레임의 이동량을 만듭니다. Vector3에 숫자를 곱하면 x, y, z에 모두 그 숫자가 곱해집니다. (1, 0, 0)에 0.033을 곱하면 (0.033, 0, 0)이 됩니다.
 
 **`Update`에서 무언가를 시간에 따라 바꿀 때는 항상 `Time.deltaTime`을 곱한다**고 기억해 두세요. 이동, 회전, 타이머가 모두 해당합니다.
 
@@ -136,26 +136,75 @@ public class Mover : MonoBehaviour
 
 1. `Mover` 스크립트를 04-4의 코드로 작성해 `Player`에 붙인다.
 2. Game 뷰의 **Stats**를 켜고 실행해 FPS 값을 확인한다.
-3. `Time.deltaTime`을 지운 코드와 넣은 코드를 번갈아 실행해 속도 차이를 비교한다. 지운 코드는 확인 뒤 되돌린다.
+3. `Time.deltaTime`을 지우고 Speed를 `0.02`로 낮춰 실행한 뒤, 되돌리고 Speed `2`로 실행해 속도를 비교한다. 지운 채 Speed `2`로 두면 한 프레임에 2유닛씩 움직여 사각형이 양 끝에서 깜박이기만 한다.
 4. Speed를 4, Range를 5로 바꿔 왕복 거리와 속도가 바뀌는지 확인한다.
 5. 확인이 끝나면 `Mover` 컴포넌트를 떼어 둔다.
 
-이 장에서는 키보드 입력 없이 정해진 대로만 움직였습니다. 다음 장에서 기사 그림을 가져오고, 그 뒤에 키보드로 조종합니다.
+## 연습문제
 
-### 연습문제
+### 1. Time.deltaTime 설명하기
 
-1. 문제: `Time.deltaTime`이 무엇인지, 왜 이동량에 곱해야 하는지 한 문장씩 쓰세요.  
-   - 조건: "프레임"이라는 말을 포함할 것
-2. 문제: 오브젝트를 1초에 3유닛씩 위로 올리는 `Update` 코드를 한 줄로 쓰세요.  
-   - 출력: `transform.position += ...;` 형태의 코드 한 줄
-3. 문제: 04-4의 `Mover`를 고쳐, 좌우 대신 위아래로 왕복하게 만드세요.  
-   - 입력: 04-4 코드
-   - 출력: 바꿔야 하는 줄과 바꾼 내용
-   - 조건: `startX`도 알맞은 이름과 값으로 바꿀 것
+`Time.deltaTime`이 무엇인지, 왜 이동량에 곱해야 하는지 한 문장씩 쓰세요. 두 문장 모두 "프레임"이라는 말을 넣습니다.
 
-### 정답 포인트
+<details><summary>정답</summary>
 
-- `Time.deltaTime`은 앞 프레임부터 흐른 시간(초)이며, 곱하지 않으면 프레임 속도가 높은 컴퓨터에서 더 빨리 움직인다. `transform.position += Vector3.up * (3f * Time.deltaTime);`. 3번은 `Vector3.right`를 `Vector3.up`으로, `startX`를 `startY = transform.position.y`로, `offset` 계산을 y로 바꾼다.
+- `Time.deltaTime`은 바로 앞 프레임부터 지금 프레임까지 흐른 시간(초)입니다.
+- 곱하지 않으면 1초에 그리는 프레임 수가 많은 컴퓨터일수록 오브젝트가 더 빨리 움직이기 때문입니다.
+
+</details>
+
+### 2. 위로 올라가기
+
+오브젝트를 1초에 3유닛씩 위로 올리는 `Update` 안의 코드를 `transform.position += ...;` 형태의 한 줄로 쓰세요.
+
+<details><summary>정답</summary>
+
+```csharp
+transform.position += Vector3.up * (3f * Time.deltaTime);
+```
+
+`Vector3.up`은 (0, 1, 0)이고, `3f * Time.deltaTime`이 이번 프레임에 움직일 거리입니다.
+
+</details>
+
+### 3. 위아래로 왕복하기
+
+04-4의 `Mover`를 고쳐 좌우 대신 위아래로 왕복하게 만드세요. `startX`도 알맞은 이름과 값으로 바꿉니다.
+
+<details><summary>정답</summary>
+
+```csharp
+using UnityEngine;
+
+public class Mover : MonoBehaviour
+{
+    [SerializeField] float speed = 2f;
+    [SerializeField] float range = 3f;
+
+    float startY;
+    int direction = 1;
+
+    void Start()
+    {
+        startY = transform.position.y;
+    }
+
+    void Update()
+    {
+        transform.position += Vector3.up * (direction * speed * Time.deltaTime);
+
+        float offset = transform.position.y - startY;
+        if (offset > range)
+            direction = -1;
+        else if (offset < -range)
+            direction = 1;
+    }
+}
+```
+
+`Vector3.right`를 `Vector3.up`으로, `startX`를 `startY`와 `transform.position.y`로, `offset` 계산을 y 값으로 바꿉니다. 실행하면 사각형이 시작 위치에서 위아래 3유닛 사이를 오갑니다.
+
+</details>
 
 ---
 

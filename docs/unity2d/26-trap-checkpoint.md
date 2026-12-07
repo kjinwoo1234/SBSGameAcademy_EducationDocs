@@ -192,11 +192,13 @@ namespace Bastion.Hazards
 **상태 종류 (enum)**
 
 - `public enum Phase { Idle, Warning, Active, Recover }`: 함정이 가질 수 있는 네 가지 상태에 이름을 붙인 타입입니다. 클래스 안에 선언했으므로 바깥에서는 `Trap.Phase.Active`처럼 씁니다. `KnockbackMode`처럼 `[SerializeField]` 필드의 타입으로 쓰면 Inspector에 드롭다운으로 나옵니다. `enum` 문법은 C# 과정 Chapter 29에 있습니다.
+- `Vector2Int activeFrames`: **`Vector2Int`**는 `Vector2`와 같이 x, y 두 값을 담지만 정수만 담는 타입입니다. 프레임 번호는 정수이므로 피해 구간의 첫 번호를 `x`, 끝 번호를 `y`에 넣습니다.
+- `FacingDirection`: **`transform.right`**는 오브젝트의 빨간 화살표(X축)가 지금 가리키는 방향입니다. Rotation Y를 180으로 돌리면 왼쪽을 가리켜 `x`가 음수가 되므로, 오른쪽을 보면 1, 왼쪽을 보면 -1이 됩니다.
 
 **시간 계산 (Update)**
 
 - `time`: 함정이 켜진 뒤 흐른 시간에서 시작 지연을 뺀 값입니다. `Time.time`을 그대로 쓰지 않고 **켜진 시각**(`enabledTime`)을 빼는 이유는, 씬을 다시 불러오거나 함정을 새로 만들었을 때 주기 한가운데에서 시작해 갑자기 불이 솟는 일을 막기 위해서입니다.
-- `cycle = FloorToInt(time / CycleLength)`: 지금이 몇 번째 주기인지입니다. 10초가 지났고 한 주기가 3초면 3번째 주기(0부터 셈)입니다.
+- `cycle = FloorToInt(time / CycleLength)`: 지금이 몇 번째 주기인지입니다. **`Mathf.FloorToInt`**는 소수점 아래를 버리고 정수로 바꾸는 함수입니다(3.33 → 3). 10초가 지났고 한 주기가 3초면 3번째 주기(0부터 셈)입니다.
 - `t = time - cycle * CycleLength`: 이번 주기 안에서 흐른 시간입니다. 10초면 10 - 9 = 1초입니다. 나눗셈의 나머지와 같습니다.
 - `t < idleTime`이면 대기 프레임을 보여 줍니다. 아니면 `(t - idleTime) * frameRate`로 예고가 시작된 뒤 몇 장째인지 계산해 `warningFrame`에 더합니다.
 - 프레임 번호로 단계를 정합니다. `activeFrames.x`보다 앞이면 예고, `x`~`y` 사이면 피해, 그 뒤는 복귀입니다. **그림과 판정이 같은 숫자에서 나오므로 어긋날 수가 없습니다.**
@@ -249,7 +251,7 @@ namespace Bastion.Hazards
 
 이제 체크포인트를 만듭니다. 플레이어가 죽으면 Chapter 29에서 **씬을 다시 불러와** 처음 상태로 되돌립니다. 그런데 씬을 다시 불러오면 씬 안의 모든 오브젝트가 새로 만들어지므로, "어느 체크포인트를 지났는지"를 씬 안의 컴포넌트에 저장해 두면 함께 사라집니다.
 
-씬과 상관없이 남아야 하는 값은 `static`에 둡니다. `static` 필드는 오브젝트가 아니라 **클래스 자체**에 붙어 있어서, 씬을 다시 불러와도 그대로 남습니다. `Scripts/Core/CheckpointSystem.cs`입니다.
+씬과 상관없이 남아야 하는 값은 `static`에 둡니다. `static` 필드는 오브젝트가 아니라 **클래스 자체**에 붙어 있어서, 씬을 다시 불러와도 그대로 남습니다. `static` 문법은 C# 과정 Chapter 11에 있습니다. `Scripts/Core/CheckpointSystem.cs`입니다.
 
 ```csharp
 using UnityEngine;
@@ -360,9 +362,9 @@ namespace Bastion.Core
 
 - `[RequireComponent(typeof(Collider2D))]`: 이 컴포넌트를 붙이면 콜라이더도 꼭 있어야 한다고 Unity에 알립니다. 콜라이더 없이 붙이려 하면 Unity가 막아 줍니다. `Awake`에서 `isTrigger`를 켜 두므로 Inspector에서 깜빡해도 됩니다.
 - `OnTriggerEnter2D`: Chapter 23, 25와 같은 트리거 감지입니다. 이미 켜진 체크포인트이거나 플레이어가 아니면 무시합니다.
-- `CheckpointSystem.Activate(gameObject.scene.name, SpawnPosition)`: 이 체크포인트의 씬 이름과 부활 위치를 기억합니다. 부활 위치는 자식 `SpawnPoint`의 위치입니다. 촛대 한가운데가 아니라 바닥 위 알맞은 곳에 따로 둘 수 있습니다.
+- `CheckpointSystem.Activate(gameObject.scene.name, SpawnPosition)`: 이 체크포인트의 씬 이름과 부활 위치를 기억합니다. `gameObject.scene.name`은 이 오브젝트가 들어 있는 씬의 이름(`Stage1` 등)입니다. 부활 위치는 자식 `SpawnPoint`의 위치입니다. 촛대 한가운데가 아니라 바닥 위 알맞은 곳에 따로 둘 수 있습니다.
 - `health.ResetHealth()`: Chapter 19에서 미리 만들어 둔 함수로 체력을 가득 채웁니다.
-- `Awake`의 `IsActive` 계산: 죽어서 씬을 다시 불러오면 이 체크포인트도 새로 만들어집니다. 기억된 위치가 자기 부활 위치와 같으면 "내가 마지막 체크포인트"이므로 불이 켜진 채로 시작합니다. `Vector3.Distance(...) < 0.01f`로 비교하는 이유는 소수 계산에 아주 작은 오차가 생길 수 있어서 `==` 대신 "충분히 가까우면 같다"로 보기 때문입니다.
+- `Awake`의 `IsActive` 계산: 죽어서 씬을 다시 불러오면 이 체크포인트도 새로 만들어집니다. 기억된 위치가 자기 부활 위치와 같으면 "내가 마지막 체크포인트"이므로 불이 켜진 채로 시작합니다. **`Vector3.Distance(a, b)`**는 두 위치 사이의 거리를 돌려주는 함수입니다. `Vector3.Distance(...) < 0.01f`로 비교하는 이유는 소수 계산에 아주 작은 오차가 생길 수 있어서 `==` 대신 "충분히 가까우면 같다"로 보기 때문입니다.
 - `static event Action<Checkpoint> Activated`: "어느 체크포인트든 켜졌다"를 알리는 통로입니다. 완성본에는 아직 듣는 쪽이 없지만, 화면에 "체크포인트" 문구를 띄우고 싶을 때 UI가 이 이벤트 하나만 구독하면 됩니다. 체크포인트가 여러 개라도 한 번만 구독하면 되도록 `static`으로 만들었습니다.
 
 ### 26-8 체크포인트 프리팹
@@ -382,7 +384,7 @@ namespace Bastion.Core
 
 꺼진 그림과 켜진 그림을 따로 갈아 끼우는 대신, 이 촛대는 그림은 그대로 두고 **불꽃과 빛이 담긴 `Glow` 오브젝트를 켜는 방식**을 씁니다. 그래서 Inactive Sprite와 Active Sprite에 같은 그림이 들어 있습니다. 그림을 바꾸는 방식이 필요한 다른 체크포인트를 위해 두 칸을 남겨 두었습니다.
 
-**Light 2D**는 URP 2D에서 주변을 밝히는 빛 컴포넌트입니다. Hierarchy의 **+ > Light > Spot Light 2D**로 만들고 Color를 주황, Intensity를 1 정도, Radius를 3 정도로 둡니다. `CandleFlicker`는 불꽃 크기와 빛의 세기를 조금씩 흔드는 꾸밈 스크립트입니다. 완성본에서 가져와 붙이기만 하면 됩니다. 촛대 그림 `Candle_Unlit`과 불꽃 그림 `Candle_Flame`도 Chapter 05의 에셋 팩에 없는 그림이므로 완성본의 `Art` 폴더에서 가져옵니다.
+**Light 2D**는 URP 2D에서 주변을 밝히는 빛 컴포넌트입니다. Hierarchy의 **+ > Light > Spot Light 2D**로 만들고 Color를 주황, Intensity를 1 정도, Radius의 Outer를 3 정도로 둡니다. `CandleFlicker`는 불꽃 크기와 빛의 세기를 조금씩 흔드는 꾸밈 스크립트입니다. 완성본에서 가져와 붙이기만 하면 됩니다. 촛대 그림 `Candle_Unlit`과 불꽃 그림 `Candle_Flame`도 Chapter 05의 에셋 팩에 없는 그림이므로 완성본의 `Art` 폴더에서 가져옵니다.
 
 ### 26-9 따라하기 — 함정과 체크포인트
 
@@ -395,20 +397,47 @@ namespace Bastion.Core
 
 죽었을 때 체크포인트에서 다시 시작하는 처리는 Chapter 29의 `GameFlow`가 `CheckpointSystem.Position`을 읽어서 합니다.
 
-### 연습문제
+## 연습문제
 
-1. 문제: Frame Rate 10, Warning Frame 2, 프레임 14장, Idle Time 1.8일 때 함정이 켜진 뒤 10초가 지난 순간 몇 번 프레임을 보여 주고 어느 단계인지 계산하세요.  
-   - 조건: Start Delay 0, Active Frames 8~12
-2. 문제: `enabledTime`을 빼지 않고 `Time.time`으로만 주기를 계산하면 어떤 문제가 생기는지 쓰세요.
-3. 문제: 체크포인트에서 지난 위치를 `Checkpoint` 컴포넌트의 일반 필드에 저장하면 안 되는 이유를 쓰세요.
-4. 문제: 같은 불기둥에 0.5초 동안 서 있어도 한 번만 맞는 이유를 코드의 변수 이름으로 설명하세요.
+### 1. 10초 뒤의 프레임 계산
 
-### 정답 포인트
+Frame Rate 10, Warning Frame 2, 프레임 14장, Idle Time 1.8, Start Delay 0, Active Frames 8\~12인 함정이 있습니다. 함정이 켜진 뒤 10초가 지난 순간 몇 번 프레임을 보여 주고 어느 단계인지 계산하세요.
 
-- 한 주기 1.8 + 12 ÷ 10 = 3초. 10초는 4번째 주기(cycle 3) 안의 1초이므로 1.8초보다 작아 대기 단계, 0번 프레임이다.
-- 씬을 다시 불러온 시각이 주기 한가운데면 함정이 시작하자마자 불을 뿜는다. 같은 프리팹을 나중에 만들어도 박자가 플레이어가 도착한 순간과 상관없이 정해진다.
-- 죽으면 씬을 다시 불러와 컴포넌트가 새로 만들어지므로 일반 필드의 값은 사라진다. 씬과 상관없이 남는 `static`에 둬야 한다.
-- `hitThisCycle`이 이번 주기에 맞은 대상을 기억하고, `HashSet.Add`가 이미 있으면 `false`를 돌려줘 두 번째 피해를 건너뛴다. 새 주기에 들어서야 비워진다.
+<details><summary>정답</summary>
+
+한 주기는 1.8 + 12 ÷ 10 = 3초입니다. 10초는 4번째 주기(cycle 3) 안의 1초이고, 1초는 Idle Time 1.8초보다 작으므로 대기 단계, 0번 프레임입니다.
+
+</details>
+
+### 2. 켜진 시각을 빼는 이유
+
+`enabledTime`을 빼지 않고 `Time.time`으로만 주기를 계산하면 어떤 문제가 생기는지 쓰세요.
+
+<details><summary>정답</summary>
+
+씬을 다시 불러온 시각이 주기 한가운데면 함정이 시작하자마자 불을 뿜습니다. 같은 프리팹을 나중에 만들어도 대기부터 시작하지 않고, 게임이 시작된 뒤 흐른 시간에 따라 아무 단계에서나 시작합니다.
+
+</details>
+
+### 3. 체크포인트 위치를 저장하는 곳
+
+체크포인트에서 지난 위치를 `Checkpoint` 컴포넌트의 일반 필드에 저장하면 안 되는 이유를 쓰세요.
+
+<details><summary>정답</summary>
+
+죽으면 씬을 다시 불러와 컴포넌트가 새로 만들어지므로 일반 필드의 값은 사라집니다. 씬과 상관없이 남는 `static`에 둬야 합니다.
+
+</details>
+
+### 4. 한 번만 맞는 이유
+
+같은 불기둥에 0.5초 동안 서 있어도 한 번만 맞는 이유를 코드의 변수 이름으로 설명하세요.
+
+<details><summary>정답</summary>
+
+`hitThisCycle`이 이번 주기에 맞은 대상을 기억하고, `HashSet.Add`가 이미 있는 대상이면 `false`를 돌려줘 두 번째 피해를 건너뜁니다. 새 주기에 들어서야 `hitThisCycle.Clear()`로 비워집니다.
+
+</details>
 
 ---
 
