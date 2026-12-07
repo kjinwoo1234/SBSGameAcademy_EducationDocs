@@ -1,6 +1,6 @@
-# Chapter 05 네트워크 역할·권한
+# Chapter 04 네트워크 역할·권한
 
-> 이 장은 Chapter 04를 마친 뒤 합니다. 언리얼 엔진 과정 Chapter 18의 `PLOG` 매크로와 `AMyGameMode`, Chapter 25의 `AMyPlayerController`를 씁니다.
+> 이 장은 Chapter 03을 마친 뒤 합니다. 언리얼 엔진 과정 Chapter 18의 `PLOG` 매크로와 `AMyGameMode`, Chapter 25의 `AMyPlayerController`를 씁니다.
 
 ## 학습 목표
 
@@ -11,9 +11,9 @@
 
 ## 본문
 
-### 05-1 같은 캐릭터가 컴퓨터마다 다르다
+### 04-1 같은 캐릭터가 컴퓨터마다 다르다
 
-Chapter 03과 04에서 `HasAuthority()`로 서버에서만 체력을 바꾸고, 언리얼 엔진 과정 Chapter 25에서는 `IsLocalController()`로 내 화면에만 체력바를 띄웠습니다. 두 확인은 이름이 비슷해서 바꿔 써도 될 것 같지만, 바꿔 쓰면 한쪽 창에서만 생기는 버그가 됩니다. 플레이어 수 2, **리슨 서버로 플레이**로 실행했을 때 실제로 이렇게 어긋납니다.
+Chapter 02와 04에서 `HasAuthority()`로 서버에서만 체력을 바꾸고, 언리얼 엔진 과정 Chapter 25에서는 `IsLocalController()`로 내 화면에만 체력바를 띄웠습니다. 두 확인은 이름이 비슷해서 바꿔 써도 될 것 같지만, 바꿔 쓰면 한쪽 창에서만 생기는 버그가 됩니다. 플레이어 수 2, **리슨 서버로 플레이**로 실행했을 때 실제로 이렇게 어긋납니다.
 
 | 잘못 쓴 코드 | 호스트 창 | 클라이언트 창 |
 |---|---|---|
@@ -55,7 +55,7 @@ Chapter 03과 04에서 `HasAuthority()`로 서버에서만 체력을 바꾸고, 
 
 서버에서 클라이언트 캐릭터의 리모트 롤이 `ROLE_AutonomousProxy`라는 것은 "건너편 클라이언트에서 이 캐릭터는 그 사람이 조종하는 복사본"이라는 뜻입니다. 롤은 서버가 정해 주며, 클라이언트가 스스로 자기 캐릭터를 `ROLE_Authority`로 바꿀 수는 없습니다.
 
-### 05-2 롤을 로그로 확인하기
+### 04-2 롤을 로그로 확인하기
 
 롤 표를 외우는 것보다 직접 찍어 보는 편이 확실합니다. Chapter 01에서 본 것처럼 에디터에서 창 두 개로 플레이하면 두 창의 로그가 **출력 로그 하나에 섞여** 찍히므로, 로그마다 지금 프로그램의 **넷 모드**(Net Mode)를 함께 찍습니다. `GetNetMode()`가 돌려주는 `ENetMode` 값을 다시 정리하면 이렇습니다.
 
@@ -66,7 +66,7 @@ Chapter 03과 04에서 `HasAuthority()`로 서버에서만 체력을 바꾸고, 
 | `NM_DedicatedServer` | 화면 없는 서버 | 클라이언트로 플레이를 고르면 뒤에서 도는 서버 |
 | `NM_Client` | 서버에 접속한 참가자 | 호스트가 아닌 나머지 창 |
 
-Chapter 01에서 넷 모드를 글자로 바꾸는 `GetNetModeText`를 `MyCharacter.cpp` 안에 `static`으로 만들었습니다. 05-4에서는 플레이어 컨트롤러에서도 넷 모드를 찍어야 하는데, `static` 함수는 그 `.cpp` 안에서만 보이므로 `MyPlayerController.cpp`에서는 부를 수 없습니다. 그래서 이 함수를 모든 파일이 포함하는 언리얼 엔진 과정 Chapter 18의 `Practice.h`로 옮깁니다.
+Chapter 01에서 넷 모드를 글자로 바꾸는 `GetNetModeText`를 `MyCharacter.cpp` 안에 `static`으로 만들었습니다. 04-4에서는 플레이어 컨트롤러에서도 넷 모드를 찍어야 하는데, `static` 함수는 그 `.cpp` 안에서만 보이므로 `MyPlayerController.cpp`에서는 부를 수 없습니다. 그래서 이 함수를 모든 파일이 포함하는 언리얼 엔진 과정 Chapter 18의 `Practice.h`로 옮깁니다.
 
 1. `MyCharacter.cpp`에서 Chapter 01의 `static const TCHAR* GetNetModeText(...)` 함수를 통째로 지운다.
 2. `Practice.h`에 아래 두 부분을 추가한다. 함수 본문은 Chapter 01과 같고, 앞의 `static`이 `inline`으로 바뀐다.
@@ -136,7 +136,7 @@ void AMyCharacter::LogNetInfo()
 
 - `GetLocalRole()`은 이 컴퓨터에서의 롤, `GetRemoteRole()`은 연결 건너편 컴퓨터에서의 롤입니다.
 - `UEnum::GetValueAsString`은 `UENUM`으로 선언된 열거형 값을 `ROLE_Authority` 같은 글자로 바꿔 줍니다. `ENetRole`은 `UENUM`이라 되지만 `ENetMode`는 아니어서 넷 모드는 `GetNetModeText`로 바꿉니다.
-- `HasAuthority()`와 `IsLocallyControlled()`는 `bool`이라 `? TEXT("true") : TEXT("false")`로 글자를 골라 `%s`에 넣습니다. 05-3에서 두 값을 롤과 나란히 비교합니다.
+- `HasAuthority()`와 `IsLocallyControlled()`는 `bool`이라 `? TEXT("true") : TEXT("false")`로 글자를 골라 `%s`에 넣습니다. 04-3에서 두 값을 롤과 나란히 비교합니다.
 - `BeginPlay`에서 바로 찍지 않고 타이머로 2초 뒤에 찍습니다. 서버에서는 접속한 클라이언트의 캐릭터가 스폰되는 순간 `BeginPlay`가 불리고, 컨트롤러가 빙의하는 것은 그 뒤입니다. 클라이언트에서도 캐릭터가 먼저 도착하고 컨트롤러 정보가 조금 늦게 올 수 있습니다. 그래서 `BeginPlay`에서 바로 찍으면 몇 줄이 아래 표와 다르게 나올 수 있습니다. 2초는 빙의와 복제가 끝나기를 넉넉히 기다리는 시간입니다.
 - 타이머는 언리얼 엔진 과정 Chapter 24의 `FlashTimerHandle`과 같은 `SetTimer`입니다. 마지막 값이 `false`라서 한 번만 부릅니다. 한 번만 부르고 다시 멈출 일이 없으므로 핸들을 멤버 변수로 두지 않고 지역 변수로 썼습니다.
 
@@ -155,7 +155,7 @@ void AMyCharacter::LogNetInfo()
 | `Client` (클라이언트) | 클라이언트의 캐릭터 | `ROLE_AutonomousProxy` | `ROLE_Authority` | false | true |
 | `Client` (클라이언트) | 호스트의 캐릭터 | `ROLE_SimulatedProxy` | `ROLE_Authority` | false | false |
 
-<!-- 그림 필요: 05-role-log.png — 출력 로그에 LogNetInfo 줄 네 개가 찍힌 화면. 번호 1 [ListenServer] 두 줄, 2 [Client] 두 줄, 3 Local=ROLE_AutonomousProxy가 찍힌 줄을 표시 -->
+<!-- 그림 필요: 04-role-log.png — 출력 로그에 LogNetInfo 줄 네 개가 찍힌 화면. 번호 1 [ListenServer] 두 줄, 2 [Client] 두 줄, 3 Local=ROLE_AutonomousProxy가 찍힌 줄을 표시 -->
 
 표와 같은 네 줄이 나오면 성공입니다. 캐릭터 이름 끝의 번호는 창마다 다르게 붙을 수 있으니 이름보다 넷 모드와 `LocallyControlled`로 누구의 캐릭터인지 구분합니다.
 
@@ -172,9 +172,9 @@ void AMyCharacter::LogNetInfo()
 | `[ListenServer]` 줄에서 클라이언트 캐릭터의 Remote가 `ROLE_SimulatedProxy`로 나오거나 `LocallyControlled`가 표와 다르다 | 빙의되기 전인 `BeginPlay`에서 바로 찍었다. 타이머로 늦춰 찍는다 |
 | `GetNetModeText`를 찾을 수 없다거나 이미 본문이 있다는 오류 | `MyCharacter.cpp` 위쪽에 `#include "Practice.h"`가 있는지, Chapter 01의 `static` 함수를 지웠는지 본다 |
 
-### 05-3 어떤 확인을 언제 쓰는가
+### 04-3 어떤 확인을 언제 쓰는가
 
-05-2의 표에서 Authority 칸과 LocallyControlled 칸은 서로 다르게 움직였습니다. 둘은 서로 다른 질문이기 때문입니다. 코드에서 자주 쓰는 확인 네 가지를 한 표로 비교합니다.
+04-2의 표에서 Authority 칸과 LocallyControlled 칸은 서로 다르게 움직였습니다. 둘은 서로 다른 질문이기 때문입니다. 코드에서 자주 쓰는 확인 네 가지를 한 표로 비교합니다.
 
 | 확인 | 부르는 대상 | 묻는 것 | 참이 되는 곳 | 주로 쓰는 곳 |
 |---|---|---|---|---|
@@ -207,14 +207,14 @@ void AMyCharacter::LogNetInfo()
 | 증상 | 원인 | 고치는 법 |
 |---|---|---|
 | 체력바가 호스트 창에만 뜬다 | 위젯을 만드는 조건이 `HasAuthority()` | 컨트롤러에서는 `IsLocalController()`, 폰에서는 `IsLocallyControlled()`로 바꾼다 |
-| 클라이언트 창에서 쏘면 상대 체력이 줄지 않는다 | 데미지 코드가 `IsLocallyControlled()` 안에만 있어 클라이언트에서 실행되고, 서버로 가는 길이 없다 | Chapter 04처럼 Server RPC로 요청하고, 서버에서 `HasAuthority()` 아래에서 처리한다 |
+| 클라이언트 창에서 쏘면 상대 체력이 줄지 않는다 | 데미지 코드가 `IsLocallyControlled()` 안에만 있어 클라이언트에서 실행되고, 서버로 가는 길이 없다 | Chapter 03처럼 Server RPC로 요청하고, 서버에서 `HasAuthority()` 아래에서 처리한다 |
 | 호스트 창에서 다른 사람 캐릭터의 카메라나 입력 설정이 바뀐다 | 입력·카메라 설정 코드를 `HasAuthority()`로 감쌌다 | `IsLocallyControlled()`로 바꾼다 |
 
 어느 확인을 쓸지 헷갈리면 "이 코드는 결과를 바꾸는가, 화면을 바꾸는가"를 먼저 묻습니다. 결과를 바꾸면 `HasAuthority()`, 그 사람의 화면만 바꾸면 `IsLocallyControlled()`나 `IsLocalController()`입니다.
 
-### 05-4 게임 프레임워크 클래스가 있는 곳
+### 04-4 게임 프레임워크 클래스가 있는 곳
 
-캐릭터만 컴퓨터마다 따로 있는 것이 아닙니다. 언리얼 엔진 과정 Chapter 12와 18에서 배운 게임 프레임워크 클래스들도 컴퓨터마다 있는 것과 없는 것이 다릅니다. 혼자 하는 게임에서는 모든 클래스가 한 컴퓨터에 다 있었으므로 이 차이를 신경 쓸 일이 없었습니다. 멀티플레이에서는 "이 클래스가 지금 이 컴퓨터에 있는가"를 모르고 코드를 쓰면 05-1의 `GetAuthGameMode()` 같은 버그가 납니다.
+캐릭터만 컴퓨터마다 따로 있는 것이 아닙니다. 언리얼 엔진 과정 Chapter 12와 18에서 배운 게임 프레임워크 클래스들도 컴퓨터마다 있는 것과 없는 것이 다릅니다. 혼자 하는 게임에서는 모든 클래스가 한 컴퓨터에 다 있었으므로 이 차이를 신경 쓸 일이 없었습니다. 멀티플레이에서는 "이 클래스가 지금 이 컴퓨터에 있는가"를 모르고 코드를 쓰면 04-1의 `GetAuthGameMode()` 같은 버그가 납니다.
 
 플레이어 한 명(아래 표의 "그 플레이어")을 기준으로 보면 이렇습니다. 리슨 서버에서는 호스트의 컴퓨터가 곧 서버이므로, 호스트에게는 "서버" 칸과 "그 플레이어의 컴퓨터" 칸이 같은 곳입니다.
 
@@ -268,9 +268,9 @@ PLOG(Warning, TEXT("[%s] %s IsLocalController=%s"),
 
 `UGameplayStatics::GetPlayerController(this, 0)`도 같은 이유로 조심해서 씁니다. 이 함수는 "이 컴퓨터의 첫 번째 플레이어 컨트롤러"를 돌려주므로, 호스트 창에서는 호스트의 것, 클라이언트 창에서는 그 클라이언트의 것입니다. 서버에서 "맞은 사람의 컨트롤러"를 찾을 때 이 함수를 쓰면 언제나 호스트의 컨트롤러가 나옵니다. 그럴 때는 폰의 `GetController()`를 씁니다.
 
-### 05-5 게임 스테이트에 남은 시간 두기
+### 04-5 게임 스테이트에 남은 시간 두기
 
-05-4의 기준을 경기 남은 시간에 적용해 봅니다. 남은 시간을 게임모드의 변수로만 두면 서버에서는 잘 줄어들지만 클라이언트에는 게임모드가 없으므로 클라이언트 창의 화면에 띄울 방법이 없습니다. 시간을 줄이는 것은 규칙이므로 게임모드가 하고, 값은 모두가 봐야 하므로 게임 스테이트에 둡니다.
+04-4의 기준을 경기 남은 시간에 적용해 봅니다. 남은 시간을 게임모드의 변수로만 두면 서버에서는 잘 줄어들지만 클라이언트에는 게임모드가 없으므로 클라이언트 창의 화면에 띄울 방법이 없습니다. 시간을 줄이는 것은 규칙이므로 게임모드가 하고, 값은 모두가 봐야 하므로 게임 스테이트에 둡니다.
 
 | 할 일 | 맡는 클래스 | 실행되는 곳 |
 |---|---|---|
@@ -315,7 +315,7 @@ void AMyGameState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLife
 
 - 게임 스테이트 액터는 처음부터 복제가 켜져 있습니다. 그래서 Chapter 01의 액터처럼 생성자에서 `bReplicates = true`를 따로 쓰지 않아도 됩니다. 변수에 `Replicated`를 붙이고 `DOREPLIFETIME`으로 등록하기만 하면 됩니다.
 - `GetLifetimeReplicatedProps`를 헤더에 선언하고 `.cpp`에 정의해야 `DOREPLIFETIME`을 쓸 자리가 생깁니다. `DOREPLIFETIME` 줄을 빼면 빌드는 되지만 값이 클라이언트로 가지 않아, 서버 창에서만 숫자가 줄고 클라이언트 창은 `0`에 머뭅니다.
-- `Net/UnrealNetwork.h`는 `DOREPLIFETIME` 매크로가 선언된 헤더입니다. Chapter 03에서 체력 컴포넌트에 넣은 것과 같습니다.
+- `Net/UnrealNetwork.h`는 `DOREPLIFETIME` 매크로가 선언된 헤더입니다. Chapter 02에서 체력 컴포넌트에 넣은 것과 같습니다.
 - `RemainingSeconds`는 `private`에 두고 함수로만 읽고 쓰게 했습니다. 바깥에서 값을 직접 바꾸는 코드가 여기저기 생기는 것을 막습니다.
 - `BlueprintPure`는 값을 읽기만 하는 함수를 블루프린트에 노출하는 지정자입니다. 실행 핀 없이 값 핀만 있는 노드가 됩니다. Chapter 07에서 위젯이 이 함수로 남은 시간을 읽습니다.
 - `SetRemainingSeconds`는 서버의 게임모드만 호출합니다. 클라이언트가 이 함수를 부르면 자기 복사본만 바뀌고, 서버 값이 다음에 바뀌어 복제될 때 덮어써집니다. 값의 주인은 언제나 서버입니다.
@@ -337,7 +337,7 @@ GameStateClass = AMyGameState::StaticClass();
 
 빌드한 뒤 `BP_MyGameMode`를 열어 디테일 패널의 **게임 스테이트 클래스**가 `MyGameState`로 보이면 성공입니다. 예전에 블루프린트에서 이 칸을 직접 바꾼 적이 있으면 C++ 값 대신 그 값이 남아 있으므로, 그때는 칸 옆의 되돌리기 화살표를 눌러 C++ 기본값으로 돌립니다.
 
-### 05-6 타이머로 1초마다 줄이기
+### 04-6 타이머로 1초마다 줄이기
 
 1초마다 값을 줄이려면 `Tick`에서 `DeltaTime`을 더해 가며 1초가 됐는지 직접 세는 방법도 있지만, 엔진의 **타이머**(Timer)를 쓰면 더 간단합니다. 타이머는 "몇 초 뒤에 이 함수를 불러 줘"라고 엔진에 맡겨 두는 기능입니다. 언리얼 엔진 과정 Chapter 24에서 피격 플래시를 `Tick` 대신 `FlashTimerHandle` 타이머로 만든 것과 같은 생각입니다. 1초에 한 번만 할 일을 1초에 60번 확인할 필요가 없습니다.
 
@@ -394,7 +394,7 @@ void AMyGameMode::TickMatchTime()
 #### 코드 해석
 
 - `MatchSeconds`는 한 판의 길이입니다. `EditAnywhere`라서 `BP_MyGameMode`의 디테일 패널에서 바꿀 수 있습니다. Chapter 24의 `MaxKillScore`와 같은 `Rule` 카테고리에 두어 규칙 값끼리 모아 보이게 했습니다.
-- `MatchTimerHandle`은 맡겨 둔 타이머를 가리키는 표입니다. 나중에 멈출 때 이 표를 내밀어야 하므로 05-2의 지역 변수와 달리 멤버 변수로 둡니다.
+- `MatchTimerHandle`은 맡겨 둔 타이머를 가리키는 표입니다. 나중에 멈출 때 이 표를 내밀어야 하므로 04-2의 지역 변수와 달리 멤버 변수로 둡니다.
 - `GetGameState<타입>()`은 게임모드가 가진 게임 스테이트를 원하는 타입으로 가져옵니다. 게임 스테이트는 게임모드가 `BeginPlay`보다 먼저 만들어 두므로 여기서 읽을 수 있습니다. `GameStateClass`를 지정하지 않았으면 타입이 맞지 않아 `nullptr`이 되므로 검사합니다.
 - `SetTimer(핸들, 대상 객체, 함수 주소, 간격, 반복 여부)` 형태입니다. 마지막 `true`로 1초마다 `TickMatchTime`을 계속 부릅니다.
 - `TickMatchTime`은 게임 스테이트의 값을 읽어 1을 빼고 다시 적습니다. 값의 원본이 게임 스테이트 한 곳에만 있어서, 게임모드와 게임 스테이트의 숫자가 서로 달라질 일이 없습니다.
@@ -414,7 +414,7 @@ void AMyGameMode::TickMatchTime()
 2. 호스트 창을 클릭하고 `` ` `` 키(숫자 `1` 왼쪽)를 눌러 콘솔을 연 뒤 `DisplayAll MyGameState RemainingSeconds`를 입력하고 `Enter`를 누른다.
 3. 클라이언트 창을 클릭하고 같은 명령을 입력한다.
 
-<!-- 그림 필요: 05-displayall-two-windows.png — 호스트 창과 클라이언트 창 왼쪽 위에 RemainingSeconds 값이 같은 숫자로 떠 있는 화면. 번호 1 호스트 창의 값, 2 클라이언트 창의 값을 표시 -->
+<!-- 그림 필요: 04-displayall-two-windows.png — 호스트 창과 클라이언트 창 왼쪽 위에 RemainingSeconds 값이 같은 숫자로 떠 있는 화면. 번호 1 호스트 창의 값, 2 클라이언트 창의 값을 표시 -->
 
 두 창 화면에 `RemainingSeconds` 값이 같은 숫자로 1초마다 줄어들면 성공입니다. 값이 `0`이 되면 숫자가 멈추고, 출력 로그에 `Time over`가 한 번 찍힙니다. 이 로그 줄을 보면 함수 이름이 `AMyGameMode::TickMatchTime`이므로 서버에서만 찍혔다는 것을 알 수 있습니다. 끝까지 기다리기 지루하면 `BP_MyGameMode`의 **Match Seconds**를 `5`로 낮춰 시험한 뒤 `120`으로 되돌립니다.
 
@@ -422,11 +422,11 @@ void AMyGameMode::TickMatchTime()
 
 | 증상 | 원인 | 고치는 법 |
 |---|---|---|
-| 호스트 창 숫자는 줄지만 클라이언트 창은 `0`에 머문다 | `DOREPLIFETIME` 줄이 없거나 `GetLifetimeReplicatedProps`를 선언하지 않았다 | 05-5의 `MyGameState.cpp`와 헤더를 다시 본다 |
+| 호스트 창 숫자는 줄지만 클라이언트 창은 `0`에 머문다 | `DOREPLIFETIME` 줄이 없거나 `GetLifetimeReplicatedProps`를 선언하지 않았다 | 04-5의 `MyGameState.cpp`와 헤더를 다시 본다 |
 | 두 창 모두 `DisplayAll`에 아무것도 뜨지 않는다 | 게임 스테이트가 `AMyGameState`가 아니다 | `GameStateClass` 줄과 `BP_MyGameMode`의 **게임 스테이트 클래스** 칸, 월드 세팅의 게임 모드 오버라이드를 본다 |
 | 두 창 모두 `120`에서 줄지 않는다 | 타이머가 켜지지 않았다 | `BeginPlay`에 `SetTimer` 줄이 있는지, 마지막 값이 `true`인지 본다 |
 
-### 05-7 책임을 어디에 둘지 정하는 기준
+### 04-7 책임을 어디에 둘지 정하는 기준
 
 남은 시간을 넣으면서 쓴 판단을 정리하면, 기능을 새로 넣을 때마다 세 가지를 차례로 묻게 됩니다.
 
@@ -445,12 +445,12 @@ void AMyGameMode::TickMatchTime()
 
 위젯이 게임모드에서 직접 값을 읽게 만들면 호스트 창에서만 동작합니다. 위젯은 언제나 2번 줄의 복제되는 클래스(게임 스테이트, 플레이어 스테이트, 폰)에서 읽습니다.
 
-### 05-8 따라하기 — 역할별 책임 분리
+### 04-8 따라하기 — 역할별 책임 분리
 
 1. 툴바 재생 버튼 옆 점 세 개 메뉴에서 **플레이어 수**를 `2`, **넷 모드**를 **리슨 서버로 플레이**로 바꾼다.
 2. Chapter 01의 `GetNetModeText`를 `MyCharacter.cpp`에서 지우고, `#include "Engine/EngineBaseTypes.h"`와 함께 `Practice.h`에 `inline` 함수로 옮긴다.
 3. `AMyCharacter`에 `LogNetInfo`를 만들고, `BeginPlay` 끝에서 2초 뒤 한 번 부르는 타이머를 건다.
-4. 빌드하고 실행해 출력 로그 검색 칸에 `LogNetInfo`를 넣는다. 네 줄을 05-2의 표와 비교한다.
+4. 빌드하고 실행해 출력 로그 검색 칸에 `LogNetInfo`를 넣는다. 네 줄을 04-2의 표와 비교한다.
 5. `AMyPlayerController::BeginPlay`에 `IsLocalController` 로그를 넣고, `[ListenServer]` 두 줄과 `[Client]` 한 줄이 찍히는지 확인한다.
 6. **툴 → 새 C++ 클래스**에서 **Game State Base**를 부모로 `MyGameState`를 만들고, `RemainingSeconds`를 복제하도록 작성한다.
 7. `AMyGameMode` 생성자에 `GameStateClass = AMyGameState::StaticClass();`를 넣고, `BP_MyGameMode`의 **게임 스테이트 클래스**가 `MyGameState`인지 확인한다.
@@ -459,15 +459,15 @@ void AMyGameMode::TickMatchTime()
 10. `BP_MyGameMode`의 **Match Seconds**를 `5`로 낮춰 `0`에서 멈추고 `Time over`가 한 번만 찍히는지 확인한 뒤 `120`으로 되돌린다.
 11. 확인이 끝나면 캐릭터의 롤 로그 타이머와 컨트롤러 로그를 지운다. `Practice.h`로 옮긴 `GetNetModeText`는 뒤 장에서 로그를 찍을 때도 쓸 수 있으므로 남겨 둔다.
 12. 프로젝트 코드에서 `GetAuthGameMode`를 검색해, 호출하는 곳마다 `nullptr` 확인이 있는지 점검한다.
-13. 지금까지 만든 기능을 05-7의 표에 맞춰 분류하고, 자리가 맞지 않는 것이 있으면 적어 둔다.
+13. 지금까지 만든 기능을 04-7의 표에 맞춰 분류하고, 자리가 맞지 않는 것이 있으면 적어 둔다.
 
-롤 로그 네 줄이 표와 같고 두 창의 남은 시간이 함께 줄어들면 이 장을 마친 것입니다. Chapter 06에서는 롤 표의 오토노머스 프록시와 시뮬레이티드 프록시가 캐릭터 이동을 어떻게 나누어 맡는지 보고, 달리기와 대시를 서버와 맞춥니다.
+롤 로그 네 줄이 표와 같고 두 창의 남은 시간이 함께 줄어들면 이 장을 마친 것입니다. Chapter 05에서는 롤 표의 오토노머스 프록시와 시뮬레이티드 프록시가 캐릭터 이동을 어떻게 나누어 맡는지 보고, 달리기와 대시를 서버와 맞춥니다.
 
 ## 연습문제
 
 ### 1. 클라이언트 창의 롤
 
-05-2의 롤 로그에서 `[Client]` 넷 모드로 찍힌 호스트 캐릭터의 줄을 떠올리세요. Local과 Remote에 각각 어떤 롤이 찍히는지 쓰고, 클라이언트가 이 캐릭터를 직접 움직이지 않는 이유를 한 문장으로 쓰세요.
+04-2의 롤 로그에서 `[Client]` 넷 모드로 찍힌 호스트 캐릭터의 줄을 떠올리세요. Local과 Remote에 각각 어떤 롤이 찍히는지 쓰고, 클라이언트가 이 캐릭터를 직접 움직이지 않는 이유를 한 문장으로 쓰세요.
 
 <details>
 <summary>정답</summary>
@@ -505,7 +505,7 @@ GameMode->RegisterCharacter(this);
 
 ### 4. 타이머를 게임 스테이트로 옮기면
 
-05-6의 타이머 코드를 게임모드가 아니라 `AMyGameState::BeginPlay`로 옮기고, `HasAuthority()` 가드 없이 1초마다 `RemainingSeconds`를 1씩 줄이게 했습니다. 클라이언트 창에서 남은 시간이 어떻게 보일지 결과와 이유를 쓰세요.
+04-6의 타이머 코드를 게임모드가 아니라 `AMyGameState::BeginPlay`로 옮기고, `HasAuthority()` 가드 없이 1초마다 `RemainingSeconds`를 1씩 줄이게 했습니다. 클라이언트 창에서 남은 시간이 어떻게 보일지 결과와 이유를 쓰세요.
 
 <details>
 <summary>정답</summary>
@@ -527,6 +527,6 @@ GameMode->RegisterCharacter(this);
 
 ---
 
-[<< 이전 문서](./04-combat-replication.md) / [다음 문서 >>](./06-character-movement-replication.md)
+[<< 이전 문서](./03-combat-replication.md) / [다음 문서 >>](./05-character-movement-replication.md)
 
 [상위 문서로 돌아가기](./README.md)

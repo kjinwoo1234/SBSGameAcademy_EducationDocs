@@ -1,7 +1,7 @@
 # 언리얼 멀티플레이 자습 자료
 
 [언리얼 엔진 과정](../unrealEngine/README.md)에서 완성한 FPS 미니 게임을 **여럿이 함께 하는 게임**으로 바꾸며 언리얼의 네트워크 구조를 배우는 자료입니다.
-리슨 서버로 두 창을 띄워 보는 것에서 시작해, 세션으로 방을 만들고 참가하고, 체력·전투·이동·점수를 리플리케이션과 RPC로 맞춘 뒤 한 판의 게임 흐름으로 마무리합니다.
+리슨 서버로 두 창을 띄워 보는 것에서 시작해, 체력, 전투, 이동을 리플리케이션과 RPC로 맞추고, 세션으로 방을 만들어 참가한 뒤 점수와 한 판의 게임 흐름으로 마무리합니다.
 장 번호는 배우는 순서입니다. 앞 장에서 고친 프로젝트를 뒤 장에서 이어서 고치므로 순서대로 진행합니다.
 
 > 이 자료는 **언리얼 엔진(C++)의 멀티플레이 구조** 기준입니다. 멀티플레이를 만드는 방법은 엔진마다 다릅니다. 유니티는 [유니티 멀티플레이](../unityMultiplayer/README.md), 엔진 없이 소켓으로 직접 통신하는 방법은 [C/C++ 소켓 프로그래밍](../cppSocket/README.md)에서 다룹니다.
@@ -19,8 +19,8 @@
 ## 완주 후 역량
 
 - 리슨 서버와 데디케이티드 서버를 구분하고, 에디터에서 여러 창으로 멀티플레이를 시험할 수 있다.
-- 온라인 서브시스템과 세션으로 방을 만들고 찾고 참가할 수 있다.
 - 리플리케이션, RepNotify, Server·Multicast RPC로 체력과 전투를 동기화할 수 있다.
+- 온라인 서브시스템과 세션으로 방을 만들고 찾고 참가할 수 있다.
 - 네트워크 역할과 권한에 맞게 게임모드, 게임 스테이트, 플레이어 스테이트, 위젯을 나눠 쓸 수 있다.
 
 ## 읽기 전에
@@ -33,11 +33,11 @@
 ## 목차
 
 - [Chapter 01 멀티플레이 기초](./01-multiplayer-basics.md)
-- [Chapter 02 온라인 서브시스템과 세션](./02-online-subsystem-session.md)
-- [Chapter 03 체력 리플리케이션](./03-health-replication.md)
-- [Chapter 04 전투 리플리케이션](./04-combat-replication.md)
-- [Chapter 05 네트워크 역할·권한](./05-network-roles.md)
-- [Chapter 06 캐릭터·이동 리플리케이션](./06-character-movement-replication.md)
+- [Chapter 02 체력 리플리케이션](./02-health-replication.md)
+- [Chapter 03 전투 리플리케이션](./03-combat-replication.md)
+- [Chapter 04 네트워크 역할·권한](./04-network-roles.md)
+- [Chapter 05 캐릭터·이동 리플리케이션](./05-character-movement-replication.md)
+- [Chapter 06 온라인 서브시스템과 세션](./06-online-subsystem-session.md)
 - [Chapter 07 네트워크 UI·점수](./07-network-ui-score.md)
 - [Chapter 08 서버 모델·게임 플로우](./08-server-model-gameflow.md)
 

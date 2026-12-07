@@ -1,4 +1,4 @@
-# Chapter 03 체력 리플리케이션
+# Chapter 02 체력 리플리케이션
 
 > 이 장은 Chapter 01을 마친 뒤 합니다. Chapter 01의 `Replicated`, `DOREPLIFETIME`, PIE 설정과 언리얼 엔진 과정 Chapter 29의 `UHealthComponent`, `WBP_HealthBar`, 피격 플래시를 씁니다.
 
@@ -12,7 +12,7 @@
 
 ## 본문
 
-### 03-1 두 창에서 체력이 어긋난다
+### 02-1 두 창에서 체력이 어긋난다
 
 언리얼 엔진 과정 Chapter 29에서 완성한 게임은 혼자 하는 게임으로 만들었습니다. 체력이 줄어드는 길은 `ApplyDamage → OnTakeAnyDamage → HandleTakeAnyDamage → ReduceHealth` 하나뿐이고, 이 길은 피해를 준 코드가 실행된 컴퓨터 안에서만 일어납니다. 컴퓨터가 두 대가 되면 이 길이 어느 컴퓨터에서 실행되는지가 중요해집니다.
 
@@ -29,7 +29,7 @@
 | 클라이언트 캐릭터가 함정(`BP_Trap`)을 밟는다 | 클라이언트 캐릭터가 번쩍인다 | 체력바가 줄고 번쩍인다 |
 | 클라이언트 창에서 적(`BP_Enemy`)을 두 번 쏜다 | 적이 번쩍이지도 않고 멀쩡하다 | 적이 번쩍이지만 사라지지 않는다 |
 
-<!-- 그림 필요: 03-before-desync.png — 1 호스트 창(Server), 2 클라이언트 창(Client), 3 클라이언트 창의 줄어든 체력바, 4 호스트 창에서 그대로인 같은 캐릭터 를 표시 -->
+<!-- 그림 필요: 02-before-desync.png — 1 호스트 창(Server), 2 클라이언트 창(Client), 3 클라이언트 창의 줄어든 체력바, 4 호스트 창에서 그대로인 같은 캐릭터 를 표시 -->
 
 어긋나는 이유는 컴퓨터마다 같은 캐릭터의 **복사본**이 따로 있고, 각 복사본이 자기 `CurrentHealth`를 따로 깎기 때문입니다. `H` 키는 클라이언트에서 눌렀으니 클라이언트의 복사본만 깎입니다. 호스트가 쏜 총은 호스트에서 실행되니 호스트의 복사본만 깎입니다. 함정은 두 컴퓨터 모두에서 오버랩이 일어나므로 두 복사본이 따로 깎이는데, 타이밍이 조금만 달라도 값이 어긋납니다. 클라이언트가 쏜 적은 클라이언트의 복사본에서만 체력이 0이 되고, 클라이언트는 복제된 액터를 스스로 없앨 수 없어 적이 사라지지도 않습니다.
 
@@ -47,7 +47,7 @@
                                                           └─ 복제 ─→ 클라이언트: OnRep_CurrentHealth → OnHealthChanged 방송
 ```
 
-### 03-2 서버에서만 체력 바꾸기
+### 02-2 서버에서만 체력 바꾸기
 
 먼저 "서버만 체력을 바꾼다"를 코드로 강제합니다. 지금 코드가 서버에서 실행되는지는 `HasAuthority()`로 확인합니다. 이 액터에 대한 최종 권한(**오소리티**, Authority)이 이 컴퓨터에 있으면 참을 돌려줍니다. 서버에서 스폰되어 복제된 액터라면 서버에서만 참입니다.
 
@@ -57,7 +57,7 @@
 | 소유 클라이언트(클라이언트 창의 내 캐릭터) | 거짓 | — |
 | 다른 클라이언트(클라이언트 창에 보이는 호스트 캐릭터) | — | 거짓 |
 
-리슨 서버의 호스트는 서버이면서 화면이 있는 플레이어이기도 합니다. 그래서 호스트 창에서는 모든 액터가 오소리티입니다. 롤을 로그로 확인하는 방법은 Chapter 05에서 자세히 다룹니다.
+리슨 서버의 호스트는 서버이면서 화면이 있는 플레이어이기도 합니다. 그래서 호스트 창에서는 모든 액터가 오소리티입니다. 롤을 로그로 확인하는 방법은 Chapter 04에서 자세히 다룹니다.
 
 `HealthComponent.cpp`의 세 함수를 고칩니다.
 
@@ -123,11 +123,11 @@ void UHealthComponent::Heal(float Amount)
 - 다른 하나는 `CurrentHealth = MaxHealth`입니다. 이 줄이 클라이언트에서도 실행되면 문제가 생깁니다. 클라이언트에서는 복제된 액터의 처음 값이 `BeginPlay`보다 **먼저** 도착합니다. 체력이 `60`인 호스트 캐릭터가 이미 있는 방에 클라이언트가 참가하면, 서버가 보낸 `60`이 들어온 직후 클라이언트의 `BeginPlay`가 `100`으로 덮어씁니다. 서버의 값은 `60`에서 바뀌지 않았으므로 다시 보내지 않고, 클라이언트는 다음 피해를 받을 때까지 틀린 값을 보여 줍니다.
 - `!Owner->HasAuthority()`의 `!`를 빼먹으면 정반대로 서버에서 아무것도 하지 않게 됩니다. 체력이 아무 창에서도 줄지 않으면 가장 먼저 이 줄을 봅니다.
 
-**이 코드를 클라이언트에서 부르면**: 클라이언트 창에서 `H`를 누르면 `ApplyDamage`가 클라이언트에서 실행됩니다. 클라이언트의 복사본도 `OnTakeAnyDamage`를 방송하지만 컴포넌트는 클라이언트에서 등록하지 않았으므로 아무 일도 일어나지 않습니다. 누군가 `ReduceHealth`를 직접 불러도 가드에서 돌아갑니다. 테스트용 `H` 키는 이제 클라이언트 창에서 동작하지 않고 호스트 창에서만 동작합니다. 클라이언트가 서버에 "피해를 받게 해 달라"고 요청하는 방법은 Chapter 04의 Server RPC입니다.
+**이 코드를 클라이언트에서 부르면**: 클라이언트 창에서 `H`를 누르면 `ApplyDamage`가 클라이언트에서 실행됩니다. 클라이언트의 복사본도 `OnTakeAnyDamage`를 방송하지만 컴포넌트는 클라이언트에서 등록하지 않았으므로 아무 일도 일어나지 않습니다. 누군가 `ReduceHealth`를 직접 불러도 가드에서 돌아갑니다. 테스트용 `H` 키는 이제 클라이언트 창에서 동작하지 않고 호스트 창에서만 동작합니다. 클라이언트가 서버에 "피해를 받게 해 달라"고 요청하는 방법은 Chapter 03의 Server RPC입니다.
 
-빌드하고 03-1의 표를 다시 해 봅니다. 클라이언트 창에서 `H`를 눌러도 체력바가 움직이지 않으면 가드가 동작한 것입니다. 하지만 아직 서버에서 줄어든 체력이 클라이언트로 가지 않으므로, 호스트가 클라이언트 캐릭터를 쏴도 클라이언트 창의 체력바는 그대로입니다. 03-3과 03-4에서 이 값을 보냅니다.
+빌드하고 02-1의 표를 다시 해 봅니다. 클라이언트 창에서 `H`를 눌러도 체력바가 움직이지 않으면 가드가 동작한 것입니다. 하지만 아직 서버에서 줄어든 체력이 클라이언트로 가지 않으므로, 호스트가 클라이언트 캐릭터를 쏴도 클라이언트 창의 체력바는 그대로입니다. 02-3과 02-4에서 이 값을 보냅니다.
 
-### 03-3 컴포넌트 복제 켜기
+### 02-3 컴포넌트 복제 켜기
 
 Chapter 01에서 액터는 `bReplicates = true`로 복제를 켰습니다. 컴포넌트도 마찬가지로 기본은 복제되지 않습니다. 컴포넌트 안의 변수를 복제하려면 컴포넌트 자체의 복제를 켜야 합니다.
 
@@ -142,7 +142,7 @@ UHealthComponent::UHealthComponent()
 
 #### 코드 해석
 
-- `SetIsReplicatedByDefault(true)`는 "이 컴포넌트는 만들어질 때부터 복제한다"는 설정입니다. 생성자에서만 씁니다. 이 줄이 없으면 03-4에서 변수에 복제 표시를 아무리 붙여도 클라이언트로 아무것도 가지 않습니다.
+- `SetIsReplicatedByDefault(true)`는 "이 컴포넌트는 만들어질 때부터 복제한다"는 설정입니다. 생성자에서만 씁니다. 이 줄이 없으면 02-4에서 변수에 복제 표시를 아무리 붙여도 클라이언트로 아무것도 가지 않습니다.
 - 게임 도중에 복제를 켜거나 끄려면 `SetIsReplicated(true)`를 씁니다. 생성자에서 `SetIsReplicated`를 부르면 경고가 찍히므로 두 함수를 구분합니다.
 
 | 설정 | 대상 | 쓰는 곳 |
@@ -159,7 +159,7 @@ UHealthComponent::UHealthComponent()
 
 이 단계를 빠뜨리면 호스트가 상자를 부쉈을 때 호스트 창에서만 상자가 사라지고 클라이언트 창에는 그대로 남습니다. 레벨에 놓아 둔 액터는 각 컴퓨터가 맵을 불러올 때 따로 만들어지므로, 복제가 꺼진 상자는 컴퓨터마다 별개의 물건입니다.
 
-### 03-4 RepNotify로 체력 복제하기
+### 02-4 RepNotify로 체력 복제하기
 
 이제 `CurrentHealth`를 복제합니다. Chapter 01의 `Replicated`를 붙이면 값은 전달되지만 문제가 남습니다. 클라이언트의 `CurrentHealth`는 조용히 바뀔 뿐, 바뀌었다고 알려 주는 사람이 없습니다. 체력바는 `OnHealthChanged` 방송을 받아야 움직이는데, 클라이언트에서는 `ReduceHealth`가 실행되지 않으므로 방송하는 사람이 없습니다.
 
@@ -217,12 +217,12 @@ PLOG(Warning, TEXT("%s Server Health = %.0f"), *GetOwner()->GetName(), CurrentHe
 - `GetLifetimeReplicatedProps`는 Chapter 01에서 캐릭터에 쓴 것과 같습니다. `Super::`를 먼저 부르고 `DOREPLIFETIME`으로 변수를 등록합니다. 헤더에 `ReplicatedUsing`만 붙이고 이 등록을 빠뜨리면 빌드는 되지만 아무것도 전달되지 않습니다. 실행 중에 `CurrentHealth`가 등록되지 않았다는 경고가 출력 로그에 찍히니 확인합니다.
 - `CurrentHealth`가 `private`이어도 `DOREPLIFETIME`은 같은 클래스 안에서 쓰므로 문제없습니다.
 - `OnRep_CurrentHealth` 안에서 `OnHealthChanged`를 방송하면 Chapter 29에서 이 방송에 등록해 둔 체력바가 클라이언트에서도 그대로 반응합니다. 체력바 쪽은 아무것도 고치지 않아도 됩니다.
-- `MaxHealth`는 복제하지 않고 클라이언트의 값을 그대로 씁니다. 이유는 03-5에서 따로 다룹니다.
+- `MaxHealth`는 복제하지 않고 클라이언트의 값을 그대로 씁니다. 이유는 02-5에서 따로 다룹니다.
 - `PLOG`는 언리얼 엔진 과정 Chapter 18에서 `Practice.h`에 만든 매크로입니다. 이미 포함되어 있다면 `#include`를 다시 넣지 않아도 됩니다.
 
 #### 서버에서는 OnRep이 불리지 않는다
 
-C++의 RepNotify 함수는 **클라이언트에서만** 자동으로 불립니다. 값을 바꾼 서버는 "값이 도착하는" 쪽이 아니기 때문입니다. 그래서 서버는 03-2의 `ReduceHealth`와 `Heal` 안에서 직접 `OnHealthChanged`를 방송합니다. Chapter 29에서 이미 들어 있던 줄이라 지우지 않으면 됩니다.
+C++의 RepNotify 함수는 **클라이언트에서만** 자동으로 불립니다. 값을 바꾼 서버는 "값이 도착하는" 쪽이 아니기 때문입니다. 그래서 서버는 02-2의 `ReduceHealth`와 `Heal` 안에서 직접 `OnHealthChanged`를 방송합니다. Chapter 29에서 이미 들어 있던 줄이라 지우지 않으면 됩니다.
 
 이 줄을 "이제 OnRep이 방송하니 필요 없다"고 지우면 어떻게 될까요? 데디케이티드 서버라면 화면이 없으니 문제가 드러나지 않습니다. 하지만 리슨 서버의 호스트는 화면이 있는 플레이어입니다. 호스트 창의 체력바가 움직이지 않고, 호스트 창에서는 아무도 번쩍이지 않게 됩니다.
 
@@ -247,12 +247,12 @@ PracticeLog: Warning: UHealthComponent::OnRep_CurrentHealth(18) BP_ThirdPersonCh
 | 증상 | 원인과 고치는 법 |
 |---|---|
 | `Server` 줄만 찍히고 `OnRep` 줄이 없다 | `DOREPLIFETIME` 등록, `SetIsReplicatedByDefault(true)`, 주인 액터의 복제 중 하나가 빠졌습니다 |
-| `OnRep` 줄은 찍히는데 클라이언트 창의 체력바가 그대로다 | 체력바가 방송에 등록하지 못했습니다. 03-6에서 고칩니다 |
-| 같은 함정을 밟았는데 `Server` 줄이 두 번, 값이 두 배로 깎인다 | 03-2의 가드가 없어 클라이언트도 체력을 깎고 있습니다. 두 번째 줄을 찍은 함수를 확인합니다 |
+| `OnRep` 줄은 찍히는데 클라이언트 창의 체력바가 그대로다 | 체력바가 방송에 등록하지 못했습니다. 02-6에서 고칩니다 |
+| 같은 함정을 밟았는데 `Server` 줄이 두 번, 값이 두 배로 깎인다 | 02-2의 가드가 없어 클라이언트도 체력을 깎고 있습니다. 두 번째 줄을 찍은 함수를 확인합니다 |
 
 `OnRep` 줄은 값이 **바뀌어서** 도착할 때만 찍힙니다. 아주 짧은 시간에 두 번 맞으면 서버는 `80`, `60`으로 두 번 바꿨어도 클라이언트에는 `60` 한 번만 도착할 수 있습니다. 복제는 "변화의 기록"이 아니라 "지금 상태"를 맞추는 일이기 때문입니다.
 
-### 03-5 MaxHealth도 복제해야 할까
+### 02-5 MaxHealth도 복제해야 할까
 
 `OnRep_CurrentHealth`는 `MaxHealth`를 함께 방송하는데, `MaxHealth`에는 복제 표시가 없습니다. 그래도 클라이언트의 체력바가 맞게 나오는 이유는 `MaxHealth`가 **게임 도중에 바뀌지 않기** 때문입니다. `BP_ThirdPersonCharacter`든 `BP_Enemy`든 블루프린트 디테일 패널에 정한 값은 모든 컴퓨터가 같은 애셋에서 읽어 옵니다. 처음부터 같고 바뀌지 않는 값은 보낼 필요가 없습니다.
 
@@ -263,7 +263,7 @@ PracticeLog: Warning: UHealthComponent::OnRep_CurrentHealth(18) BP_ThirdPersonCh
 
 나중에 최대 체력을 바꾸는 기능을 넣는다면 `MaxHealth`에도 `ReplicatedUsing`을 붙이고 `DOREPLIFETIME`에 등록한 뒤, 그 RepNotify에서도 `OnHealthChanged`를 방송합니다. "바뀌는가, 그리고 다른 컴퓨터가 알아야 하는가" 두 질문으로 복제 여부를 정한다고 기억해 둡니다.
 
-### 03-6 클라이언트 체력바가 갱신되는 흐름
+### 02-6 클라이언트 체력바가 갱신되는 흐름
 
 `OnRep` 로그는 찍히는데 클라이언트 창의 체력바가 움직이지 않는 경우가 있습니다. 실행 흐름을 따라가 보면 원인이 보입니다.
 
@@ -291,7 +291,7 @@ PracticeLog: Warning: UHealthComponent::OnRep_CurrentHealth(18) BP_ThirdPersonCh
 5. `Bind Event to On Health Changed` 뒤에 `HealthBar` 변수의 `Set Percent` 노드를 잇고, `Get Health Component`에서 꺼낸 `Get Health Percent`를 **In Percent**에 연결한다.
 6. **컴파일**하고 저장한다.
 
-<!-- 그림 필요: 03-widget-construct-retry.png — 1 Event Construct, 2 Cast To MyCharacter의 Cast Failed 핀, 3 Duration 0.2인 Delay, 4 Completed에서 캐스트 입력으로 되돌아가는 선, 5 Bind 뒤의 Set Percent와 Get Health Percent 를 표시 -->
+<!-- 그림 필요: 02-widget-construct-retry.png — 1 Event Construct, 2 Cast To MyCharacter의 Cast Failed 핀, 3 Duration 0.2인 Delay, 4 Completed에서 캐스트 입력으로 되돌아가는 선, 5 Bind 뒤의 Set Percent와 Get Health Percent 를 표시 -->
 
 #### 노드 해석
 
@@ -304,9 +304,9 @@ PracticeLog: Warning: UHealthComponent::OnRep_CurrentHealth(18) BP_ThirdPersonCh
 
 다른 방법으로, 체력바의 **퍼센트**를 Chapter 25의 25-7처럼 바인딩으로 바꿔 `Get Health Percent`를 읽게 할 수도 있습니다. 바인딩은 화면을 그릴 때마다 다시 읽으므로 폰이 늦게 도착해도 그때부터 값이 나옵니다. 대신 매 프레임 실행되고, 숫자 글자처럼 `Current`, `Max`가 필요한 곳에는 쓰기 어렵습니다. 여기서는 방송을 그대로 쓰기 위해 다시 시도하는 쪽을 골랐습니다.
 
-### 03-7 피격 플래시를 체력 변화로 옮기기
+### 02-7 피격 플래시를 체력 변화로 옮기기
 
-03-1의 표를 다시 봅니다. 호스트가 클라이언트 캐릭터를 쏘면 호스트 창에서만 번쩍이고, 맞은 사람의 창에서는 번쩍이지 않았습니다. 체력은 이제 두 창이 같은데 번쩍임은 여전히 한쪽뿐입니다.
+02-1의 표를 다시 봅니다. 호스트가 클라이언트 캐릭터를 쏘면 호스트 창에서만 번쩍이고, 맞은 사람의 창에서는 번쩍이지 않았습니다. 체력은 이제 두 창이 같은데 번쩍임은 여전히 한쪽뿐입니다.
 
 원인은 Chapter 29에서 `HandleHitFlash`를 `OnTakeAnyDamage`에 등록한 데 있습니다. `OnTakeAnyDamage`는 `ApplyDamage`가 실행된 컴퓨터에서만 방송되고, 피해는 이제 서버에서만 처리됩니다. 그래서 `HandleHitFlash`도 서버에서만 불립니다.
 
@@ -315,7 +315,7 @@ PracticeLog: Warning: UHealthComponent::OnRep_CurrentHealth(18) BP_ThirdPersonCh
 | `OnTakeAnyDamage` | 방송된다 | 방송되지 않는다 | 방송되지 않는다 |
 | `OnHealthChanged` | `ReduceHealth`, `Heal`에서 방송 | `OnRep_CurrentHealth`에서 방송 | `OnRep_CurrentHealth`에서 방송 |
 
-번쩍임을 모든 창에 보이게 하는 방법은 두 가지입니다. 하나는 Chapter 04에서 배울 **Multicast RPC**로 서버가 "번쩍여라"를 모두에게 보내는 것이고, 다른 하나는 이미 모든 컴퓨터에서 방송되는 `OnHealthChanged`에 등록하는 것입니다. 피격 플래시는 "체력이 줄었다"는 사실을 보여 주는 연출이므로, 체력과 함께 오는 `OnHealthChanged`에 다는 쪽이 자연스럽습니다. 메시지를 하나 더 보내지 않아도 되고, 체력과 번쩍임이 어긋날 일도 없습니다. Multicast RPC는 Chapter 04에서 체력과 관계없는 사건(총성, 명중 이펙트)에 씁니다.
+번쩍임을 모든 창에 보이게 하는 방법은 두 가지입니다. 하나는 Chapter 03에서 배울 **Multicast RPC**로 서버가 "번쩍여라"를 모두에게 보내는 것이고, 다른 하나는 이미 모든 컴퓨터에서 방송되는 `OnHealthChanged`에 등록하는 것입니다. 피격 플래시는 "체력이 줄었다"는 사실을 보여 주는 연출이므로, 체력과 함께 오는 `OnHealthChanged`에 다는 쪽이 자연스럽습니다. 메시지를 하나 더 보내지 않아도 되고, 체력과 번쩍임이 어긋날 일도 없습니다. Multicast RPC는 Chapter 03에서 체력과 관계없는 사건(총성, 명중 이펙트)에 씁니다.
 
 `OnHealthChanged`는 회복할 때도 방송됩니다. 회복 아이템을 먹고 번쩍이면 안 되므로, 직전 값과 비교해 **줄었을 때만** 번쩍입니다.
 
@@ -350,12 +350,12 @@ void AMyCharacter::HandleHitFlash(float Current, float Max)
 - `OnTakeAnyDamage.AddDynamic(this, &AMyCharacter::HandleHitFlash);` 줄은 반드시 지웁니다. `HandleHitFlash`의 매개변수가 두 개로 바뀌었으므로 남겨 두면 델리게이트 모양이 맞지 않는다는 빌드 오류가 납니다.
 - `HandleHitFlash`의 매개변수는 `FOnHealthChangedDelegate`의 `(float Current, float Max)`와 똑같은 모양이어야 등록됩니다. 다이내믹 델리게이트에 등록하는 함수라서 `UFUNCTION()`도 그대로 둡니다.
 - `LastHealthPercent`는 직전에 본 체력 비율입니다. 새 비율이 더 작을 때만 `StartHitFlash`를 부르므로 회복할 때는 번쩍이지 않습니다. 체력 값 대신 비율을 기억하는 것은 `BeginPlay`에서 처음 값을 채울 때 컴포넌트에서 꺼낼 수 있는 값이 `GetHealthPercent`뿐이기 때문입니다(`CurrentHealth`는 `private`입니다).
-- `BeginPlay`에서 `LastHealthPercent`를 지금 비율로 채웁니다. 클라이언트에서는 03-2에서 본 것처럼 복제된 처음 값이 `BeginPlay`보다 먼저 도착하므로, 이미 다친 캐릭터에도 맞는 비율이 들어갑니다. 액터의 `Super::BeginPlay()` 안에서 컴포넌트의 `BeginPlay`가 먼저 실행되므로 서버에서도 `MaxHealth`로 채워진 뒤의 값입니다.
+- `BeginPlay`에서 `LastHealthPercent`를 지금 비율로 채웁니다. 클라이언트에서는 02-2에서 본 것처럼 복제된 처음 값이 `BeginPlay`보다 먼저 도착하므로, 이미 다친 캐릭터에도 맞는 비율이 들어갑니다. 액터의 `Super::BeginPlay()` 안에서 컴포넌트의 `BeginPlay`가 먼저 실행되므로 서버에서도 `MaxHealth`로 채워진 뒤의 값입니다.
 - 이 함수에는 `HasAuthority` 가드가 없습니다. 번쩍임은 게임 결과를 바꾸지 않는 연출이므로 모든 컴퓨터에서 각자 실행해도 됩니다. **결과를 바꾸는 코드에는 가드, 보여 주기만 하는 코드에는 가드 없음**이 기준입니다.
 
 빌드하고 호스트 창에서 클라이언트 캐릭터를 쏩니다. 호스트 창과 클라이언트 창 양쪽에서 클라이언트 캐릭터가 번쩍이면 성공입니다. 회복 아이템을 먹었을 때는 어느 창에서도 번쩍이지 않아야 합니다.
 
-### 03-8 사망 처리와 회복 아이템
+### 02-8 사망 처리와 회복 아이템
 
 체력이 0이 되었을 때의 흐름도 어느 컴퓨터에서 일어나는지 따라가 봅니다.
 
@@ -374,7 +374,7 @@ Chapter 29의 마지막에서 `HandleDeath`는 플레이어 캐릭터라면 `Des
 
 #### 회복 아이템에도 가드 넣기
 
-Chapter 29의 `ADamageVolume`은 오버랩이 일어나면 함정은 `ApplyDamage`, 회복 아이템은 `Heal` 뒤에 `Destroy`를 부릅니다. 오버랩은 서버와 클라이언트 양쪽에서 일어납니다. 피해와 회복은 03-2의 가드가 막아 주지만, `Destroy()`는 클라이언트에서도 실행됩니다. 지금은 `ADamageVolume`의 복제가 꺼져 있어 컴퓨터마다 따로 놓인 아이템이 각자 사라지는데, 이 상태에서는 "아이템이 사라졌다"와 "체력이 찼다"가 서로 다른 컴퓨터의 판단으로 일어납니다.
+Chapter 29의 `ADamageVolume`은 오버랩이 일어나면 함정은 `ApplyDamage`, 회복 아이템은 `Heal` 뒤에 `Destroy`를 부릅니다. 오버랩은 서버와 클라이언트 양쪽에서 일어납니다. 피해와 회복은 02-2의 가드가 막아 주지만, `Destroy()`는 클라이언트에서도 실행됩니다. 지금은 `ADamageVolume`의 복제가 꺼져 있어 컴퓨터마다 따로 놓인 아이템이 각자 사라지는데, 이 상태에서는 "아이템이 사라졌다"와 "체력이 찼다"가 서로 다른 컴퓨터의 판단으로 일어납니다.
 
 ```cpp
 // DamageVolume.cpp
@@ -405,7 +405,7 @@ void ADamageVolume::OnBeginOverlap(UPrimitiveComponent* OverlappedComponent, AAc
 
 클라이언트 캐릭터로 회복 아이템을 먹었을 때 두 창에서 아이템이 함께 사라지고 클라이언트 창의 체력바가 차면 성공입니다.
 
-### 03-9 지연을 주고 시험하기
+### 02-9 지연을 주고 시험하기
 
 한 컴퓨터에서 띄운 두 창은 통신 시간이 거의 0이라, 복제가 "얼마 뒤에" 도착한다는 사실이 잘 보이지 않습니다. 에디터의 **네트워크 에뮬레이션**(Network Emulation)으로 일부러 지연을 주면 실제 인터넷에서 어떻게 보일지 미리 볼 수 있습니다.
 
@@ -414,11 +414,11 @@ void ADamageVolume::OnBeginOverlap(UPrimitiveComponent* OverlappedComponent, AAc
 3. 프로필을 지연이 큰 쪽(예: **Bad**)으로 고른다.
 4. 플레이어 수 2, 리슨 서버로 플레이하고 호스트 창에서 클라이언트 캐릭터를 쏜다.
 
-<!-- 그림 필요: 03-network-emulation-settings.png — 1 멀티플레이어 옵션 분류, 2 네트워크 에뮬레이션 활성화 체크, 3 프로필 선택 칸 을 표시 -->
+<!-- 그림 필요: 02-network-emulation-settings.png — 1 멀티플레이어 옵션 분류, 2 네트워크 에뮬레이션 활성화 체크, 3 프로필 선택 칸 을 표시 -->
 
 호스트 창에서는 맞자마자 번쩍이는데, 클라이언트 창에서는 잠깐 뒤에 체력바가 줄고 번쩍입니다. 서버에서 바뀐 값이 도착해야 클라이언트의 `OnRep`이 불리기 때문입니다. 확인이 끝나면 체크를 끕니다. 켜 둔 채로 다른 장을 시험하면 원인 모를 지연에 헷갈립니다.
 
-### 03-10 실행 위치와 복제 대상 정리
+### 02-10 실행 위치와 복제 대상 정리
 
 체력과 관련된 코드가 어느 컴퓨터에서 실행되는지 정리합니다. 클라이언트 캐릭터가 함정을 밟은 경우입니다.
 
@@ -441,13 +441,13 @@ void ADamageVolume::OnBeginOverlap(UPrimitiveComponent* OverlappedComponent, AAc
 | `LastHealthPercent` | 하지 않는다 | 번쩍일지 정하려고 각 컴퓨터가 혼자 기억하는 값이다 |
 | `FlashMaterials`, `FlashAmount` | 하지 않는다 | 번쩍임은 각 컴퓨터가 `OnHealthChanged`를 받고 스스로 재생한다 |
 | 체력바 위젯 | 하지 않는다 | 한 사람의 화면에만 있는 UI다. 위젯은 복제 대상도 아니다 |
-| `bIsAttacking`, `CurrentCombo` | 지금은 하지 않는다 | 공격 동작의 동기화는 Chapter 04에서 다룬다 |
+| `bIsAttacking`, `CurrentCombo` | 지금은 하지 않는다 | 공격 동작의 동기화는 Chapter 03에서 다룬다 |
 
 정리하면, **다른 플레이어도 알아야 하고 게임 결과에 영향을 주는 상태**는 서버가 바꾸고 복제합니다. **한 사람의 화면에만 필요하거나 복제된 값에서 다시 만들 수 있는 것**은 복제하지 않고 각 컴퓨터가 만듭니다.
 
-### 03-11 따라하기 — 체력 동기화
+### 02-11 따라하기 — 체력 동기화
 
-1. 플레이어 수 `2`, 넷 모드 **리슨 서버로 플레이**로 실행해 03-1의 표대로 두 창이 어긋나는 것을 확인한다.
+1. 플레이어 수 `2`, 넷 모드 **리슨 서버로 플레이**로 실행해 02-1의 표대로 두 창이 어긋나는 것을 확인한다.
 2. `UHealthComponent`의 `BeginPlay`, `ReduceHealth`, `Heal`에 `HasAuthority` 가드를 넣는다.
 3. 생성자에서 `SetIsReplicatedByDefault(true)`를 부른다.
 4. `BP_Crate`의 클래스 디폴트에서 **리플리케이트**에 체크한다.
@@ -461,7 +461,7 @@ void ADamageVolume::OnBeginOverlap(UPrimitiveComponent* OverlappedComponent, AAc
 12. 호스트 창에서 적을 쓰러뜨려 두 창에서 적이 함께 사라지는지 확인한다.
 13. 네트워크 에뮬레이션을 켜고 클라이언트 창의 체력바가 조금 늦게 줄어드는 것을 본 뒤 다시 끈다.
 
-체력은 이제 서버 한 곳에서만 바뀌고 모든 창이 같은 값을 보여 줍니다. 하지만 클라이언트 창에서 쏜 총은 아직 서버에 전달되지 않아 상대의 체력을 깎지 못합니다. Chapter 04에서 발사와 근접 공격을 서버에 요청하는 방법으로 고칩니다.
+체력은 이제 서버 한 곳에서만 바뀌고 모든 창이 같은 값을 보여 줍니다. 하지만 클라이언트 창에서 쏜 총은 아직 서버에 전달되지 않아 상대의 체력을 깎지 못합니다. Chapter 03에서 발사와 근접 공격을 서버에 요청하는 방법으로 고칩니다.
 
 ## 연습문제
 
@@ -472,7 +472,7 @@ void ADamageVolume::OnBeginOverlap(UPrimitiveComponent* OverlappedComponent, AAc
 <details>
 <summary>정답</summary>
 
-두 창 모두 아무 변화가 없습니다. 키 입력은 클라이언트에서 처리되므로 `Apply Damage`도 클라이언트의 복사본에서만 실행됩니다. 클라이언트에서는 `HealthComponent`가 `OnTakeAnyDamage`에 등록하지 않았고 `ReduceHealth`에도 가드가 있어 체력이 바뀌지 않습니다. 체력이 바뀌지 않으니 `OnHealthChanged`도 방송되지 않아 번쩍이지도 않습니다. 서버는 이 일을 전혀 모릅니다. 클라이언트가 피해를 일으키려면 Chapter 04의 Server RPC로 서버에 요청해야 합니다.
+두 창 모두 아무 변화가 없습니다. 키 입력은 클라이언트에서 처리되므로 `Apply Damage`도 클라이언트의 복사본에서만 실행됩니다. 클라이언트에서는 `HealthComponent`가 `OnTakeAnyDamage`에 등록하지 않았고 `ReduceHealth`에도 가드가 있어 체력이 바뀌지 않습니다. 체력이 바뀌지 않으니 `OnHealthChanged`도 방송되지 않아 번쩍이지도 않습니다. 서버는 이 일을 전혀 모릅니다. 클라이언트가 피해를 일으키려면 Chapter 03의 Server RPC로 서버에 요청해야 합니다.
 
 </details>
 
@@ -528,6 +528,6 @@ void ADamageVolume::OnBeginOverlap(UPrimitiveComponent* OverlappedComponent, AAc
 
 ---
 
-[<< 이전 문서](./02-online-subsystem-session.md) / [다음 문서 >>](./04-combat-replication.md)
+[<< 이전 문서](./01-multiplayer-basics.md) / [다음 문서 >>](./03-combat-replication.md)
 
 [상위 문서로 돌아가기](./README.md)

@@ -1,6 +1,6 @@
 # Chapter 08 서버 모델·게임 플로우
 
-> 이 장은 Chapter 07을 마친 뒤 합니다. 언리얼 엔진 과정 Chapter 29의 `EndGame`, `HandlePlayerDefeated`, `ShowResult`, `WBP_Result`와 Chapter 05의 `MyGameState`, 남은 시간 타이머, Chapter 07의 `KillScore` 복제를 씁니다.
+> 이 장은 Chapter 07을 마친 뒤 합니다. 언리얼 엔진 과정 Chapter 29의 `EndGame`, `HandlePlayerDefeated`, `ShowResult`, `WBP_Result`와 Chapter 04의 `MyGameState`, 남은 시간 타이머, Chapter 07의 `KillScore` 복제를 씁니다.
 
 ## 학습 목표
 
@@ -21,11 +21,11 @@
 | 시스템 | 만든 장 | 핵심 이름 | 이 장에서 고칠 점 |
 |---|---|---|---|
 | 여러 창 시험, 복제와 RPC 기초 | Chapter 01 | 넷 모드, `Replicated`, Server·Client·Multicast RPC | 없음. 08-10의 점검에 그대로 쓴다 |
-| 방 만들기와 참가 | Chapter 02 | `MyGameInstance`, `ServerTravel("/Game/ThirdPerson/Maps/ThirdPersonMap?listen")` | 다시 시작도 같은 `ServerTravel`로 한다 |
-| 체력 | Chapter 03 | `UHealthComponent`의 `CurrentHealth`, `OnRep_CurrentHealth`, 서버에서만 도는 `HandleDeath` | 쓰러진 플레이어에게만 패배를 알리고, 입력은 그 사람 컴퓨터에서 막는다(Client RPC) |
-| 발사와 근접 공격 | Chapter 04 | `Server_RequestFire`, `CanFire`, `Server_Attack`, `Multicast_PlayFireFX` | 쓰러진 뒤나 경기가 끝난 뒤의 요청을 서버가 거절한다 |
-| 롤과 남은 시간 | Chapter 05 | `MyGameState`의 `RemainingSeconds`, 게임모드의 `TickMatchTime` | 시간이 다 되면 로그 대신 경기를 끝낸다 |
-| 이동과 달리기 | Chapter 06 | `Server_SetSprinting`, `bIsSprinting`, 대시 | 없음. 결과 화면의 UI 전용 입력이 막아 준다 |
+| 체력 | Chapter 02 | `UHealthComponent`의 `CurrentHealth`, `OnRep_CurrentHealth`, 서버에서만 도는 `HandleDeath` | 쓰러진 플레이어에게만 패배를 알리고, 입력은 그 사람 컴퓨터에서 막는다(Client RPC) |
+| 발사와 근접 공격 | Chapter 03 | `Server_RequestFire`, `CanFire`, `Server_Attack`, `Multicast_PlayFireFX` | 쓰러진 뒤나 경기가 끝난 뒤의 요청을 서버가 거절한다 |
+| 롤과 남은 시간 | Chapter 04 | `MyGameState`의 `RemainingSeconds`, 게임모드의 `TickMatchTime` | 시간이 다 되면 로그 대신 경기를 끝낸다 |
+| 이동과 달리기 | Chapter 05 | `Server_SetSprinting`, `bIsSprinting`, 대시 | 없음. 결과 화면의 UI 전용 입력이 막아 준다 |
+| 방 만들기와 참가 | Chapter 06 | `MyGameInstance`, `ServerTravel("/Game/ThirdPerson/Maps/ThirdPersonMap?listen")` | 다시 시작도 같은 `ServerTravel`로 한다 |
 | 로비와 점수 UI | Chapter 07 | `KillScore` 복제, `GetScoreboardText`, `WBP_HealthBar` | 점수로 우승자를 정한다 |
 | 한 판의 흐름 | 언리얼 엔진 과정 Chapter 29 | `EndGame`, `HandlePlayerDefeated`, `bGameOver`, `ShowResult`, `WBP_Result` | 결과를 각 창에 알리고, 다시 시작을 `ServerTravel`로 바꾼다 |
 
@@ -45,7 +45,7 @@ Chapter 01에서 네트워크 모드 네 가지를 배웠습니다. 그중 서�
 | 빌드 | 게임 하나로 충분하다 | 서버용 프로그램을 따로 빌드한다 |
 | 잘 맞는 게임 | 친구끼리 방을 만드는 소규모 게임 | 경쟁 게임, 인원이 많은 게임 |
 | 에디터에서 시험 | 넷 모드 **리슨 서버로 플레이** | 넷 모드 **클라이언트로 플레이** |
-| 코드에서 조심할 점 | RepNotify가 호스트에서는 불리지 않으므로 서버에서 직접 부른다(Chapter 03) | 서버에 화면이 없으므로 위젯·소리 코드가 서버에서 실행되지 않게 한다 |
+| 코드에서 조심할 점 | RepNotify가 호스트에서는 불리지 않으므로 서버에서 직접 부른다(Chapter 02) | 서버에 화면이 없으므로 위젯·소리 코드가 서버에서 실행되지 않게 한다 |
 
 두 모델의 게임 코드는 거의 같습니다. 이 과정에서 지킨 원칙인 "결과를 바꾸는 일은 서버에서, 보이는 일은 각자의 컴퓨터에서"는 어느 모델에서나 그대로 통합니다. 달라지는 것은 서버 컴퓨터에 **화면과 로컬 플레이어가 있느냐** 하나입니다.
 
@@ -104,7 +104,7 @@ PLOG(Warning, TEXT("NetMode = %d, Players = %d"), static_cast<int32>(GetNetMode(
 
 서버에서 정한 결과를 클라이언트 화면까지 보내는 길은 두 가지입니다.
 
-- **게임 스테이트 복제**: Chapter 05에서 남은 시간을 `MyGameState`에 둔 것처럼, "경기가 끝났다, 우승자는 누구다"를 게임 스테이트의 복제 변수에 적습니다. 값이 도착하면 각 클라이언트의 RepNotify가 결과 화면을 띄웁니다.
+- **게임 스테이트 복제**: Chapter 04에서 남은 시간을 `MyGameState`에 둔 것처럼, "경기가 끝났다, 우승자는 누구다"를 게임 스테이트의 복제 변수에 적습니다. 값이 도착하면 각 클라이언트의 RepNotify가 결과 화면을 띄웁니다.
 - **Client RPC**: Chapter 01에서 배운 **Client RPC**(`UFUNCTION(Client, Reliable)`)는 서버가 부르면 그 액터를 소유한 클라이언트 한 곳에서만 실행되는 함수입니다. 플레이어 컨트롤러는 그 플레이어가 소유하므로, 서버가 어떤 플레이어의 컨트롤러에서 Client RPC를 부르면 그 사람의 컴퓨터에서만 실행됩니다.
 
 | 비교 | 게임 스테이트 복제(RepNotify) | Client RPC |
@@ -117,7 +117,7 @@ PLOG(Warning, TEXT("NetMode = %d, Players = %d"), static_cast<int32>(GetNetMode(
 | 잘 맞는 정보 | 모두가 알아야 하는 경기 상태: 경기 끝, 우승자 | 한 사람에게만 해당하는 사건: "당신은 쓰러졌습니다" |
 | 이 장에서 | `bMatchOver`, `WinnerState` | `Client_ShowResult(false)` |
 
-고르는 기준은 Chapter 05의 책임 표와 같습니다. "이 정보를 누가 알아야 하는가?"를 묻고, 모두라면 게임 스테이트, 한 사람이라면 그 사람의 컨트롤러로 보냅니다. 경기 종료를 Client RPC로 모든 컨트롤러에 하나씩 보내도 화면은 뜨지만, 경기가 끝난 뒤 들어온 사람이나 우승자 이름을 표시하려는 위젯은 그 사실을 알 길이 없습니다. 반대로 한 사람의 탈락을 게임 스테이트에 적으려면 "누가 탈락했는지" 목록을 복제해야 해서 일이 커집니다.
+고르는 기준은 Chapter 04의 책임 표와 같습니다. "이 정보를 누가 알아야 하는가?"를 묻고, 모두라면 게임 스테이트, 한 사람이라면 그 사람의 컨트롤러로 보냅니다. 경기 종료를 Client RPC로 모든 컨트롤러에 하나씩 보내도 화면은 뜨지만, 경기가 끝난 뒤 들어온 사람이나 우승자 이름을 표시하려는 위젯은 그 사실을 알 길이 없습니다. 반대로 한 사람의 탈락을 게임 스테이트에 적으려면 "누가 탈락했는지" 목록을 복제해야 해서 일이 커집니다.
 
 ### 08-5 결과 화면을 각자의 창에 띄우기
 
@@ -206,7 +206,7 @@ void AMyPlayerController::Client_ShowResult_Implementation(bool bWin)
 
 ### 08-6 경기 결과를 게임 스테이트에 두기
 
-"경기가 끝났고 누가 이겼다"는 모두가 알아야 하는 경기 상태입니다. Chapter 05의 `MyGameState`에 두 값을 더합니다.
+"경기가 끝났고 누가 이겼다"는 모두가 알아야 하는 경기 상태입니다. Chapter 04의 `MyGameState`에 두 값을 더합니다.
 
 ```cpp
 // MyGameState.h 의 클래스 안
@@ -263,8 +263,8 @@ void AMyGameState::OnRep_MatchOver()
 #### 코드 해석
 
 - `bMatchOver`는 경기가 끝났는지, `WinnerState`는 우승한 플레이어의 플레이어 스테이트입니다. 무승부이거나 모두 쓰러져 우승자가 없으면 `nullptr`입니다.
-- 우승자를 이름 문자열이 아니라 플레이어 스테이트로 복제합니다. 플레이어 스테이트는 모든 컴퓨터에 있으므로(Chapter 05의 표) 포인터가 클라이언트에서도 같은 플레이어를 가리킵니다. 각 컴퓨터는 `WinnerState == MyController->PlayerState`로 "내가 우승자인가"를 바로 판단합니다. 이름으로 비교하면 같은 이름의 플레이어가 둘일 때 둘 다 이겼다고 나옵니다.
-- `SetMatchResult`는 서버의 게임모드만 부릅니다. Chapter 03에서 본 대로 RepNotify는 클라이언트에서만 자동으로 불리므로, 서버에서는 `OnRep_MatchOver`를 직접 불러 호스트 창에도 결과가 뜨게 합니다.
+- 우승자를 이름 문자열이 아니라 플레이어 스테이트로 복제합니다. 플레이어 스테이트는 모든 컴퓨터에 있으므로(Chapter 04의 표) 포인터가 클라이언트에서도 같은 플레이어를 가리킵니다. 각 컴퓨터는 `WinnerState == MyController->PlayerState`로 "내가 우승자인가"를 바로 판단합니다. 이름으로 비교하면 같은 이름의 플레이어가 둘일 때 둘 다 이겼다고 나옵니다.
+- `SetMatchResult`는 서버의 게임모드만 부릅니다. Chapter 02에서 본 대로 RepNotify는 클라이언트에서만 자동으로 불리므로, 서버에서는 `OnRep_MatchOver`를 직접 불러 호스트 창에도 결과가 뜨게 합니다.
 - `WinnerState`를 먼저 적고 `bMatchOver`를 나중에 적었습니다. 한 액터에서 같은 프레임에 바뀐 복제 변수는 같은 갱신에 함께 실려 오고, RepNotify는 그 값들이 모두 적용된 뒤에 불립니다. 그래서 클라이언트의 `OnRep_MatchOver` 안에서 `WinnerState`는 이미 새 값입니다.
 - `GetFirstPlayerController()`는 이 컴퓨터에서 첫 번째 플레이어 컨트롤러를 돌려줍니다. 클라이언트에는 자기 컨트롤러 하나뿐이고, 리슨 서버에서는 호스트의 컨트롤러가 가장 먼저 만들어집니다. 데디케이티드 서버에서는 첫 번째 참가자의 복사본이 돌아오므로 `IsLocalController()`가 거짓이 되어 아무것도 하지 않습니다.
 
@@ -291,7 +291,7 @@ void AMyGameState::OnRep_MatchOver()
 
 ### 08-7 게임모드에서 경기 끝내기
 
-이제 규칙을 고칩니다. 언리얼 엔진 과정 Chapter 29의 함수 이름 `EndGame`, `HandlePlayerDefeated`, `bGameOver`는 그대로 두고 안을 바꿉니다. 경기를 끝내는 길은 셋입니다. 누군가 `MaxKillScore`에 닿거나, Chapter 05의 남은 시간이 0이 되거나, 플레이어가 모두 쓰러지는 것입니다. 세 길이 모두 `EndGame` 하나를 부르게 만듭니다.
+이제 규칙을 고칩니다. 언리얼 엔진 과정 Chapter 29의 함수 이름 `EndGame`, `HandlePlayerDefeated`, `bGameOver`는 그대로 두고 안을 바꿉니다. 경기를 끝내는 길은 셋입니다. 누군가 `MaxKillScore`에 닿거나, Chapter 04의 남은 시간이 0이 되거나, 플레이어가 모두 쓰러지는 것입니다. 세 길이 모두 `EndGame` 하나를 부르게 만듭니다.
 
 ```cpp
 // MyGameMode.h 의 클래스 안
@@ -358,12 +358,12 @@ void AMyGameMode::HandlePlayerDefeated(APlayerController* PlayerController)
 - `EndGame(Controller, bWin)`의 뜻이 조금 바뀌었습니다. `bWin`이 참이면 `Controller`가 우승자이고, 거짓이면 우승자 없이 끝납니다. 예전처럼 그 컨트롤러 하나에 화면을 띄우지 않고, 게임 스테이트에 결과를 적기만 합니다. 화면은 08-6의 `OnRep_MatchOver`가 컴퓨터마다 띄웁니다.
 - `bGameOver` 검사를 `EndGame` 맨 앞으로 옮겼습니다. 목표 점수 도달과 시간 종료가 거의 같은 순간에 일어나도 먼저 온 쪽만 처리됩니다.
 - `bGameOver`(게임모드)와 `bMatchOver`(게임 스테이트)는 같은 뜻인데 둘 다 둡니다. 게임모드는 서버에만 있어서 클라이언트가 `bGameOver`를 읽을 수 없고, 서버 규칙 안에서는 게임모드 자신의 변수를 보는 편이 간단하기 때문입니다.
-- `ClearTimer(MatchTimerHandle)`로 Chapter 05의 남은 시간 타이머를 멈춥니다. 빼면 결과 화면 뒤에서 시간이 계속 줄고, 0이 되는 순간 `EndGame`이 또 불립니다(`bGameOver` 검사가 막아 주기는 합니다).
+- `ClearTimer(MatchTimerHandle)`로 Chapter 04의 남은 시간 타이머를 멈춥니다. 빼면 결과 화면 뒤에서 시간이 계속 줄고, 0이 되는 순간 `EndGame`이 또 불립니다(`bGameOver` 검사가 막아 주기는 합니다).
 - `HandlePlayerDefeated`는 더 이상 경기를 끝내지 않습니다. 쓰러진 사람의 컨트롤러에서 `Client_ShowResult(false)`를 불러 그 사람에게만 "GAME OVER"를 보여 주고, 남은 플레이어가 없을 때만 `EndGame(nullptr, false)`로 경기를 끝냅니다.
 
 #### 쓰러진 플레이어의 입력은 그 사람 컴퓨터에서 막는다
 
-Chapter 03에서 본 대로 `OnDeath`는 서버에서만 방송되므로, 언리얼 엔진 과정 Chapter 29에서 고친 캐릭터의 `HandleDeath`도 서버에서만 실행됩니다. 플레이어 캐릭터라면 `HandleDeath`는 `Destroy` 대신 `DisableMovement()`, `DisableInput(PlayerController)`, `HandlePlayerDefeated(PlayerController)`를 부릅니다. 이 세 줄이 어느 컴퓨터에 효과를 내는지 나눠 보면 이렇습니다.
+Chapter 02에서 본 대로 `OnDeath`는 서버에서만 방송되므로, 언리얼 엔진 과정 Chapter 29에서 고친 캐릭터의 `HandleDeath`도 서버에서만 실행됩니다. 플레이어 캐릭터라면 `HandleDeath`는 `Destroy` 대신 `DisableMovement()`, `DisableInput(PlayerController)`, `HandlePlayerDefeated(PlayerController)`를 부릅니다. 이 세 줄이 어느 컴퓨터에 효과를 내는지 나눠 보면 이렇습니다.
 
 | `HandleDeath`의 줄(서버에서 실행) | 쓰러진 사람이 호스트일 때 | 쓰러진 사람이 클라이언트일 때 |
 |---|---|---|
@@ -449,7 +449,7 @@ if (Remaining <= 0)
 
 #### 끝난 경기의 요청은 서버가 거절한다
 
-결과 화면이 뜨면 `FInputModeUIOnly`가 그 창의 게임 입력을 막습니다. 하지만 Chapter 04에서 배운 대로 서버는 클라이언트를 믿지 않습니다. 결과 화면이 도착하기 전에 보낸 요청이나, 프로그램을 변조한 클라이언트가 보낸 요청은 서버에서 걸러야 합니다. Chapter 04의 `CanFire`에 두 가지 확인을 더합니다.
+결과 화면이 뜨면 `FInputModeUIOnly`가 그 창의 게임 입력을 막습니다. 하지만 Chapter 03에서 배운 대로 서버는 클라이언트를 믿지 않습니다. 결과 화면이 도착하기 전에 보낸 요청이나, 프로그램을 변조한 클라이언트가 보낸 요청은 서버에서 걸러야 합니다. Chapter 03의 `CanFire`에 두 가지 확인을 더합니다.
 
 ```cpp
 // MyCharacter.cpp
@@ -471,8 +471,8 @@ bool AMyCharacter::CanFire() const
 ```
 
 - `CanFire`는 `Server_RequestFire_Implementation` 안에서 불리므로 서버에서 실행됩니다. 쓰러진 플레이어나 끝난 경기의 발사 요청은 여기서 버려집니다.
-- `MyCharacter.cpp`에서 게임 스테이트를 읽으려면 맨 위에 `#include "MyGameState.h"`를 넣습니다. Chapter 05에서는 이 파일에 넣지 않았습니다.
-- Chapter 04의 `Server_Attack_Implementation` 맨 앞에도 같은 두 확인을 넣어 근접 공격을 막습니다.
+- `MyCharacter.cpp`에서 게임 스테이트를 읽으려면 맨 위에 `#include "MyGameState.h"`를 넣습니다. Chapter 04에서는 이 파일에 넣지 않았습니다.
+- Chapter 03의 `Server_Attack_Implementation` 맨 앞에도 같은 두 확인을 넣어 근접 공격을 막습니다.
 
 빌드하고 **Max Kill Score**가 `2`인 상태로 플레이어 수 2, **리슨 서버로 플레이**를 실행합니다. 클라이언트 창의 플레이어가 적 둘을 쓰러뜨렸을 때 클라이언트 창에 "YOU WIN", 서버 창에 "GAME OVER"가 뜨고 두 창의 `WinnerText`에 같은 이름이 보이면 성공입니다. 이어서 `BP_MyGameMode`의 **Match Seconds**를 `20`으로 줄이고 아무도 처치하지 않은 채 기다려, 두 창 모두 "GAME OVER"와 `DRAW`가 뜨면 시간 종료도 성공입니다. 확인한 뒤 두 값을 되돌립니다.
 
@@ -485,7 +485,7 @@ bool AMyCharacter::CanFire() const
 
 ### 08-8 다시 시작하기 — ServerTravel
 
-언리얼 엔진 과정 Chapter 29의 **다시 시작** 버튼은 `Open Level`로 레벨을 다시 열었습니다. 08-3에서 본 대로 멀티플레이에서는 부른 컴퓨터 혼자 이동합니다. 모두 함께 이동하려면 Chapter 02에서 방을 만든 뒤 게임 레벨로 갈 때 쓴 `ServerTravel`을 서버가 불러야 합니다.
+언리얼 엔진 과정 Chapter 29의 **다시 시작** 버튼은 `Open Level`로 레벨을 다시 열었습니다. 08-3에서 본 대로 멀티플레이에서는 부른 컴퓨터 혼자 이동합니다. 모두 함께 이동하려면 Chapter 06에서 방을 만든 뒤 게임 레벨로 갈 때 쓴 `ServerTravel`을 서버가 불러야 합니다.
 
 | 함수 | 부르는 곳 | 이동하는 사람 |
 |---|---|---|
@@ -522,7 +522,7 @@ void AMyPlayerController::RequestRestart()
 
 #### 코드 해석
 
-- 주소는 Chapter 02의 `OnCreateSessionComplete`에서 쓴 것과 같습니다. 같은 게임 레벨을 처음부터 다시 열고, 끝의 `?listen`으로 다시 리슨 서버가 되어 참가자를 받습니다. 레벨 경로가 다르면 자신의 경로로 바꿉니다.
+- 주소는 Chapter 06의 `OnCreateSessionComplete`에서 쓴 것과 같습니다. 같은 게임 레벨을 처음부터 다시 열고, 끝의 `?listen`으로 다시 리슨 서버가 되어 참가자를 받습니다. 레벨 경로가 다르면 자신의 경로로 바꿉니다.
 - `HasAuthority()`는 호스트의 컨트롤러에서만 참입니다. 클라이언트의 컨트롤러는 그 클라이언트에서 `HasAuthority()`가 거짓이므로 아무 일도 일어나지 않습니다. 이 확인 없이 클라이언트에서 `ServerTravel`이 불리면 그 클라이언트 혼자 레벨을 옮겨 연결이 끊길 수 있습니다.
 - `IsMatchOver()` 확인은 경기 중에 쓰러져 "GAME OVER" 화면을 보고 있는 호스트가 다시 시작을 눌러, 아직 싸우고 있는 참가자를 끌고 가는 일을 막습니다.
 - 레벨이 다시 열리면 게임모드, 게임 스테이트, 플레이어 스테이트, 캐릭터가 모두 새로 만들어집니다. `bGameOver`, `bMatchOver`, `KillScore`, 체력, 남은 시간이 저절로 처음 값으로 돌아갑니다.
@@ -542,7 +542,7 @@ void AMyPlayerController::RequestRestart()
 - `Is Match Over`를 함께 보는 이유는 C++의 확인과 같습니다. 쓰러져서 결과 화면을 먼저 본 호스트에게는 경기가 끝날 때까지 버튼이 숨어 있다가, 경기가 끝나는 순간 바인딩이 다시 읽혀 나타납니다.
 - **Collapsed**는 보이지 않을 뿐 아니라 자리도 차지하지 않습니다. **Hidden**은 자리는 남깁니다.
 
-로비 레벨은 마우스 커서가 보여야 합니다. Chapter 02에서 나눈 대로 `LobbyMap`은 월드 세팅에서 게임모드를 `BP_LobbyGameMode`로 오버라이드해 두었으므로 `BP_MyPlayerController`의 입력 모드 설정이 로비에 끼어들지 않습니다.
+로비 레벨은 마우스 커서가 보여야 합니다. Chapter 06에서 나눈 대로 `LobbyMap`은 월드 세팅에서 게임모드를 `BP_LobbyGameMode`로 오버라이드해 두었으므로 `BP_MyPlayerController`의 입력 모드 설정이 로비에 끼어들지 않습니다.
 
 #### 리슨 서버에서 트래블할 때 주의할 점
 
@@ -564,15 +564,15 @@ void AMyPlayerController::RequestRestart()
 과정에서 만든 조각을 순서대로 이으면 한 판의 흐름이 됩니다. 각 단계가 **어느 컴퓨터에서** 일어나는지 함께 적었습니다.
 
 ```text
-[호스트]      로비에서 방 만들기 → CreateSession → ServerTravel("/Game/ThirdPerson/Maps/ThirdPersonMap?listen")   (Chapter 02)
-[참가자]      방 찾기 → JoinSession → 호스트에게 접속                                          (Chapter 02, 07)
+[호스트]      로비에서 방 만들기 → CreateSession → ServerTravel("/Game/ThirdPerson/Maps/ThirdPersonMap?listen")   (Chapter 06)
+[참가자]      방 찾기 → JoinSession → 호스트에게 접속                                          (Chapter 06, 07)
                  ↓
 [서버]        AMyGameMode::PostLogin → 폰 생성·빙의, 플레이어 스테이트 생성                  (언리얼 엔진 과정 Chapter 18)
                  ↓ (복제)
 [모든 컴퓨터] 캐릭터·플레이어 스테이트가 나타나고, 각자의 컨트롤러가 HUD를 띄운다            (Chapter 07, 언리얼 엔진 과정 Chapter 25)
                  ↓
-[경기]        입력 → Server RPC → 서버 판정 → 체력·점수 복제 → 각자의 OnRep·바인딩이 UI 갱신  (Chapter 03, 04, 06, 07)
-              서버 타이머 → RemainingSeconds 복제 → 남은 시간 표시                             (Chapter 05)
+[경기]        입력 → Server RPC → 서버 판정 → 체력·점수 복제 → 각자의 OnRep·바인딩이 UI 갱신  (Chapter 02, 04, 06, 07)
+              서버 타이머 → RemainingSeconds 복제 → 남은 시간 표시                             (Chapter 04)
                  ↓
 [서버]        한 명 쓰러짐 → HandlePlayerDefeated → Client_ShowResult(false) → 그 사람 창만 GAME OVER
                  ↓
@@ -587,12 +587,12 @@ void AMyPlayerController::RequestRestart()
 
 | 순서 | 일어나는 일 | 실행되는 곳 | 담당 | 배운 곳 |
 |---|---|---|---|---|
-| 1 | 호스트가 방을 만들고 게임 레벨을 리슨 서버로 연다 | 호스트 | 게임 인스턴스 | Chapter 02 |
-| 2 | 참가자가 방을 찾아 접속한다 | 참가자 | 게임 인스턴스 | Chapter 02, 07 |
+| 1 | 호스트가 방을 만들고 게임 레벨을 리슨 서버로 연다 | 호스트 | 게임 인스턴스 | Chapter 06 |
+| 2 | 참가자가 방을 찾아 접속한다 | 참가자 | 게임 인스턴스 | Chapter 06, 07 |
 | 3 | 접속한 플레이어마다 폰과 플레이어 스테이트가 준비된다 | 서버 | 게임모드 `PostLogin` | 언리얼 엔진 과정 Chapter 18 |
 | 4 | 각자의 화면에 HUD가 뜬다 | 각 컴퓨터 | 플레이어 컨트롤러 | 언리얼 엔진 과정 Chapter 25 |
-| 5 | 입력이 서버로 가고 서버가 판정한다 | 소유 클라이언트 → 서버 | 캐릭터 | Chapter 04, 06 |
-| 6 | 체력과 점수, 남은 시간이 복제된다 | 서버 → 모든 컴퓨터 | 체력 컴포넌트, 플레이어 스테이트, 게임 스테이트 | Chapter 03, 05, 07 |
+| 5 | 입력이 서버로 가고 서버가 판정한다 | 소유 클라이언트 → 서버 | 캐릭터 | Chapter 03, 06 |
+| 6 | 체력과 점수, 남은 시간이 복제된다 | 서버 → 모든 컴퓨터 | 체력 컴포넌트, 플레이어 스테이트, 게임 스테이트 | Chapter 02, 05, 07 |
 | 7 | 쓰러진 사람에게 탈락을 알린다 | 서버 → 그 사람 | 게임모드, 플레이어 컨트롤러 | 08-5, 08-7 |
 | 8 | 경기가 끝나고 결과가 모두에게 뜬다 | 서버 → 모든 컴퓨터 | 게임모드, 게임 스테이트 | 08-6, 08-7 |
 | 9 | 호스트가 다시 시작한다 | 서버 | 플레이어 컨트롤러 | 08-8 |
@@ -601,7 +601,7 @@ void AMyPlayerController::RequestRestart()
 
 ### 08-10 리슨 서버로 한 판 점검하기
 
-빠른 확인은 플레이어 수 2, **리슨 서버로 플레이**로 합니다. 방 만들기와 참가까지 포함한 전체 흐름은 Chapter 02처럼 넷 모드를 **스탠드얼론으로 플레이**로 두고 창 두 개로 확인합니다.
+빠른 확인은 플레이어 수 2, **리슨 서버로 플레이**로 합니다. 방 만들기와 참가까지 포함한 전체 흐름은 Chapter 06처럼 넷 모드를 **스탠드얼론으로 플레이**로 두고 창 두 개로 확인합니다.
 
 <!-- 그림 필요: 08-pie-listen-server-checklist.png — 1 플레이 설정의 플레이어 수 2, 2 넷 모드, 3 나란히 배치한 서버 창과 클라이언트 창을 표시 -->
 
@@ -613,13 +613,13 @@ void AMyPlayerController::RequestRestart()
 
 | 번호 | 확인할 것 | 어긋나면 볼 곳 |
 |---|---|---|
-| 1 | 방을 만들면 게임 레벨로 이동하고, 서버 로그에 `NetMode = 2`가 찍힌다 | Chapter 02의 `OnCreateSessionComplete`, 08-2의 로그 |
-| 2 | 다른 창에서 방이 목록에 보이고 참가된다. 서버 로그의 `Players`가 2가 된다 | Chapter 02의 검색 조건, Chapter 07의 목록 |
-| 3 | 서로의 이동과 달리기가 보인다 | Chapter 06 |
-| 4 | 발사와 근접 공격이 양쪽에 보인다 | Chapter 04의 Server RPC와 Multicast |
-| 5 | 맞은 쪽의 체력바가 양쪽에서 같이 줄어든다 | Chapter 03의 RepNotify |
+| 1 | 방을 만들면 게임 레벨로 이동하고, 서버 로그에 `NetMode = 2`가 찍힌다 | Chapter 06의 `OnCreateSessionComplete`, 08-2의 로그 |
+| 2 | 다른 창에서 방이 목록에 보이고 참가된다. 서버 로그의 `Players`가 2가 된다 | Chapter 06의 검색 조건, Chapter 07의 목록 |
+| 3 | 서로의 이동과 달리기가 보인다 | Chapter 05 |
+| 4 | 발사와 근접 공격이 양쪽에 보인다 | Chapter 03의 Server RPC와 Multicast |
+| 5 | 맞은 쪽의 체력바가 양쪽에서 같이 줄어든다 | Chapter 02의 RepNotify |
 | 6 | 처치하면 양쪽 점수판이 같은 값으로 바뀐다 | Chapter 07의 `KillScore` 복제 |
-| 7 | 남은 시간이 양쪽에서 같다 | Chapter 05의 게임 스테이트 |
+| 7 | 남은 시간이 양쪽에서 같다 | Chapter 04의 게임 스테이트 |
 | 8 | 한 사람이 쓰러지면 그 사람 창에만 "GAME OVER"가 뜨고, 다른 창은 경기를 계속한다 | 08-5의 `Client_ShowResult`, 08-7의 `HandlePlayerDefeated` |
 | 9 | 쓰러진 사람이 마우스를 눌러도 총알이 나가지 않는다 | 08-7의 `CanFire` |
 | 10 | 목표 점수에 닿으면 이긴 창에 "YOU WIN", 다른 창에 "GAME OVER"가 뜨고 `WinnerText`가 같다 | 08-6의 `OnRep_MatchOver`, `WinnerState` |
@@ -645,9 +645,9 @@ void AMyPlayerController::RequestRestart()
 | 데디케이티드 서버 빌드 | 화면 없는 서버용 프로그램을 따로 빌드해 실행한다. 서버용 빌드는 런처에서 받은 엔진으로는 만들 수 없어 소스 코드로 빌드한 엔진이 필요하다 | 08-2의 표, 08-10의 클라이언트로 플레이 |
 | 심리스 트래블 | 레벨을 옮길 때 연결을 끊지 않고 플레이어 정보를 들고 간다 | 08-8의 주의할 점 |
 | 매치 상태 | 게임모드의 `AGameMode`(`AGameModeBase`의 자식)가 제공하는 대기·경기 중·경기 끝 같은 단계를 써서 한 판을 관리한다 | 08-7의 `bGameOver`, `bMatchOver` |
-| 지연 보상 | 지연이 큰 플레이어가 쏜 총을 서버가 그 순간의 과거 위치로 되돌려 판정한다 | Chapter 04의 히트스캔 |
-| 캐릭터 무브먼트 확장 | 대시 같은 특수 이동을 클라이언트에서 미리 예측하게 만든다 | Chapter 06의 대시 |
-| 관련성과 갱신 빈도 | 멀리 있는 액터의 복제를 줄여 통신량을 아낀다 | Chapter 03의 복제할 것과 하지 않을 것 |
+| 지연 보상 | 지연이 큰 플레이어가 쏜 총을 서버가 그 순간의 과거 위치로 되돌려 판정한다 | Chapter 03의 히트스캔 |
+| 캐릭터 무브먼트 확장 | 대시 같은 특수 이동을 클라이언트에서 미리 예측하게 만든다 | Chapter 05의 대시 |
+| 관련성과 갱신 빈도 | 멀리 있는 액터의 복제를 줄여 통신량을 아낀다 | Chapter 02의 복제할 것과 하지 않을 것 |
 
 ### 08-12 따라하기 — 네트워크 FPS 한 판
 
