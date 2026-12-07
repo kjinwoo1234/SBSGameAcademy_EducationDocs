@@ -24,6 +24,7 @@
 - NetworkTransform, RPC, NetworkVariable로 캐릭터 위치, 체력, 공격을 동기화할 수 있다.
 - 공격 판정을 서버에서 하도록 만들고, 서버가 시작과 끝을 정하는 라운드로 미니게임을 완성할 수 있다.
 - Relay와 Lobby 세션으로 다른 집의 친구와 참가 코드만으로 접속할 수 있다.
+- 이동을 서버 권한으로 바꾸고 클라이언트 예측을 붙여, 속이는 것을 막으면서 조작이 바로 반응하게 만들 수 있다.
 
 ## 읽기 전에
 
@@ -42,6 +43,7 @@
 - [Chapter 06 서버가 판정하는 공격](./06-server-authoritative-attack.md)
 - [Chapter 07 멀티플레이 미니게임 완성](./07-multiplayer-minigame.md)
 - [Chapter 08 Relay와 Lobby로 원격 접속](./08-relay-session.md)
+- [Chapter 09 클라이언트 예측 이동](./09-client-anticipation.md)
 
 ---
 
