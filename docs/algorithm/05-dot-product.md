@@ -202,7 +202,7 @@ class Program
 | 135° | -0.71 |
 | 180° | -1 |
 
-각도를 넣으면 cos 값을 계산해 주는 C# 메서드는 다음 장에서 배웁니다. 이 장에서는 위 표의 값을 그대로 씁니다. 아래를 실행해 정규화 전후의 내적을 비교해 보세요.
+각도를 넣으면 cos 값을 계산해 주는 C# 메서드는 Chapter 06에서 배웁니다. 그전까지는 위 표의 값을 그대로 씁니다. 아래를 실행해 정규화 전후의 내적을 비교해 보세요.
 
 ```csharp
 class Program
@@ -246,13 +246,14 @@ class Program
 05-3에서 각도가 벌어질수록 cos 값이 작아지는 것을 봤습니다. 그러니 "60° 안쪽에 있다"는 "정규화한 내적이 cos 60°인 `0.5` 이상이다"와 같습니다. 각도를 직접 구하지 않고 내적 하나만 비교하면 됩니다. 여기에 Chapter 04의 거리 검사를 더해, **시야각 안에 있고 시야 거리 안에 있을 때만** 발견으로 칩니다.
 
 ```text
-              \  60°
-               \
-                \     (4, 1) * 발견
-  경비병 (0, 0) ---------> forward     * (8, 0) 너무 멂
-                /
-  (-3, 0) *    /   (2, 4)는 63°라 시야 밖
-   등 뒤      /  60°
+         (2, 4) *        / 60°
+     63°라 시야 밖      /
+                       /     * (4, 1) 발견
+                      /
+ * (-3, 0)    경비병 (0, 0) ---------> forward     * (8, 0) 너무 멂
+   등 뒤              \
+                       \
+                        \ 60°
 ```
 
 아래 `CanSee` 메서드를 `Program`에 두고 실행해 네 대상을 판정해 보세요.
@@ -371,50 +372,161 @@ class Program
 
 > **Unity에서는** `Vector2.Dot(a, b)`, `Vector3.Dot(a, b)`가 이 장의 `Vec2.Dot`입니다. 3D 캐릭터가 보는 방향은 `transform.forward`로 얻고, 이미 크기가 1입니다. 그래서 `Vector3.Dot(transform.forward, (target.position - transform.position).normalized) >= 0.5f`가 이 장의 시야각 120° 판정과 똑같습니다. 두 방향 사이 각도를 도 단위로 바로 주는 `Vector3.Angle`도 있지만, 속은 이 장의 내적과 다음 장의 각도 변환으로 이루어져 있습니다.
 
-이 장에서는 내적 계산, 부호로 앞뒤 판정, 정규화한 내적과 cos, 시야각과 기습 판정까지입니다. 각도에서 cos 값을 직접 계산하는 방법과, 반대로 방향에서 각도를 구하는 방법은 다음 장에서 다룹니다.
+## 연습문제
 
-### 연습문제
+### 1. 상자의 앞뒤 판정
 
-**문제 1**
-- 문제: 플레이어가 `(2, 2)`에서 왼쪽 `(-1, 0)`을 보고 있습니다. 상자 `(0, 3)`, `(5, 2)`, `(2, 7)`이 앞인지, 뒤인지, 바로 옆인지 출력하세요.
-- 입력: 없음
-- 출력:
-  ```text
-  (0, 3): 앞
-  (5, 2): 뒤
-  (2, 7): 바로 옆
-  ```
-- 조건: 정규화하지 않은 내적의 부호로만 판정
+플레이어가 `(2, 2)`에서 왼쪽 `(-1, 0)`을 보고 있습니다. 상자 `(0, 3)`, `(5, 2)`, `(2, 7)`이 앞인지, 뒤인지, 바로 옆인지 출력하세요. 정규화하지 않은 내적의 부호로만 판정합니다.
 
-**문제 2**
-- 문제: 05-4의 경비병 시야각을 90°로 좁히고 시야 거리를 `10`으로 늘려, 같은 네 대상 `(4, 1)`, `(2, 4)`, `(8, 0)`, `(-3, 0)`을 다시 판정하세요.
-- 입력: 없음
-- 출력:
-  ```text
-  (4, 1): 발견
-  (2, 4): 못 봄
-  (8, 0): 발견
-  (-3, 0): 못 봄
-  ```
-- 조건: `CanSee`는 고치지 말고 `viewCos`와 `viewRange` 값만 바꿀 것. `viewCos`는 05-3 표에서 고름
+```text
+(0, 3): 앞
+(5, 2): 뒤
+(2, 7): 바로 옆
+```
 
-**문제 3**
-- 문제: 05-5의 기습에 거리 조건을 더하세요. 등 뒤에 있어도 적과의 거리가 `2`보다 멀면 기습이 아닙니다. 적 `(5, 5)`가 위 `(0, 1)`을 볼 때 공격자 `(5, 4)`, `(5, 1)`, `(6, 4)`를 판정합니다.
-- 입력: 없음
-- 출력:
-  ```text
-  (5, 4)에서 공격: 기습! 피해 20
-  (5, 1)에서 공격: 피해 10
-  (6, 4)에서 공격: 기습! 피해 20
-  ```
-- 조건: `IsBehind` 안에 거리 검사를 먼저 넣을 것
+<details><summary>정답</summary>
 
-### 정답 포인트
+05-2의 `Vec2`를 그대로 두고 `class Program`만 바꿉니다.
 
-- 문제 1: `toTarget = box - player`, `dot = Vec2.Dot(new Vec2(-1, 0), toTarget)`. `(0, 3)`은 `-1 × -2 = 2`라 앞, `(5, 2)`는 `-3`이라 뒤, `(2, 7)`은 `0`
-- 문제 2: 시야각 90°의 절반은 45°이므로 `viewCos = 0.71f`, `viewRange = 10`. `(8, 0)`은 이제 거리 안이라 발견된다
-- 문제 3: `if ((attackerPos - targetPos).Length() > 2) { return false; }`를 내적 계산 앞에 둔다. `(6, 4)`는 거리 1.41, 각도 45°라 기습
-- 공통: 방향 비교는 **정규화한 내적**과 cos 값으로, 범위는 **거리**로 따로 검사해 둘을 함께 쓴다
+```csharp
+class Program
+{
+    static void Main()
+    {
+        Vec2 player = new Vec2(2, 2);
+        Vec2 forward = new Vec2(-1, 0);
+        Vec2[] boxes = { new Vec2(0, 3), new Vec2(5, 2), new Vec2(2, 7) };
+
+        foreach (Vec2 box in boxes)
+        {
+            Vec2 toBox = box - player;
+            float dot = Vec2.Dot(forward, toBox);
+
+            if (dot > 0)
+            {
+                Console.WriteLine($"{box}: 앞");
+            }
+            else if (dot < 0)
+            {
+                Console.WriteLine($"{box}: 뒤");
+            }
+            else
+            {
+                Console.WriteLine($"{box}: 바로 옆");
+            }
+        }
+    }
+}
+```
+
+`(0, 3)`은 `toBox`가 `(-2, 1)`이라 내적이 `-1 × -2 + 0 × 1 = 2`로 앞입니다. `(5, 2)`는 `(3, 0)`이라 `-3`으로 뒤, `(2, 7)`은 `(0, 5)`라 `0`으로 바로 옆입니다.
+
+</details>
+
+### 2. 좁고 먼 시야
+
+05-4의 경비병 시야각을 90°로 좁히고 시야 거리를 `10`으로 늘려, 같은 네 대상 `(4, 1)`, `(2, 4)`, `(8, 0)`, `(-3, 0)`을 다시 판정하세요. `CanSee`는 고치지 말고 `viewCos`와 `viewRange` 값만 바꿉니다. `viewCos`는 05-3 표에서 고릅니다.
+
+```text
+(4, 1): 발견
+(2, 4): 못 봄
+(8, 0): 발견
+(-3, 0): 못 봄
+```
+
+<details><summary>정답</summary>
+
+```csharp
+class Program
+{
+    static bool CanSee(Vec2 eye, Vec2 forward, Vec2 target, float viewCos, float viewRange)
+    {
+        Vec2 toTarget = target - eye;
+        if (toTarget.Length() > viewRange)
+        {
+            return false;
+        }
+        float dot = Vec2.Dot(forward, toTarget.Normalized());
+        return dot >= viewCos;
+    }
+
+    static void Main()
+    {
+        Vec2 guard = new Vec2(0, 0);
+        Vec2 forward = new Vec2(1, 0);
+        float viewCos = 0.71f;
+        float viewRange = 10;
+
+        Vec2[] targets = { new Vec2(4, 1), new Vec2(2, 4), new Vec2(8, 0), new Vec2(-3, 0) };
+        foreach (Vec2 target in targets)
+        {
+            string result = "못 봄";
+            if (CanSee(guard, forward, target, viewCos, viewRange))
+            {
+                result = "발견";
+            }
+            Console.WriteLine($"{target}: {result}");
+        }
+    }
+}
+```
+
+시야각 90°의 절반은 45°이므로 표에서 cos 45°인 `0.71`을 씁니다. `(8, 0)`은 거리 `8`이 이제 `10` 안이라 발견됩니다. `(4, 1)`은 내적 `0.97`이라 여전히 발견이고, `(2, 4)`는 `0.45`라 시야 밖입니다.
+
+</details>
+
+### 3. 가까울 때만 기습
+
+05-5의 기습에 거리 조건을 더하세요. 등 뒤에 있어도 적과의 거리가 `2`보다 멀면 기습이 아닙니다. 적 `(5, 5)`가 위 `(0, 1)`을 볼 때 공격자 `(5, 4)`, `(5, 1)`, `(6, 4)`를 판정합니다. `IsBehind` 안에 거리 검사를 먼저 넣습니다.
+
+```text
+(5, 4)에서 공격: 기습! 피해 20
+(5, 1)에서 공격: 피해 10
+(6, 4)에서 공격: 기습! 피해 20
+```
+
+<details><summary>정답</summary>
+
+```csharp
+class Program
+{
+    static bool IsBehind(Vec2 targetPos, Vec2 targetForward, Vec2 attackerPos)
+    {
+        if ((attackerPos - targetPos).Length() > 2)
+        {
+            return false;
+        }
+        Vec2 toAttacker = (attackerPos - targetPos).Normalized();
+        return Vec2.Dot(targetForward, toAttacker) <= -0.5f;
+    }
+
+    static void Main()
+    {
+        Vec2 enemy = new Vec2(5, 5);
+        Vec2 enemyForward = new Vec2(0, 1);
+        int baseDamage = 10;
+
+        Vec2[] attackers = { new Vec2(5, 4), new Vec2(5, 1), new Vec2(6, 4) };
+        foreach (Vec2 attacker in attackers)
+        {
+            int damage = baseDamage;
+            if (IsBehind(enemy, enemyForward, attacker))
+            {
+                damage = baseDamage * 2;
+                Console.WriteLine($"{attacker}에서 공격: 기습! 피해 {damage}");
+            }
+            else
+            {
+                Console.WriteLine($"{attacker}에서 공격: 피해 {damage}");
+            }
+        }
+    }
+}
+```
+
+`(5, 1)`은 정확히 등 뒤지만 거리가 `4`라 평범한 공격입니다. `(6, 4)`는 거리 `1.41`, 등 뒤에서 45° 비켜 있어 내적이 `-0.71`이므로 기습입니다.
+
+</details>
 
 ---
 
