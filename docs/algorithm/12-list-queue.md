@@ -467,46 +467,213 @@ class Program
 
 > **Unity에서는** 장면 안의 적들을 `List<GameObject>`나 `List<Enemy>`에 모아 관리합니다. 적이 죽으면 목록에서 빼야 하므로 12-3의 "뒤에서부터 지우기"를 그대로 씁니다. 격투 게임이나 액션 게임의 선입력도 12-5와 같은 `Queue` 입력 버퍼로 만들고, 칸 좌표는 Unity가 제공하는 `struct`인 `Vector2Int`가 이 장의 `Cell`과 같은 역할을 합니다.
 
-이 장에서는 `Cell`, `List`로 적 목록 관리와 삭제, `Queue`로 행동 예약과 입력 버퍼, 큐가 가까운 칸부터 꺼낸다는 성질까지입니다. 같은 칸을 두 번 넣지 않고 맵 위에서 최단 경로를 찾는 방법은 다음 장에서 만듭니다.
+## 연습문제
 
-### 연습문제
+### 1. 금화 목록 만들기
 
-**문제 1**
-- 문제: 12-2의 맵에서 금화 `$`를 모두 찾아 `List<Cell>`에 담고, 개수와 좌표를 출력하세요. 찾은 칸은 바닥 `.`으로 바꿉니다.
-- 입력: 없음. 12-2의 맵 사용
-- 출력:
-  ```text
-  금화 2개
-  (9, 2)
-  (2, 4)
-  ```
-- 조건: `FindEnemies`와 같은 모양의 `FindGold` 메서드를 만들고, 출력은 `foreach`로 합니다.
+12-2의 맵에서 금화 `$`를 모두 찾아 `List<Cell>`에 담고, 개수와 좌표를 출력하세요. 찾은 칸은 바닥 `.`으로 바꿉니다. `FindEnemies`와 같은 모양의 `FindGold` 메서드를 만들고, 출력은 `foreach`로 합니다.
 
-**문제 2**
-- 문제: 적 HP 목록 `{ 3, 0, 7, 0, 0, 2, 0 }`에서 HP가 `0`인 적을 모두 빼고, 남은 HP와 뺀 마릿수를 출력하세요.
-- 입력: 없음
-- 출력:
-  ```text
-  남은 적: 3, 7, 2
-  쓰러진 적 4마리
-  ```
-- 조건: 인덱스 `for`를 뒤에서부터 돌고, 지울 때마다 세는 변수를 1 올립니다.
+```text
+금화 2개
+(9, 2)
+(2, 4)
+```
 
-**문제 3**
-- 문제: 12-5의 입력 버퍼에서 `MaxBuffer`를 `1`로 바꾸고 같은 `input`으로 실행하세요. 어떤 키가 버려지는지 예상한 뒤 실행 결과와 비교합니다.
-- 입력: 없음. `input`은 `"J.KLJK........."` 그대로
-- 출력: 버려지는 키가 있는 프레임마다 `버퍼가 가득 차서 버림` 줄이 나오고, 동작 시작 줄은 세 번입니다.
-  ```text
-  3프레임: L 입력 → 버퍼가 가득 차서 버림
-  ```
-- 조건: 코드에서 `MaxBuffer` 한 줄만 바꿉니다.
+<details><summary>정답</summary>
 
-### 정답 포인트
+`FindEnemies`의 `'E'`를 `'$'`로 바꾸면 `FindGold`가 됩니다.
 
-- 문제 1: `FindEnemies`의 `'E'`를 `'$'`로 바꾼 `FindGold`를 만들고, `Main`에서 `List<Cell> gold = FindGold(map);` 뒤 `gold.Count`와 `foreach (Cell c in gold)`를 출력합니다.
-- 문제 2: `for (int i = hp.Count - 1; i >= 0; i--) { if (hp[i] <= 0) { hp.RemoveAt(i); removed++; } }` 후 `string.Join(", ", hp)`
-- 문제 3: 키를 넣는 일이 꺼내는 일보다 **먼저**라서, `3`프레임에는 `K`가 아직 버퍼에 있는 상태로 `L`이 들어오려다 버려집니다. 그 뒤 `K`가 꺼내지고, `4`프레임의 `J`는 빈 버퍼에 들어가며, `5`프레임의 `K`는 다시 버려집니다. 동작은 `J`, `K`, `J` 순서입니다.
-- 공통: 칸 좌표는 `Cell` 하나로 다루고, 목록을 고칠 때는 꺼내서 고치고 다시 넣으며, 지울 때는 뒤에서부터 돌고, 순서가 중요한 대기열은 `Queue`를 씁니다.
+```csharp
+using System;
+using System.Collections.Generic;
+
+struct Cell
+{
+    public int X;
+    public int Y;
+
+    public Cell(int x, int y)
+    {
+        X = x;
+        Y = y;
+    }
+
+    public override string ToString()
+    {
+        return $"({X}, {Y})";
+    }
+}
+
+class Program
+{
+    static char[,] LoadMap(string[] lines)
+    {
+        int height = lines.Length;
+        int width = lines[0].Length;
+        char[,] map = new char[height, width];
+
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                map[y, x] = lines[y][x];
+            }
+        }
+        return map;
+    }
+
+    static List<Cell> FindGold(char[,] map)
+    {
+        List<Cell> gold = new List<Cell>();
+        for (int y = 0; y < map.GetLength(0); y++)
+        {
+            for (int x = 0; x < map.GetLength(1); x++)
+            {
+                if (map[y, x] == '$')
+                {
+                    gold.Add(new Cell(x, y));
+                    map[y, x] = '.';
+                }
+            }
+        }
+        return gold;
+    }
+
+    static void Main()
+    {
+        string[] lines =
+        {
+            "############",
+            "#@.....#..E#",
+            "#.###..#.$.#",
+            "#...#E.E...#",
+            "#.$.#....#>#",
+            "############"
+        };
+
+        char[,] map = LoadMap(lines);
+        List<Cell> gold = FindGold(map);
+
+        Console.WriteLine($"금화 {gold.Count}개");
+        foreach (Cell c in gold)
+        {
+            Console.WriteLine(c);
+        }
+    }
+}
+```
+
+</details>
+
+### 2. 쓰러진 적 빼기
+
+적 HP 목록 `{ 3, 0, 7, 0, 0, 2, 0 }`에서 HP가 `0`인 적을 모두 빼고, 남은 HP와 뺀 마릿수를 출력하세요. 인덱스 `for`를 뒤에서부터 돌고, 지울 때마다 세는 변수를 1 올립니다.
+
+```text
+남은 적: 3, 7, 2
+쓰러진 적 4마리
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        List<int> hp = new List<int> { 3, 0, 7, 0, 0, 2, 0 };
+        int removed = 0;
+
+        for (int i = hp.Count - 1; i >= 0; i--)
+        {
+            if (hp[i] <= 0)
+            {
+                hp.RemoveAt(i);
+                removed++;
+            }
+        }
+
+        Console.WriteLine("남은 적: " + string.Join(", ", hp));
+        Console.WriteLine($"쓰러진 적 {removed}마리");
+    }
+}
+```
+
+</details>
+
+### 3. 버퍼를 1칸으로 줄이기
+
+12-5의 입력 버퍼에서 `MaxBuffer`를 `1`로 바꾸고 같은 `input` `"J.KLJK........."`로 실행하세요. 코드에서 `MaxBuffer` 한 줄만 바꿉니다. 어떤 키가 버려지는지 예상한 뒤 실행 결과와 비교합니다. 버려지는 키가 있는 프레임마다 `버퍼가 가득 차서 버림` 줄이 나오고, 동작 시작 줄은 세 번입니다.
+
+```text
+3프레임: L 입력 → 버퍼가 가득 차서 버림
+```
+
+<details><summary>정답</summary>
+
+키를 넣는 일이 꺼내는 일보다 **먼저**라서, `3`프레임에는 `K`가 아직 버퍼에 있는 상태로 `L`이 들어오려다 버려집니다. 그 뒤 `K`가 꺼내지고, `4`프레임의 `J`는 빈 버퍼에 들어가며, `5`프레임의 `K`는 다시 버려집니다. 동작은 `J`, `K`, `J` 순서입니다.
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    const int MaxBuffer = 1;
+    const int ActionFrames = 3;
+
+    static void Main()
+    {
+        string input = "J.KLJK.........";
+        Queue<char> buffer = new Queue<char>();
+        int busyFrames = 0;
+
+        for (int frame = 0; frame < input.Length; frame++)
+        {
+            char key = input[frame];
+            if (key != '.')
+            {
+                if (buffer.Count < MaxBuffer)
+                {
+                    buffer.Enqueue(key);
+                    Console.WriteLine($"{frame}프레임: {key} 입력 → 버퍼에 넣음 (버퍼 {buffer.Count}개)");
+                }
+                else
+                {
+                    Console.WriteLine($"{frame}프레임: {key} 입력 → 버퍼가 가득 차서 버림");
+                }
+            }
+
+            if (busyFrames > 0)
+            {
+                busyFrames--;
+            }
+            else if (buffer.Count > 0)
+            {
+                char action = buffer.Dequeue();
+                busyFrames = ActionFrames - 1;
+                Console.WriteLine($"{frame}프레임:     {action} 동작 시작");
+            }
+        }
+    }
+}
+```
+
+```text
+0프레임: J 입력 → 버퍼에 넣음 (버퍼 1개)
+0프레임:     J 동작 시작
+2프레임: K 입력 → 버퍼에 넣음 (버퍼 1개)
+3프레임: L 입력 → 버퍼가 가득 차서 버림
+3프레임:     K 동작 시작
+4프레임: J 입력 → 버퍼에 넣음 (버퍼 1개)
+5프레임: K 입력 → 버퍼가 가득 차서 버림
+6프레임:     J 동작 시작
+```
+
+</details>
 
 ---
 
