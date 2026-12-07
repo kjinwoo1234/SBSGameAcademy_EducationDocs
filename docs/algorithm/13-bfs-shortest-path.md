@@ -495,7 +495,7 @@ BFS를 `Bfs` 메서드로 묶고, 거리를 맵 모양으로 찍는 `PrintDistan
 
 계단으로 가는 길이 아예 없는 맵도 있을 수 있습니다. 그때 `BuildPath`가 빈 목록을 돌려주므로 `path.Count == 0`으로 알아챌 수 있습니다. 두 맵을 모두 시험하도록 찍는 일을 `ShowPath` 메서드로 묶습니다.
 
-13-5 코드에서 `Main`을 지우고, 아래 두 메서드와 새 `Main`을 넣어 실행해 보세요. 나머지 `Cell`, `DirX`, `DirY`, `LoadMap`, `IsWalkable`, `Bfs`, `BuildPath`는 그대로 둡니다. 이 다섯 메서드는 다음 장들에서도 그대로 씁니다.
+13-5 코드에서 `Main`을 지우고, 아래 두 메서드와 새 `Main`을 넣어 실행해 보세요. 나머지 `Cell`, `DirX`, `DirY`, `LoadMap`, `IsWalkable`, `Bfs`, `BuildPath`는 그대로 둡니다. 이 코드는 다음 장들에서도 그대로 씁니다.
 
 ```csharp
     static Cell FindChar(char[,] map, char target)
@@ -595,45 +595,133 @@ BFS를 `Bfs` 메서드로 묶고, 거리를 맵 모양으로 찍는 `PrintDistan
 
 > **Unity에서는** 칸으로 된 맵, 예를 들어 Tilemap으로 만든 턴제 전략 게임이나 퍼즐 게임에서 이 장의 BFS를 그대로 씁니다. 칸 좌표는 `Vector2Int`, 방향 배열은 `Vector2Int.up`, `Vector2Int.down`, `Vector2Int.left`, `Vector2Int.right`로 쓸 수 있습니다. 3D 지형처럼 칸이 없는 맵에서는 Unity의 NavMesh가 길을 찾아 주는데, 그 안의 생각도 "가까운 곳부터 넓혀 가며 부모를 기록하고 되짚는다"는 이 장의 방식에서 출발합니다. 그 차이는 Chapter 17에서 봅니다.
 
-이 장에서는 이웃 4칸, 방문 표시, BFS, 거리 배열, 부모 배열, 경로 찍기까지입니다. 다음 장에서는 이 BFS로 플레이어를 쫓아오는 적을 만듭니다.
+## 연습문제
 
-### 연습문제
+### 1. 다른 시작 칸의 거리 배열
 
-**문제 1**
-- 문제: 13-4의 맵에서 시작 칸을 `(5, 3)`으로 바꿔 거리 배열을 찍으세요.
-- 입력: 없음
-- 출력:
-  ```text
-  #######
-  #654#2#
-  #7#321#
-  #654#0#
-  #######
-  ```
-- 조건: `Bfs`와 `PrintDistance`는 고치지 않고, `Main`의 시작 칸만 바꿉니다.
+13-4의 맵에서 시작 칸을 `(5, 3)`으로 바꿔 거리 배열을 찍으세요. `Bfs`와 `PrintDistance`는 고치지 않고, `Main`의 시작 칸만 바꿉니다.
 
-**문제 2**
-- 문제: 13-6의 첫 번째 맵에서 `@`부터 금화 `$` 두 개까지 각각 몇 걸음인지 출력하세요.
-- 입력: 없음
-- 출력:
-  ```text
-  (9, 2) 금화까지 11걸음
-  (2, 4) 금화까지 4걸음
-  ```
-- 조건: `Bfs`는 `@`에서 **한 번만** 부르고, 같은 `dist` 배열에서 두 금화 칸의 값을 읽습니다.
+```text
+#######
+#654#2#
+#7#321#
+#654#0#
+#######
+```
 
-**문제 3**
-- 문제: 13-6의 `ShowPath`를 고쳐, 경로를 찍은 맵 아래에 경로를 따라가는 방향을 글자로 출력하세요. 오른쪽은 `R`, 왼쪽은 `L`, 위는 `U`, 아래는 `D`입니다.
-- 입력: 없음. 첫 번째 맵
-- 출력: 맵 그림 아래에 `RRRRDDRRRRRD`처럼 12글자 한 줄
-- 조건: `path[i]`와 `path[i + 1]`의 `X`, `Y` 차이로 방향을 정합니다.
+<details><summary>정답</summary>
 
-### 정답 포인트
+13-4 코드에서 `Main`만 아래로 바꿉니다.
 
-- 문제 1: `Bfs(map, new Cell(5, 3))`. 시작이 바뀌면 거리 배열 전체가 바뀝니다. 가장 먼 칸은 왼쪽 가운데 `(1, 2)`의 `7`입니다.
-- 문제 2: `int[,] dist = Bfs(map, start, parent);` 뒤 `dist[2, 9]`와 `dist[4, 2]`를 출력합니다. BFS 한 번으로 **모든 칸**까지의 거리가 나온다는 점이 다음 장에서 중요합니다.
-- 문제 3: `for (int i = 0; i < path.Count - 1; i++)`에서 `int dx = path[i + 1].X - path[i].X;`, `int dy = path[i + 1].Y - path[i].Y;`를 구하고 `dx == 1`이면 `R`, `dx == -1`이면 `L`, `dy == -1`이면 `U`, `dy == 1`이면 `D`를 `Console.Write`합니다.
-- 공통: BFS는 시작 칸을 넣고 표시한 뒤, 꺼낸 칸의 이웃 중 갈 수 있고 처음인 칸에 거리와 부모를 적어 넣습니다. 경로는 도착 칸에서 부모를 따라 거꾸로 되짚습니다.
+```csharp
+    static void Main()
+    {
+        string[] lines =
+        {
+            "#######",
+            "#@..#.#",
+            "#.#...#",
+            "#...#.#",
+            "#######"
+        };
+        char[,] map = LoadMap(lines);
+
+        int[,] dist = Bfs(map, new Cell(5, 3));
+        PrintDistance(map, dist);
+    }
+```
+
+시작이 바뀌면 거리 배열 전체가 바뀝니다. 가장 먼 칸은 왼쪽 가운데 `(1, 2)`의 `7`입니다.
+
+</details>
+
+### 2. 금화까지의 걸음 수
+
+13-6의 첫 번째 맵에서 `@`부터 금화 `$` 두 개까지 각각 몇 걸음인지 출력하세요. `Bfs`는 `@`에서 **한 번만** 부르고, 같은 `dist` 배열에서 두 금화 칸의 값을 읽습니다.
+
+```text
+(9, 2) 금화까지 11걸음
+(2, 4) 금화까지 4걸음
+```
+
+<details><summary>정답</summary>
+
+13-6 코드에서 `Main`만 아래로 바꿉니다.
+
+```csharp
+    static void Main()
+    {
+        string[] lines =
+        {
+            "############",
+            "#@.....#...#",
+            "#.###..#.$.#",
+            "#...#......#",
+            "#.$.#....#>#",
+            "############"
+        };
+        char[,] map = LoadMap(lines);
+        Cell start = FindChar(map, '@');
+
+        Cell[,] parent = new Cell[map.GetLength(0), map.GetLength(1)];
+        int[,] dist = Bfs(map, start, parent);
+
+        Console.WriteLine($"(9, 2) 금화까지 {dist[2, 9]}걸음");
+        Console.WriteLine($"(2, 4) 금화까지 {dist[4, 2]}걸음");
+    }
+```
+
+BFS 한 번으로 시작 칸에서 **모든 칸**까지의 거리가 나옵니다. 칸마다 BFS를 다시 돌릴 필요가 없습니다.
+
+</details>
+
+### 3. 경로를 방향 글자로
+
+13-6의 `ShowPath`를 고쳐, 경로를 찍은 맵 아래에 경로를 따라가는 방향을 글자로 출력하세요. 오른쪽은 `R`, 왼쪽은 `L`, 위는 `U`, 아래는 `D`입니다. `path[i]`와 `path[i + 1]`의 `X`, `Y` 차이로 방향을 정합니다. 첫 번째 맵으로 실행합니다.
+
+```text
+############
+#@****.#...#
+#.###*.#.$.#
+#...#******#
+#.$.#....#>#
+############
+계단까지 12걸음
+RRRRDDRRRRRD
+```
+
+<details><summary>정답</summary>
+
+`ShowPath`의 마지막 줄 `Console.WriteLine($"계단까지 {dist[goal.Y, goal.X]}걸음");` 아래에 이어서 넣고, `Main`에서는 첫 번째 맵으로만 `ShowPath`를 부릅니다.
+
+```csharp
+        for (int i = 0; i < path.Count - 1; i++)
+        {
+            int dx = path[i + 1].X - path[i].X;
+            int dy = path[i + 1].Y - path[i].Y;
+            if (dx == 1)
+            {
+                Console.Write('R');
+            }
+            else if (dx == -1)
+            {
+                Console.Write('L');
+            }
+            else if (dy == -1)
+            {
+                Console.Write('U');
+            }
+            else if (dy == 1)
+            {
+                Console.Write('D');
+            }
+        }
+        Console.WriteLine();
+```
+
+경로 칸이 13개이므로 이웃한 두 칸의 쌍은 12개이고, 글자도 걸음 수와 같은 12개입니다.
+
+</details>
 
 ---
 
