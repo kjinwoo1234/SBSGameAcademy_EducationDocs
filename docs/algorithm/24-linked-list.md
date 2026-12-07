@@ -258,7 +258,7 @@ class Program
 **코드 해석**
 - 24-3의 `while (current != null)`과 달리 여기서는 `while (current.Next != null)`입니다. 마지막 노드에서 멈춰야 그 노드의 `Next`를 바꿀 수 있기 때문입니다.
 - 첫 `AddLast(10)`은 리스트가 비어 있어 `head = newNode;`로 끝납니다.
-- 노드가 `n`개이면 끝까지 가는 데 `n`번 걸리므로 O(n)입니다. 마지막 노드를 가리키는 `tail` 필드를 하나 더 두면 O(1)로 줄일 수 있고, 24-8의 `LinkedList<T>`가 그렇게 만들어져 있습니다.
+- 노드가 `n`개이면 끝까지 가는 데 `n`번 걸리므로 O(n)입니다. 마지막 노드를 가리키는 `tail` 필드를 하나 더 두면 O(1)로 줄일 수 있습니다. 24-8의 `LinkedList<T>`도 맨 뒤 노드를 바로 찾을 수 있게 만들어져 있습니다.
 
 ### 24-5 찾기
 
@@ -474,7 +474,7 @@ False
 | 하는 일 | 배열·`List<T>` | 연결 리스트 |
 |---|---|---|
 | `k`번째 값 읽기 | O(1). 번호로 바로 감 | O(n). 앞에서부터 따라감 |
-| 맨 앞에 넣기·빼기 | O(n). 모두 옮김 | O(1). 화살표 두 개 |
+| 맨 앞에 넣기·빼기 | O(n). 모두 옮김 | O(1). 화살표만 바꿈 |
 | 맨 뒤에 넣기 | 대부분 O(1) | `tail`이 있으면 O(1) |
 | 아는 노드 바로 뒤에 넣기·지우기 | O(n). 뒤쪽을 옮김 | O(1). 화살표만 바꿈 |
 | 값 찾기 | O(n). 정렬했으면 이진 탐색 O(log n) | O(n). 이진 탐색 불가 |
@@ -484,7 +484,7 @@ False
 
 ### 24-8 C#의 `LinkedList<T>`
 
-C#에는 연결 리스트가 **`LinkedList<T>`**로 이미 들어 있습니다. `using System.Collections.Generic;`이 필요하고, 앞뒤 넣기는 `AddFirst(값)`, `AddLast(값)`, 앞뒤 빼기는 `RemoveFirst()`, `RemoveLast()`입니다. 맨 앞과 맨 뒤 노드는 `First`, `Last` 속성으로 얻고, 노드의 값은 `.Value`로 읽습니다. 24-4에서 말한 `tail`을 안에서 기억하므로 앞뒤 넣기·빼기가 모두 O(1)입니다. 번호로 읽는 `list[0]` 같은 문법은 없습니다.
+C#에는 연결 리스트가 **`LinkedList<T>`**로 이미 들어 있습니다. `using System.Collections.Generic;`이 필요하고, 앞뒤 넣기는 `AddFirst(값)`, `AddLast(값)`, 앞뒤 빼기는 `RemoveFirst()`, `RemoveLast()`입니다. 맨 앞과 맨 뒤 노드는 `First`, `Last` 속성으로 얻고, 노드의 값은 `.Value`로 읽습니다. 맨 뒤 노드를 바로 찾을 수 있고, 노드마다 다음 노드뿐 아니라 앞 노드를 가리키는 화살표도 들고 있습니다. 그래서 맨 뒤를 뺄 때도 앞 노드를 찾으러 처음부터 따라갈 필요가 없어 앞뒤 넣기·빼기가 모두 O(1)입니다. 번호로 읽는 `list[0]` 같은 문법은 없습니다.
 
 화면에 최근 전투 메시지 3줄만 남기는 로그를 만들어 봅시다. 새 메시지는 뒤에 넣고, 3줄을 넘으면 가장 오래된 맨 앞 줄을 뺍니다. 아래를 실행해 오래된 메시지부터 사라지는지 확인해 보세요.
 
@@ -540,45 +540,239 @@ class Program
 
 > **Unity에서는** 게임 코드의 목록 대부분을 `List<T>`로 씁니다. `LinkedList<T>`는 위의 메시지 로그처럼 앞뒤에서 자주 넣고 빼는 곳에 가끔 씁니다. 연결 리스트의 "객체가 다른 객체를 가리킨다"는 생각은 오히려 Unity 곳곳에 있습니다. Hierarchy 창에서 오브젝트마다 부모 `Transform`을 가리키고, 부모는 자식들을 가리킵니다.
 
-이 장에서는 노드, 앞뒤 넣기, 찾기, 지우기, `LinkedList<T>`까지입니다. 노드 하나가 다음 노드 **여러 개**를 가리키는 트리와 그래프는 다음 장에서 배웁니다.
+## 연습문제
 
-### 연습문제
+### 1. 모든 값의 합
 
-**문제 1**
-- 문제: 24-6의 `MyLinkedList`에 모든 노드 값의 합을 돌려주는 `public int Sum()`을 추가하세요.
-- 입력: 없음. `AddLast`로 `10`, `20`, `30`, `40`
-- 출력: `합: 100`
-- 조건: `head`부터 `while (current != null)`로 따라가며 더하기
+24-6의 `MyLinkedList`에 모든 노드 값의 합을 돌려주는 `public int Sum()`을 추가하세요. `AddLast`로 `10`, `20`, `30`, `40`을 넣은 뒤 합을 출력합니다. `head`부터 `while (current != null)`로 따라가며 더합니다.
 
-**문제 2**
-- 문제: 값 `target`인 노드 **바로 뒤**에 새 값을 넣는 `public bool InsertAfter(int target, int value)`를 추가하세요. `target`이 없으면 `false`를 돌려줍니다.
-- 입력: 없음. `10 20 30 40`인 리스트에서 `InsertAfter(30, 35)`, 그다음 `InsertAfter(99, 1)`
-- 출력:
-  ```text
-  10 20 30 35 40 (개수 5)
-  False
-  ```
-- 조건: `Find`로 노드를 찾고, 새 노드의 `Next`를 먼저 정한 뒤 찾은 노드의 `Next`를 바꿀 것
+```text
+합: 100
+```
 
-**문제 3**
-- 문제: 턴 순서를 `LinkedList<string>`으로 관리하세요. 매 턴 맨 앞 캐릭터가 행동하고 맨 뒤로 갑니다. 5턴을 출력하세요.
-- 입력: 없음. 처음 순서 `전사`, `마법사`, `궁수`
-- 출력:
-  ```text
-  1턴: 전사
-  2턴: 마법사
-  3턴: 궁수
-  4턴: 전사
-  5턴: 마법사
-  ```
-- 조건: `First.Value`로 읽고, `RemoveFirst()` 뒤 `AddLast()`
+<details><summary>정답</summary>
 
-### 정답 포인트
+```csharp
+using System;
 
-- 문제 1: `int sum = 0; Node current = head; while (current != null) { sum += current.Value; current = current.Next; } return sum;`
-- 문제 2: `Node found = Find(target); if (found == null) return false; Node newNode = new Node(value); newNode.Next = found.Next; found.Next = newNode; count++; return true;` 두 화살표의 순서를 바꾸면 뒤쪽 노드를 잃는다
-- 문제 3: `string who = order.First.Value; order.RemoveFirst(); order.AddLast(who);`를 5번 반복하며 출력
-- 공통: 연결 리스트 코드는 "화살표를 바꾸는 순서"와 "`null` 검사" 두 가지가 전부다. 그림을 먼저 그리고 코드로 옮긴다
+class Node
+{
+    public int Value;
+    public Node Next;
+
+    public Node(int value)
+    {
+        Value = value;
+    }
+}
+
+class MyLinkedList
+{
+    Node head;
+    int count;
+
+    public void AddLast(int value)
+    {
+        Node newNode = new Node(value);
+        count++;
+
+        if (head == null)
+        {
+            head = newNode;
+            return;
+        }
+
+        Node current = head;
+        while (current.Next != null)
+        {
+            current = current.Next;
+        }
+        current.Next = newNode;
+    }
+
+    public int Sum()
+    {
+        int sum = 0;
+        Node current = head;
+        while (current != null)
+        {
+            sum += current.Value;
+            current = current.Next;
+        }
+        return sum;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        MyLinkedList list = new MyLinkedList();
+        list.AddLast(10);
+        list.AddLast(20);
+        list.AddLast(30);
+        list.AddLast(40);
+        Console.WriteLine($"합: {list.Sum()}");
+    }
+}
+```
+
+`Print`의 따라가기 `while`에서 출력 대신 `sum += current.Value;`로 더합니다. 정답 코드에는 이 문제에 필요한 메서드만 남겼습니다.
+
+</details>
+
+### 2. 찾은 노드 뒤에 넣기
+
+값 `target`인 노드 **바로 뒤**에 새 값을 넣는 `public bool InsertAfter(int target, int value)`를 추가하세요. `target`이 없으면 `false`를 돌려줍니다. `10 20 30 40`인 리스트에서 `InsertAfter(30, 35)`를 한 뒤 출력하고, 그다음 `InsertAfter(99, 1)`의 결과를 출력합니다. `Find`로 노드를 찾고, 새 노드의 `Next`를 먼저 정한 뒤 찾은 노드의 `Next`를 바꿉니다.
+
+```text
+10 20 30 35 40 (개수 5)
+False
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+class Node
+{
+    public int Value;
+    public Node Next;
+
+    public Node(int value)
+    {
+        Value = value;
+    }
+}
+
+class MyLinkedList
+{
+    Node head;
+    int count;
+
+    public void AddLast(int value)
+    {
+        Node newNode = new Node(value);
+        count++;
+
+        if (head == null)
+        {
+            head = newNode;
+            return;
+        }
+
+        Node current = head;
+        while (current.Next != null)
+        {
+            current = current.Next;
+        }
+        current.Next = newNode;
+    }
+
+    public Node Find(int value)
+    {
+        Node current = head;
+        while (current != null)
+        {
+            if (current.Value == value)
+            {
+                return current;
+            }
+            current = current.Next;
+        }
+        return null;
+    }
+
+    public bool InsertAfter(int target, int value)
+    {
+        Node found = Find(target);
+        if (found == null)
+        {
+            return false;
+        }
+
+        Node newNode = new Node(value);
+        newNode.Next = found.Next;
+        found.Next = newNode;
+        count++;
+        return true;
+    }
+
+    public void Print()
+    {
+        Node current = head;
+        while (current != null)
+        {
+            Console.Write(current.Value + " ");
+            current = current.Next;
+        }
+        Console.WriteLine($"(개수 {count})");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        MyLinkedList list = new MyLinkedList();
+        list.AddLast(10);
+        list.AddLast(20);
+        list.AddLast(30);
+        list.AddLast(40);
+
+        list.InsertAfter(30, 35);
+        list.Print();
+        Console.WriteLine(list.InsertAfter(99, 1));
+    }
+}
+```
+
+`found.Next = newNode;`를 먼저 하면 원래 `found` 뒤에 있던 40 노드를 가리키는 화살표가 사라져 40을 잃습니다. 그래서 `newNode.Next = found.Next;`가 먼저입니다.
+
+</details>
+
+### 3. 돌아가는 턴 순서
+
+턴 순서를 `LinkedList<string>`으로 관리하세요. 처음 순서는 `전사`, `마법사`, `궁수`입니다. 매 턴 맨 앞 캐릭터가 행동하고 맨 뒤로 갑니다. 5턴을 출력하세요. `First.Value`로 읽고, `RemoveFirst()` 뒤 `AddLast()`를 합니다.
+
+```text
+1턴: 전사
+2턴: 마법사
+3턴: 궁수
+4턴: 전사
+5턴: 마법사
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        LinkedList<string> order = new LinkedList<string>();
+        order.AddLast("전사");
+        order.AddLast("마법사");
+        order.AddLast("궁수");
+
+        for (int turn = 1; turn <= 5; turn++)
+        {
+            string who = order.First.Value;
+            Console.WriteLine($"{turn}턴: {who}");
+            order.RemoveFirst();
+            order.AddLast(who);
+        }
+    }
+}
+```
+
+맨 앞 값을 `who`에 먼저 담아 두어야 `RemoveFirst()`로 뺀 뒤에도 `AddLast(who)`로 다시 넣을 수 있습니다.
+
+</details>
 
 ---
 
