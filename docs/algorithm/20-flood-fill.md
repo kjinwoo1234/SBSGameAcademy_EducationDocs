@@ -295,7 +295,7 @@ class Program
 
 ### 20-5 재귀가 너무 깊을 때
 
-지금까지의 맵은 작았습니다. 벽이 하나도 없는 넓은 들판을 칠하면 어떻게 될까요? `Fill`은 위쪽부터 부르므로 한 방향으로 계속 들어가며 거의 모든 칸이 호출 스택에 쌓입니다. 가로세로 1000칸이면 칸이 100만 개이고, 쌓이는 호출도 수십만 개가 됩니다. Chapter 19-8의 `Sum(1000000)`과 같은 상황입니다.
+지금까지의 맵은 작았습니다. 벽이 하나도 없는 넓은 들판을 칠하면 어떻게 될까요? `Fill`은 위쪽부터 부르므로 한 방향으로 계속 들어가며 거의 모든 칸이 호출 스택에 쌓입니다. 가로세로 1000칸이면 칸이 100만 개이고, 들판을 지그재그로 한 번에 훑으며 내려가므로 쌓이는 호출도 100만 개에 이릅니다. Chapter 19-8의 `Sum(1000000)`과 같은 상황입니다.
 
 아래를 실행하면 50칸 들판은 칠해지고, 1000칸 들판에서 프로그램이 멈춥니다.
 
@@ -468,65 +468,322 @@ class Program
 
 > **Unity에서는** 2D 타일맵을 다루는 `Tilemap`에 `FloodFill(위치, 타일)` 메서드가 있어 에디터의 채우기 도구와 같은 일을 합니다. 이 장처럼 직접 만든 플러드 필은 칠하기보다 판정에 더 자주 씁니다. "플레이어와 같은 방에 있는 적을 모두 깨우기", "자동 생성한 던전의 바닥이 모두 이어졌는지 확인하기" 같은 일입니다.
 
-이 장에서는 재귀 플러드 필, 방문 표시, 방 개수 세기, `Stack`으로 바꾸기까지입니다. 플러드 필에서 칸을 처리하는 순서가 "깊이 먼저"인지 "넓이 먼저"인지는 Chapter 25의 DFS와 BFS에서 다시 정리합니다. 다음 장에서는 점수표를 순서대로 늘어놓는 정렬을 배웁니다.
+플러드 필에서 칸을 처리하는 순서가 "깊이 먼저"인지 "넓이 먼저"인지는 Chapter 25의 DFS와 BFS에서 다시 정리합니다.
 
-### 연습문제
+## 연습문제
 
-**문제 1**
-- 문제: 아래 맵에서 `(4, 2)` 칸부터 `.`을 `o`로 칠한 맵을 출력하세요.
-- 입력: 없음. 맵은 코드에 `string[]`로 적습니다.
-  ```text
-  #######
-  #..#..#
-  #..#..#
-  #######
-  ```
-- 출력:
-  ```text
-  #######
-  #..#oo#
-  #..#oo#
-  #######
-  ```
-- 조건: 20-2의 `LoadMap`, `PrintMap`, `Fill`을 그대로 사용
+### 1. 오른쪽 방만 칠하기
 
-**문제 2**
-- 문제: 20-1의 맵에서 바닥 덩어리마다 다른 글자로 칠하세요. 처음 찾은 방은 `A`, 다음은 `B`, 그다음은 `C`입니다.
-- 입력: 없음
-- 출력:
-  ```text
-  ##########
-  #AAAA#BBB#
-  #AAAA#BBB#
-  ######B###
-  #CC#BBBBB#
-  ##########
-  ```
-- 조건: `char[] labels = { 'A', 'B', 'C' };`를 두고, 20-4처럼 맵을 훑다가 `.`을 만나면 `Fill(map, x, y, '.', labels[rooms])` 후 `rooms++`. `visited` 배열은 쓰지 않음
+아래 맵에서 `(4, 2)` 칸부터 `.`을 `o`로 칠한 맵을 출력하세요. 입력은 없고, 맵은 코드에 `string[]`로 적습니다. 20-2의 `LoadMap`, `PrintMap`, `Fill`을 그대로 사용합니다.
 
-**문제 3**
-- 문제: `~`는 바다, `.`는 땅입니다. 섬의 개수와 가장 큰 섬의 칸 수를 출력하세요.
-- 입력: 없음
-  ```text
-  ~~~~~~~~
-  ~..~~~.~
-  ~.~~~...
-  ~~~..~~~
-  ~~~...~.
-  ```
-- 출력:
-  ```text
-  섬 개수: 4
-  가장 큰 섬: 5칸
-  ```
-- 조건: 재귀를 쓰지 말고 20-6의 `FillWithStack`으로 칠하며 칸 수를 받기. 맵 밖 검사를 빠뜨리지 말 것
+```text
+#######
+#..#..#
+#..#..#
+#######
+```
 
-### 정답 포인트
+```text
+#######
+#..#oo#
+#..#oo#
+#######
+```
 
-- 문제 1: `Fill(map, 4, 2, '.', 'o');` 후 `PrintMap(map);`. 가운데 `#` 줄에 막혀 왼쪽 방은 그대로 남는다
-- 문제 2: 이미 칠한 방은 `.`이 아니므로 다시 만나도 건너뛴다. 칠하기가 방문 표시를 대신한다
-- 문제 3: `if (map[y, x] == '.') { islands++; int size = FillWithStack(map, x, y, '.', '#'); if (size > biggest) biggest = size; }`
-- 공통: 플러드 필은 "범위 밖 검사 → 처리할 칸인지 검사 → 표시 → 이웃 4칸"의 네 줄이다. 맵이 크면 재귀 대신 `Stack`
+<details><summary>정답</summary>
+
+`Main`에서 `Fill(map, 4, 2, '.', 'o');` 후 `PrintMap(map);`을 부릅니다. 가운데 `#` 줄에 막혀 왼쪽 방은 그대로 남습니다.
+
+```csharp
+using System;
+
+class Program
+{
+    static char[,] LoadMap(string[] lines)
+    {
+        int height = lines.Length;
+        int width = lines[0].Length;
+        char[,] map = new char[height, width];
+
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                map[y, x] = lines[y][x];
+            }
+        }
+        return map;
+    }
+
+    static void PrintMap(char[,] map)
+    {
+        for (int y = 0; y < map.GetLength(0); y++)
+        {
+            for (int x = 0; x < map.GetLength(1); x++)
+            {
+                Console.Write(map[y, x]);
+            }
+            Console.WriteLine();
+        }
+    }
+
+    static void Fill(char[,] map, int x, int y, char from, char to)
+    {
+        if (x < 0 || y < 0 || x >= map.GetLength(1) || y >= map.GetLength(0))
+        {
+            return;
+        }
+        if (map[y, x] != from)
+        {
+            return;
+        }
+
+        map[y, x] = to;
+        Fill(map, x, y - 1, from, to);
+        Fill(map, x, y + 1, from, to);
+        Fill(map, x - 1, y, from, to);
+        Fill(map, x + 1, y, from, to);
+    }
+
+    static void Main()
+    {
+        string[] lines =
+        {
+            "#######",
+            "#..#..#",
+            "#..#..#",
+            "#######"
+        };
+        char[,] map = LoadMap(lines);
+
+        Fill(map, 4, 2, '.', 'o');
+        PrintMap(map);
+    }
+}
+```
+
+</details>
+
+### 2. 방마다 다른 글자로 칠하기
+
+20-1의 맵에서 바닥 덩어리마다 다른 글자로 칠하세요. 처음 찾은 방은 `A`, 다음은 `B`, 그다음은 `C`입니다. 입력은 없습니다. `char[] labels = { 'A', 'B', 'C' };`를 두고, 20-4처럼 맵을 훑다가 `.`을 만나면 `Fill(map, x, y, '.', labels[rooms])` 후 `rooms++` 합니다. `visited` 배열은 쓰지 않습니다.
+
+```text
+##########
+#AAAA#BBB#
+#AAAA#BBB#
+######B###
+#CC#BBBBB#
+##########
+```
+
+<details><summary>정답</summary>
+
+이미 칠한 방은 `.`이 아니므로 다시 만나도 건너뜁니다. 칠하기가 방문 표시를 대신합니다. `LoadMap`, `PrintMap`, `Fill`은 문제 1과 같고 `Main`만 바뀝니다.
+
+```csharp
+using System;
+
+class Program
+{
+    static char[,] LoadMap(string[] lines)
+    {
+        int height = lines.Length;
+        int width = lines[0].Length;
+        char[,] map = new char[height, width];
+
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                map[y, x] = lines[y][x];
+            }
+        }
+        return map;
+    }
+
+    static void PrintMap(char[,] map)
+    {
+        for (int y = 0; y < map.GetLength(0); y++)
+        {
+            for (int x = 0; x < map.GetLength(1); x++)
+            {
+                Console.Write(map[y, x]);
+            }
+            Console.WriteLine();
+        }
+    }
+
+    static void Fill(char[,] map, int x, int y, char from, char to)
+    {
+        if (x < 0 || y < 0 || x >= map.GetLength(1) || y >= map.GetLength(0))
+        {
+            return;
+        }
+        if (map[y, x] != from)
+        {
+            return;
+        }
+
+        map[y, x] = to;
+        Fill(map, x, y - 1, from, to);
+        Fill(map, x, y + 1, from, to);
+        Fill(map, x - 1, y, from, to);
+        Fill(map, x + 1, y, from, to);
+    }
+
+    static void Main()
+    {
+        string[] lines =
+        {
+            "##########",
+            "#....#...#",
+            "#....#...#",
+            "######.###",
+            "#..#.....#",
+            "##########"
+        };
+        char[,] map = LoadMap(lines);
+        char[] labels = { 'A', 'B', 'C' };
+        int rooms = 0;
+
+        for (int y = 0; y < map.GetLength(0); y++)
+        {
+            for (int x = 0; x < map.GetLength(1); x++)
+            {
+                if (map[y, x] == '.')
+                {
+                    Fill(map, x, y, '.', labels[rooms]);
+                    rooms++;
+                }
+            }
+        }
+
+        PrintMap(map);
+    }
+}
+```
+
+</details>
+
+### 3. 섬 세기
+
+`~`는 바다, `.`는 땅입니다. 아래 맵에서 섬의 개수와 가장 큰 섬의 칸 수를 출력하세요. 입력은 없습니다. 재귀를 쓰지 말고 20-6의 `FillWithStack`으로 칠하며 칸 수를 받습니다. 맵 밖 검사를 빠뜨리지 않습니다.
+
+```text
+~~~~~~~~
+~..~~~.~
+~.~~~...
+~~~..~~~
+~~~...~.
+```
+
+```text
+섬 개수: 4
+가장 큰 섬: 5칸
+```
+
+<details><summary>정답</summary>
+
+땅 `.`을 만날 때마다 섬을 하나 세고, `FillWithStack`으로 그 섬을 `#`으로 칠하며 칸 수를 받습니다. 오른쪽 끝 `(7, 2)`, `(7, 4)` 같은 칸은 이웃이 맵 밖이므로 맵 밖 검사가 꼭 필요합니다.
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+struct Cell
+{
+    public int X;
+    public int Y;
+
+    public Cell(int x, int y)
+    {
+        X = x;
+        Y = y;
+    }
+}
+
+class Program
+{
+    static char[,] LoadMap(string[] lines)
+    {
+        char[,] map = new char[lines.Length, lines[0].Length];
+        for (int y = 0; y < lines.Length; y++)
+        {
+            for (int x = 0; x < lines[0].Length; x++)
+            {
+                map[y, x] = lines[y][x];
+            }
+        }
+        return map;
+    }
+
+    static int FillWithStack(char[,] map, int startX, int startY, char from, char to)
+    {
+        int painted = 0;
+        Stack<Cell> stack = new Stack<Cell>();
+        stack.Push(new Cell(startX, startY));
+
+        while (stack.Count > 0)
+        {
+            Cell c = stack.Pop();
+
+            if (c.X < 0 || c.Y < 0 || c.X >= map.GetLength(1) || c.Y >= map.GetLength(0))
+            {
+                continue;
+            }
+            if (map[c.Y, c.X] != from)
+            {
+                continue;
+            }
+
+            map[c.Y, c.X] = to;
+            painted++;
+            stack.Push(new Cell(c.X, c.Y - 1));
+            stack.Push(new Cell(c.X, c.Y + 1));
+            stack.Push(new Cell(c.X - 1, c.Y));
+            stack.Push(new Cell(c.X + 1, c.Y));
+        }
+        return painted;
+    }
+
+    static void Main()
+    {
+        string[] lines =
+        {
+            "~~~~~~~~",
+            "~..~~~.~",
+            "~.~~~...",
+            "~~~..~~~",
+            "~~~...~."
+        };
+        char[,] map = LoadMap(lines);
+        int islands = 0;
+        int biggest = 0;
+
+        for (int y = 0; y < map.GetLength(0); y++)
+        {
+            for (int x = 0; x < map.GetLength(1); x++)
+            {
+                if (map[y, x] == '.')
+                {
+                    islands++;
+                    int size = FillWithStack(map, x, y, '.', '#');
+                    if (size > biggest)
+                    {
+                        biggest = size;
+                    }
+                }
+            }
+        }
+
+        Console.WriteLine($"섬 개수: {islands}");
+        Console.WriteLine($"가장 큰 섬: {biggest}칸");
+    }
+}
+```
+
+</details>
 
 ---
 
