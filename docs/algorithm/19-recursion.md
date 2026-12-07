@@ -52,7 +52,7 @@ class Program
 **코드 해석**
 - `CountDown(n - 1)`이 재귀 호출입니다. `CountDown` 안에서 `CountDown`을 부르는데, 이번에는 1 작은 수를 넘깁니다.
 - `CountDown(3)` 안에서 `CountDown(2)`, 그 안에서 `CountDown(1)`, 그 안에서 `CountDown(0)`이 차례로 불립니다.
-- `n == 0`일 때는 더 부르지 않고 `return`으로 끝냅니다. 이 멈추는 자리를 다음 소절에서 자세히 봅니다.
+- `n == 0`일 때는 더 부르지 않고 `return`으로 끝냅니다. 이 자리가 있어서 호출이 끝없이 이어지지 않습니다.
 
 ### 19-2 종료 조건
 
@@ -256,7 +256,7 @@ class Program
 
 ### 19-6 중복 계산과 호출 횟수
 
-`Fib(5)`가 무엇을 부르는지 그려 봅시다. 같은 줄의 들여쓰기가 같으면 같은 깊이입니다.
+`Fib(5)`가 무엇을 부르는지 그려 봅시다. 들여쓰기가 같은 줄은 같은 깊이입니다.
 
 ```text
 Fib(5)
@@ -315,7 +315,7 @@ Fib(30) = 832040, 호출 1664079번
 **코드 해석**
 - `calls++`를 메서드 맨 앞에 두었으므로 `Fib`가 불릴 때마다 1씩 늘어납니다.
 - 매 측정 전에 `calls = 0;`으로 되돌려 각 `n`의 호출 횟수만 셉니다.
-- `n`이 10 늘 때마다 호출이 100배 넘게 늘었습니다. `Fib(50)`은 호출이 250억 번을 넘어 한참을 기다려야 합니다. Chapter 02의 O(n²)보다도 훨씬 빠르게 늘어나는 모양입니다.
+- `Fib(10)`부터는 `n`이 10 늘 때마다 호출이 100배 넘게 늘었습니다. `Fib(50)`은 호출이 250억 번을 넘어 한참을 기다려야 합니다. Chapter 02의 O(n²)보다도 훨씬 빠르게 늘어나는 모양입니다.
 
 ### 19-7 배열에 기억해 두기
 
@@ -372,7 +372,7 @@ Fib(90) = 2880067194370816120, 호출 177번
 **코드 해석**
 - `memo = new long[n + 1];`은 0번부터 `n`번까지 칸을 만듭니다. C# 배열의 새 칸은 모두 `0`입니다.
 - `if (memo[n] != 0) return memo[n];`이 "적어 둔 답이 있으면 바로 돌려준다"입니다. 이 줄 덕분에 같은 `n`은 한 번만 계산합니다.
-- `Fib(30)`의 호출이 166만 번에서 57번으로 줄었습니다. 이전 코드로는 몇 년이 걸릴 `Fib(90)`도 177번 만에 끝납니다.
+- `Fib(30)`의 호출이 166만 번에서 57번으로 줄었습니다. 이전 코드로는 호출이 500경 번을 넘어 100년 넘게 걸릴 `Fib(90)`도 177번 만에 끝납니다.
 
 ### 19-8 StackOverflow
 
@@ -428,46 +428,135 @@ Repeated 19285 times:
 
 > **Unity에서는** Hierarchy 창의 오브젝트가 부모 아래 자식, 그 아래 또 자식으로 이어집니다. "이름이 `Hand`인 자식을 깊이와 상관없이 찾기"는 `transform.childCount`와 `transform.GetChild(i)`로 자식마다 같은 메서드를 다시 부르는 재귀로 만듭니다. 재귀 안에서 `Debug.Log`를 찍으며 따라가면 이 장의 들여쓰기 출력과 같은 모양을 볼 수 있습니다.
 
-이 장에서는 재귀의 종료 조건, 호출 스택, 팩토리얼·피보나치, 메모이제이션, 스택 오버플로까지입니다. 격자 맵에서 한 칸이 네 방향 이웃 칸으로 재귀를 뻗어 나가는 플러드 필은 다음 장에서 만듭니다.
+## 연습문제
 
-### 연습문제
+### 1. 거듭제곱
 
-**문제 1**
-- 문제: `b`를 `e`번 곱하는 `static long Power(long b, int e)`를 재귀로 만들어 `Power(2, 10)`과 `Power(3, 4)`를 출력하세요.
-- 입력: 없음
-- 출력:
-  ```text
-  1024
-  81
-  ```
-- 조건: 종료 조건은 `e == 0`이면 1. 재귀 호출은 `b * Power(b, e - 1)`
+`b`를 `e`번 곱하는 `static long Power(long b, int e)`를 재귀로 만들어 `Power(2, 10)`과 `Power(3, 4)`를 출력하세요. 종료 조건은 `e == 0`이면 1이고, 재귀 호출은 `b * Power(b, e - 1)`입니다.
 
-**문제 2**
-- 문제: Chapter 18-2의 자릿수 합을 재귀로 바꾸세요. `DigitSum(1234)`는 `4 + DigitSum(123)`입니다.
-- 입력: 없음. `DigitSum(1234)`와 `DigitSum(9999)`를 출력
-- 출력:
-  ```text
-  10
-  36
-  ```
-- 조건: `while` 없이 재귀로. 종료 조건은 `n == 0`이면 0
+```text
+1024
+81
+```
 
-**문제 3**
-- 문제: 계단을 한 번에 1칸이나 2칸씩 오를 때 `n`칸을 오르는 방법의 수 `Stairs(n)`을 구하세요. `Stairs(1) = 1`, `Stairs(2) = 2`, 그 뒤는 `Stairs(n - 1) + Stairs(n - 2)`입니다.
-- 입력: 없음. 10칸과 40칸
-- 출력:
-  ```text
-  10칸: 89가지
-  40칸: 165580141가지
-  ```
-- 조건: 19-7처럼 `long[] memo` 배열로 기억해 두기. 40칸이 바로 나와야 함
+<details><summary>정답</summary>
 
-### 정답 포인트
+```csharp
+using System;
 
-- 문제 1: `if (e == 0) return 1; return b * Power(b, e - 1);`
-- 문제 2: `if (n == 0) return 0; return n % 10 + DigitSum(n / 10);`
-- 문제 3: `if (n == 1) return 1; if (n == 2) return 2; if (memo[n] != 0) return memo[n]; memo[n] = Stairs(n - 1) + Stairs(n - 2); return memo[n];` 측정마다 `memo = new long[n + 1];`
-- 공통: 재귀는 "종료 조건"과 "더 작은 판으로 다시 부르기" 두 줄로 시작한다. 같은 값을 여러 번 부르면 메모, 너무 깊으면 반복문을 떠올린다
+class Program
+{
+    static long Power(long b, int e)
+    {
+        if (e == 0)
+        {
+            return 1;
+        }
+        return b * Power(b, e - 1);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(Power(2, 10));
+        Console.WriteLine(Power(3, 4));
+    }
+}
+```
+
+`Power(2, 10)`은 `Power(2, 0)`까지 11번 쌓였다가 1, 2, 4, …, 1024 순서로 곱하며 돌아옵니다.
+
+</details>
+
+### 2. 재귀로 자릿수 합
+
+Chapter 18-2의 자릿수 합을 `while` 없이 재귀로 바꾸세요. `DigitSum(1234)`는 `4 + DigitSum(123)`입니다. 종료 조건은 `n == 0`이면 0입니다. `DigitSum(1234)`와 `DigitSum(9999)`를 출력합니다.
+
+```text
+10
+36
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+class Program
+{
+    static int DigitSum(int n)
+    {
+        if (n == 0)
+        {
+            return 0;
+        }
+        return n % 10 + DigitSum(n / 10);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(DigitSum(1234));
+        Console.WriteLine(DigitSum(9999));
+    }
+}
+```
+
+`n % 10`이 마지막 자리, `n / 10`이 마지막 자리를 버린 더 작은 수입니다. 18-2의 `while` 한 바퀴가 재귀 호출 한 번이 됩니다.
+
+</details>
+
+### 3. 계단 오르기
+
+계단을 한 번에 1칸이나 2칸씩 오를 때 `n`칸을 오르는 방법의 수 `Stairs(n)`을 구하세요. `Stairs(1) = 1`, `Stairs(2) = 2`, 그 뒤는 `Stairs(n - 1) + Stairs(n - 2)`입니다. 19-7처럼 `long[] memo` 배열로 기억해 두어 40칸이 바로 나와야 합니다. 10칸과 40칸을 출력합니다.
+
+```text
+10칸: 89가지
+40칸: 165580141가지
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+class Program
+{
+    static long[] memo;
+
+    static long Stairs(int n)
+    {
+        if (n == 1)
+        {
+            return 1;
+        }
+        if (n == 2)
+        {
+            return 2;
+        }
+        if (memo[n] != 0)
+        {
+            return memo[n];
+        }
+
+        memo[n] = Stairs(n - 1) + Stairs(n - 2);
+        return memo[n];
+    }
+
+    static void Main()
+    {
+        int[] values = { 10, 40 };
+
+        foreach (int n in values)
+        {
+            memo = new long[n + 1];
+            Console.WriteLine($"{n}칸: {Stairs(n)}가지");
+        }
+    }
+}
+```
+
+19-7의 `Fib`와 종료 조건만 다릅니다. 측정마다 `memo = new long[n + 1];`로 새 배열을 만듭니다.
+
+</details>
 
 ---
 
