@@ -198,7 +198,7 @@ Chapter 02를 마친 뒤로 언리얼 엔진 과정 Chapter 25의 시험용 자�
 3. 원래 `H`의 **Pressed**에 붙어 있던 `Apply Damage`(Damaged Actor `Self`, Base Damage `10`)를 떼어 `Server_SelfDamage` 뒤에 연결한다.
 4. `H`의 **Pressed**에는 `Server_SelfDamage` 호출 노드를 연결한다.
 
-![1 H 키 Pressed에서 Server_SelfDamage 호출, 2 Server_SelfDamage 이벤트 뒤의 Apply Damage, 3 디테일 패널의 리플리케이트 서버에서 실행과 신뢰성 체크를 표시]()
+![1 H 키 Pressed에서 Server_SelfDamage 호출, 2 Server_SelfDamage 이벤트 뒤의 Apply Damage, 3 디테일 패널의 리플리케이트 서버에서 실행과 신뢰성 체크](./img/03-server-selfdamage-event.png)
 
 #### 노드 해석
 
@@ -570,7 +570,7 @@ PIE의 두 창은 한 컴퓨터 안에서 통신하므로 지연이 거의 0입�
 14. `FireInterval`을 `1.0`으로 바꾸고 클라이언트 창에서 연타해도 1초에 한 발만 나가는지 확인한 뒤 `0.2`로 되돌린다.
 15. 네트워크 에뮬레이션으로 지연을 150ms쯤 걸고 03-7의 표처럼 느껴지는지 확인한 뒤 끈다.
 
-![1 서버 창과 2 클라이언트 창에 같은 발사체 궤적, 3 두 창에서 함께 줄어든 체력바를 표시]()
+![클라이언트가 호스트를 쏜 두 번째 발사체: 1 서버 창의 발사체, 2 클라이언트 창의 같은 발사체, 3 첫 발에 맞아 줄어든 호스트 체력바](./img/03-projectile-two-windows.png)
 
 공격과 발사가 어느 컴퓨터에서 실행되는지를 `HasAuthority`와 `IsLocallyControlled`로 나눴습니다. Chapter 04에서는 이 구분의 바탕인 네트워크 롤을 로그로 직접 확인하고, 게임 규칙을 어느 클래스에 둘지 정합니다.
 

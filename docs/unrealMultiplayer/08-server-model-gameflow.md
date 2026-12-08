@@ -444,7 +444,7 @@ if (Remaining <= 0)
 
 - `GetPlayerControllerIterator()`는 서버에 있는 모든 플레이어 컨트롤러를 차례로 돌려줍니다. 호스트의 것과 참가자 복사본이 모두 들어 있습니다. 서버에서만 의미 있는 목록이라 게임모드에서 쓰기 알맞습니다. AI 컨트롤러는 들어 있지 않으므로 적은 저절로 빠집니다.
 - `FindTopScorer`는 점수가 가장 높은 플레이어의 컨트롤러를 돌려줍니다. 아무도 점수를 내지 못했거나 1등이 둘 이상이면 `nullptr`을 돌려주고, `EndGame(nullptr, false)`가 무승부로 끝냅니다.
-- `IsAnyPlayerAlive`는 쓰러지지 않은 플레이어가 한 명이라도 있는지 봅니다. Chapter 29의 `HandleDeath`가 플레이어 캐릭터를 `Destroy`하지 않고 멈추기만 하므로, 쓰러진 플레이어의 폰도 남아 있어 `IsDead()`로 구분합니다. `MyCharacter.h`는 언리얼 엔진 과정 Chapter 24에서 이미 포함했습니다.
+- `IsAnyPlayerAlive`는 쓰러지지 않은 플레이어가 한 명이라도 있는지 봅니다. Chapter 29의 `HandleDeath`가 플레이어 캐릭터를 `Destroy`하지 않고 멈추기만 하므로, 쓰러진 플레이어의 폰도 남아 있어 `IsDead()`로 구분합니다. `MyCharacter.h`는 언리얼 엔진 과정 Chapter 24에서 이미 포함했습니다. `MyCharacter.h`는 체력 컴포넌트를 앞선 선언으로만 알려 주므로, `IsDead()`를 부르려면 `MyGameMode.cpp` 위쪽에 `#include "HealthComponent.h"`를 더합니다. 빠뜨리면 정의되지 않은 형식 `UHealthComponent`를 썼다는 빌드 오류가 납니다.
 - `TickMatchTime` 안의 `ClearTimer`는 `EndGame`이 대신 하므로 지웁니다.
 
 #### 끝난 경기의 요청은 서버가 거절한다

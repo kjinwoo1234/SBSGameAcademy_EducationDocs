@@ -107,7 +107,7 @@ W 입력
 
 입력은 언리얼 엔진 과정 Chapter 22의 `IA_Attack`, Chapter 28의 `IA_Fire`와 같은 순서로 추가합니다.
 
-1. 콘텐츠 브라우저에서 `콘텐츠/ThirdPerson/Input/Actions` 폴더를 연다.
+1. 콘텐츠 브라우저에서 `콘텐츠/Input/Actions` 폴더를 연다.
 2. 빈 곳을 우클릭하고 **입력 → 입력 액션**을 골라 이름을 `IA_Sprint`로 짓는다. 값 타입은 `Digital (bool)` 그대로 둔다.
 3. `IMC_Default`를 열어 **매핑** 옆의 **+**를 누르고, 새 칸에 `IA_Sprint`를 고른 뒤 키를 **왼쪽 Shift**로 정하고 저장한다.
 4. 캐릭터 헤더에 액션 변수, 함수 두 개, 속도 값 두 개를 추가한다.
@@ -166,7 +166,7 @@ void AMyCharacter::StopSprint()
 
 1. 05-2의 지연을 켜고 플레이어 수 2, 리슨 서버로 실행한다.
 2. 클라이언트 창의 콘솔에 `p.NetShowCorrections 1`을 입력한다.
-3. 클라이언트 창에서 `W`와 `Shift`를 함께 누르고 달린다.
+3. 클라이언트 창에서 `W`와 `Shift`를 함께 누르고 달린다. 캡슐은 내 캐릭터 자리에 그려지므로 1인칭 카메라로 앞으로 달리면 카메라 뒤에 있어 잘 보이지 않는다. 캡슐을 보려면 `S`와 `Shift`로 뒤로 달린다.
 4. 출력 로그를 본다.
 5. 호스트 창에서 `W`와 `Shift`를 함께 누르고 달린다.
 
@@ -177,7 +177,7 @@ void AMyCharacter::StopSprint()
 
 로그에는 `Role=ROLE_AutonomousProxy MaxWalkSpeed=900`이 한 줄만 찍히고, `ROLE_Authority` 줄은 찍히지 않습니다. 서버의 그 캐릭터는 속도가 바뀐 적이 없다는 뜻입니다.
 
-![클라이언트 창에서 달릴 때 p.NetShowCorrections 캡슐이 그려진 화면. 번호 1 클라이언트가 예측한 위치의 캡슐, 2 서버가 보정한 위치의 캡슐 을 표시]()
+![클라이언트 창에서 달릴 때 p.NetShowCorrections 캡슐이 그려진 화면: 1 클라이언트가 예측한 위치의 캡슐, 2 서버가 보정한 위치의 캡슐](./img/05-sprint-corrections.png)
 
 무슨 일이 일어났는지 05-1의 흐름에 대 보면 다음과 같습니다.
 
@@ -342,7 +342,7 @@ DOREPLIFETIME_CONDITION(AMyCharacter, bIsSprinting, COND_SkipOwner);
 다른 클라이언트 ←── 위치 복제 ── 보간으로 튀어 나가는 모습
 ```
 
-1. `콘텐츠/ThirdPerson/Input/Actions`에 입력 액션 `IA_Dash`를 만든다. 값 타입은 `Digital (bool)`이다.
+1. `콘텐츠/Input/Actions`에 입력 액션 `IA_Dash`를 만든다. 값 타입은 `Digital (bool)`이다.
 2. `IMC_Default`에 매핑을 추가하고 `IA_Dash`에 `E` 키를 연결한 뒤 저장한다.
 3. 캐릭터 헤더에 추가한다.
 

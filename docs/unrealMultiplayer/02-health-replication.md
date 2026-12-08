@@ -29,7 +29,7 @@
 | 클라이언트 캐릭터가 함정(`BP_Trap`)을 밟는다 | 클라이언트 캐릭터가 번쩍인다 | 체력바가 그대로이고 번쩍이지도 않는다 |
 | 클라이언트 창에서 적(`BP_Enemy`)을 두 번 쏜다 | 적이 번쩍이지도 않고 멀쩡하다 | 적이 번쩍이지도 않고 멀쩡하다 |
 
-![1 호스트 창(Server), 2 클라이언트 창(Client), 3 호스트 창에서 번쩍이는 클라이언트 캐릭터, 4 클라이언트 창에서 그대로인 체력바 를 표시]()
+![1 호스트 창, 2 클라이언트 창, 3 호스트 창에서 번쩍이는 클라이언트 캐릭터, 4 클라이언트 창에서 그대로인 체력바](./img/02-before-fix-two-windows.png)
 
 어긋나는 이유는 컴퓨터마다 같은 캐릭터의 **복사본**이 따로 있고, 체력도 복사본마다 자기 `CurrentHealth`에 따로 들어 있기 때문입니다. 다만 엔진이 한쪽은 이미 막고 있습니다. 캐릭터 같은 폰은 서버가 아닌 컴퓨터에서 `TakeDamage`가 불리면 피해를 받지 않고 바로 `0`을 돌려주므로 `OnTakeAnyDamage`가 방송되지 않습니다. 그래서 클라이언트에서 누른 `H` 키와 클라이언트가 쏜 총은 클라이언트의 복사본에 `ApplyDamage`를 불러도 어느 창에서도 아무 일이 없습니다. 호스트가 쏜 총은 호스트에서 실행되니 호스트의 복사본만 깎이고 번쩍입니다. 함정은 두 컴퓨터 모두에서 오버랩이 일어나지만 피해는 호스트의 복사본에만 들어갑니다. 호스트에서 줄어든 체력이 클라이언트로 전달되지 않으니, 맞은 사람의 창에서는 체력바도 그대로이고 번쩍이지도 않습니다.
 
@@ -288,17 +288,17 @@ PracticeLog: Warning: UHealthComponent::OnRep_CurrentHealth(18) BP_ThirdPersonCh
 2. **Event Construct** 뒤의 `Cast To MyCharacter`에서 **Cast Failed** 실행 핀을 끌어 `Delay` 노드를 만든다.
 3. `Delay`의 **Duration**을 `0.2`로 한다.
 4. `Delay`의 **Completed** 핀을 `Cast To MyCharacter`의 입력 실행 핀에 연결한다. 한 입력 핀에 실행 선이 두 개 들어가도 된다.
-5. `Bind Event to On Health Changed` 뒤에 `HealthBar` 변수의 `Set Percent` 노드를 잇고, `Get Health Component`에서 꺼낸 `Get Health Percent`를 **In Percent**에 연결한다.
+5. `Bind Event to On Health Changed` 뒤의 `Handle Health Changed` 호출이 `Get Current Health`, `Get Max Health`를 받고 있는지 확인한다. Chapter 29에서 처음 값을 넣으려고 둔 노드이며, 그대로 둔다.
 6. **컴파일**하고 저장한다.
 
-![1 Event Construct, 2 Cast To MyCharacter의 Cast Failed 핀, 3 Duration 0.2인 Delay, 4 Completed에서 캐스트 입력으로 되돌아가는 선, 5 Bind 뒤의 Set Percent와 Get Health Percent 를 표시]()
+![1 Event Construct, 2 Cast To MyCharacter의 Cast Failed 핀, 3 Duration 0.2인 Delay, 4 Completed에서 캐스트 입력으로 되돌아가는 선, 5 Bind 뒤에 처음 값을 넣는 Handle Health Changed 호출](./img/02-healthbar-retry-graph.png)
 
 #### 노드 해석
 
 - `Get Owning Player Pawn`은 실행 핀이 없는 순수 노드라서 캐스트가 실행될 때마다 다시 계산됩니다. 0.2초 뒤 다시 캐스트할 때 그사이 폰이 도착했다면 이번에는 성공합니다.
 - 캐스트가 성공하면 **Cast Failed** 쪽으로 가지 않으므로 되풀이가 저절로 끝납니다. 폰이 끝내 오지 않는 위젯(예: 관전 화면)이 있다면 0.2초마다 시도만 계속할 뿐 멈추지는 않습니다.
 - `Delay`는 시간을 기다리는 노드라서 이벤트 그래프에서만 쓸 수 있습니다. 바인딩 함수나 일반 함수 안에서는 만들 수 없습니다.
-- 5번의 `Set Percent`는 처음 값을 맞추는 줄입니다. 등록하기 전에 이미 체력이 줄어 있었다면 방송을 놓쳤으므로 지금 값을 한 번 직접 읽어 넣습니다. Chapter 25에서 "처음 값은 등록할 때 직접 넣는다"고 한 것과 같은 이유입니다.
+- 5번의 `Handle Health Changed` 호출은 처음 값을 맞추는 줄입니다. 등록하기 전에 이미 체력이 줄어 있었다면 방송을 놓쳤으므로, 캐스트가 성공해 등록한 직후 지금 값을 한 번 직접 읽어 넣습니다. Chapter 25에서 "처음 값은 등록할 때 직접 넣는다"고 한 것과 같은 이유입니다.
 
 클라이언트 창에서 내 캐릭터가 함정을 밟을 때마다 체력바가 줄고, 호스트 창에서 내 캐릭터가 함정을 밟을 때도 호스트 창의 체력바가 줄면 성공입니다.
 
@@ -454,7 +454,7 @@ void ADamageVolume::OnBeginOverlap(UPrimitiveComponent* OverlappedComponent, AAc
 5. `CurrentHealth`에 `ReplicatedUsing = OnRep_CurrentHealth`를 붙이고, `GetLifetimeReplicatedProps`에서 `DOREPLIFETIME`으로 등록한다.
 6. `OnRep_CurrentHealth`에서 `OnHealthChanged`를 방송하고, `ReduceHealth`와 `OnRep_CurrentHealth`에 `PLOG`를 넣는다.
 7. 빌드하고 호스트 창에서 클라이언트 캐릭터를 쏴서 `Server` 줄과 `OnRep` 줄이 같은 값으로 찍히는지 확인한다.
-8. `WBP_HealthBar`의 **Cast Failed**에 `Delay`(0.2초) 되풀이를 넣고, 등록 뒤 `Set Percent`로 처음 값을 넣는다.
+8. `WBP_HealthBar`의 **Cast Failed**에 `Delay`(0.2초) 되풀이를 넣고, 등록 뒤 `Handle Health Changed` 호출로 처음 값을 넣는 줄은 그대로 둔다.
 9. 캐릭터의 `HandleHitFlash`를 `OnHealthChanged`에 등록하도록 바꾸고 `LastHealthPercent`로 줄었을 때만 번쩍이게 한다.
 10. `ADamageVolume`에 `bReplicates = true`와 `HasAuthority` 가드를 넣는다.
 11. 클라이언트 캐릭터로 함정을 밟아 두 창에서 함께 번쩍이고 클라이언트 창의 체력바가 줄어드는지, 회복 아이템을 먹으면 두 창에서 아이템이 사라지는지 확인한다.

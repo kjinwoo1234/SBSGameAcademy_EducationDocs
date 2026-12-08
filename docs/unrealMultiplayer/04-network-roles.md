@@ -155,7 +155,7 @@ void AMyCharacter::LogNetInfo()
 | `Client` (클라이언트) | 클라이언트의 캐릭터 | `ROLE_AutonomousProxy` | `ROLE_Authority` | false | true |
 | `Client` (클라이언트) | 호스트의 캐릭터 | `ROLE_SimulatedProxy` | `ROLE_Authority` | false | false |
 
-![출력 로그에 LogNetInfo 줄 네 개가 찍힌 화면. 번호 1 (ListenServer) 두 줄, 2 (Client) 두 줄, 3 Local=ROLE_AutonomousProxy가 찍힌 줄을 표시]()
+![출력 로그를 LogNetInfo로 거른 화면: 1 [ListenServer] 줄, 2 [Client] 줄, 3 Local=ROLE_AutonomousProxy가 찍힌 줄](./img/04-lognetinfo-output.png)
 
 표와 같은 네 줄이 나오면 성공입니다. 캐릭터 이름 끝의 번호는 창마다 다르게 붙을 수 있으니 이름보다 넷 모드와 `LocallyControlled`로 누구의 캐릭터인지 구분합니다.
 
@@ -164,7 +164,7 @@ void AMyCharacter::LogNetInfo()
 - 서버 줄의 Remote 칸은 "건너편 클라이언트에서 이 캐릭터가 무엇인가"입니다. 호스트의 캐릭터는 클라이언트 창에서 보기만 하는 캐릭터라 `ROLE_SimulatedProxy`입니다.
 - `HasAuthority()`는 `GetLocalRole() == ROLE_Authority`를 줄여 쓴 함수라서 Authority 칸과 Local 칸이 늘 함께 움직입니다.
 
-레벨에 언리얼 엔진 과정 Chapter 26의 `BP_Enemy`가 있으면 적의 줄도 두 줄 더 찍힙니다. 적은 서버의 AI 컨트롤러가 조종하므로 `[ListenServer]` 줄에서 `LocallyControlled=true`, `[Client]` 줄에서는 `ROLE_SimulatedProxy`로 나옵니다. "로컬에서 조종한다"는 사람에게만 해당하는 말이 아니라는 점을 기억해 둡니다.
+레벨에 언리얼 엔진 과정 Chapter 26의 `BP_Enemy`가 있으면 적 한 마리마다 두 줄씩 더 찍힙니다. 위 그림은 적 세 마리가 있는 레벨이라 열 줄입니다. 적은 서버의 AI 컨트롤러가 조종하므로 `[ListenServer]` 줄에서 `LocallyControlled=true`, `[Client]` 줄에서는 `ROLE_SimulatedProxy`로 나옵니다. "로컬에서 조종한다"는 사람에게만 해당하는 말이 아니라는 점을 기억해 둡니다.
 
 | 자주 하는 실수 | 고치는 법 |
 |---|---|
@@ -414,7 +414,7 @@ void AMyGameMode::TickMatchTime()
 2. 호스트 창을 클릭하고 `` ` `` 키(숫자 `1` 왼쪽)를 눌러 콘솔을 연 뒤 `DisplayAll MyGameState RemainingSeconds`를 입력하고 `Enter`를 누른다.
 3. 클라이언트 창을 클릭하고 같은 명령을 입력한다.
 
-![호스트 창과 클라이언트 창 왼쪽 위에 RemainingSeconds 값이 같은 숫자로 떠 있는 화면. 번호 1 호스트 창의 값, 2 클라이언트 창의 값을 표시]()
+![호스트 창과 클라이언트 창 위쪽에 RemainingSeconds 값이 같은 숫자로 떠 있는 화면: 1 호스트 창의 값, 2 클라이언트 창의 값](./img/04-remaining-seconds-two-windows.png)
 
 두 창 화면에 `RemainingSeconds` 값이 같은 숫자로 1초마다 줄어들면 성공입니다. 값이 `0`이 되면 숫자가 멈추고, 출력 로그에 `Time over`가 한 번 찍힙니다. 이 로그 줄을 보면 함수 이름이 `AMyGameMode::TickMatchTime`이므로 서버에서만 찍혔다는 것을 알 수 있습니다. 끝까지 기다리기 지루하면 `BP_MyGameMode`의 **Match Seconds**를 `5`로 낮춰 시험한 뒤 `120`으로 되돌립니다.
 

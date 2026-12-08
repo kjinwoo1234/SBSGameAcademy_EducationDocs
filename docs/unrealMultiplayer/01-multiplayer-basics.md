@@ -249,7 +249,7 @@ void AMyCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLife
 
 01-5의 `Ammo`를 키 하나로 줄여 봅니다. 언리얼 엔진 과정 Chapter 22에서 `IA_Attack`을 만든 것과 같은 순서입니다.
 
-1. `콘텐츠/ThirdPerson/Input/Actions`에 입력 액션 `IA_UseAmmo`를 만든다. 값 타입은 `Digital (bool)` 그대로 둔다.
+1. `콘텐츠/Input/Actions`에 입력 액션 `IA_UseAmmo`를 만든다. 값 타입은 `Digital (bool)` 그대로 둔다.
 2. `IMC_Default`를 열어 매핑을 추가하고 `IA_UseAmmo`에 **T** 키를 연결한 뒤 저장한다.
 3. 캐릭터 헤더의 `private:` 구역, 01-5에서 넣은 `Ammo` 아래에 입력 변수와 함수 다섯 개를 추가한다.
 

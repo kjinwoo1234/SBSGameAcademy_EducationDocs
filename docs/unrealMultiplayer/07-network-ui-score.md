@@ -14,7 +14,7 @@
 
 ### 07-1 UI는 요청하고, 결과는 나중에 온다
 
-Chapter 06의 로비를 넷 모드 **Play Standalone**, 플레이어 수 `2`로 실행해 봅니다. 왼쪽 창에서 **방 만들기**를 누르면 몇 초 동안 아무 변화가 없다가 갑자기 게임 레벨로 넘어갑니다. 오른쪽 창에서 **새로고침**을 눌러도 화면은 그대로이고, 방이 몇 개 찾아졌는지는 출력 로그를 열어야 알 수 있습니다. 실패해도 마찬가지입니다. 플레이어는 출력 로그를 볼 수 없으므로 버튼이 고장 났다고 생각하고 여러 번 누르게 됩니다.
+Chapter 06의 로비를 넷 모드 **Play Standalone**, 플레이어 수 `2`, 실행 방식 **독립형 게임**으로 실행해 봅니다. 왼쪽 창에서 **방 만들기**를 누르면 몇 초 동안 아무 변화가 없다가 갑자기 게임 레벨로 넘어갑니다. 오른쪽 창에서 **새로고침**을 눌러도 화면은 그대로이고, 방이 몇 개 찾아졌는지는 출력 로그를 열어야 알 수 있습니다. 실패해도 마찬가지입니다. 플레이어는 출력 로그를 볼 수 없으므로 버튼이 고장 났다고 생각하고 여러 번 누르게 됩니다.
 
 Chapter 06에서 본 대로 세션 함수는 **요청**과 **완료**가 따로입니다. `Host`는 "방을 만들어 달라"고 부탁만 하고 바로 돌아오며, 결과는 온라인 서비스가 일을 마친 뒤 `OnCreateSessionComplete`로 따로 옵니다. 이런 방식을 **비동기**(Asynchronous) 호출이라고 합니다. UI도 같은 구조를 따릅니다.
 
@@ -105,7 +105,7 @@ void UMyGameInstance::PrintSessionLog(const FString& Message)
 10. 변수 `StatusText`에서 `SetText (Text)` 노드를 만들고 `HandleLobbyStatus`의 실행 핀을 잇는다. `Message`를 **In Text**에 연결하면 문자열을 텍스트로 바꾸는 변환 노드가 저절로 끼어든다.
 11. 컴파일하고 저장한다.
 
-![1 Event Construct, 2 Cast To MyGameInstance, 3 Bind Event to On Lobby Status Changed, 4 HandleLobbyStatus 커스텀 이벤트, 5 StatusText SetText 를 표시]()
+![로비 상태 문구 그래프: 1 Event Construct, 2 Cast To MyGameInstance, 3 Bind Event to On Lobby Status Changed, 4 HandleLobbyStatus, 5 StatusText SetText. 오른쪽 끝은 07-3에서 붙이는 ServerListText](./img/07-lobby-status-graph.png)
 
 #### 노드 해석
 
@@ -113,7 +113,7 @@ void UMyGameInstance::PrintSessionLog(const FString& Message)
 - 등록은 위젯이 만들어질 때 한 번만 하면 되므로 **Event Construct**에 둡니다. 게임 인스턴스는 프로그램이 켜질 때 이미 만들어져 있으므로 이 캐스트는 실패할 일이 없습니다. 07-5에서 볼 게임 레벨의 폰이나 플레이어 스테이트와 다른 점입니다.
 - 커스텀 이벤트는 반드시 **Event** 핀을 끌어서 만듭니다. 그래야 핀 이름과 타입이 델리게이트 선언과 정확히 맞습니다.
 
-넷 모드 **Play Standalone**, 플레이어 수 `2`로 실행합니다. 한 창에서 **방 만들기**를 누르면 `StatusText`가 `Host: creating session ...`으로 바뀌었다가 `Host: session created, opening game level`로 바뀐 뒤 게임 레벨로 넘어가면 성공입니다. 서브시스템 설정 때문에 방 만들기가 실패하면 `Host: CreateSession failed`가 남아야 합니다.
+넷 모드 **Play Standalone**, 플레이어 수 `2`, 실행 방식 **독립형 게임**으로 실행합니다. 한 창에서 **방 만들기**를 누르면 `StatusText`가 `Host: creating session ...`으로 바뀌었다가 `Host: session created, opening game level`로 바뀐 뒤 게임 레벨로 넘어가면 성공입니다. 서브시스템 설정 때문에 방 만들기가 실패하면 `Host: CreateSession failed`가 남아야 합니다.
 
 | 증상 | 원인과 고치는 법 |
 |---|---|
@@ -218,7 +218,7 @@ void UMyGameInstance::OnFindSessionsComplete(bool bSuccess)
 
 ![로비 플레이 화면: 1 StatusText(Join: found 1 session(s)), 2 ServerListText((0) My Room (1/4)), 3 RoomIndex 스핀 박스, 4 참가 버튼 을 표시]()
 
-`LobbyMap`을 열고 넷 모드 **Play Standalone**, 플레이어 수 `2`로 실행합니다.
+`LobbyMap`을 열고 넷 모드 **Play Standalone**, 플레이어 수 `2`, 실행 방식 **독립형 게임**으로 실행합니다.
 
 1. 왼쪽 창에서 **방 만들기**를 눌러 `Lvl_ThirdPerson`으로 넘어가게 한다.
 2. 오른쪽 창에서 **새로고침**을 누른다. `Join: searching sessions`가 보이고 목록이 비는지 본다.
@@ -228,6 +228,7 @@ void UMyGameInstance::OnFindSessionsComplete(bool bSuccess)
 | 증상 | 원인과 고치는 법 |
 |---|---|
 | 언제나 `Join: found 0 session(s)` | 방을 만든 창이 아직 게임 레벨로 넘어가지 않았거나 방 만들기가 실패했다. 왼쪽 창의 문구부터 확인한다. 스팀 서브시스템을 켠 채 한 컴퓨터의 두 창으로 시험하면 같은 스팀 계정이라 서로 찾지 못하므로 Chapter 06의 `NULL` 서브시스템으로 시험한다 |
+| **방 만들기**를 누르면 두 창이 함께 게임 레벨로 넘어가고, 검색하면 언제나 0개다 | 실행 방식이 **독립형 게임**이 아니다. 에디터 프로세스 하나 안의 두 창은 온라인 서브시스템 하나를 같이 써서, 방 만들기 완료 방송을 두 창이 함께 받고 자기 방은 검색에 잡히지 않는다 |
 | 목록은 보이는데 **참가**를 눌러도 반응이 없다 | `RoomIndex`의 값이 목록 범위를 벗어났다. `Join`이 `IsValidIndex`에서 조용히 돌아간 것이다 |
 | 목록이 보였다가 바로 빈 칸이 된다 | 5번에서 `ServerListText`가 아닌 `StatusText`에 목록을 넣었거나, `Get Server List Text`를 방송보다 먼저 읽는 다른 곳이 있다 |
 
@@ -427,7 +428,7 @@ void AMyPlayerState::OnRep_KillScore()
 11. `Delay`의 **Completed** 핀을 `Cast To MyPlayerState`의 입력 실행 핀에 연결한다. **Then 1**에서 오는 선과 함께 실행 선 두 개가 들어간다.
 12. 컴파일하고 저장한다.
 
-![1 Event Construct 뒤의 Sequence, 2 Then 1 → Cast To MyPlayerState(Get Owning Player → Player State), 3 Bind Event to On Kill Score Changed와 처음 값 호출, 4 Cast Failed → Delay 0.2, 5 Completed에서 캐스트 입력으로 되돌아가는 선, 6 HandleKillScoreChanged → Format Text → SetText 를 표시]()
+![처치 점수 그래프: 1 Sequence, 2 Then 1에서 Cast To MyPlayerState, 3 Bind Event와 처음 값 호출, 4 Cast Failed에서 Delay 0.2, 5 Completed에서 캐스트로 되돌아가는 선, 6 HandleKillScoreChanged에서 Format Text와 SetText](./img/07-killscore-graph.png)
 
 #### 노드 해석
 
@@ -516,10 +517,10 @@ FString AMyGameState::GetScoreboardText() const
 4. 디테일 패널의 **텍스트** 옆 **바인드** 드롭다운에서 **바인딩 생성**을 고르고 함수 이름을 `GetScoreboard`로 바꾼다.
 5. 함수 안에서 `Get Game State`를 `Cast To MyGameState`에 잇고, **As My Game State**에서 `Get Scoreboard Text`를 꺼내 **Return Value**에 연결한다. 캐스트 성공 실행 핀을 Return Node에 잇는다.
 6. **Cast Failed** 쪽에는 Return Node를 하나 더 잇고 **Return Value**를 비워 둔다.
-7. 화면 위쪽 가운데에 **텍스트** `TimeText`를 추가하고, 같은 방법으로 바인딩 함수 `GetTimeText`를 만들어 Chapter 04의 `Get Remaining Seconds`를 **Return Value**에 연결한다. 숫자를 글자로 바꾸는 변환 노드가 저절로 끼어든다.
+7. 화면 위쪽 가운데에 **텍스트** `TimeText`를 추가하고, 같은 방법으로 바인딩 함수 `GetTimeText`를 만든다. 5~6번처럼 `Cast To MyGameState`까지 잇고, **As My Game State**에서 Chapter 04의 `Get Remaining Seconds`를 꺼내 **Return Value**에 연결한다. 숫자를 글자로 바꾸는 변환 노드가 저절로 끼어든다.
 8. 컴파일하고 저장한다.
 
-![플레이 화면: 1 왼쪽 위 체력바와 처치 점수, 2 오른쪽 위 점수판(이름 : 점수 두 줄), 3 위쪽 가운데 남은 시간 을 표시]()
+![클라이언트가 적을 쓰러뜨린 뒤의 두 창: 1 왼쪽 위 처치 점수, 2 오른쪽 위 점수판, 3 위쪽 가운데 남은 시간](./img/07-score-hud-two-windows.png)
 
 #### 노드 해석
 
@@ -588,7 +589,7 @@ if (IsLocalController() && HudClass != nullptr)
 5. `WBP_Lobby`에 `StatusText`, `ServerListText`, 스핀 박스 `RoomIndex`를 추가한다.
 6. **Event Construct**에서 게임 인스턴스를 캐스트해 `LobbyGameInstance`로 승격하고, `Bind Event to On Lobby Status Changed`에 `HandleLobbyStatus`를 등록해 두 글자를 갱신한다.
 7. **참가** 버튼이 `RoomIndex` 값을 `Truncate`해 `Join`에 넘기게 한다.
-8. 넷 모드 **Play Standalone**, 플레이어 수 `2`로 방을 만들고, 다른 창에서 목록을 보고 번호를 골라 참가한다.
+8. 넷 모드 **Play Standalone**, 플레이어 수 `2`, 실행 방식 **독립형 게임**으로 방을 만들고, 다른 창에서 목록을 보고 번호를 골라 참가한다.
 9. `AMyPlayerState`의 `KillScore`를 `ReplicatedUsing = OnRep_KillScore`로 바꾸고 `GetLifetimeReplicatedProps`에 등록한다.
 10. `OnKillScoreChanged`를 추가하고, `AddKillScore`에 `HasAuthority()` 가드, `ForceNetUpdate()`, 방송을 넣는다. `OnRep_KillScore`와 `Reset`에서도 방송한다.
 11. 넷 모드 **Play As Listen Server**로 바꾸고, 클라이언트 창에서 적을 쓰러뜨려 임시 로그의 `KillScore`가 두 창에서 맞는지 본 뒤 로그를 지운다.
