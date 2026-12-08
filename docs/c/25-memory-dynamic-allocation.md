@@ -938,6 +938,7 @@ make_squares 실행 중                      make_squares가 끝난 뒤
 Chapter 20의 `strlen`과 `strcpy`를 함께 쓰면, 문자열 길이에 딱 맞는 크기로 복사본을 힙에 만들 수 있습니다. 필요한 크기는 글자 수에 널 문자 `'\0'` 한 칸을 더한 `strlen(src) + 1`바이트입니다.
 
 ```c
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -994,6 +995,7 @@ copy (힙)    : [d][r][a][g][o][n][\0]   <- strlen("Dragon") + 1 = 7바이트
 Chapter 21과 22에서 만든 구조체도 `malloc`으로 받을 수 있습니다. 크기는 `sizeof(구조체 자료형)`으로 적습니다.
 
 ```c
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -1139,6 +1141,7 @@ typedef struct
 돌려줄 때는 **안쪽부터** `free`합니다. 구조체를 먼저 `free`하면 `p->name`과 `p->items`도 함께 반납된 메모리가 되어 읽을 수 없으므로, 이름과 아이템 배열의 주소를 잃어버립니다. 만드는 일과 치우는 일을 함수 두 개로 묶어 두면 순서를 틀리지 않습니다.
 
 ```c
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

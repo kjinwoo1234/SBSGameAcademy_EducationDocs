@@ -1497,10 +1497,10 @@ C4996의 메시지를 다시 보면, 영어 문장 안에 `_CRT_SECURE_NO_WARNIN
 To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
 ```
 
-이 문장은 컴파일러 안이 아니라 헤더 파일 안에 문자열로 적혀 있습니다. `stdio.h`는 맨 앞에서 `corecrt.h`라는 다른 헤더를 `#include`하는데, 그 안에 다음과 같은 조건부 컴파일이 있습니다. 실제 파일은 더 복잡하므로 핵심만 남긴 모양입니다.
+이 문장은 컴파일러 안이 아니라 헤더 파일 안에 문자열로 적혀 있습니다. `stdio.h`는 맨 앞에서 `corecrt.h`라는 다른 헤더를 `#include`하고, `corecrt.h`는 다시 `vcruntime.h`를 `#include`합니다. 이 `vcruntime.h` 안에 다음과 같은 조건부 컴파일이 있습니다. 실제 파일은 더 복잡하므로 핵심만 남긴 모양입니다.
 
 ```c
-/* corecrt.h 안 (핵심만 남긴 모양) */
+/* vcruntime.h 안 (핵심만 남긴 모양) */
 #ifdef _CRT_SECURE_NO_WARNINGS
     #define _CRT_INSECURE_DEPRECATE(_Replacement)
 #else
@@ -1542,7 +1542,7 @@ _CRT_INSECURE_DEPRECATE(scanf_s) int scanf(const char *format, ...);
 
 ```text
 ① #define _CRT_SECURE_NO_WARNINGS → 이름이 정의됨
-② #include <stdio.h> → corecrt.h의 #ifdef _CRT_SECURE_NO_WARNINGS → 정의되어 있음
+② #include <stdio.h> → vcruntime.h의 #ifdef _CRT_SECURE_NO_WARNINGS → 정의되어 있음
 ③ 위쪽이 남음: _CRT_INSECURE_DEPRECATE(_Replacement)의 바꿀 내용은 비어 있음
 ④ stdio.h의 _CRT_INSECURE_DEPRECATE(scanf_s)가 아무 글자도 아닌 것으로 바뀜
 ⑤ 결과: int scanf(const char *format, ...);   (표시가 없음)
@@ -1571,7 +1571,7 @@ Chapter 06의 방법 1, 곧 「전처리기 정의」에 `_CRT_SECURE_NO_WARNING
 | 프로젝트 설정 「전처리기 정의」 | 모든 파일의 첫 줄보다 먼저 | 경고 없음 |
 | 첫 줄과 프로젝트 설정 둘 다 | 두 번 | 경고 없음, 대신 C4005 |
 
-직접 확인하고 싶으면 26-5에서 `stdio.h`를 연 것처럼 `stdio.h`를 열고 **Ctrl+F**로 `corecrt.h`를 찾은 뒤, 그 `#include` 줄에서 F12를 눌러 `corecrt.h`를 엽니다. 거기서 `_CRT_SECURE_NO_WARNINGS`를 검색하면 위와 같은 `#ifdef` 구역을 찾을 수 있습니다. 실제 파일에는 `#ifndef`가 한 겹 더 있고 `__declspec(deprecated(...))` 대신 그것을 바꿔 주는 다른 매크로 이름이 적혀 있지만, 흐름은 같습니다.
+직접 확인하고 싶으면 26-5에서 `stdio.h`를 연 것처럼 `stdio.h`를 열고 **Ctrl+F**로 `corecrt.h`를 찾은 뒤, 그 `#include` 줄에서 F12를 눌러 `corecrt.h`를 엽니다. `corecrt.h`에서도 같은 방법으로 `vcruntime.h`를 찾아 F12로 엽니다. 거기서 `_CRT_SECURE_NO_WARNINGS`를 검색하면 위와 같은 `#ifdef` 구역을 찾을 수 있습니다. 실제 파일에는 `#ifndef`가 한 겹 더 있고 `__declspec(deprecated(...))` 대신 그것을 바꿔 주는 다른 매크로 이름이 적혀 있지만, 흐름은 같습니다.
 
 **전처리 지시문 정리**
 
