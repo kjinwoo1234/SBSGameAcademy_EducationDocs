@@ -13,7 +13,7 @@ Chapter 13에서 맵 위의 최단 경로를 찾았습니다. 그 길 찾기로 
 
 먼저 적이 아직 움직이지 않는 뼈대를 만듭니다. 플레이어 위치는 Chapter 12의 `Cell` 하나로 두고, 적은 `List<Cell>`로 둡니다. 둘 다 맵에서 찾은 뒤 그 칸을 바닥으로 바꿔, 맵 배열에는 땅 모양만 남깁니다. 그릴 때는 칸마다 "플레이어가 있나, 적이 있나, 아니면 땅 글자"를 차례로 묻습니다. 이를 위해 두 칸이 같은지 묻는 `SameCell`과, 어떤 칸에 적이 있으면 그 적의 번호를, 없으면 `-1`을 돌려주는 `EnemyIndexAt`을 만듭니다.
 
-Chapter 13-6까지의 코드에서 `Cell`, `DirX`, `DirY`, `LoadMap`, `IsWalkable`, `Bfs`, `BuildPath`는 그대로 두고, `Main`을 지운 뒤 아래 메서드들과 새 `Main`을 넣어 실행해 보세요. 콘솔 창을 클릭해 두고 방향키나 `WASD`로 움직입니다.
+Chapter 13-6까지의 코드에서 `Cell`, `DirX`, `DirY`, `LoadMap`, `IsWalkable`, `Bfs`, `BuildPath`는 그대로 두고, `FindChar`와 `Main`을 지운 뒤 아래 메서드들과 새 `Main`을 넣어 실행해 보세요. 콘솔 창을 클릭해 두고 방향키나 `WASD`로 움직입니다.
 
 ```csharp
     static Cell FindChar(char[,] map, char target)

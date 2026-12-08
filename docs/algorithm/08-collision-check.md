@@ -398,7 +398,7 @@ class Program
 | 원-원 | 거리의 제곱 | `(c2 - c1)² <= (r1 + r2)²` | 총알과 캐릭터, 구슬끼리 |
 | 사각형-사각형 | 가로 구간, 세로 구간 | 각 축에서 `A시작 <= B끝 && B시작 <= A끝` | 벽, 발판, 상자 |
 
-> **Unity에서는** 이 판정들을 물리 엔진이 대신 해 줍니다. 원은 `CircleCollider2D`나 `SphereCollider`, 사각형은 `BoxCollider2D`나 `BoxCollider`를 붙이면 겹칠 때 `OnTriggerEnter2D` 같은 메서드가 불립니다. 직접 계산할 때 쓰는 도구도 있습니다. `Rect.Contains(점)`이 08-1, `Bounds.Intersects`가 08-4이고, `Vector2`의 `sqrMagnitude`가 이 장의 `LengthSquared`입니다. 콜라이더를 쓰더라도 "경계에 닿으면 충돌인가", "제곱으로 비교하면 왜 빠른가"를 알고 있어야 판정이 이상할 때 원인을 찾을 수 있습니다.
+> **Unity에서는** 이 판정들을 물리 엔진이 대신 해 줍니다. 원은 `CircleCollider2D`나 `SphereCollider`, 사각형은 `BoxCollider2D`나 `BoxCollider`를 붙이면 겹칠 때 `OnTriggerEnter2D` 같은 메서드가 불립니다. 직접 계산할 때 쓰는 도구도 있습니다. `Rect.Contains(점)`은 08-1과 비슷하지만 오른쪽과 위쪽 경계는 `<`로 비교해 그 경계 위의 점은 안으로 치지 않습니다. `Bounds.Intersects`는 08-4처럼 경계에 닿아도 겹친다고 봅니다. 그리고 `Vector2`의 `sqrMagnitude`가 이 장의 `LengthSquared`입니다. 콜라이더를 쓰더라도 "경계에 닿으면 충돌인가", "제곱으로 비교하면 왜 빠른가"를 알고 있어야 판정이 이상할 때 원인을 찾을 수 있습니다.
 
 네 판정은 모두 기울지 않은 도형과 한 순간의 위치만 봅니다. 회전한 사각형이나, 너무 빨라서 한 번 움직일 때 벽을 건너뛰는 총알은 이 판정으로 잡지 못합니다.
 

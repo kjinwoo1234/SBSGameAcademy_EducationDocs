@@ -262,6 +262,12 @@ class Program
         Random random = new Random(2026);
         int tries = 10000;
 
+        int total = 0;
+        for (int i = 0; i < weights.Length; i++)
+        {
+            total += weights[i];
+        }
+
         for (int t = 0; t < tries; t++)
         {
             int index = PickIndex(weights, random);
@@ -271,7 +277,7 @@ class Program
         for (int i = 0; i < items.Length; i++)
         {
             double percent = counts[i] * 100.0 / tries;
-            double expected = weights[i] * 100.0 / 20;
+            double expected = weights[i] * 100.0 / total;
             Console.WriteLine($"{items[i]}: {counts[i]}번, {percent:F1}% (기대 {expected:F1}%)");
         }
     }
@@ -289,7 +295,7 @@ class Program
 
 **코드 해석**
 - `new int[items.Length]`로 만든 `counts`는 칸마다 `0`에서 시작합니다. 네 칸의 합은 항상 `tries`인 `10000`입니다.
-- `expected`의 `20`은 이 표의 가중치 합입니다. 실제 비율과 기대 비율의 차이가 1보다 작으면 뽑기 코드가 맞다고 봐도 됩니다. 1만 번 뽑아도 0.5 정도의 차이는 흔히 생깁니다.
+- `Main`도 `PickIndex`와 같은 반복문으로 가중치 합 `total`을 구해 `expected`에 씁니다. `20`을 직접 적으면 가중치를 바꿨을 때 기대 비율이 틀리게 나옵니다. 실제 비율과 기대 비율의 차이가 1보다 작으면 뽑기 코드가 맞다고 봐도 됩니다. 1만 번 뽑아도 0.5 정도의 차이는 흔히 생깁니다.
 - `tries`를 `100`으로 줄여 실행해 보세요. 비율이 기대값에서 훨씬 멀어집니다. 많이 뽑을수록 확률에 가까워진다는 것을 직접 볼 수 있습니다.
 - 가중치 하나를 일부러 `0`으로 바꿔 보는 것도 좋은 검사입니다. 그 아이템이 `0번` 나와야 합니다.
 
