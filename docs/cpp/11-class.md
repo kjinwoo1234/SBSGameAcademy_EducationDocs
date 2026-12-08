@@ -3900,10 +3900,10 @@ int main()
 
 #### 6. 개수가 음수가 되지 않는 아이템
 
-클래스 `Item`을 만드세요. 이름과 개수를 생성자로 받고, 개수는 `private`입니다.
+클래스 `Item`을 만드세요. 이름과 개수를 생성자로 받고, 개수는 `private`입니다. 생성자에 음수 개수가 들어오면 0개로 시작합니다.
 
-- `void Add(int amount)`: 개수를 늘립니다.
-- `bool Remove(int amount)`: 개수가 충분하면 줄이고 `true`를, 모자라면 아무것도 바꾸지 않고 `false`를 돌려줍니다.
+- `void Add(int amount)`: 개수를 늘립니다. `amount`가 음수면 아무것도 바꾸지 않습니다.
+- `bool Remove(int amount)`: 개수가 충분하면 줄이고 `true`를, 모자라거나 `amount`가 음수면 아무것도 바꾸지 않고 `false`를 돌려줍니다.
 - `int GetCount() const`, `void Print() const`
 
 `Potion` 3개로 시작해 2개 사용, 5개 사용, 4개 추가를 차례로 하고 아래처럼 출력합니다.
@@ -3938,16 +3938,24 @@ public:
     Item(const string& name, int count)
         : m_name(name), m_count(count)
     {
+        if (m_count < 0)
+        {
+            m_count = 0;
+        }
     }
 
     void Add(int amount)
     {
+        if (amount < 0)
+        {
+            return;
+        }
         m_count += amount;
     }
 
     bool Remove(int amount)
     {
-        if (amount > m_count)
+        if (amount < 0 || amount > m_count)
         {
             return false;
         }
@@ -3994,7 +4002,7 @@ int main()
 }
 ```
 
-`m_count`를 줄이는 코드는 `Remove` 하나뿐이고, 그 안에서 모자란 경우를 먼저 걸러 냅니다. 그래서 개수는 음수가 될 수 없습니다. `TryRemove`는 아이템을 바꾸므로 `Item&`로 받습니다.
+`m_count`를 바꾸는 곳은 생성자, `Add`, `Remove` 셋뿐이고, 셋 모두 음수가 되는 경우를 먼저 걸러 냅니다. 생성자는 음수를 0으로 바꾸고, `Add`는 음수를 무시하고, `Remove`는 음수이거나 모자란 경우 `false`를 돌려줍니다. 그래서 개수는 음수가 될 수 없습니다. `TryRemove`는 아이템을 바꾸므로 `Item&`로 받습니다.
 
 </details>
 

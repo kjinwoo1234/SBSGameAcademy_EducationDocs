@@ -6,7 +6,7 @@
 - 아이템과 몬스터 정보를 코드와 분리해 `map`과 파일로 관리할 수 있다.
 - 다형성과 `std::function`을 필요한 곳에 골라 쓸 수 있다.
 - 잘못된 입력과 파일 오류를 예외로 처리해 프로그램이 멈추지 않게 할 수 있다.
-- 알고리즘과 람다로 목록의 정렬·검색·삭제를 처리할 수 있다.
+- 알고리즘과 람다로 목록을 원하는 기준에 따라 정렬할 수 있다.
 - 저장과 불러오기를 RAII와 예외에 맞춰 안전하게 구현할 수 있다.
 
 ## 본문
@@ -2400,13 +2400,14 @@ exception
 
 **`SaveGuard`**
 
-20-13에서 만든 `SaveGuard`를 헤더로 옮깁니다. 헤더이므로 `std::`를 붙여 썼을 뿐 내용은 같습니다.
+20-13에서 만들고 20-15에서 소멸자를 고친 `SaveGuard`를 헤더로 옮깁니다. 헤더이므로 `std::`를 붙여 썼을 뿐 내용은 같습니다.
 
 ```cpp
 // SaveGuard.h
 #pragma once
 #include <filesystem>
 #include <fstream>
+#include <iostream>
 #include <stdexcept>
 #include <string>
 
@@ -2429,7 +2430,14 @@ public:
         if (!m_committed)
         {
             m_out.close();
-            std::filesystem::remove(m_tempPath);
+            try
+            {
+                std::filesystem::remove(m_tempPath);
+            }
+            catch (const std::exception& e)
+            {
+                std::cerr << "임시 파일을 지우지 못했습니다: " << e.what() << std::endl;
+            }
         }
     }
 
@@ -2456,6 +2464,7 @@ private:
 - 생성자가 `save.txt.tmp`라는 임시 파일을 엽니다. 저장할 내용은 모두 이 임시 파일에 씁니다.
 - 끝까지 문제없이 썼으면 `Commit`이 임시 파일의 이름을 `save.txt`로 바꿉니다. 예전 `save.txt`는 이때 새 파일로 바뀝니다.
 - `Commit`을 부르기 전에 예외가 나면 소멸자가 임시 파일을 지웁니다. 예전 `save.txt`는 건드리지 않았으므로 그대로 남습니다.
+- 임시 파일을 지우다 실패해도 소멸자는 예외를 밖으로 내보내지 않고 `cerr`에 알리기만 합니다.
 
 **`SaveSystem`**
 

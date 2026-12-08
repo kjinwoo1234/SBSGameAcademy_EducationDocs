@@ -1125,12 +1125,14 @@ int Character::RollDamage() const
 
 ```cpp
 // Player.cpp: 포함과 상수
+#include <iostream>
 #include "Player.h"
 #include "Util.h"
 using namespace std;
 
 const int PotionHeal = 50;
 const int CritChance = 20;
+const int ExpPerLevel = 40;
 ```
 
 ```cpp
