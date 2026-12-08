@@ -526,7 +526,7 @@ void AMyCharacter::Server_Dash_Implementation()
 
 ### 5. 간격 검사를 둘 곳
 
-대시 간격 검사 `CanDash()`를 `Server_Dash_Implementation`이 아니라 클라이언트에서 실행되는 `Dash` 안에 두었습니다. 평범하게 플레이할 때는 똑같이 1초에 한 번만 대시됩니다. 그런데도 이 위치가 잘못된 이유를 한 문장으로 쓰세요.
+대시 간격 검사 `CanDash()`와 `LastDashTime`을 바꾸는 줄을 `Server_Dash_Implementation`에서 빼서, 클라이언트에서 실행되는 `Dash` 안에서 `Server_Dash()`를 부르기 전에 두었습니다. 평범하게 플레이할 때는 똑같이 1초에 한 번만 대시됩니다. 그런데도 이 위치가 잘못된 이유를 한 문장으로 쓰세요.
 
 <details>
 <summary>정답</summary>

@@ -25,7 +25,7 @@
 | 발사와 근접 공격 | Chapter 03 | `Server_RequestFire`, `CanFire`, `Server_Attack`, `Multicast_PlayFireFX` | 쓰러진 뒤나 경기가 끝난 뒤의 요청을 서버가 거절한다 |
 | 롤과 남은 시간 | Chapter 04 | `MyGameState`의 `RemainingSeconds`, 게임모드의 `TickMatchTime` | 시간이 다 되면 로그 대신 경기를 끝낸다 |
 | 이동과 달리기 | Chapter 05 | `Server_SetSprinting`, `bIsSprinting`, 대시 | 없음. 결과 화면의 UI 전용 입력이 막아 준다 |
-| 방 만들기와 참가 | Chapter 06 | `MyGameInstance`, `ServerTravel("/Game/ThirdPerson/Maps/ThirdPersonMap?listen")` | 다시 시작도 같은 `ServerTravel`로 한다 |
+| 방 만들기와 참가 | Chapter 06 | `MyGameInstance`, `ServerTravel("/Game/ThirdPerson/Lvl_ThirdPerson?listen")` | 다시 시작도 같은 `ServerTravel`로 한다 |
 | 로비와 점수 UI | Chapter 07 | `KillScore` 복제, `GetScoreboardText`, `WBP_HealthBar` | 점수로 우승자를 정한다 |
 | 한 판의 흐름 | 언리얼 엔진 과정 Chapter 29 | `EndGame`, `HandlePlayerDefeated`, `bGameOver`, `ShowResult`, `WBP_Result` | 결과를 각 창에 알리고, 다시 시작을 `ServerTravel`로 바꾼다 |
 
@@ -516,7 +516,7 @@ void AMyPlayerController::RequestRestart()
 		return;
 	}
 
-	GetWorld()->ServerTravel(TEXT("/Game/ThirdPerson/Maps/ThirdPersonMap?listen"));
+	GetWorld()->ServerTravel(TEXT("/Game/ThirdPerson/Lvl_ThirdPerson?listen"));
 }
 ```
 
@@ -564,7 +564,7 @@ void AMyPlayerController::RequestRestart()
 과정에서 만든 조각을 순서대로 이으면 한 판의 흐름이 됩니다. 각 단계가 **어느 컴퓨터에서** 일어나는지 함께 적었습니다.
 
 ```text
-[호스트]      로비에서 방 만들기 → CreateSession → ServerTravel("/Game/ThirdPerson/Maps/ThirdPersonMap?listen")   (Chapter 06)
+[호스트]      로비에서 방 만들기 → CreateSession → ServerTravel("/Game/ThirdPerson/Lvl_ThirdPerson?listen")   (Chapter 06)
 [참가자]      방 찾기 → JoinSession → 호스트에게 접속                                          (Chapter 06, 07)
                  ↓
 [서버]        AMyGameMode::PostLogin → 폰 생성·빙의, 플레이어 스테이트 생성                  (언리얼 엔진 과정 Chapter 18)

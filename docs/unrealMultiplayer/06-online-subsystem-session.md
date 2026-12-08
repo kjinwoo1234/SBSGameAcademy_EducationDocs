@@ -257,7 +257,7 @@ void UMyGameInstance::PrintSessionLog(const FString& Message)
    └─ 남아 있지 않다 ─────────────────────────────────────────────▶ CreateSession()
 CreateSession() → 설정을 채워 CreateSession 요청
    → (기다림) → OnCreateSessionComplete(bSuccess)
-   → 성공: ServerTravel("/Game/ThirdPerson/Maps/ThirdPersonMap?listen") → 호스트가 리슨 서버가 됨
+   → 성공: ServerTravel("/Game/ThirdPerson/Lvl_ThirdPerson?listen") → 호스트가 리슨 서버가 됨
    → 실패: 화면에 실패 메시지
 ```
 
@@ -318,7 +318,7 @@ void UMyGameInstance::OnCreateSessionComplete(FName SessionName, bool bSuccess)
 	}
 
 	PrintSessionLog(TEXT("Host: session created, opening game level"));
-	GetWorld()->ServerTravel(TEXT("/Game/ThirdPerson/Maps/ThirdPersonMap?listen"));
+	GetWorld()->ServerTravel(TEXT("/Game/ThirdPerson/Lvl_ThirdPerson?listen"));
 }
 ```
 
@@ -328,7 +328,7 @@ void UMyGameInstance::OnCreateSessionComplete(FName SessionName, bool bSuccess)
 
 | 변수 | 지금 값 | 의미 | 바꾸거나 빼면 |
 |---|---|---|---|
-| `bIsLANMatch` | `NULL`이면 참 | 근거리 연결용 방인가 | `NULL`에서 거짓이면 방이 아무 데도 등록되지 않아 검색되지 않는다. 스팀에서 참이면 인터넷 검색에 안 나온다 |
+| `bIsLANMatch` | `NULL`이면 참 | 근거리 연결용 방인가 | `NULL`에서는 거짓이어도 `bShouldAdvertise`와 `bAllowJoinViaPresence`가 참이면 LAN으로 방송되어 검색된다. 스팀에서 참이면 인터넷 검색에 안 나온다 |
 | `NumPublicConnections` | `4` | 검색으로 들어올 수 있는 최대 인원(호스트 포함) | 다 차면 검색 결과의 남은 자리가 0이 되고 참가가 실패한다 |
 | `bShouldAdvertise` | 참 | 검색 목록에 공개할 것인가 | 거짓이면 초대로만 들어올 수 있는 비공개 방이 된다 |
 | `bUsesPresence` | 참 | 내 상태(어느 방에 있는지)를 친구에게 보여 줄 것인가 | 스팀 로비는 이 값이 참이어야 만들어진다 |
@@ -342,9 +342,9 @@ void UMyGameInstance::OnCreateSessionComplete(FName SessionName, bool bSuccess)
 - 같은 이름의 세션이 남아 있으면 새로 만들 수 없고 `OnCreateSessionComplete`가 실패로 옵니다. 방을 만들었다가 로비로 돌아와 다시 만들 때 생기는 일입니다. `Host`는 먼저 `GetNamedSession`으로 확인해, 있으면 없앤 뒤 소멸 완료 델리게이트에서 다시 만듭니다. `DestroySession` 바로 다음 줄에서 `CreateSession`을 부르면 아직 소멸이 끝나지 않아 실패합니다. 06-2의 비동기 규칙 그대로입니다.
 - 레벨 이동은 `OnCreateSessionComplete`에서 성공했을 때만 합니다. `ServerTravel`의 뜻과 `?listen`은 06-7에서 따로 설명합니다.
 
-레벨 주소 `/Game/ThirdPerson/Maps/ThirdPersonMap`은 언리얼 엔진 과정 Chapter 19부터 써 온 게임 레벨입니다. 다른 레벨을 쓴다면 콘텐츠 브라우저에서 레벨을 우클릭해 **레퍼런스 복사**를 누르고, 작은따옴표 안쪽에서 점(`.`) 앞까지만 씁니다. 경로가 틀리면 방은 만들어졌는데 레벨이 바뀌지 않고, 출력 로그에 패키지를 찾지 못했다는 오류가 찍힙니다.
+레벨 주소 `/Game/ThirdPerson/Lvl_ThirdPerson`은 언리얼 엔진 과정 Chapter 19부터 써 온 게임 레벨입니다. 다른 레벨을 쓴다면 콘텐츠 브라우저에서 레벨을 우클릭해 **레퍼런스 복사**를 누르고, 작은따옴표 안쪽에서 점(`.`) 앞까지만 씁니다. 경로가 틀리면 방은 만들어졌는데 레벨이 바뀌지 않고, 출력 로그에 패키지를 찾지 못했다는 오류가 찍힙니다.
 
-방 만들기를 누른 창 화면 왼쪽 위에 `Host: creating session (LAN=1)`과 `Host: session created, opening game level`이 차례로 뜨고 `ThirdPersonMap`으로 이동하면 성공입니다.
+방 만들기를 누른 창 화면 왼쪽 위에 `Host: creating session (LAN=1)`과 `Host: session created, opening game level`이 차례로 뜨고 `Lvl_ThirdPerson`으로 이동하면 성공입니다.
 
 ### 06-5 세션 검색
 
@@ -406,7 +406,7 @@ void UMyGameInstance::OnFindSessionsComplete(bool bSuccess)
 
 - `FOnlineSessionSearch`는 검색 조건을 담는 객체이고, 검색이 끝나면 결과도 이 객체의 `SearchResults`에 담깁니다. 요청할 때 넘긴 객체에 결과가 채워지는 구조라서, 완료 델리게이트에서 읽으려면 멤버 변수 `SessionSearch`로 들고 있어야 합니다. 지역 변수로 만들면 함수가 끝날 때 사라져 결과를 읽을 곳이 없습니다.
 - `MakeShareable(new ...)`는 새로 만든 객체를 `TSharedPtr`에 넣어 줍니다. `TSharedPtr`은 가리키는 곳이 하나도 없어지면 스스로 메모리를 정리하는 스마트 포인터입니다. `FOnlineSessionSearch`는 `UObject`가 아니어서 가비지 컬렉션 대상이 아니므로 `UPROPERTY` 대신 이 방식으로 관리합니다. 새로고침할 때마다 새 객체를 만들어 넣으면 이전 검색 객체는 자동으로 정리됩니다.
-- `bIsLanQuery`는 06-4의 `bIsLANMatch`와 짝입니다. 호스트가 LAN 방으로 만들었으면 참가자도 LAN 검색을 해야 찾을 수 있습니다. 둘 중 하나만 바꾸면 방은 있는데 검색 결과가 0개로 나옵니다.
+- `bIsLanQuery`는 06-4의 `bIsLANMatch`와 짝입니다. `NULL`의 `FindSessions`는 이 값을 읽지 않고 늘 LAN 검색을 합니다. 스팀에서는 이 값이 검색 방식을 정하므로, 호스트가 인터넷 방(`bIsLANMatch` 거짓)으로 만들었는데 참가자가 LAN 검색을 하면 방은 있는데 검색 결과가 0개로 나옵니다. 그래서 06-4와 같은 규칙으로 서브시스템 이름을 보고 정해 둡니다.
 - `MaxSearchResults`는 받아 올 결과 수의 상한입니다. 스팀 테스트 번호 480은 전 세계 개발자가 함께 쓰므로 남의 방이 많이 섞여 나옵니다. 너무 작게 두면 내 방이 목록에 들지 못할 수 있습니다.
 - `QuerySettings.Set(SEARCH_LOBBIES, true, ...)`는 "로비로 만든 방만 찾아라"는 조건입니다. 06-4에서 `bUseLobbiesIfAvailable`을 참으로 두었으므로 짝을 맞춥니다. 예전 자료(UE4)에는 같은 자리에 `SEARCH_PRESENCE`가 나오는데, 5.x에서는 `SEARCH_LOBBIES`를 씁니다. `NULL` 서브시스템의 LAN 검색은 이 조건과 관계없이 같은 공유기의 방을 모두 돌려줍니다.
 - `FindSessions(플레이어 번호, 검색 객체)`로 검색을 요청합니다. `ToSharedRef()`는 비어 있지 않은 공유 참조로 바꿔 넘기는 변환입니다.
@@ -414,7 +414,7 @@ void UMyGameInstance::OnFindSessionsComplete(bool bSuccess)
 - `NumOpenPublicConnections`는 남은 자리 수입니다. 최대 인원에서 빼면 현재 인원이 됩니다.
 - `OwningUserName`은 방을 만든 사람의 이름입니다. `NULL`에서는 컴퓨터 이름, 스팀에서는 스팀 닉네임이 나옵니다.
 
-호스트 창에서 방을 만든 뒤 참가자 창에서 새로고침을 눌러, 참가자 창 화면에 `Join: found 1 session(s)`와 `[0] My Room`으로 시작하는 줄이 뜨면 성공입니다. 괄호 안 인원 수는 서브시스템이 호스트를 언제 인원에 세느냐에 따라 `0/4`나 `1/4`로 다르게 나올 수 있습니다. 결과가 0개라면 호스트 창이 정말 `ThirdPersonMap`으로 이동했는지, 두 창의 `LAN` 값이 같은지 확인합니다. 지금은 결과를 화면 메시지로만 보여 줍니다. 방 목록을 위젯에 그리는 일은 Chapter 07에서 합니다.
+호스트 창에서 방을 만든 뒤 참가자 창에서 새로고침을 눌러, 참가자 창 화면에 `Join: found 1 session(s)`와 `[0] My Room`으로 시작하는 줄이 뜨면 성공입니다. 괄호 안 인원 수는 서브시스템이 호스트를 언제 인원에 세느냐에 따라 `0/4`나 `1/4`로 다르게 나올 수 있습니다. 결과가 0개라면 호스트 창이 정말 `Lvl_ThirdPerson`으로 이동했는지, 두 창의 `LAN` 값이 같은지 확인합니다. 지금은 결과를 화면 메시지로만 보여 줍니다. 방 목록을 위젯에 그리는 일은 Chapter 07에서 합니다.
 
 ### 06-6 세션 참가
 
@@ -488,7 +488,7 @@ void UMyGameInstance::OnJoinSessionComplete(FName SessionName, EOnJoinSessionCom
 - `GetFirstLocalPlayerController()`는 이 컴퓨터의 첫 번째 플레이어 컨트롤러입니다. 게임 인스턴스는 레벨에 속하지 않으므로, 레벨을 옮기는 일은 지금 레벨의 플레이어 컨트롤러에게 시킵니다.
 - `ClientTravel(주소, 이동 방식)`은 이 클라이언트 한 명만 그 주소의 서버로 이동하는 함수입니다. `TRAVEL_Absolute`는 지금 레벨의 옵션을 이어받지 않고 주소를 처음부터 새로 해석하라는 뜻입니다.
 
-방을 만든 창이 아닌 다른 창에서 참가를 눌렀을 때, 그 창 화면에 `Join: traveling to ...`가 뜨고 호스트와 같은 `ThirdPersonMap`으로 바뀌면 성공입니다. 이때 호스트 창에도 새 캐릭터가 하나 나타납니다.
+방을 만든 창이 아닌 다른 창에서 참가를 눌렀을 때, 그 창 화면에 `Join: traveling to ...`가 뜨고 호스트와 같은 `Lvl_ThirdPerson`으로 바뀌면 성공입니다. 이때 호스트 창에도 새 캐릭터가 하나 나타납니다.
 
 ### 06-7 ServerTravel과 ClientTravel
 
@@ -505,7 +505,7 @@ void UMyGameInstance::OnJoinSessionComplete(FName SessionName, EOnJoinSessionCom
 레벨 주소 뒤에 `?`로 시작하는 글자를 붙이면 레벨을 여는 방법을 정하는 **URL 옵션**(URL Option)이 됩니다. `?listen`은 "이 레벨을 열면서 접속을 기다려라", 즉 리슨 서버로 열라는 뜻입니다. Chapter 01에서 넷 모드를 **Play As Listen Server**로 고르면 에디터가 대신 붙여 주던 옵션입니다.
 
 ```text
-호스트(스탠드얼론) ── ServerTravel("…/ThirdPersonMap?listen") ──▶ 호스트(리슨 서버, 포트 7777에서 접속 대기)
+호스트(스탠드얼론) ── ServerTravel("…/Lvl_ThirdPerson?listen") ──▶ 호스트(리슨 서버, 포트 7777에서 접속 대기)
                                                                          ▲
 참가자(스탠드얼론) ── ClientTravel("192.168.0.5:7777") ─────────────────┘ 접속
                                                                   → 참가자(클라이언트)
@@ -532,7 +532,7 @@ void UMyGameInstance::OnJoinSessionComplete(FName SessionName, EOnJoinSessionCom
 
 **로비 레벨과 로비 게임모드**
 
-1. **파일 → 새 레벨**에서 **기본**을 골라 레벨을 만들고, `콘텐츠/ThirdPerson/Maps` 폴더에 `LobbyMap`으로 저장한다.
+1. **파일 → 새 레벨**에서 **기본**을 골라 레벨을 만들고, `콘텐츠/ThirdPerson` 폴더에 `LobbyMap`으로 저장한다.
 2. 콘텐츠 브라우저에서 우클릭 → **블루프린트 클래스**를 누르고 부모로 **Game Mode Base**를 골라 `BP_LobbyGameMode`를 만든다.
 3. `BP_LobbyGameMode`를 열어 **디폴트 폰 클래스**를 `없음`으로 바꾸고 컴파일·저장한다.
 4. `LobbyMap`을 연 상태에서 **창 → 월드 세팅**을 열고 **게임모드 오버라이드**를 `BP_LobbyGameMode`로 바꾼다.
@@ -585,9 +585,9 @@ Chapter 01처럼 **Play As Listen Server**로 두면 에디터가 두 창을 미
 
 | 순서 | 창 1(호스트) 화면 | 창 2(참가자) 화면 |
 |---|---|---|
-| 4 | `Host: creating session` → `Host: session created...` → `ThirdPersonMap`으로 바뀜 | 로비 그대로 |
+| 4 | `Host: creating session` → `Host: session created...` → `Lvl_ThirdPerson`으로 바뀜 | 로비 그대로 |
 | 5 새로고침 | 변화 없음 | `Join: searching sessions` → `Join: found 1 session(s)` → `[0] My Room ...` |
-| 5 참가 | 캐릭터가 하나 더 나타남 | `Join: traveling to ...` → `ThirdPersonMap`으로 바뀌고 호스트 캐릭터가 보임 |
+| 5 참가 | 캐릭터가 하나 더 나타남 | `Join: traveling to ...` → `Lvl_ThirdPerson`으로 바뀌고 호스트 캐릭터가 보임 |
 
 참가 뒤 호스트 창과 참가자 창 양쪽에서 상대 캐릭터가 움직이는 것이 보이면 성공입니다. 이제 두 창의 관계는 Chapter 01의 리슨 서버 플레이와 같습니다.
 
@@ -598,7 +598,7 @@ Chapter 01처럼 **Play As Listen Server**로 두면 에디터가 두 창을 미
 | 증상 | 어느 창에서 보이는가 | 원인과 고치는 법 |
 |---|---|---|
 | 버튼을 눌러도 아무 메시지가 없다 | 누른 창 | 게임 인스턴스 클래스가 `MyGameInstance`가 아니다. 프로젝트 세팅을 확인한다 |
-| 검색 결과가 0개다 | 참가자 창 | 호스트가 아직 방을 만들지 않았거나, `?listen`으로 이동하기 전이다. 또는 `bIsLANMatch`와 `bIsLanQuery`가 어긋났다 |
+| 검색 결과가 0개다 | 참가자 창 | 호스트가 아직 방을 만들지 않았거나, `?listen`으로 이동하기 전이다. 스팀이라면 `bIsLANMatch`와 `bIsLanQuery`가 어긋났을 수 있다 |
 | 참가했는데 잠시 뒤 로비로 돌아온다 | 참가자 창 | 호스트의 `ServerTravel` 주소에 `?listen`이 없다. 원인은 호스트 쪽 코드다 |
 | 방을 두 번째로 만들 때 실패한다 | 호스트 창 | 이전 세션이 남아 있다. `Host`의 `GetNamedSession` 검사와 `OnDestroySessionComplete` 등록을 확인한다 |
 | 완료 메시지가 두 번씩 뜬다 | 누른 창 | 델리게이트를 `Init`이 아닌 곳에서 여러 번 등록했다 |
@@ -659,7 +659,7 @@ NetConnectionClassName="OnlineSubsystemSteam.SteamNetConnection"
 3. 화면 오른쪽 아래에 스팀 오버레이 알림이 뜨는지, 로그에 `Subsystem : STEAM`이 찍히는지 본다.
 4. 다른 컴퓨터, 다른 스팀 계정에서 같은 방법으로 실행해 **새로고침**과 **참가**를 누른다.
 
-스팀 오버레이 알림이 뜨고 `Subsystem : STEAM`이 찍히면 스팀 설정은 성공입니다. 두 컴퓨터가 같은 `ThirdPersonMap`에서 서로의 캐릭터를 보면 인터넷 참가까지 성공입니다. 스팀 계정 하나로는 한 컴퓨터에서 방을 만들고 스스로 참가하는 시험을 할 수 없으므로, 컴퓨터 두 대와 계정 두 개가 필요합니다. 컴퓨터가 한 대뿐이라면 `DefaultPlatformService=Null`로 바꿔 06-8의 LAN 시험으로 돌아갑니다.
+스팀 오버레이 알림이 뜨고 `Subsystem : STEAM`이 찍히면 스팀 설정은 성공입니다. 두 컴퓨터가 같은 `Lvl_ThirdPerson`에서 서로의 캐릭터를 보면 인터넷 참가까지 성공입니다. 스팀 계정 하나로는 한 컴퓨터에서 방을 만들고 스스로 참가하는 시험을 할 수 없으므로, 컴퓨터 두 대와 계정 두 개가 필요합니다. 컴퓨터가 한 대뿐이라면 `DefaultPlatformService=Null`로 바꿔 06-8의 LAN 시험으로 돌아갑니다.
 
 | 증상 | 원인 |
 |---|---|
@@ -672,7 +672,7 @@ NetConnectionClassName="OnlineSubsystemSteam.SteamNetConnection"
 1. **편집 → 플러그인**에서 **Online Subsystem**과 **Online Subsystem NULL**이 켜져 있는지 확인하고, `Practice.Build.cs`에 `"OnlineSubsystem"`, `"OnlineSubsystemUtils"`를 추가한다.
 2. **툴 → 새 C++ 클래스**로 부모가 `GameInstance`인 `MyGameInstance`를 만들고, `Init`에서 세션 인터페이스를 얻어 완료 델리게이트 네 개를 등록한다. `PrintSessionLog`도 만든다.
 3. **프로젝트 세팅 → 맵 & 모드 → 게임 인스턴스 클래스**를 `MyGameInstance`로 바꾸고, 플레이해 출력 로그에 `Subsystem : NULL`이 찍히는지 확인한다.
-4. `Host`, `CreateSession`, `OnDestroySessionComplete`, `OnCreateSessionComplete`를 구현한다. 방 만들기에 성공하면 `ServerTravel("/Game/ThirdPerson/Maps/ThirdPersonMap?listen")`으로 이동한다.
+4. `Host`, `CreateSession`, `OnDestroySessionComplete`, `OnCreateSessionComplete`를 구현한다. 방 만들기에 성공하면 `ServerTravel("/Game/ThirdPerson/Lvl_ThirdPerson?listen")`으로 이동한다.
 5. `RefreshServerList`, `OnFindSessionsComplete`를 구현한다. `bIsLanQuery`와 `SEARCH_LOBBIES` 조건을 호스트 설정과 맞춘다.
 6. `Join`, `OnJoinSessionComplete`를 구현한다. 결과 코드를 확인하고 `GetResolvedConnectString`으로 받은 주소로 `ClientTravel`한다.
 7. `LobbyMap` 레벨과 디폴트 폰이 없는 `BP_LobbyGameMode`를 만들어 월드 세팅의 게임모드 오버라이드에 지정한다.
@@ -719,20 +719,20 @@ NetConnectionClassName="OnlineSubsystemSteam.SteamNetConnection"
 
 </details>
 
-### 4. 검색 결과 0개
+### 4. LAN 검색을 끄면
 
 호스트 컴퓨터는 `NULL` 서브시스템인데, 참가자 코드의 `bIsLanQuery`를 실수로 `false`로 고정했습니다. 참가자 창에서 새로고침하면 어떻게 되는지와 이유를 쓰세요.
 
 <details>
 <summary>정답</summary>
 
-검색 결과가 0개로 나옵니다(또는 검색 실패). 호스트는 `bIsLANMatch`가 참인 LAN 방을 만들어 같은 공유기에 방송하고 있는데, 참가자는 LAN 방송을 듣지 않고 온라인 서비스 목록을 찾습니다. `NULL`에는 온라인 목록이 없으므로 찾을 방이 없습니다. `bIsLANMatch`와 `bIsLanQuery`는 짝이 맞아야 합니다.
+그대로 `Join: found 1 session(s)`가 뜨고 방이 검색됩니다. `NULL`에는 온라인 목록이 없어서 `FindSessions`가 `bIsLanQuery`를 읽지 않고 늘 같은 공유기의 LAN 방송을 찾기 때문입니다. 이 값이 검색 결과를 바꾸는 것은 스팀처럼 온라인 목록이 있는 서브시스템이고, 그때는 호스트의 `bIsLANMatch`와 짝이 맞아야 합니다.
 
 </details>
 
 ### 5. ServerTravel과 ClientTravel
 
-리슨 서버로 두 사람이 게임 중일 때, (가) 서버가 `ServerTravel(TEXT("/Game/ThirdPerson/Maps/LobbyMap"))`을 부르는 경우와 (나) 참가자가 자기 플레이어 컨트롤러로 `ClientTravel(TEXT("/Game/ThirdPerson/Maps/LobbyMap"), TRAVEL_Absolute)`를 부르는 경우 각각 누가 어디로 가는지 쓰세요.
+리슨 서버로 두 사람이 게임 중일 때, (가) 서버가 `ServerTravel(TEXT("/Game/ThirdPerson/LobbyMap"))`을 부르는 경우와 (나) 참가자가 자기 플레이어 컨트롤러로 `ClientTravel(TEXT("/Game/ThirdPerson/LobbyMap"), TRAVEL_Absolute)`를 부르는 경우 각각 누가 어디로 가는지 쓰세요.
 
 <details>
 <summary>정답</summary>
