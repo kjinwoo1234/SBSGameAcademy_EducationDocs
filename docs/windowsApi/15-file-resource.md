@@ -32,20 +32,41 @@ HBITMAP hBmp = LoadBitmap(hInstance, MAKEINTRESOURCE(IDB_BALL));
 
 **Windows 데스크톱 애플리케이션** 프로젝트에는 처음부터 리소스 스크립트 `프로젝트이름.rc`와 리소스 헤더 `resource.h`가 들어 있습니다. **리소스 스크립트**는 실행 파일에 넣을 리소스 목록을 적은 파일이고, **리소스 헤더**는 리소스 ID 이름과 숫자를 짝지어 둔 파일입니다. 아이콘 리소스를 하나 추가해 창 아이콘을 바꾸는 순서는 다음과 같습니다.
 
-1. **보기 → 기타 창 → 리소스 뷰**를 엽니다. 단축키는 Ctrl+Shift+E입니다.
+1. **보기 → 리소스 뷰**를 엽니다. 단축키는 Ctrl+Shift+E입니다.
+
+   ![Visual Studio 보기 메뉴를 펼친 모습. 보기 메뉴와 리소스 뷰 항목에 빨간 상자](./img/15-icon-01-resource-view-menu.png)
+
 2. 리소스 뷰에서 `프로젝트이름.rc`를 마우스 오른쪽 단추로 누르고 **리소스 추가**를 고릅니다.
+
+   ![리소스 뷰에서 IconTest.rc를 오른쪽 클릭해 연 메뉴. IconTest.rc와 리소스 추가 항목에 빨간 상자](./img/15-icon-02-add-resource-menu.png)
+
 3. 리소스 추가 창에서 **Icon**을 고르고 **새로 만들기**를 누릅니다. 아이콘 편집기가 열리고, `resource.h`에 새 ID `IDI_ICON1`이 추가됩니다.
-4. 편집기에서 아이콘에 색을 칠하고 저장합니다.
+
+   ![리소스 추가 창. 리소스 형식 목록의 Icon과 오른쪽 새로 만들기 버튼에 빨간 상자](./img/15-icon-03-add-resource-dialog.png)
+
+4. 편집기에서 아이콘에 색을 칠하고 저장합니다. 왼쪽 목록은 아이콘 파일 하나에 들어 있는 크기별 그림입니다. 제목 줄에는 작은 그림이 쓰이므로 크기마다 골라 칠합니다.
+
+   ![아이콘 편집기에 icon1.ico가 열린 모습. 가운데 파란 바탕에 노란 원을 칠한 256x256 그림, 왼쪽 크기별 그림 목록에 빨간 상자, 오른쪽 색 창](./img/15-icon-04-icon-editor.png)
+
 5. 코드 파일 맨 위에 `#include "resource.h"`를 적습니다. 이 줄이 있어야 코드에서 `IDI_ICON1` 이름을 쓸 수 있습니다.
-6. 03장 `WinMain`에서 `RegisterClass(&wc);` 앞에 다음 한 줄을 더합니다.
+
+   ![코드 창 2번째 줄 #include "resource.h"에 빨간 상자](./img/15-icon-05-include-resource-h.png)
+
+6. 창을 띄우고 메시지 루프를 도는 05장 `WinMain`에서 `RegisterClass(&wc);` 앞에 다음 한 줄을 더합니다.
 
 ```cpp
 wc.hIcon = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_ICON1));
 ```
 
+![RegisterClass(&wc); 바로 위 23번째 줄 wc.hIcon = LoadIcon(...) 에 빨간 상자](./img/15-icon-06-hicon-line.png)
+
 `hIcon`은 이 종류의 창이 제목 줄과 작업 표시줄에 쓸 아이콘을 담는 `WNDCLASS` 멤버입니다. 03장 코드처럼 비워 두면 Windows 기본 아이콘이 나옵니다. `LoadIcon`의 첫 인자가 `NULL`이면 Windows가 가진 기본 아이콘에서 찾고, `hInstance`이면 내 실행 파일의 리소스에서 찾습니다. 03장의 `LoadCursor(NULL, IDC_ARROW)`가 기본 화살표 커서를 쓰는 것도 같은 규칙입니다.
 
-빌드해 실행하면 제목 줄 왼쪽과 작업 표시줄의 아이콘이 직접 그린 아이콘으로 바뀝니다. `IDI_ICON1`이 정의되지 않았다는 C2065 오류가 나면 `#include "resource.h"`가 빠진 것입니다.
+빌드해 실행하면 제목 줄 왼쪽과 작업 표시줄의 아이콘이 직접 그린 아이콘으로 바뀝니다.
+
+![실행한 창의 제목 줄. 왼쪽 아이콘이 파란 바탕에 노란 원으로 바뀐 부분에 빨간 상자](./img/15-icon-07-result.png)
+
+`IDI_ICON1`이 정의되지 않았다는 C2065 오류가 나면 `#include "resource.h"`가 빠진 것입니다.
 
 ### 15-2 비트맵을 창에 그리기
 
@@ -95,7 +116,7 @@ DeleteDC(hdcMem);
 - 문제: 리소스로 아이콘을 하나 추가하고, `WNDCLASS`의 `hIcon`에 넣어 창 아이콘을 바꿔 보세요.
 - 입력: 없음
 - 출력: 제목 줄 왼쪽과 작업 표시줄의 아이콘이 바뀜
-- 조건: 03장 코드에서 시작, `15-1`의 순서대로 `IDI_ICON1` 추가, `LoadIcon` 사용
+- 조건: 05장 코드에서 시작, `15-1`의 순서대로 `IDI_ICON1` 추가, `LoadIcon` 사용
 
 ### 정답 포인트
 
