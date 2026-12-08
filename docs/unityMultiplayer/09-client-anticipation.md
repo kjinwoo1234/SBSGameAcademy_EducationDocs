@@ -37,7 +37,7 @@ Multiplayer Play Mode로 두 창을 띄워 호스트와 클라이언트로 접�
 3. **Connection Preset**을 `Custom`으로 고른다.
 4. **Packet Delay (+ms)**에 `100`을 넣는다. **Packet Jitter (±ms)**와 **Packet Loss (%)**는 `0`으로 둔다.
 
-<!-- 그림 필요: 09-network-simulator.png — NetworkManager의 Network Simulator 컴포넌트. 번호 1 Connection Preset Custom, 2 Packet Delay (+ms) 100, 3 Packet Jitter와 Packet Loss 0 을 표시 -->
+![NetworkManager의 Network Simulator 컴포넌트. 번호 1 Connection Preset Custom, 2 Packet Delay (+ms) 100, 3 Packet Jitter와 Packet Loss 0 을 표시]()
 
 | 칸 | 하는 일 |
 |---|---|
@@ -63,7 +63,7 @@ Multiplayer Play Mode로 두 창을 띄워 호스트와 클라이언트로 접�
 2. **Add Component > Netcode > Anticipated Network Transform**을 붙인다.
 3. **NetworkTransform Properties**를 펼쳐 **Authority Mode**가 `Server`인지 본다.
 
-<!-- 그림 필요: 09-anticipated-network-transform.png — Player 프리팹의 Anticipated Network Transform. 번호 1 컴포넌트 이름, 2 NetworkTransform Properties의 Authority Mode Server, 3 Interpolate 칸이 없는 것 을 표시 -->
+![Player 프리팹의 Anticipated Network Transform. 번호 1 컴포넌트 이름, 2 NetworkTransform Properties의 Authority Mode Server, 3 Interpolate 칸이 없는 것 을 표시]()
 
 Network Transform에 있던 **Interpolate** 칸이 보이지 않습니다. 이 컴포넌트는 받은 위치 사이를 채우는 일을 스스로 하지 않고 꺼 둡니다. 채우는 방법은 09-6에서 직접 정합니다.
 

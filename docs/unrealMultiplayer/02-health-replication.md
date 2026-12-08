@@ -29,7 +29,7 @@
 | 클라이언트 캐릭터가 함정(`BP_Trap`)을 밟는다 | 클라이언트 캐릭터가 번쩍인다 | 체력바가 그대로이고 번쩍이지도 않는다 |
 | 클라이언트 창에서 적(`BP_Enemy`)을 두 번 쏜다 | 적이 번쩍이지도 않고 멀쩡하다 | 적이 번쩍이지도 않고 멀쩡하다 |
 
-<!-- 그림 필요: 02-before-desync.png — 1 호스트 창(Server), 2 클라이언트 창(Client), 3 호스트 창에서 번쩍이는 클라이언트 캐릭터, 4 클라이언트 창에서 그대로인 체력바 를 표시 -->
+![1 호스트 창(Server), 2 클라이언트 창(Client), 3 호스트 창에서 번쩍이는 클라이언트 캐릭터, 4 클라이언트 창에서 그대로인 체력바 를 표시]()
 
 어긋나는 이유는 컴퓨터마다 같은 캐릭터의 **복사본**이 따로 있고, 체력도 복사본마다 자기 `CurrentHealth`에 따로 들어 있기 때문입니다. 다만 엔진이 한쪽은 이미 막고 있습니다. 캐릭터 같은 폰은 서버가 아닌 컴퓨터에서 `TakeDamage`가 불리면 피해를 받지 않고 바로 `0`을 돌려주므로 `OnTakeAnyDamage`가 방송되지 않습니다. 그래서 클라이언트에서 누른 `H` 키와 클라이언트가 쏜 총은 클라이언트의 복사본에 `ApplyDamage`를 불러도 어느 창에서도 아무 일이 없습니다. 호스트가 쏜 총은 호스트에서 실행되니 호스트의 복사본만 깎이고 번쩍입니다. 함정은 두 컴퓨터 모두에서 오버랩이 일어나지만 피해는 호스트의 복사본에만 들어갑니다. 호스트에서 줄어든 체력이 클라이언트로 전달되지 않으니, 맞은 사람의 창에서는 체력바도 그대로이고 번쩍이지도 않습니다.
 
@@ -291,7 +291,7 @@ PracticeLog: Warning: UHealthComponent::OnRep_CurrentHealth(18) BP_ThirdPersonCh
 5. `Bind Event to On Health Changed` 뒤에 `HealthBar` 변수의 `Set Percent` 노드를 잇고, `Get Health Component`에서 꺼낸 `Get Health Percent`를 **In Percent**에 연결한다.
 6. **컴파일**하고 저장한다.
 
-<!-- 그림 필요: 02-widget-construct-retry.png — 1 Event Construct, 2 Cast To MyCharacter의 Cast Failed 핀, 3 Duration 0.2인 Delay, 4 Completed에서 캐스트 입력으로 되돌아가는 선, 5 Bind 뒤의 Set Percent와 Get Health Percent 를 표시 -->
+![1 Event Construct, 2 Cast To MyCharacter의 Cast Failed 핀, 3 Duration 0.2인 Delay, 4 Completed에서 캐스트 입력으로 되돌아가는 선, 5 Bind 뒤의 Set Percent와 Get Health Percent 를 표시]()
 
 #### 노드 해석
 

@@ -105,7 +105,7 @@ void UMyGameInstance::PrintSessionLog(const FString& Message)
 10. 변수 `StatusText`에서 `SetText (Text)` 노드를 만들고 `HandleLobbyStatus`의 실행 핀을 잇는다. `Message`를 **In Text**에 연결하면 문자열을 텍스트로 바꾸는 변환 노드가 저절로 끼어든다.
 11. 컴파일하고 저장한다.
 
-<!-- 그림 필요: 07-lobby-status-bind-graph.png — 1 Event Construct, 2 Cast To MyGameInstance, 3 Bind Event to On Lobby Status Changed, 4 HandleLobbyStatus 커스텀 이벤트, 5 StatusText SetText 를 표시 -->
+![1 Event Construct, 2 Cast To MyGameInstance, 3 Bind Event to On Lobby Status Changed, 4 HandleLobbyStatus 커스텀 이벤트, 5 StatusText SetText 를 표시]()
 
 #### 노드 해석
 
@@ -216,7 +216,7 @@ void UMyGameInstance::OnFindSessionsComplete(bool bSuccess)
 
 **스핀 박스**(Spin Box)는 숫자를 입력하거나 마우스로 끌어서 바꾸는 위젯입니다. 값이 실수라서 `Truncate`로 소수점 아래를 버려 정수로 만듭니다. `Join`은 Chapter 06의 06-6에서 `IsValidIndex`로 범위를 확인하므로, 없는 번호를 넣어도 멈추지 않고 아무 일도 일어나지 않습니다.
 
-<!-- 그림 필요: 07-lobby-play-screen.png — 로비 플레이 화면: 1 StatusText(Join: found 1 session(s)), 2 ServerListText([0] My Room (1/4)), 3 RoomIndex 스핀 박스, 4 참가 버튼 을 표시 -->
+![로비 플레이 화면: 1 StatusText(Join: found 1 session(s)), 2 ServerListText((0) My Room (1/4)), 3 RoomIndex 스핀 박스, 4 참가 버튼 을 표시]()
 
 `LobbyMap`을 열고 넷 모드 **Play Standalone**, 플레이어 수 `2`로 실행합니다.
 
@@ -427,7 +427,7 @@ void AMyPlayerState::OnRep_KillScore()
 11. `Delay`의 **Completed** 핀을 `Cast To MyPlayerState`의 입력 실행 핀에 연결한다. **Then 1**에서 오는 선과 함께 실행 선 두 개가 들어간다.
 12. 컴파일하고 저장한다.
 
-<!-- 그림 필요: 07-score-bind-retry-graph.png — 1 Event Construct 뒤의 Sequence, 2 Then 1 → Cast To MyPlayerState(Get Owning Player → Player State), 3 Bind Event to On Kill Score Changed와 처음 값 호출, 4 Cast Failed → Delay 0.2, 5 Completed에서 캐스트 입력으로 되돌아가는 선, 6 HandleKillScoreChanged → Format Text → SetText 를 표시 -->
+![1 Event Construct 뒤의 Sequence, 2 Then 1 → Cast To MyPlayerState(Get Owning Player → Player State), 3 Bind Event to On Kill Score Changed와 처음 값 호출, 4 Cast Failed → Delay 0.2, 5 Completed에서 캐스트 입력으로 되돌아가는 선, 6 HandleKillScoreChanged → Format Text → SetText 를 표시]()
 
 #### 노드 해석
 
@@ -519,7 +519,7 @@ FString AMyGameState::GetScoreboardText() const
 7. 화면 위쪽 가운데에 **텍스트** `TimeText`를 추가하고, 같은 방법으로 바인딩 함수 `GetTimeText`를 만들어 Chapter 04의 `Get Remaining Seconds`를 **Return Value**에 연결한다. 숫자를 글자로 바꾸는 변환 노드가 저절로 끼어든다.
 8. 컴파일하고 저장한다.
 
-<!-- 그림 필요: 07-hud-scoreboard.png — 플레이 화면: 1 왼쪽 위 체력바와 처치 점수, 2 오른쪽 위 점수판(이름 : 점수 두 줄), 3 위쪽 가운데 남은 시간 을 표시 -->
+![플레이 화면: 1 왼쪽 위 체력바와 처치 점수, 2 오른쪽 위 점수판(이름 : 점수 두 줄), 3 위쪽 가운데 남은 시간 을 표시]()
 
 #### 노드 해석
 

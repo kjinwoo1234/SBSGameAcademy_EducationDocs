@@ -155,7 +155,7 @@ void AMyCharacter::LogNetInfo()
 | `Client` (클라이언트) | 클라이언트의 캐릭터 | `ROLE_AutonomousProxy` | `ROLE_Authority` | false | true |
 | `Client` (클라이언트) | 호스트의 캐릭터 | `ROLE_SimulatedProxy` | `ROLE_Authority` | false | false |
 
-<!-- 그림 필요: 04-role-log.png — 출력 로그에 LogNetInfo 줄 네 개가 찍힌 화면. 번호 1 [ListenServer] 두 줄, 2 [Client] 두 줄, 3 Local=ROLE_AutonomousProxy가 찍힌 줄을 표시 -->
+![출력 로그에 LogNetInfo 줄 네 개가 찍힌 화면. 번호 1 (ListenServer) 두 줄, 2 (Client) 두 줄, 3 Local=ROLE_AutonomousProxy가 찍힌 줄을 표시]()
 
 표와 같은 네 줄이 나오면 성공입니다. 캐릭터 이름 끝의 번호는 창마다 다르게 붙을 수 있으니 이름보다 넷 모드와 `LocallyControlled`로 누구의 캐릭터인지 구분합니다.
 
@@ -414,7 +414,7 @@ void AMyGameMode::TickMatchTime()
 2. 호스트 창을 클릭하고 `` ` `` 키(숫자 `1` 왼쪽)를 눌러 콘솔을 연 뒤 `DisplayAll MyGameState RemainingSeconds`를 입력하고 `Enter`를 누른다.
 3. 클라이언트 창을 클릭하고 같은 명령을 입력한다.
 
-<!-- 그림 필요: 04-displayall-two-windows.png — 호스트 창과 클라이언트 창 왼쪽 위에 RemainingSeconds 값이 같은 숫자로 떠 있는 화면. 번호 1 호스트 창의 값, 2 클라이언트 창의 값을 표시 -->
+![호스트 창과 클라이언트 창 왼쪽 위에 RemainingSeconds 값이 같은 숫자로 떠 있는 화면. 번호 1 호스트 창의 값, 2 클라이언트 창의 값을 표시]()
 
 두 창 화면에 `RemainingSeconds` 값이 같은 숫자로 1초마다 줄어들면 성공입니다. 값이 `0`이 되면 숫자가 멈추고, 출력 로그에 `Time over`가 한 번 찍힙니다. 이 로그 줄을 보면 함수 이름이 `AMyGameMode::TickMatchTime`이므로 서버에서만 찍혔다는 것을 알 수 있습니다. 끝까지 기다리기 지루하면 `BP_MyGameMode`의 **Match Seconds**를 `5`로 낮춰 시험한 뒤 `120`으로 되돌립니다.
 

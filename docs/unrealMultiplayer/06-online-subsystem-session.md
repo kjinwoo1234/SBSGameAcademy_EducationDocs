@@ -547,7 +547,7 @@ void UMyGameInstance::OnJoinSessionComplete(FName SessionName, EOnJoinSessionCom
 4. 그래프 탭으로 가서 `HostButton`을 고르고 디테일 패널 아래 **On Clicked**의 **+** 버튼을 누른다. 나머지 두 버튼도 같은 방법으로 이벤트를 만든다.
 5. 세 이벤트를 아래 노드 구성처럼 잇는다.
 
-<!-- 그림 필요: 06-lobby-session-ui.png — 로비 위젯 디자이너 화면. 번호 1 방 만들기 버튼, 2 새로고침 버튼, 3 참가 버튼이 Vertical Box 안에 세로로 놓인 모습을 표시 -->
+![로비 위젯 디자이너 화면. 번호 1 방 만들기 버튼, 2 새로고침 버튼, 3 참가 버튼이 Vertical Box 안에 세로로 놓인 모습을 표시]()
 
 ```text
 On Clicked (HostButton)    → Get Game Instance → Cast To MyGameInstance → Host

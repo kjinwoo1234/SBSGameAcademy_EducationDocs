@@ -177,7 +177,7 @@ void AMyCharacter::StopSprint()
 
 로그에는 `Role=ROLE_AutonomousProxy MaxWalkSpeed=900`이 한 줄만 찍히고, `ROLE_Authority` 줄은 찍히지 않습니다. 서버의 그 캐릭터는 속도가 바뀐 적이 없다는 뜻입니다.
 
-<!-- 그림 필요: 05-sprint-correction-jitter.png — 클라이언트 창에서 달릴 때 p.NetShowCorrections 캡슐이 그려진 화면. 번호 1 클라이언트가 예측한 위치의 캡슐, 2 서버가 보정한 위치의 캡슐 을 표시 -->
+![클라이언트 창에서 달릴 때 p.NetShowCorrections 캡슐이 그려진 화면. 번호 1 클라이언트가 예측한 위치의 캡슐, 2 서버가 보정한 위치의 캡슐 을 표시]()
 
 무슨 일이 일어났는지 05-1의 흐름에 대 보면 다음과 같습니다.
 
