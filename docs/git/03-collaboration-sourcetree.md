@@ -23,9 +23,15 @@
 1. SourceTree에서 Chapter 0에서 클론한 저장소 탭을 엽니다.
 2. 왼쪽 **브랜치** 목록에서 `main`을 두 번 누릅니다. 이미 `main`이 굵게 보이면 그대로 둡니다.
 3. 도구 모음의 **Pull**을 누릅니다.
-4. 가져올 원격이 `origin`, 브랜치가 `main`인지 확인하고 **확인**을 누릅니다.
+4. **Pull** 창의 **원격 저장소에서 가져오기**가 `origin`, **가져오기 위한 원격 브랜치**가 `main`인지 확인하고 **Pull**을 누릅니다.
 
-<!-- 그림 필요: 03-sourcetree-pull.png — 1 왼쪽 브랜치 목록에서 굵게 보이는 main, 2 도구 모음의 Pull, 3 Pull 창의 원격 origin과 브랜치 main, 4 확인 단추 를 표시 -->
+![Pull 창](./img/03-sourcetree-pull.png)
+
+1. 왼쪽 **브랜치** 목록에서 굵게 보이는 `main`
+2. 도구 모음의 **Pull**
+3. **원격 저장소에서 가져오기**: `origin`
+4. **가져오기 위한 원격 브랜치**: `main`
+5. **Pull** 단추
 
 예상 결과:
 
@@ -64,21 +70,29 @@
 3. 메모장으로 `README.md`를 열어 맨 끝에 한 줄을 더하고 저장합니다.
 4. **파일 상태**의 **스테이지에 올라가지 않은 파일** 목록에서 `README.md` 오른쪽 **+**를 눌러 스테이지에 올립니다.
 5. 메시지 칸에 `Add a line to README`를 적고 **커밋**을 누릅니다.
-6. 도구 모음의 **Push**를 누릅니다. **푸시할 브랜치** 목록에서 `feature/add-readme`를 체크하고, 같은 줄의 **추적**도 체크한 뒤 **Push**를 누릅니다.
+6. 도구 모음의 **Push**를 누릅니다. **푸시할 브랜치** 목록에서 `feature/add-readme` 줄의 **푸시?**를 체크합니다. 같은 줄의 **추적?**도 함께 체크되었는지 확인하고 **Push**를 누릅니다.
 
-<!-- 그림 필요: 03-sourcetree-push-branch.png — 1 푸시할 브랜치 목록의 feature/add-readme 체크, 2 같은 줄의 추적 체크, 3 Push 단추 를 표시 -->
+![Push 창에서 새 브랜치 올리기](./img/03-sourcetree-push-branch.png)
+
+1. `feature/add-readme` 줄의 **푸시?** 체크
+2. 같은 줄의 **추적?** 체크
+3. **Push** 단추
 
 예상 결과:
 
 ```text
 History 맨 위 커밋에 feature/add-readme와 origin/feature/add-readme 레이블이 함께 붙는다.
 main 레이블은 그 바로 아래 커밋에 그대로 있다.
-왼쪽 원격 목록의 origin 아래에 feature/add-readme가 생긴다.
+왼쪽 원격 목록에서 origin을 펼치면 feature 아래에 add-readme가 생긴다.
 ```
 
-<!-- 그림 필요: 03-sourcetree-branch-pushed.png — History에서 1 맨 위 커밋의 feature/add-readme와 origin/feature/add-readme 레이블, 2 그 아래 커밋의 main 레이블, 3 왼쪽 원격 목록의 origin/feature/add-readme 를 표시 -->
+![브랜치를 올린 뒤 History](./img/03-sourcetree-branch-pushed.png)
 
-**절차 해석.** 커밋은 지금 체크아웃된 `feature/add-readme`에만 쌓이고 `main`은 그대로입니다. **추적**을 체크하면 내 브랜치와 원격 브랜치가 짝이 되어, 다음부터는 **Push**와 **Pull**이 그 짝을 기본으로 씁니다. 원격에 처음 올리는 브랜치는 이렇게 한 번 짝을 지어 둡니다.
+1. 맨 위 커밋의 `feature/add-readme`와 `origin/feature/add-readme` 레이블
+2. 그 아래 커밋의 `main` 레이블
+3. 왼쪽 **원격** 목록의 origin, feature 아래 `add-readme`
+
+**절차 해석.** 커밋은 지금 체크아웃된 `feature/add-readme`에만 쌓이고 `main`은 그대로입니다. 이름에 `/`가 들어간 브랜치는 왼쪽 목록에서 `feature` 폴더 아래 `add-readme`처럼 나뉘어 보입니다. **추적?**을 체크하면 내 브랜치와 원격 브랜치가 짝이 되어, 다음부터는 **Push**와 **Pull**이 그 짝을 기본으로 씁니다. 원격에 처음 올리는 브랜치는 이렇게 한 번 짝을 지어 둡니다.
 
 ---
 
@@ -100,9 +114,14 @@ main 레이블은 그 바로 아래 커밋에 그대로 있다.
 1. 왼쪽 **브랜치** 목록에서 `main`을 두 번 눌러 체크아웃합니다.
 2. 도구 모음의 **병합**을 누릅니다.
 3. 커밋 목록에서 `feature/add-readme` 레이블이 붙은 커밋을 고릅니다.
-4. 아래쪽 옵션은 기본값 그대로 두고 **확인**을 누릅니다.
+4. 아래쪽 **옵션**은 기본값 그대로 두고 **확인**을 누릅니다.
 
-<!-- 그림 필요: 03-sourcetree-merge.png — 1 도구 모음의 병합, 2 병합 창 커밋 목록에서 feature/add-readme 레이블이 붙은 커밋, 3 아래쪽 옵션, 4 확인 단추 를 표시 -->
+![병합할 커밋 고르기](./img/03-sourcetree-merge.png)
+
+1. 도구 모음의 **병합**
+2. 커밋 목록에서 `feature/add-readme` 레이블이 붙은 커밋
+3. 아래쪽 **옵션**
+4. **확인** 단추
 
 예상 결과:
 
@@ -112,7 +131,13 @@ main 레이블이 feature/add-readme와 같은 커밋으로 올라온다.
 도구 모음 Push 단추에 숫자 1이 뜬다. 원격 main보다 커밋이 하나 앞선다는 뜻이다.
 ```
 
-<!-- 그림 필요: 03-sourcetree-merge-result.png — 1 같은 커밋에 붙은 main과 feature/add-readme 레이블, 2 한 커밋 아래에 남은 origin/main 레이블, 3 Push 단추의 숫자 1 을 표시 -->
+한 커밋에 레이블이 세 개 이상 붙으면 세 번째부터는 작은 상자로 접힙니다. 그 상자에 마우스를 올리면 붙은 레이블이 모두 보입니다.
+
+![Fast-forward 병합 뒤 History](./img/03-sourcetree-merge-result.png)
+
+1. 접힌 상자에 마우스를 올려 본 레이블 목록: `main`과 `feature/add-readme`가 같은 커밋에 붙음
+2. 한 커밋 아래에 남은 `origin/main` 레이블
+3. **Push** 단추의 숫자 1
 
 5. 도구 모음의 **Push**를 눌러 `main`을 체크하고 **Push**를 누르면 원격 `main`도 맞춰집니다.
 
@@ -156,23 +181,34 @@ main 레이블이 feature/add-readme와 같은 커밋으로 올라온다.
 4. 왼쪽 **브랜치** 목록에서 `main`을 두 번 눌러 체크아웃합니다. `title.txt`가 `게임 제목: 모험`으로 돌아갑니다.
 5. 같은 줄을 `게임 제목: 별빛 모험`으로 바꾸고 저장한 뒤 커밋합니다.
 
-<!-- 그림 필요: 03-sourcetree-conflict-graph.png — History에서 1 공통 조상 커밋, 2 main 쪽 새 커밋, 3 feature/title 쪽 새 커밋으로 그래프가 두 갈래로 갈라진 모습 을 표시 -->
+![두 갈래로 갈라진 그래프](./img/03-sourcetree-conflict-graph.png)
+
+1. 공통 조상 커밋 `Add title`
+2. `main` 쪽 새 커밋
+3. `feature/title` 쪽 새 커밋
 
 이제 그래프가 두 갈래로 갈라졌습니다. `main`에서 `feature/title`을 병합합니다.
 
 6. 도구 모음의 **병합**을 누르고 `feature/title` 레이블이 붙은 커밋을 고른 뒤 **확인**을 누릅니다.
-7. 충돌이 났다는 알림 창이 뜨면 닫습니다. **파일 상태**의 **스테이지에 올라가지 않은 파일** 목록에 `title.txt`가 느낌표 아이콘과 함께 뜹니다.
+7. **충돌 병합** 알림 창이 뜨면 **닫기**를 누릅니다. **파일 상태**를 누르면 **스테이지에 올라가지 않은 파일** 목록에 `title.txt`가 노란 느낌표 아이콘과 함께 뜹니다. 위쪽 **스테이지에 올라간 파일** 목록에도 같은 이름이 보이지만 아래쪽 목록의 것을 누릅니다.
 
-<!-- 그림 필요: 03-sourcetree-conflict.png — 1 스테이지에 올라가지 않은 파일 목록의 느낌표 아이콘이 붙은 title.txt, 2 오른쪽 변경 내용 칸의 충돌 마커 를 표시 -->
+![충돌이 난 파일](./img/03-sourcetree-conflict.png)
+
+1. **스테이지에 올라가지 않은 파일** 목록의 `title.txt`
+2. 오른쪽 변경 내용 칸의 충돌 마커
 
 이제 충돌을 해결합니다.
 
 8. 메모장으로 `title.txt`를 엽니다. 위의 마커 예시와 같은 내용이 보입니다.
 9. 마커 세 줄을 모두 지우고 최종 내용 한 줄만 남겨 저장합니다. 예: `게임 제목: 별빛과 달빛 모험`
 10. **파일 상태**에서 `title.txt` 오른쪽 **+**를 눌러 스테이지에 올립니다.
-11. 메시지 칸에는 `Merge branch 'feature/title'`로 시작하는 병합 메시지가 이미 채워져 있습니다. 그대로 두고 **커밋**을 누릅니다.
+11. 메시지 칸에는 `Merge branch 'feature/title'`로 시작하는 병합 메시지가 이미 채워져 있습니다. 아래의 `# Conflicts:` 줄은 충돌이 났던 파일 기록입니다. 그대로 두고 **커밋**을 누릅니다.
 
-<!-- 그림 필요: 03-sourcetree-conflict-commit.png — 1 스테이지에 올라간 파일 목록의 title.txt, 2 미리 채워진 Merge branch 'feature/title' 메시지, 3 커밋 단추 를 표시 -->
+![충돌을 해결하고 커밋하기](./img/03-sourcetree-conflict-commit.png)
+
+1. **스테이지에 올라간 파일** 목록의 `title.txt`
+2. 미리 채워진 `Merge branch 'feature/title'` 메시지
+3. **커밋** 단추
 
 예상 결과:
 
@@ -182,7 +218,11 @@ title.txt에는 마커 없이 최종 내용 한 줄만 남는다.
 파일 상태의 두 목록이 모두 비어 있다.
 ```
 
-<!-- 그림 필요: 03-sourcetree-conflict-merged.png — History에서 1 두 갈래가 합쳐지는 병합 커밋, 2 그 커밋에 붙은 main 레이블, 3 한 갈래 아래에 남은 feature/title 레이블 을 표시 -->
+![충돌을 해결한 병합 커밋](./img/03-sourcetree-conflict-merged.png)
+
+1. 두 갈래가 합쳐지는 병합 커밋
+2. 그 커밋에 붙은 `main` 레이블
+3. 한 갈래 아래에 남은 `feature/title` 레이블
 
 **절차 해석.** 충돌은 실패가 아니라 **최종본을 사람이 정하는 단계**입니다. 마커를 남긴 채 커밋하면 그 파일이 깨진 채로 저장소에 올라가 빌드와 리뷰가 막힙니다. SourceTree는 병합 메시지를 미리 채워 두므로 메시지 편집기가 따로 열리지 않습니다. 명령으로 병합하면 **Vim** 편집기가 열릴 수 있는데, 마우스로는 닫히지 않으니 `Esc`, `:wq`, `Enter` 순서로 저장하고 닫습니다. 명령은 [Chapter 7](./07-cli-overview.md)부터 배웁니다.
 
@@ -198,12 +238,18 @@ title.txt에는 마커 없이 최종 내용 한 줄만 남는다.
 
 1. `main`을 체크아웃하고 도구 모음의 **브랜치**로 `feature/credits`를 만들어 체크아웃합니다.
 2. 메모장으로 `credits.txt`를 만들어 내 이름을 한 줄 적고 저장한 뒤, 스테이지에 올려 커밋합니다.
-3. 도구 모음의 **Push**를 누르고 `feature/credits`와 **추적**을 체크한 뒤 **Push**를 누릅니다.
+3. 도구 모음의 **Push**를 누르고 `feature/credits` 줄의 **푸시?**와 **추적?**이 체크된 것을 확인한 뒤 **Push**를 누릅니다.
 4. 도구 모음 오른쪽 **원격**을 눌러 저장소의 GitHub 페이지를 엽니다. 위쪽에 노란 띠로 뜬 **Compare & pull request**를 누릅니다. 띠가 없으면 **Pull requests** 탭에서 **New pull request**를 누릅니다.
 5. **base**가 `main`, **compare**가 `feature/credits`인지 확인합니다.
 6. 제목에 변경 요약을, 본문에 변경 이유와 테스트 방법을 적고 **Create pull request**를 누릅니다.
 
-<!-- 그림 필요: 03-github-pr-create.png — GitHub PR 작성 화면에서 1 base main, 2 compare feature/credits, 3 제목 칸, 4 본문 칸, 5 Create pull request 단추 를 표시 -->
+![GitHub PR 작성 화면](./img/03-github-pr-create.png)
+
+1. **base**: `main`
+2. **compare**: `feature/credits`
+3. 제목 칸
+4. 본문 칸
+5. **Create pull request** 단추
 
 예상 결과:
 
@@ -227,11 +273,17 @@ base와 compare 브랜치 이름이 의도한 것과 같다.
 
 1. `main`을 체크아웃합니다.
 2. 도구 모음의 **태그**를 누릅니다.
-3. **태그 추가** 창의 **태그 이름** 칸에 `v1.0.0`을 적습니다. **커밋**은 **작업 사본 부모**를 그대로 둡니다. 지금 체크아웃된 커밋이라는 뜻입니다.
+3. **태그** 창의 **태그 추가** 탭에서 **태그 이름** 칸에 `v1.0.0`을 적습니다. **커밋**은 **작업 사본 부모**를 그대로 둡니다. 지금 체크아웃된 커밋이라는 뜻입니다.
 4. **태그 푸시** 체크 상자를 체크하고 원격이 `origin`인지 확인합니다.
-5. **고급 옵션**을 펼쳐 **메시지** 칸에 `First stable release`를 적고 **추가**를 누릅니다.
+5. **고급 옵션**을 펼쳐 **메시지** 칸에 `First stable release`를 적고 **태그 추가** 단추를 누릅니다.
 
-<!-- 그림 필요: 03-sourcetree-tag.png — 태그 추가 창에서 1 태그 이름 v1.0.0, 2 커밋의 작업 사본 부모, 3 태그 푸시와 origin, 4 고급 옵션의 메시지 칸, 5 추가 단추 를 표시 -->
+![태그 추가 탭](./img/03-sourcetree-tag.png)
+
+1. **태그 이름**: `v1.0.0`
+2. **커밋**: **작업 사본 부모**
+3. **태그 푸시**와 `origin`
+4. **고급 옵션**의 **메시지** 칸
+5. **태그 추가** 단추
 
 예상 결과:
 
@@ -254,7 +306,7 @@ GitHub 저장소 페이지의 Tags 목록에도 v1.0.0이 보인다.
 1. 왼쪽 **브랜치** 목록에서 `main`을 두 번 눌러 체크아웃하고 **Pull**을 누릅니다.
 2. 도구 모음의 **브랜치**에서 **새 브랜치**에 `feature/note`를 적고 **브랜치생성**을 누릅니다.
 3. 파일을 고쳐 저장하고 **파일 상태**에서 스테이지에 올린 뒤 **커밋**합니다.
-4. **Push**에서 `feature/note`와 **추적**을 체크하고 **Push**합니다.
+4. **Push**에서 `feature/note` 줄의 **푸시?**와 **추적?**을 체크하고 **Push**합니다.
 
 **History** 맨 위 커밋에 `feature/note`와 `origin/feature/note` 레이블이 함께 붙고, `main` 레이블은 그 아래 커밋에 남아 있으면 성공입니다.
 
