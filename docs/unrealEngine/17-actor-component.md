@@ -14,7 +14,7 @@
 
 ### 17-1 액터가 하는 일
 
-Chapter 15의 `FloatingActor` 생성자에서 `VisualMesh`를 만드는 두 줄을 지우면 어떻게 될까요? 빌드도 되고 레벨에 놓을 수도 있지만, 화면에는 아무것도 보이지 않고 무엇과도 부딪히지 않습니다. 액터 자체에는 이름과 위치 정도만 있을 뿐 "보이는 모양"이나 "부딪히는 몸"이 없기 때문입니다.
+Chapter 15의 `FloatingActor` 생성자에서 `VisualMesh`를 만들고 쓰는 줄을 모두 지우면 어떻게 될까요? 빌드도 되고 레벨에 놓을 수도 있지만, 화면에는 아무것도 보이지 않고 무엇과도 부딪히지 않습니다. 액터 자체에는 "보이는 모양"이나 "부딪히는 몸"이 없기 때문입니다. 만드는 줄만 지우고 `VisualMesh->SetStaticMesh` 같은 줄을 남기면, 비어 있는 포인터를 쓰게 되어 에디터가 시작할 때 멈춥니다.
 
 Chapter 02에서 액터를 "레벨에 놓을 수 있는 모든 물체"라고 했습니다. 액터가 게임에서 하는 일은 크게 세 가지로 나뉩니다.
 
@@ -208,7 +208,7 @@ AMyActor::AMyActor()
 
 - `#include "Components/StaticMeshComponent.h"`는 `SetupAttachment`, `SetRelativeLocation` 같은 함수가 선언된 헤더입니다. 빌드할 때 "정의되지 않은 형식" 또는 "불완전한 형식" 오류가 나면 이 줄이 빠진 것입니다. 헤더(`.h`)가 아니라 소스(`.cpp`)에 넣어서, `MyActor.h`를 포함하는 다른 파일까지 무거워지지 않게 합니다.
 - `CreateDefaultSubobject`는 Chapter 15에서 본 대로 컴포넌트를 만드는 함수입니다. 괄호 안 `TEXT("Mesh1")`은 컴포넌트 탭에 보일 이름이며, 같은 액터 안에서 겹치면 에디터가 시작할 때 멈출 수 있습니다. 복사해 붙여 넣은 뒤 이름 고치는 것을 잊는 실수가 가장 흔합니다.
-- `RootComponent = Mesh1`은 `Mesh1`을 이 액터의 루트 컴포넌트로 정합니다. 이제 액터의 위치가 곧 `Mesh1`의 위치입니다. Chapter 15에서는 이 줄 없이 `SetupAttachment(RootComponent)`만 썼는데, 그때는 루트를 따로 정하지 않아 엔진이 `VisualMesh`를 루트 자리에 두었습니다. 루트를 직접 정해 두면 어느 컴포넌트가 루트인지 헷갈릴 일이 없습니다.
+- `RootComponent = Mesh1`은 `Mesh1`을 이 액터의 루트 컴포넌트로 정합니다. 이제 액터의 위치가 곧 `Mesh1`의 위치입니다. Chapter 15의 `RootComponent = VisualMesh`와 같은 줄입니다. 루트는 하나뿐이므로, 컴포넌트가 둘 이상이면 나머지는 다음 줄의 `SetupAttachment`로 루트 아래에 붙입니다.
 - `Mesh2->SetupAttachment(Mesh1)`은 `Mesh2`를 `Mesh1` 아래에 붙입니다. 생성자 안에서는 `SetupAttachment`를 씁니다. 게임 실행 중에 붙일 때는 다른 함수(`AttachToComponent`)를 쓰는데, 생성자에서 그 함수를 쓰면 경고가 나거나 붙지 않습니다.
 - `SetRelativeLocation`은 부모를 기준으로 한 위치입니다. `Mesh2`는 `Mesh1`보다 `100`만큼 위에 놓입니다. 언리얼의 거리 단위는 센티미터라서 1미터 위입니다. Z가 위쪽이라는 점도 기억해 둡니다.
 
@@ -470,7 +470,7 @@ C++에서 붙일 때도 방법은 같지만, 씬 컴포넌트와 달리 `SetupAt
 
 1. `Practice` 프로젝트에서 **툴 → 새로운 C++ 클래스**를 누르고 부모를 **액터**, 이름을 `MyActor`로 해서 만든다. 이미 만들었으면 그대로 쓴다.
 2. `MyActor.h`의 각 줄을 17-3의 코드 해석과 대조해 읽는다. `generated.h`가 마지막 `#include`인지, `GENERATED_BODY()`가 클래스 첫 줄인지 확인한다.
-3. 헤더 맨 아래 `public:` 아래에 아래 선언을 넣는다.
+3. 헤더 맨 아래 `public:` 아래에 아래 선언을 넣는다. 17-4에서 `Mesh1`, `Mesh2`를 이미 선언했으면 같은 변수를 두 번 선언하면 빌드 오류가 나므로 `SpinSpeed` 줄만 더한다.
 4. `MyActor.cpp` 위쪽에 `#include "Components/StaticMeshComponent.h"`와 `#include "UObject/ConstructorHelpers.h"`를 넣는다.
 5. 생성자와 `Tick`을 아래 코드로 바꾼다.
 6. 에디터를 끄고 `Ctrl + Shift + B`로 빌드한 뒤 `F5`로 에디터를 실행한다.

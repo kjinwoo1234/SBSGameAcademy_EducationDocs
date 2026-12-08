@@ -298,10 +298,10 @@ void AMyPlayerController::BeginPlay()
 
 게임모드가 이 컨트롤러를 쓰도록 지정합니다. Chapter 24에서 `MyGameMode`의 생성자에 `FClassFinder`로 `DefaultPawnClass`를 지정했던 것과 같은 방법입니다.
 
-8. 에디터를 닫고 `MyGameMode.cpp`의 생성자에 아래 코드를 추가한다.
+8. 에디터를 닫고 `MyGameMode.cpp`의 생성자에서 Chapter 18에 넣은 `PlayerControllerClass = AMyPlayerController::StaticClass();` 줄을 지운 뒤, 그 자리에 아래 코드를 넣는다.
 
 ```cpp
-// MyGameMode.cpp 의 생성자 안, DefaultPawnClass 지정 코드 아래
+// MyGameMode.cpp 의 생성자 안, PlayerControllerClass = AMyPlayerController::StaticClass(); 줄을 지운 자리
 static ConstructorHelpers::FClassFinder<APlayerController> PlayerControllerBPClass(
 	TEXT("/Game/ThirdPerson/Blueprints/BP_MyPlayerController"));
 
@@ -314,7 +314,7 @@ if (PlayerControllerBPClass.Class != nullptr)
 #### 코드 해석
 
 - `PlayerControllerClass`는 게임모드의 **플레이어 컨트롤러 클래스** 칸에 해당하는 변수입니다. 플레이어가 들어오면 게임모드가 이 클래스로 컨트롤러를 만듭니다.
-- C++ 클래스 `AMyPlayerController::StaticClass()`를 넣지 않고 블루프린트를 찾는 이유는 **Hud Class** 값이 블루프린트 `BP_MyPlayerController`에만 들어 있기 때문입니다. C++ 클래스를 그대로 쓰면 `HudClass`가 비어 있어 아무것도 뜨지 않습니다.
+- C++ 클래스 `AMyPlayerController::StaticClass()`를 넣지 않고 블루프린트를 찾는 이유는 **Hud Class** 값이 블루프린트 `BP_MyPlayerController`에만 들어 있기 때문입니다. C++ 클래스를 그대로 쓰면 `HudClass`가 비어 있어 아무것도 뜨지 않습니다. Chapter 18의 `StaticClass()` 줄을 남겨 두면, 그 줄이 새 코드 뒤에 있을 때 블루프린트 지정을 다시 덮어써서 같은 일이 생깁니다.
 - 경로는 콘텐츠 브라우저의 `Content` 폴더를 `/Game`으로 바꿔 적은 것입니다. 블루프린트를 다른 폴더에 만들었다면 경로도 그 폴더로 고칩니다. 경로가 틀리면 에디터를 열 때 출력 로그에 클래스를 찾지 못했다는 오류가 남고 기본 플레이어 컨트롤러가 쓰입니다.
 
 9. 빌드하고 에디터를 연다.
@@ -476,7 +476,7 @@ UI가 많아질수록 델리게이트 방식이 유리합니다. 다만 바인�
 6. **텍스트**를 캔버스 패널에 놓고 이름을 `HealthText`로 바꾼 뒤 **변수 여부**에 체크한다. 앵커를 왼쪽 위, 위치를 `(330, 22)`, 내용을 `100 / 100`으로 하고 외곽선을 넣는다.
 7. **화면 크기**를 여러 해상도로 바꿔 체력바와 글자가 왼쪽 위에 붙어 있는지 확인한다.
 8. `Practice.Build.cs`에 `"UMG"`를 추가하고, `MyPlayerController`를 만들어 `BeginPlay`에서 `CreateWidget`과 `AddToViewport`를 부른다.
-9. `BP_MyPlayerController`를 만들어 **Hud Class**에 `WBP_HealthBar`를 지정하고, `MyGameMode` 생성자에서 `PlayerControllerClass`로 지정한다.
+9. `BP_MyPlayerController`를 만들어 **Hud Class**에 `WBP_HealthBar`를 지정하고, `MyGameMode` 생성자에서 Chapter 18의 `StaticClass()` 줄을 지우고 `PlayerControllerClass`로 지정한다.
 10. `BP_ThirdPersonCharacter`에서 Chapter 24의 `Create Widget` 노드를 지우고, 테스트용 `H` 키 → `Apply Damage`(Self, `10`)를 넣는다.
 11. 퍼센트에 바인딩 함수 `GetHealthPercent`를 만들어 `Health ÷ Max Health`를 돌려주게 하고, `H`를 눌러 막대가 줄어드는지 확인한다.
 12. `MyCharacter`에 다이내믹 델리게이트 `OnHealthChanged`를 선언하고 `TakeDamage`에서 `Broadcast`한다.

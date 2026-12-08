@@ -397,7 +397,7 @@ EBTNodeResult::Type UBTTask_FindRandomPatrol::ExecuteTask(UBehaviorTreeComponent
 - **Actor**는 감지 상태가 바뀐 대상입니다. 레벨의 모든 폰이 감지 대상이므로 다른 적이 시야에 들어와도 이벤트가 옵니다. 그래서 `BP_ThirdPersonCharacter`로 캐스트해 플레이어일 때만 블랙보드를 고칩니다. 부모 클래스인 `MyCharacter`로 캐스트하면 `BP_Enemy`도 통과해서 적끼리 서로 쫓아다닙니다.
 - **Successfully Sensed**가 참이면 방금 보이기 시작한 것이고 거짓이면 방금 놓친 것입니다. 이 값을 그대로 `HasLineOfSight`에 넣으므로 Branch로 나눌 필요가 없습니다.
 - `Get Blackboard`는 이 컨트롤러가 쓰고 있는 블랙보드 컴포넌트를 돌려줍니다. 26-3의 `Run Behavior Tree`가 블랙보드를 준비했기 때문에 값이 있습니다.
-- **Key Name**은 블랙보드의 키 이름과 글자 하나까지 같아야 합니다. `HasLineOfsight`처럼 대소문자 하나만 달라도 오류 없이 아무 값도 바뀌지 않습니다. 키를 잘못 적었을 때 가장 찾기 어려운 버그이므로, 값이 안 바뀌면 이름부터 맞춰 봅니다.
+- **Key Name**은 블랙보드의 키 이름과 철자가 같아야 합니다. 대소문자는 가리지 않지만 `HasLineOfSigt`처럼 글자 하나만 빠져도 오류 없이 아무 값도 바뀌지 않습니다. 키를 잘못 적었을 때 가장 찾기 어려운 버그이므로, 값이 안 바뀌면 이름부터 맞춰 봅니다.
 - `EnemyActor`는 놓쳤을 때도 지우지 않습니다. 마지막으로 본 대상을 기억해 두면 나중에 "마지막 위치로 확인하러 가기" 같은 행동을 더할 수 있습니다.
 
 플레이한 뒤 적 앞으로 걸어가 26-10의 방법으로 블랙보드 패널을 보면 `HasLineOfSight`가 참으로, `EnemyActor`가 플레이어 캐릭터 이름으로 바뀌면 성공입니다. 아직 트리에 추격 가지가 없으므로 적의 행동은 그대로입니다.

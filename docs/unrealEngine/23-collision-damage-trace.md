@@ -340,7 +340,7 @@ void AMyCharacter::AttackCheck()
 - 세 번째 값 `this`는 자기 자신을 빼라는 뜻입니다. 시작점이 내 캡슐 한가운데이고 내 캡슐도 `MyCharacter` 프리셋이라 `Attack`에 블록이므로, 빼지 않으면 자기 자신의 캡슐이 가장 먼저 닿아 버립니다.
 - `GetActorForwardVector()`는 액터가 바라보는 방향을 가리키는 길이 1의 벡터입니다. 여기에 거리를 곱해 시작점에 더하면 앞쪽의 한 지점이 됩니다.
 - `ECC_Attack` 자리에 `ECC_Visibility`를 넣으면 23-4 첫 문단에서 말한 대로 벽과 상자가 걸리고 캐릭터는 빠집니다.
-- `Single`이므로 적이 둘 나란히 서 있어도 처음 막힌 하나만 맞습니다. 여러 명을 한 번에 베려면 `SweepMultiByChannel`과 `TArray<FHitResult>`를 씁니다.
+- `Single`이므로 적이 둘 나란히 서 있어도 처음 막힌 하나만 맞습니다. 함수만 `SweepMultiByChannel`로 바꾸어도 결과는 같습니다. 지금 설정에서는 적이 `Attack`에 블록이라 `Multi`도 처음 막힌 적에서 멈추기 때문입니다. 여러 명을 한 번에 베려면 `SweepMultiByChannel`과 `TArray<FHitResult>`를 쓰고, `MyCharacter` 프리셋의 `Attack` 반응을 오버랩으로 바꿉니다.
 - `HitResult.GetActor()`는 닿은 액터를 돌려줍니다. `bResult`가 참이어도 액터가 없는 콜리전에 닿을 수 있으므로 `nullptr`인지 함께 확인합니다.
 
 테스트하려면 맞을 상대가 필요합니다.
