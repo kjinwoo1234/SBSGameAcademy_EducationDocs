@@ -216,14 +216,14 @@ void UMyGameInstance::OnFindSessionsComplete(bool bSuccess)
 
 **스핀 박스**(Spin Box)는 숫자를 입력하거나 마우스로 끌어서 바꾸는 위젯입니다. 값이 실수라서 `Truncate`로 소수점 아래를 버려 정수로 만듭니다. `Join`은 Chapter 06의 06-6에서 `IsValidIndex`로 범위를 확인하므로, 없는 번호를 넣어도 멈추지 않고 아무 일도 일어나지 않습니다.
 
-![로비 플레이 화면: 1 StatusText(Join: found 1 session(s)), 2 ServerListText((0) My Room (1/4)), 3 RoomIndex 스핀 박스, 4 참가 버튼 을 표시]()
+![로비 플레이 화면: 1 StatusText, 2 ServerListText, 3 RoomIndex 스핀 박스, 4 참가 버튼](./img/07-lobby-server-list.png)
 
 `LobbyMap`을 열고 넷 모드 **Play Standalone**, 플레이어 수 `2`, 실행 방식 **독립형 게임**으로 실행합니다.
 
 1. 왼쪽 창에서 **방 만들기**를 눌러 `Lvl_ThirdPerson`으로 넘어가게 한다.
 2. 오른쪽 창에서 **새로고침**을 누른다. `Join: searching sessions`가 보이고 목록이 비는지 본다.
 3. 몇 초 뒤 `Join: found 1 session(s)`와 `[0] My Room (1/4)`가 보이는지 본다. 괄호 안 인원은 Chapter 06에서 본 대로 `0/4`로 나올 수도 있다.
-4. `RoomIndex`를 `0`으로 두고 **참가**를 누른다. `Join: joining session 0`, `Join: traveling to ...`가 차례로 보인 뒤 왼쪽 창과 같은 `Lvl_ThirdPerson`으로 들어가면 성공입니다.
+4. `RoomIndex`를 `0`으로 두고 **참가**를 누른다. `Join: joining session 0`, `Join: traveling to ...:7777`이 차례로 보인 뒤 왼쪽 창과 같은 `Lvl_ThirdPerson`으로 들어가면 성공입니다.
 
 | 증상 | 원인과 고치는 법 |
 |---|---|
