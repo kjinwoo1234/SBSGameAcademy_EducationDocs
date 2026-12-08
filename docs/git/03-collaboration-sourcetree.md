@@ -62,6 +62,25 @@ Switched to a new branch 'feature/add-readme'
 
 **코드 해석.** `-c`는 브랜치를 만들며 그곳으로 이동합니다. `-u`는 이후 `git push`만으로 같은 원격 브랜치를 쓰게 합니다.
 
+이제 이 브랜치에서 커밋을 하나 만듭니다. `README.md` 맨 끝에 한 줄을 더해 저장한 뒤 아래 명령을 실행해 보세요.
+
+```bash
+git add README.md
+git commit -m "Add a line to README"
+git push
+```
+
+예상 결과:
+
+```text
+[feature/add-readme xxxxxxx] Add a line to README
+ 1 file changed, 1 insertion(+)
+...
+   xxxxxxx..yyyyyyy  feature/add-readme -> feature/add-readme
+```
+
+**코드 해석.** 커밋은 지금 있는 `feature/add-readme` 브랜치에만 쌓이고 `main`은 그대로입니다. SourceTree에서는 `README.md`를 스테이징하고 **Commit**한 뒤 **Push**합니다.
+
 ---
 
 <a id="ch3-3"></a>
@@ -86,7 +105,7 @@ Fast-forward
  1 file changed, 1 insertion(+)
 ```
 
-갈래가 있으면 병합 커밋 메시지 편집 화면이 열릴 수 있습니다.
+갈래가 있으면 병합 커밋 메시지를 적는 편집기가 열립니다. Git을 설치할 때 편집기를 바꾸지 않았다면 **Vim**이 열리며, 마우스로는 닫을 수 없습니다. 기본 메시지를 그대로 쓰려면 `Esc`를 누르고 `:wq`를 입력한 뒤 `Enter`를 누릅니다. 편집기를 열지 않으려면 처음부터 `git merge --no-edit 브랜치이름`으로 병합합니다.
 
 **코드 해석.** `main`으로 이동한 뒤 `merge`에 합칠 브랜치 이름을 줍니다. SourceTree에서는 `main`을 체크아웃한 뒤 대상 브랜치를 골라 **Merge**합니다.
 
@@ -109,7 +128,7 @@ Fast-forward
 1. 두 브랜치에서 같은 파일의 같은 줄을 다르게 수정하고 각각 커밋합니다.
 2. 한쪽으로 체크아웃한 뒤 다른 쪽을 `merge`합니다.
 3. 충돌 파일이 표시되면 마커를 제거하고 최종 내용을 남깁니다.
-4. `git add`로 해당 파일을 스테이징한 뒤 병합 커밋을 완료합니다.
+4. `git add`로 해당 파일을 스테이징한 뒤 `git commit --no-edit`로 병합 커밋을 완료합니다. `--no-edit` 없이 `git commit`만 입력하면 3-3의 Vim 편집기가 열리므로 `Esc`, `:wq`, `Enter` 순서로 빠져나옵니다.
 
 예상 결과:
 
@@ -176,7 +195,7 @@ git push origin v1.0.0
 
 2. 문제: PR 설명에 포함하면 좋은 항목 3가지를 나열하세요.
    - 입력: 없음
-   - 출력: 항목 3개. 예: 변경 요약, 스크린샷, 테스트 방법
+   - 출력: 항목 3개
    - 조건: Conversation에 적을 내용 기준으로 쓸 것
 
 3. 문제: `main`을 pull로 맞춘 뒤 새 브랜치를 만들고, 커밋 1개 후 원격에 푸시하세요.
@@ -187,7 +206,7 @@ git push origin v1.0.0
 ### 정답 포인트
 
 1. 협업은 최신 맞춤 + 브랜치 + PR + 병합이다. 충돌은 **의미 있는 최종 코드**로 해결한다.
-2. PR 본문에는 변경 이유·범위·테스트 방법이 있으면 리뷰가 빨라진다.
+2. PR 본문에는 변경 이유·변경 요약·테스트 방법이 있으면 리뷰가 빨라진다.
 3. 작업 브랜치에서 커밋·푸시한 뒤 PR로 합치는 흐름이 `main` 직접 푸시보다 안전하다.
 
 ---

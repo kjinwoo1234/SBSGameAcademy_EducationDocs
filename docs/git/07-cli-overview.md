@@ -121,7 +121,7 @@ Initialized empty Git repository in C:/work/my-repo/.git/
 
 #### 첫 커밋 남기기: `git add`, `git commit`
 
-탐색기에서 `my-repo` 폴더에 `README.md` 파일을 만들고 아무 문장이나 한 줄 적어 저장합니다. 그다음 Git Bash에서 아래를 입력합니다.
+탐색기에서 `my-repo` 폴더를 열고 **보기** > **표시** > **파일 확장명**을 켭니다. Windows는 기본으로 `.txt` 같은 **확장명**을 숨기기 때문에, 이 설정을 켜지 않고 새 텍스트 문서의 이름을 `README.md`로 바꾸면 실제 파일 이름은 `README.md.txt`가 됩니다. 확장명이 보이는 상태에서 새 텍스트 문서를 만들고 이름을 `.txt`까지 모두 지워 `README.md`로 바꿉니다. 확장명을 바꾸겠냐는 창이 뜨면 **예**를 누릅니다. 파일을 열어 아무 문장이나 한 줄 적어 저장합니다. 그다음 Git Bash에서 아래를 입력합니다.
 
 ```bash
 git add README.md
@@ -139,6 +139,8 @@ git commit -m "Add README"
 **명령 해석**
 - `git add README.md` — SourceTree에서 파일 오른쪽 **+**를 눌러 **스테이지에 올라간 파일**로 옮긴 것과 같습니다.
 - `git commit -m "Add README"` — 메시지 칸에 `Add README`를 적고 **커밋**을 누른 것과 같습니다. 출력 첫 줄의 `main`은 브랜치 이름, `root-commit`은 이 저장소의 첫 커밋이라는 표시, `f6e5d4c`는 커밋 번호의 앞부분입니다. 커밋 번호는 사람마다 다르게 나옵니다.
+
+`git add README.md`에서 `fatal: pathspec 'README.md' did not match any files`가 나오면 그 이름의 파일이 폴더에 없다는 뜻입니다. `ls`를 입력해 `README.md.txt`가 보이면 탐색기에서 파일 확장명을 켜고 이름을 `README.md`로 고친 뒤 다시 `git add README.md`를 입력합니다.
 
 #### 상태와 차이 보기: `git status`, `git diff`
 

@@ -36,6 +36,23 @@ git switch feature/cli-demo
 - `git switch -c 이름` — 브랜치를 만들고 그쪽으로 이동합니다.
 - `git branch 이름` 후 `git switch 이름` — 만들기와 이동을 나눈 형태입니다.
 
+브랜치를 만든 것만으로는 `main`과 달라진 것이 없습니다. 병합과 리베이스를 연습하려면 새 브랜치에 커밋이 있어야 합니다. 저장소 폴더에 `jump.txt` 파일을 만들어 `jump` 한 줄을 적고 저장한 뒤 아래를 실행해 보세요.
+
+```bash
+git add jump.txt
+git commit -m "Add jump"
+```
+
+**예상 출력**
+
+```text
+[feature/cli-demo 2226100] Add jump
+ 1 file changed, 1 insertion(+)
+ create mode 100644 jump.txt
+```
+
+- 첫 줄의 `feature/cli-demo`는 이 커밋이 새 브랜치에 쌓였다는 표시입니다. `main`에는 아직 이 커밋이 없습니다.
+
 ---
 
 <a id="ch8-2"></a>
@@ -76,16 +93,42 @@ git branch
 | 한쪽만 앞으로 감, 다른 쪽은 갈래 커밋 없음 | Fast-forward 가능 |
 | 양쪽 모두 새 커밋이 있음 | 3-way merge, 병합 커밋이 생길 수 있음 |
 
-`main`에 `feature/cli-demo`를 합칠 때 아래를 따라 해 보세요.
+3-way merge를 직접 보려면 `main`에도 새 커밋이 있어야 합니다. 먼저 `main`으로 이동합니다.
 
 ```bash
 git switch main
-git merge feature/cli-demo
+```
+
+`main`으로 오면 폴더에서 `jump.txt`가 사라집니다. 그 파일은 `feature/cli-demo`에만 있기 때문입니다. 이제 `menu.txt` 파일을 만들어 `menu` 한 줄을 적고 저장한 뒤, 커밋하고 기능 브랜치를 합칩니다.
+
+```bash
+git add menu.txt
+git commit -m "Add menu"
+git merge feature/cli-demo -m "Merge feature/cli-demo"
+git log --oneline --graph
+```
+
+**예상 출력** — 커밋 번호는 사람마다 다르게 나옵니다.
+
+```text
+Merge made by the 'ort' strategy.
+ jump.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 jump.txt
+*   1eb7815 Merge feature/cli-demo
+|\
+| * 2226100 Add jump
+* | 61c7459 Add menu
+|/
+* 7a3978f Add README
 ```
 
 **명령 해석**
 - `git switch main` — 합칠 **받는쪽** 브랜치로 이동합니다.
 - `git merge feature/cli-demo` — 기능 브랜치를 `main`에 합칩니다. 갈래가 없으면 fast-forward, 있으면 3-way로 진행합니다.
+- `-m "Merge feature/cli-demo"` — 3-way merge가 만드는 **병합 커밋**의 메시지입니다. `-m` 없이 실행하면 메시지를 적는 에디터 창이 열립니다.
+- `Merge made by the 'ort' strategy.` — 갈래가 있어 3-way merge로 병합 커밋을 만들었다는 뜻입니다. `ort`는 Git이 쓰는 기본 병합 방식의 이름입니다.
+- `git log --oneline --graph` — `--graph`는 커밋을 선으로 이어 그립니다. `Add README`에서 `Add menu`와 `Add jump` 두 갈래가 나뉘고, `Merge feature/cli-demo`에서 다시 만납니다. 공통 조상은 `Add README`입니다.
 
 ---
 
@@ -102,16 +145,83 @@ git merge feature/cli-demo
 | 언제 쓰기 좋은가 | 공유 `main`에 합칠 때 흔함 | 아직 개인인 기능 브랜치를 최신에 맞출 때 |
 | 주의 | 충돌 시 마커 정리 | 이미 push한 공유 브랜치에서는 팀 규칙 확인 |
 
-기능 브랜치에서 `main`을 최신으로 맞출 때 아래를 연습 저장소에서만 실행해 보세요.
+`feature/cli-demo`는 이미 `main`에 합쳐졌으므로, 리베이스 연습에는 새 기능 브랜치를 씁니다. 아래 순서는 연습 저장소에서만 실행해 보세요.
+
+1. 새 브랜치를 만들고 커밋을 하나 남깁니다. `dash.txt` 파일을 만들어 `dash` 한 줄을 적고 저장한 뒤 실행합니다.
 
 ```bash
-git switch feature/cli-demo
+git switch -c feature/rebase-demo
+git add dash.txt
+git commit -m "Add dash"
+```
+
+2. 그사이 `main`에도 커밋이 생긴 상황을 만듭니다. `main`으로 이동한 뒤 `sound.txt` 파일을 만들어 `sound` 한 줄을 적고 저장하고 실행합니다.
+
+```bash
+git switch main
+git add sound.txt
+git commit -m "Add sound"
+```
+
+3. 기능 브랜치로 돌아가 `main` 최신 위로 다시 쌓습니다.
+
+```bash
+git switch feature/rebase-demo
 git rebase main
+git log --oneline --graph
+```
+
+**예상 출력**
+
+```text
+Successfully rebased and updated refs/heads/feature/rebase-demo.
+* 2be3d37 Add dash
+* 8f20eeb Add sound
+*   1eb7815 Merge feature/cli-demo
+|\
+| * 2226100 Add jump
+* | 61c7459 Add menu
+|/
+* 7a3978f Add README
 ```
 
 **명령 해석**
-- 현재 브랜치 커밋이 `main` 끝 위로 다시 적용됩니다.
-- 팀 규칙이 “`main`에는 merge commit만”이면, rebase는 보통 **아직 공유하지 않은 기능 브랜치**에서 `main`을 따라잡을 때 씁니다.
+- 현재 브랜치 커밋이 `main` 끝 위로 다시 적용됩니다. `Add dash`가 `Add sound` 바로 위에 한 줄로 이어진 것이 그 결과입니다.
+- `Add dash`의 커밋 번호는 리베이스 전과 달라집니다. 같은 변경을 새 위치에 **새 커밋**으로 다시 만들었기 때문입니다.
+
+4. 이제 `main`으로 가서 합칩니다. `main`에는 갈래 커밋이 없으므로 fast-forward가 됩니다.
+
+```bash
+git switch main
+git merge feature/rebase-demo
+```
+
+**예상 출력**
+
+```text
+Updating 8f20eeb..2be3d37
+Fast-forward
+ dash.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 dash.txt
+```
+
+- `Fast-forward` — 병합 커밋 없이 `main` 포인터만 `Add dash`로 옮겼다는 뜻입니다. 리베이스로 갈래를 없앤 뒤라 가능합니다.
+
+병합이 끝난 두 기능 브랜치는 8-2에서 본 `-d`로 정리합니다.
+
+```bash
+git branch -d feature/cli-demo feature/rebase-demo
+```
+
+**예상 출력**
+
+```text
+Deleted branch feature/cli-demo (was 2226100).
+Deleted branch feature/rebase-demo (was 2be3d37).
+```
+
+팀 규칙이 “`main`에는 merge commit만”이면, rebase는 보통 **아직 공유하지 않은 기능 브랜치**에서 `main`을 따라잡을 때 씁니다.
 
 ---
 
