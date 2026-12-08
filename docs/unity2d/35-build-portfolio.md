@@ -105,7 +105,11 @@ Bastion — 크레딧
 
 ### 35-6 재배포 금지 에셋을 저장소에서 빼기
 
-포트폴리오를 공개 저장소(GitHub 등)에 올리면 누구나 파일을 받을 수 있습니다. **재배포 금지** 에셋(Fantasy Knight, Undead Executioner)을 그대로 올리면 라이선스를 어기게 됩니다. 프로젝트의 [`.gitignore`](../git/02-solo-sourcetree.md#ch2-3) 맨 아래에 두 폴더와 `.meta` 파일을 추가합니다.
+포트폴리오를 공개 저장소(GitHub 등)에 올리면 누구나 파일을 받을 수 있습니다. **재배포 금지** 에셋(Fantasy Knight, Undead Executioner)을 그대로 올리면 라이선스를 어기게 됩니다.
+
+Unity는 `Assets` 폴더 안의 파일과 폴더마다 이름 끝에 `.meta`가 붙은 파일을 하나씩 만듭니다. **`.meta` 파일**은 그 에셋의 임포트 설정을 담은 파일입니다. Project 창에는 보이지 않지만 탐색기에서는 `FreeKnight_v1` 폴더 옆에 `FreeKnight_v1.meta`가 있습니다. `.meta` 파일 안에는 **GUID**도 들어 있습니다. GUID는 Unity가 에셋마다 붙이는 고유 번호입니다. 프리팹과 애니메이션 클립은 에셋을 이름이 아니라 이 GUID로 찾습니다. 그래서 폴더를 뺄 때는 그 폴더의 `.meta` 파일도 함께 빼야 합니다.
+
+프로젝트의 [`.gitignore`](../git/02-solo-sourcetree.md#ch2-3) 맨 아래에 두 폴더와 `.meta` 파일을 추가합니다.
 
 ```gitignore
 # Project: redistribution-restricted assets (download via README links)

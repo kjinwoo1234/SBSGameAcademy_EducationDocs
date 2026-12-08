@@ -38,7 +38,8 @@
 
 1. `Skeleton` 폴더의 그림을 Chapter 05처럼 PPU 16, Point, 압축 None으로 설정한다.
 2. Sprite Editor에서 `Grid By Cell Size` 150×150, Pivot `Bottom`으로 자른다.
-3. `Assets/_Bastion/Animations/Skeleton` 폴더에 `Idle`, `Walk`, `Attack`, `Block`(Shield 그림), `Hurt`(Take Hit 그림), `Death` 클립을 만든다. 이름은 `Skeleton_Idle`처럼 짓고, Animator 상태 이름은 `Idle`, `Walk`처럼 짧게 둔다. `Attack`, `Block`, `Hurt`, `Death` 클립은 Loop Time을 끈다. 켜 두면 쓰러지는 동작이 시체가 사라질 때까지 되풀이된다.
+
+클립은 Chapter 15처럼 오브젝트를 골라야 만들 수 있으므로 21-7에서 `Skeleton` 오브젝트를 만든 뒤 만듭니다.
 
 적의 Animator Controller에는 **전이를 하나도 만들지 않습니다.** 적의 애니메이션은 모두 코드에서 `Animator.Play`로 바로 틉니다(Chapter 16의 직접 재생). 적은 플레이어처럼 연속 입력이 아니라 "순찰 시작", "공격 시작"처럼 상태가 바뀌는 순간에만 애니메이션이 바뀌기 때문에 이 방법이 더 단순합니다.
 
@@ -356,10 +357,15 @@ namespace Bastion.Enemy
 ### 21-7 해골 프리팹 만들기
 
 1. 빈 오브젝트 `Skeleton`을 만들고 Layer를 `Enemy`로 둔다. 자식 `Visual`에 해골 그림(Order in Layer 5)을 넣는다.
-2. `Skeleton`에 Rigidbody 2D(Freeze Rotation Z, Interpolate), Capsule Collider 2D, Animator, `Health`(Max Health 50), `DamageFlash`, `MeleeEnemy`를 붙인다.
-3. `MeleeEnemy`의 Data, Animator, Body Collider 칸을 채운다. `Data` 폴더에 `SkeletonData` 에셋을 만들어 Target Layer `Player`, Ground Layer `Ground`로 둔다.
-4. `Skeleton`을 `Prefabs` 폴더로 끌어다 프리팹으로 만든다.
-5. 레벨 곳곳에 해골 프리팹을 두세 마리 놓는다.
+2. `Assets/_Bastion`에 `Animations/Skeleton` 폴더를 만든다. Hierarchy에서 부모 `Skeleton`을 고르고 **Window > Animation > Animation** 창의 **Create** 버튼으로 이 폴더에 `Skeleton_Idle` 클립을 만든다. Chapter 15-2처럼 `Skeleton`이라는 Animator Controller가 함께 생기고, `Skeleton`에 Animator가 붙어 그 컨트롤러가 연결된다.
+3. Hierarchy에서 자식 `Visual`을 고르고 Idle 그림의 프레임을 모두 Animation 창의 시간 영역으로 끌어다 놓는다. 창 왼쪽에 `Visual :`로 시작하는 줄이 생겨야 해골 그림이 바뀐다.
+4. 클립 이름 칸의 **Create New Clip...**으로 `Skeleton_Walk`, `Skeleton_Attack`, `Skeleton_Block`(Shield 그림), `Skeleton_Hurt`(Take Hit 그림), `Skeleton_Death` 클립을 만들고 3번처럼 `Visual`을 고른 채 프레임을 넣는다.
+5. **Window > Animation > Animator** 창에서 상태 이름을 Chapter 16-2처럼 `Idle`, `Walk`, `Attack`, `Block`, `Hurt`, `Death`로 바꾼다. 전이는 만들지 않는다.
+6. `Skeleton_Attack`, `Skeleton_Block`, `Skeleton_Hurt`, `Skeleton_Death` 클립은 Loop Time을 끈다. 켜 두면 쓰러지는 동작이 시체가 사라질 때까지 되풀이된다.
+7. `Skeleton`에 Rigidbody 2D(Freeze Rotation Z, Interpolate), Capsule Collider 2D, `Health`(Max Health 50), `DamageFlash`, `MeleeEnemy`를 붙인다. Animator는 2번에서 이미 붙었다.
+8. `MeleeEnemy`의 Data, Animator, Body Collider 칸을 채운다. `Data` 폴더에 `SkeletonData` 에셋을 만들어 Target Layer `Player`, Ground Layer `Ground`로 둔다.
+9. `Skeleton`을 `Prefabs` 폴더로 끌어다 프리팹으로 만든다.
+10. 레벨 곳곳에 해골 프리팹을 두세 마리 놓는다.
 
 ### 21-8 레이어 충돌 표
 
@@ -377,9 +383,9 @@ namespace Bastion.Enemy
 ### 21-9 따라하기 — 순찰하는 해골 병사
 
 1. `Player`를 프리팹으로 만들고 Tag를 `Player`로 둔다.
-2. 해골 그림을 자르고 애니메이션 클립과 전이 없는 컨트롤러를 만든다.
+2. 해골 그림을 자른다.
 3. `EnemyData`, `EnemyState`, `EnemyController`, `EnemyCommonStates`, `MeleeEnemy`를 만든다.
-4. 해골 프리팹을 만들어 레벨에 놓고, 발판 끝과 벽에서 뒤돌아서는지 확인한다.
+4. `Skeleton` 오브젝트에 애니메이션 클립과 전이 없는 컨트롤러를 만들고, 프리팹으로 만들어 레벨에 놓은 뒤 발판 끝과 벽에서 뒤돌아서는지 확인한다.
 5. 레이어 충돌 표를 고쳐 몸끼리 통과하게 하고, 기사의 콤보로 해골을 쓰러뜨린다. 2초 뒤 사라지는지 확인한다.
 6. 프리팹 편집 모드에서 Health의 Max Health를 30으로 바꾸고, 레벨의 해골 모두가 바뀌는지 확인한 뒤 50으로 되돌린다.
 

@@ -378,7 +378,7 @@ void OnDrawGizmosSelected()
 - `using Bastion.Combat;`: `AttackStep`, `HitboxQuery`가 `Bastion.Combat` 이름 공간에 있어서 필요합니다. 빠뜨리면 형식을 찾을 수 없다는 컴파일 오류가 납니다.
 - `combatData`: 코드를 저장한 뒤 `Player`의 PlayerController에 생긴 **Combat Data** 칸에 18-5에서 만든 에셋을 끌어다 넣습니다. 비워 두면 실행할 때 NullReferenceException이 납니다.
 - Chapter 17의 `TryStartDash()`를 `TryStartDashOrAttack()`으로 바꾸고, `PlayerGroundedState`와 `PlayerAirborneState`의 `Tick`에서도 이 이름으로 부릅니다. 구르기가 공격보다 먼저입니다. 위험할 때 회피가 공격보다 우선해야 하기 때문입니다.
-- `internal`: 같은 프로젝트 안의 코드(공격 상태)만 부를 수 있게 합니다. 이벤트를 아무 데서나 발생시키지 못하게 막는 용도입니다.
+- `internal`: 같은 어셈블리 안의 코드만 부를 수 있게 합니다. 지금은 우리 스크립트가 모두 한 어셈블리에 들어 있어서 실제로 막히는 곳은 없습니다. 이 함수는 공격 상태에서만 부른다는 뜻을 코드에 남기는 표시로 씁니다. 어셈블리를 나누는 방법은 Chapter 34에서 다룹니다.
 - `OnDrawGizmosSelected()`: 오브젝트를 선택했을 때만 Unity가 부르는 함수입니다. 세 동작의 판정 상자를 빨간 선으로 보여 줍니다.
 
 ![Player를 선택했을 때 Scene 뷰에 그려진 공격 판정 상자(빨간 선)](./img/18-hitbox-gizmo.png)

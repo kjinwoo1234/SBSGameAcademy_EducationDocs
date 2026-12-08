@@ -57,7 +57,7 @@
 | **Orthographic**(직교) | 멀리 있어도 크기가 줄지 않는다. 원근감이 없는 평평한 화면 | 2D 게임 |
 | **Perspective**(원근) | 멀리 있을수록 작게 보인다. 사람 눈과 같은 화면 | 3D 게임 |
 
-2D 템플릿은 Orthographic 카메라를, 3D 템플릿은 Perspective 카메라를 넣어 줍니다. 횡스크롤 게임에서 Perspective 카메라를 쓰면 캐릭터가 화면 가장자리로 갈수록 미묘하게 비스듬히 보이고, 바닥 타일의 크기가 깊이에 따라 달라 보입니다.
+2D 템플릿은 Orthographic 카메라를, 3D 템플릿은 Perspective 카메라를 넣어 줍니다. 횡스크롤 게임에서 Perspective 카메라를 쓰면 같은 Z 위치에 놓인 캐릭터와 타일은 그대로 보이지만, Z 위치가 다른 배경이나 물체는 카메라에서 멀수록 작게 보이고 카메라가 움직일 때 서로 다른 속도로 움직입니다. 2D 게임은 Z 위치와 상관없이 크기와 움직임이 같도록 Orthographic을 씁니다.
 
 ### A-3 New Scene 창 둘러보기
 
@@ -166,7 +166,7 @@ Indoors와 Outdoors는 둘 다 3D용이고, 예시 오브젝트가 들어 있어
 1. `Directional Light`, `Global Volume`처럼 3D용 오브젝트가 있다면 Hierarchy에서 골라 `Delete`로 지운다.
 2. `Main Camera`를 고르고 Inspector의 Camera 컴포넌트에서 **Projection**을 **Orthographic**으로 바꾼다.
 3. Hierarchy 빈 곳을 우클릭하고 **Light > Global Light 2D**를 눌러 2D 조명을 추가한다.
-4. 카메라가 없다면(Empty) Hierarchy 우클릭 **Camera**로 먼저 카메라를 만든 뒤 2, 3을 한다.
+4. 카메라가 없다면(Empty) Hierarchy 우클릭 **Camera**로 먼저 카메라를 만든다. 새 카메라의 Inspector 맨 위 **Tag**를 `MainCamera`로 바꾸고, Transform의 **Position** Z를 `-10`으로 바꾼 뒤 2, 3을 한다. Z가 0이면 같은 Z 0에 놓인 스프라이트가 카메라에 너무 가까워 보이지 않는다.
 
 ### A-7 더 알아보기: 내 템플릿 만들기
 

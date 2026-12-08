@@ -278,6 +278,8 @@ namespace Bastion.UI
 | └ `Shade` | stretch | Image, 검정에 투명도 60% (`#00000099`) |
 | └ `Text` | stretch | TextMeshPro - Text (UI), Font Asset `Galmuri11 Pixel`, 크기 110, 가운데 정렬 |
 
+`ScreenMessage` 오브젝트의 ScreenMessage 컴포넌트에서 **Label** 칸에 자식 `Text`를 끌어다 넣습니다. 비워 두면 `Show`의 `label.text`에서 NullReferenceException이 납니다.
+
 Canvas Group의 **Interactable**과 **Blocks Raycasts**는 끕니다. 켜 두면 투명한 상태에서도 화면 전체를 덮는 판이 되어, 이 아래에 그려지는 버튼(Chapter 31, 33)의 클릭을 가로챌 수 있습니다.
 
 ![사망 화면: 쓰러진 기사 위로 어두운 바탕과 붉은 YOU DIED 문구가 서서히 나타나는 모습](./img/29-you-died.png)
@@ -287,7 +289,7 @@ Canvas Group의 **Interactable**과 **Blocks Raycasts**는 끕니다. 켜 두면
 1. `Galmuri11.ttf`와 `LICENSE.txt`를 `Assets/ThirdParty/Galmuri`에 넣고 29-3대로 `Galmuri11 Pixel` 폰트 에셋을 만든다.
 2. 보스 이름 글자의 Font Asset을 `Galmuri11 Pixel`로 바꾸고 이름을 한글로 바꿔 네모가 아닌 글자로 보이는지 확인한 뒤 되돌린다.
 3. Hierarchy에 빈 오브젝트 `Systems`를 만든다. `GameFlow.cs`를 만들어 `Systems`에 붙이고 Player에 기사의 `Health`, Boss에 보스의 `Health`를 넣는다. **File > Build Profiles**의 Scene List에 지금 씬이 없으면 **Add Open Scenes**로 넣는다.
-4. `ScreenMessage`를 29-7대로 만든다.
+4. `ScreenMessage`를 29-7대로 만들고, ScreenMessage 컴포넌트의 **Label** 칸에 자식 `Text`를 넣는다.
 5. 함정에 일부러 죽어 YOU DIED가 나타나고 2.5초 뒤 처음 자리에서 다시 시작하는지 확인한다.
 6. 체크포인트를 켠 뒤 죽어서 체크포인트에서 다시 시작하는지, 촛불이 켜진 채인지 확인한다.
 7. `Health`에 `Kill`을, `KillZone.cs`를 만들어 레벨 아래에 깔고, 구덩이로 떨어져 다시 시작하는지 확인한다.

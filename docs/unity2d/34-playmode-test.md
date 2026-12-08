@@ -80,7 +80,17 @@ public void Health_HealIsCappedAtMax()
 }
 ```
 
-- 테스트 파일 맨 위에는 `using NUnit.Framework;`(`[Test]`, `Assert`)와 `using UnityEngine.TestTools;`(`[UnityTest]`), 34-6에서 쓸 `using System.Collections;`(`IEnumerator`)를 적습니다. 테스트 함수는 `public class FeatureTests` 같은 클래스 안에 둡니다.
+- 테스트 파일 맨 위에는 아래 using을 적고, 테스트 함수는 `public class FeatureTests` 같은 클래스 안에 둡니다. `NUnit.Framework`는 `[Test]`와 `Assert`, `UnityEngine.TestTools`는 `[UnityTest]`, `System.Collections`는 34-6의 `IEnumerator`, `UnityEngine`은 `GameObject`, `Vector2`, `Object`, `Bastion.Combat`은 Chapter 19의 `Health`와 `DamageInfo`, `UnityEngine.InputSystem`과 `Bastion.UI`는 34-8의 `Keyboard`와 `PauseMenu`를 쓰려고 적습니다. 하나라도 빠지면 Console에 CS0246 "형식 또는 네임스페이스 이름을 찾을 수 없습니다" 오류가 납니다.
+
+```csharp
+using System.Collections;
+using Bastion.Combat;
+using Bastion.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.TestTools;
+```
 - `[Test]`: 이 함수가 테스트라는 표시입니다. 처음부터 끝까지 한 번에 실행됩니다.
 - 테스트는 보통 **준비 → 실행 → 확인** 세 단계입니다. 빈 오브젝트에 `Health`를 붙이고(준비), 30을 깎은 뒤 100을 회복하고(실행), 결과를 확인합니다.
 - `Assert.IsTrue(조건)`, `Assert.AreEqual(기대값, 실제값)`: 조건이 틀리면 그 자리에서 테스트가 **실패**합니다. 마지막 문자열은 실패했을 때 보일 설명입니다.
@@ -217,7 +227,7 @@ Chapter 09에서 말로 정한 "누르고 있으면 3칸, 짧게 누르면 낮�
 
 1. 34-3대로 `Bastion.Runtime`, `Bastion.Editor`, `Bastion.Tests.PlayMode` 세 asmdef를 만들고 Console에 오류가 없는지 확인한다.
 2. 완성본의 `BastionInputTestFixture.cs`를 `Tests/PlayMode`에 넣는다.
-3. `FeatureTests.cs`를 만들고 34-5, 34-6, 34-8의 테스트를 적는다.
+3. `FeatureTests.cs`를 만들고 맨 위에 34-5의 using 일곱 줄을 적은 뒤 34-5, 34-6, 34-8의 테스트를 적는다.
 4. Test Runner의 PlayMode 탭에서 Run All을 눌러 모두 통과하는지 확인한다.
 5. `Health.Heal`의 `Mathf.Min`을 잠시 지우고 다시 실행해 `Health_HealIsCappedAtMax`가 실패하는지, 실패 메시지가 무엇인지 읽는다. 되돌린다.
 6. `PauseMenu`에서 `Time.timeScale = 0f`를 주석으로 막고 일시정지 테스트가 실패하는지 확인한 뒤 되돌린다.

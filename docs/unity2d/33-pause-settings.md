@@ -369,7 +369,7 @@ namespace Bastion.UI
 
 <details><summary>정답</summary>
 
-`onValueChanged`가 불려 같은 값을 다시 저장합니다. 효과음 슬라이더는 `OnSfxChanged`까지 불려, 창을 열 때마다 미리듣기 소리가 납니다.
+슬라이더에 있던 값과 저장된 값이 다르면 `onValueChanged`가 불려 같은 값을 다시 저장합니다. 효과음 슬라이더는 `OnSfxChanged`까지 불려 미리듣기 소리가 납니다. 보통 실행 뒤 창을 처음 열 때 그렇습니다. 두 값이 같으면 `Slider`는 값이 바뀌지 않았다고 보고 `onValueChanged`를 부르지 않으므로 아무 일도 생기지 않습니다.
 
 </details>
 

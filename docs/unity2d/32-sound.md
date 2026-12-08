@@ -426,7 +426,7 @@ void OnActionStarted(string action)
 
 ![FireTrap의 Sound AudioSource: 1 불기둥 소리, 2 Spatial Blend 1(3D)](./img/32-spatial-source.png)
 
-**Min Distance 11은 어디서 나왔을까요?** 2D 게임이지만 소리 거리는 3D로 잽니다. 카메라(귀)는 Z = -10에 있으므로 함정 바로 앞에 서도 거리가 **10**입니다. Min Distance를 기본값 1로 두면 화면 한가운데 함정도 거리 10이라 아주 작게 들립니다. Min Distance(이 거리까지는 최대 음량)를 10보다 조금 큰 11로 두면, 화면 가운데의 함정은 최대 음량으로 들립니다.
+**Min Distance 11은 어디서 나왔을까요?** 2D 게임이지만 소리 거리는 3D로 잽니다. 카메라(귀)는 Z = -10에 있으므로 함정 바로 앞에 서도 거리가 **10**입니다. Min Distance를 기본값 1로 두면 화면 한가운데 함정도 거리 10이라 이미 1 − (10 − 1) ÷ (22 − 1) ≈ 0.57, 약 57%로 줄어 들립니다. Min Distance(이 거리까지는 최대 음량)를 10보다 조금 큰 11로 두면, 화면 가운데의 함정은 최대 음량으로 들립니다.
 
 화면 가로 반 폭은 12칸(Chapter 14의 384 ÷ 16 ÷ 2)이라, 화면 끝의 함정까지는 √(12² + 10²) ≈ 15.6입니다. Linear Rolloff는 Min과 Max 사이에서 음량이 곧게 줄어들므로 화면 끝에서는 약 58%, Max Distance 22(가로로 약 20칸, √(22² − 10²) ≈ 19.6)보다 멀면 들리지 않습니다. 화면 밖 멀리 있는 함정 소리는 나지 않게 됩니다.
 
@@ -494,7 +494,7 @@ if (IsTyping)
 4. 해골과 마법사에 `HealthSounds`, `EnemySounds`, 보스에 `HealthSounds`, `BossSounds`를 붙인다. `BossSounds`에 Attack, Skill, Summon, Phase 짝을 적는다.
 5. 불기둥 프리팹에 3D AudioSource를 32-9대로 붙이고 `Trap`에 연결한다. 기사를 함정에서 점점 멀리 옮기며 소리가 작아지는지 들어 본다.
 6. 32-10의 나머지 소리를 연결한다. 보스방에 들어가면 음악이 부드럽게 바뀌는지, 보스를 쓰러뜨리면 음악이 꺼지는지 확인한다.
-7. 3D AudioSource의 Min Distance를 1로 바꿔 함정 바로 앞에서도 소리가 작은지 확인하고 되돌린다.
+7. 3D AudioSource의 Min Distance를 1로 바꿔 함정 바로 앞에서도 소리가 줄어드는지 확인하고 되돌린다.
 
 ## 연습문제
 
@@ -530,11 +530,11 @@ if (IsTyping)
 
 ### 4. Min Distance를 1로 두면
 
-카메라가 Z = -10에 있을 때 3D 소리의 Min Distance를 1로 두면 함정 바로 앞에서 어떻게 들리는지와 그 이유를 쓰세요.
+카메라가 Z = -10에 있을 때 3D 소리를 Max 22, Linear Rolloff로 두고 Min Distance를 1로 두면 함정 바로 앞에서 어떻게 들리는지와 그 이유를 쓰세요.
 
 <details><summary>정답</summary>
 
-아주 작게 들립니다. 함정 바로 앞이어도 카메라까지 Z 방향 거리가 10이라, 최대 음량이 나는 Min Distance 1보다 훨씬 멀기 때문입니다.
+최대 음량의 약 57%로 줄어 들립니다. 함정 바로 앞이어도 카메라까지 Z 방향 거리가 10이라, 최대 음량이 나는 Min Distance 1보다 멀기 때문입니다. 음량은 1 − (10 − 1) ÷ (22 − 1) ≈ 0.57입니다.
 
 </details>
 
