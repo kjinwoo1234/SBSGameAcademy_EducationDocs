@@ -720,6 +720,8 @@ void AMyCharacter::HandleDeath(AController* Killer)
 
 빌드하고 두 가지를 확인합니다. 테스트를 위해 `BP_MyGameMode`의 **Max Kill Score**를 `2`로 낮추고 적 두 마리를 쓰러뜨렸을 때 "YOU WIN" 화면이 뜨고 적이 멈추면 승리 흐름 성공입니다. 적에게 맞아 체력이 0이 되었을 때 "GAME OVER" 화면이 뜨고, **다시 시작**을 눌러 체력과 점수가 처음 값으로 돌아오면 패배 흐름도 성공입니다.
 
+![목표 점수에 도달해 게임이 멈추고 결과 화면이 뜬 모습: 1 ResultText의 YOU WIN, 2 RestartButton의 다시 시작](./img/29-result-you-win.png)
+
 | 증상 | 원인과 고치는 법 |
 |---|---|
 | 목표 점수에 도달해도 아무 화면이 뜨지 않는다 | `BP_MyPlayerController`의 **Result Widget Class**가 비어 있거나, 게임모드의 **플레이어 컨트롤러 클래스**가 `BP_MyPlayerController`가 아닙니다 |
