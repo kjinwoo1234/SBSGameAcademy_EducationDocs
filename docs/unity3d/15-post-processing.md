@@ -76,6 +76,8 @@ Remapped Materials는 이 FBX 파일 하나의 머티리얼 자리만 바꿉니�
 
 Emission 색 창의 Intensity는 1 올릴 때마다 밝기가 두 배가 되는 값입니다. 화면의 보통 흰색을 밝기 1이라 하면 Intensity 2는 그 네 배라서 Threshold 1을 넘어 번집니다.
 
+![Lantern_Glow를 끼운 뒤의 Game 뷰: 1 가까운 LanternPost의 등불이 하얗게 빛나며 번지는 모습, 2 멀리 있는 LanternPost의 등불도 같은 머티리얼로 빛나는 모습](./img/15-emission-bloom.png)
+
 ### 15-5 Color Adjustments와 Vignette
 
 **Color Adjustments**는 화면 전체의 색을 조절합니다.
