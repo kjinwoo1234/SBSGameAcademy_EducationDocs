@@ -59,7 +59,7 @@ struct StatePacket
 ```
 
 **코드 해석**
-- 칸이 모두 4바이트 정수이므로 구조체 크기는 12바이트입니다. 받는 쪽은 받은 바이트 수가 12인지 확인해 엉뚱한 데이터를 거릅니다.
+- 칸이 모두 4바이트 정수이므로 구조체 크기는 12바이트입니다. 받는 쪽은 받은 바이트 수가 12인지 확인해 엉뚱한 데이터를 거릅니다. 12바이트보다 큰 데이터그램은 바이트 수를 확인하기 전에 `recvfrom`이 `WSAEMSGSIZE` 오류로 실패하므로, 06-3 서버는 이 오류도 따로 건너뜁니다.
 - `int32_t`는 음수도 담는 4바이트 정수입니다. 왼쪽, 아래로 가면 좌표가 음수가 됩니다.
 - 위치를 `float`가 아니라 정수로 정한 것은 바이트 순서를 바꾸기 쉽게 하기 위해서입니다. 실제 게임에서 소수 위치가 필요하면 `x * 100`처럼 정수로 바꿔 보내고 받는 쪽에서 나누는 방법을 자주 씁니다.
 - `seq`는 클라이언트가 보낼 때마다 1씩 늘리는 번호입니다. 06-5에서 씁니다.
@@ -117,11 +117,12 @@ int main()
         int received = recvfrom(sock.Get(), (char*)&packet, sizeof(packet), 0, (sockaddr*)&from, &fromLength);
         if (received == SOCKET_ERROR)
         {
-            if (WSAGetLastError() == WSAECONNRESET)
+            int error = WSAGetLastError();
+            if (error == WSAECONNRESET || error == WSAEMSGSIZE)
             {
                 continue;
             }
-            cout << "recvfrom 실패: " << WSAGetLastError() << endl;
+            cout << "recvfrom 실패: " << error << endl;
             break;
         }
         if (received != sizeof(MovePacket))
@@ -180,6 +181,7 @@ int main()
 - `socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP)`: UDP 소켓입니다. `bind`로 7778 포트를 붙이면 바로 받을 수 있습니다. `listen`과 `accept`는 없습니다.
 - `recvfrom(sock, (char*)&packet, sizeof(packet), 0, (sockaddr*)&from, &fromLength)`: 패킷 하나를 받아 `packet`에 담고, 보낸 사람의 주소와 포트를 `from`에 적습니다. 구조체 주소를 `char*`로 바꿔 넘기면 받은 바이트가 구조체 메모리에 그대로 들어갑니다.
 - `WSAECONNRESET`이면 `continue`: Windows의 UDP에는 특이한 점이 있습니다. 서버가 이미 꺼진 클라이언트에게 `sendto`하면, 그 뒤의 `recvfrom`이 10054 오류로 실패합니다. 상대 PC가 "그 포트엔 아무도 없다"고 돌려준 알림 때문입니다. UDP에는 연결이 없으니 서버가 멈출 이유가 아니므로 무시하고 다음 패킷을 받습니다.
+- `WSAEMSGSIZE`이면 `continue`: 받을 칸 `sizeof(packet)`인 12바이트보다 큰 데이터그램이 오면 `recvfrom`이 10040 오류로 실패하고, 12바이트를 넘는 부분은 버려집니다. 엉뚱한 프로그램이 큰 데이터를 보내도 서버가 꺼지지 않도록 이 패킷도 건너뜁니다. 12바이트보다 작은 데이터그램은 오류 없이 들어오므로 그 아래 `received != sizeof(MovePacket)` 검사가 거릅니다.
 - `Peer`: UDP에는 손님마다 소켓이 없으므로, 보낸 주소로 손님을 구분합니다. 처음 보는 주소면 새 번호를 붙여 목록에 넣습니다.
 - `SameAddress`: IP 주소와 포트가 둘 다 같아야 같은 손님입니다. 한 PC에서 클라이언트를 두 개 켜면 IP는 같고 포트만 다릅니다.
 - `ntohl(packet.seq)`: 받은 4바이트 숫자를 내 순서로 바꿉니다. `x`, `y`는 부호 있는 정수라서 `(uint32_t)`로 바꿔 `ntohl`에 넣고, 결과를 다시 `(int32_t)`로 바꿉니다.

@@ -371,17 +371,20 @@ char buffer[4];
 1번: ij
 ```
 
-**예상 출력** (클라이언트 창)
+클라이언트 창은 실행할 때마다 다릅니다. 세 줄로 따로 찍히기도 하고, 아래처럼 뒤의 둘이 한 줄에 붙어 찍히기도 합니다. 세 줄로 따로 찍혔다면 `abcdefghij`를 몇 번 더 입력해 봅니다.
+
+**예상 출력** (클라이언트 창, 붙어 찍힌 경우)
 
 ```text
 abcdefghij
-1번: abcd1번: efgh1번: ij
+1번: abcd
+1번: efgh1번: ij
 ```
 
-두 가지 일이 함께 일어났습니다.
+두 가지 일이 일어납니다.
 
 - **나뉘어 왔다**: 클라이언트는 `send`를 한 번 했는데, 서버는 `recv`를 세 번 해서 받았습니다. 서버는 이것을 세 마디로 여겨 `1번: `을 세 번 붙였습니다.
-- **붙어 왔다**: 서버는 `send`를 세 번 했는데, 클라이언트는 `recv` 한 번에 셋을 한꺼번에 받아 한 줄로 찍었습니다.
+- **붙어 왔다**: 서버는 `send`를 세 번 했는데, 클라이언트는 `recv` 한 번에 둘을 한꺼번에 받아 한 줄로 찍었습니다. 서버가 보낸 조각이 클라이언트의 `recv`보다 먼저 쌓여 있으면 이렇게 붙습니다.
 
 Chapter 01-3의 표에서 TCP는 "이어진 물줄기"라고 했습니다. TCP는 보낸 **바이트의 순서**는 지키지만, `send`를 몇 번 불렀는지는 기억하지 않습니다. 배열이 512바이트일 때는 짧은 채팅이 대개 한 번에 와서 문제가 안 보였을 뿐, 말이 길어지거나 네트워크가 바쁘면 언제든 나뉘고 붙습니다. 한글은 한 글자가 여러 바이트라서, 나뉜 자리가 글자 한가운데면 깨진 글자가 찍히기도 합니다.
 
@@ -416,7 +419,7 @@ Chapter 01-3의 표에서 TCP는 "이어진 물줄기"라고 했습니다. TCP�
 ### 정답 포인트
 - 문제 1: `void Broadcast(vector<ChatUser>& users, const string& text, int exceptId)` 안에서 `if (user.id == exceptId) continue;`. 채팅은 `Broadcast(users, text, users[i].id)`
 - 문제 2: `Socket`의 복사 생성자가 `delete`되어 있어서. 둘이 같은 소켓을 맡으면 두 번 닫히기 때문에 막아 두었다. `Socket b = move(a);`로 이동하면 된다
-- 문제 3: `string text(buffer, received); if (text == "/who") { string reply = "[알림] 지금 " + to_string(users.size()) + "명 접속 중"; send(users[i].sock.Get(), reply.c_str(), (int)reply.size(), 0); i++; continue; }`
+- 문제 3: 손님 반복에서 `received <= 0` 검사 바로 뒤, `string text = ...` 줄 앞에 `if (string(buffer, received) == "/who") { string reply = "[알림] 지금 " + to_string(users.size()) + "명 접속 중"; send(users[i].sock.Get(), reply.c_str(), (int)reply.size(), 0); i++; continue; }`를 넣는다
 - 공통: 자원은 객체에 맡기고 복사는 막고 이동만 한다. 입력과 받기처럼 동시에 기다릴 일은 스레드를 나누고, 만든 스레드는 `join`한다
 
 ---

@@ -499,7 +499,12 @@ Chapter 04-6처럼 서버의 받는 배열을 `char buffer[4];`로 줄여 다시
 - 문제: 서버의 `PACKET_CHAT` 처리에서, 같은 손님이 1초에 3번보다 많이 말하면 그 말을 버리고 `너무 빠릅니다.`를 보내게 하세요.
 - 입력: 한 손님이 1초 안에 4줄을 보낸다
 - 출력: 넷째 줄은 브로드캐스트되지 않고 그 손님에게 `너무 빠릅니다.`
-- 조건: `ChatUser`에 마지막 1초가 시작된 시각과 그 1초 동안 말한 수를 둘 것. 시각은 `<chrono>`의 `steady_clock::now()`
+- 조건: `ChatUser`에 마지막 1초가 시작된 시각과 그 1초 동안 말한 수를 둘 것. 시각은 아래 세 줄처럼 `<chrono>`로 다룬다. 맨 위에 `#include <chrono>`를 적고, 시각을 담는 변수는 `chrono::steady_clock::time_point` 자료형으로 만들며, 두 시각의 차를 `chrono::seconds(1)`과 비교해 1초가 지났는지 본다
+  ```cpp
+  chrono::steady_clock::time_point start = chrono::steady_clock::now();
+  auto now = chrono::steady_clock::now();
+  bool passed = (now - start >= chrono::seconds(1));
+  ```
 
 **문제 3**
 - 문제: 아래 바이트가 차례로 `Append`되었을 때 `TryGet`이 각각 몇 번 성공하는지 쓰세요. 숫자는 바이트 하나를 10진수로 쓴 것입니다.
