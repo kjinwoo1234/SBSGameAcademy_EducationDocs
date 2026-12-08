@@ -26,7 +26,7 @@
 
 1. `WM_CREATE`에서 EDIT와 BUTTON들을 `CreateWindow`로 만듭니다.
 2. 숫자 버튼 ID를 `1000 + 숫자`처럼 규칙적으로 둡니다.
-3. `WM_COMMAND`에서 ID를 보고 EDIT 텍스트 뒤에 글자를 붙입니다.
+3. `WM_COMMAND`에서 ID를 보고 EDIT 텍스트를 `GetDlgItemText`로 읽어 뒤에 글자를 붙이고, `SetDlgItemText`로 다시 씁니다.
 4. `=`에서는 문자열을 파싱해 계산합니다. 입문은 `a + b` 한 번만 지원해도 됩니다.
 5. `C`는 EDIT를 비웁니다.
 
@@ -38,6 +38,7 @@
 
 ```cpp
 // WM_CREATE에서
+HINSTANCE hInst = GetModuleHandle(NULL);
 CreateWindow(L"EDIT", L"0",
     WS_CHILD | WS_VISIBLE | WS_BORDER | ES_RIGHT,
     10, 10, 200, 28, hwnd, (HMENU)1, hInst, NULL);
@@ -48,6 +49,36 @@ CreateWindow(L"BUTTON", L"+", WS_CHILD | WS_VISIBLE,
 CreateWindow(L"BUTTON", L"=", WS_CHILD | WS_VISIBLE,
     110, 50, 40, 40, hwnd, (HMENU)2002, hInst, NULL);
 ```
+
+`WndProc` 안에서는 `WinMain`의 `hInstance`를 바로 쓸 수 없습니다. **`GetModuleHandle(NULL)`**은 지금 실행 중인 프로그램의 인스턴스 핸들을 돌려주므로, `WM_CREATE` 맨 위에서 `hInst`에 받아 두고 컨트롤을 만들 때 넘깁니다.
+
+### 11-4 EDIT에 글자 쓰기
+
+EDIT 내용을 읽을 때는 `GetDlgItemText`를 썼습니다. 반대로 EDIT에 글자를 넣을 때는 **`SetDlgItemText`**를 씁니다. 부모 창, 컨트롤 ID, 넣을 문자열을 넘기면 EDIT 내용이 그 문자열로 바뀝니다.
+
+```cpp
+case WM_COMMAND:
+    if (LOWORD(wParam) == 1001)
+    {
+        wchar_t text[64];
+        GetDlgItemText(hwnd, 1, text, 64);
+        wcscat_s(text, 64, L"1");
+        SetDlgItemText(hwnd, 1, text);
+    }
+    return 0;
+```
+
+`1` 버튼을 누를 때마다 EDIT 내용 뒤에 `1`이 붙습니다. 처음 `0`에서 시작하면 `01`, `011`처럼 보입니다. `wcscat_s`는 앞 문자열 뒤에 뒤 문자열을 이어 붙이는 함수입니다.
+
+계산 결과처럼 숫자를 넣을 때는 `swprintf_s`로 문자열을 만든 뒤 넘깁니다. `swprintf_s`는 `printf`와 같은 서식으로 화면 대신 배열에 문자열을 만드는 함수입니다.
+
+```cpp
+wchar_t result[64];
+swprintf_s(result, 64, L"%d", 15);
+SetDlgItemText(hwnd, 1, result);
+```
+
+`SetDlgItemText(hwnd, 1, L"")`처럼 빈 문자열을 넘기면 EDIT가 비워집니다.
 
 **이 장에서 배울 것**
 
@@ -81,7 +112,7 @@ CreateWindow(L"BUTTON", L"=", WS_CHILD | WS_VISIBLE,
 ### 정답 포인트
 
 - 문제 1: `WM_CREATE`에서 컨트롤 생성
-- 문제 2: 피연산자·연산자 상태 변수 후 `=`에서 계산
+- 문제 2: 피연산자·연산자 상태 변수 후 `=`에서 계산하고 `swprintf_s`와 `SetDlgItemText`로 EDIT에 결과 쓰기
 - 문제 3: 파싱 실패 분기
 
 ---

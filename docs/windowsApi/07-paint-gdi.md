@@ -15,9 +15,9 @@
 **`HDC`**는 Device Context 핸들입니다. “어디에, 어떤 펜·브러시로 그릴지”를 담은 **그리기 통로**라고 보면 됩니다. `WM_PAINT`에서는 보통 아래 순서를 지킵니다.
 
 ```text
-BeginPaint()  →  HDC 얻기
+BeginPaint()  →  HDC 얻기, 다시 그릴 영역을 "그렸음"으로 표시
 도형·글자 그리기
-EndPaint()    →  그리기 끝, 무효 영역 정리
+EndPaint()    →  그리기 끝, HDC 반납
 ```
 
 `BeginPaint` / `EndPaint` 쌍을 빼먹으면 창이 계속 다시 그리라고 요청하거나, 깜빡임·무한 페인트가 날 수 있습니다.

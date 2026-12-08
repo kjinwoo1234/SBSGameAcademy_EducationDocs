@@ -45,18 +45,27 @@ case WM_COMMAND:
 | `"EDIT"` | 한 줄·여러 줄 입력 |
 | `"STATIC"` | 라벨 글자 |
 
+컨트롤은 부모 창이 만들어진 직후, `WndProc`의 `case WM_CREATE:` 안에서 만듭니다.  
+`hInstance`는 `WinMain`의 매개변수라서 `WndProc`에서는 바로 쓸 수 없습니다. `WM_CREATE`의 `lParam`은 창을 만들 때 넘긴 값을 담은 `CREATESTRUCT` 구조체의 주소이고, 그 안의 `hInstance`를 꺼내 씁니다.
+
 ```cpp
-CreateWindow(L"STATIC", L"이름:",
-    WS_CHILD | WS_VISIBLE,
-    20, 20, 60, 24, hwnd, NULL, hInstance, NULL);
+case WM_CREATE:
+{
+    HINSTANCE hInstance = ((CREATESTRUCT*)lParam)->hInstance;
 
-CreateWindow(L"EDIT", L"",
-    WS_CHILD | WS_VISIBLE | WS_BORDER,
-    90, 20, 160, 24, hwnd, (HMENU)2001, hInstance, NULL);
+    CreateWindow(L"STATIC", L"이름:",
+        WS_CHILD | WS_VISIBLE,
+        20, 20, 60, 24, hwnd, NULL, hInstance, NULL);
 
-CreateWindow(L"BUTTON", L"확인",
-    WS_CHILD | WS_VISIBLE,
-    90, 60, 80, 28, hwnd, (HMENU)2002, hInstance, NULL);
+    CreateWindow(L"EDIT", L"",
+        WS_CHILD | WS_VISIBLE | WS_BORDER,
+        90, 20, 160, 24, hwnd, (HMENU)2001, hInstance, NULL);
+
+    CreateWindow(L"BUTTON", L"확인",
+        WS_CHILD | WS_VISIBLE,
+        90, 60, 80, 28, hwnd, (HMENU)2002, hInstance, NULL);
+    return 0;
+}
 ```
 
 대략 배치는 다음과 같습니다.
@@ -118,7 +127,7 @@ case WM_COMMAND:
 
 - 문제 1: `WM_COMMAND`
 - 문제 2: `"EDIT"` / `L"EDIT"`
-- 문제 3: ID + `GetDlgItemText` 또는 `GetWindowText`
+- 문제 3: `WM_CREATE`에서 `CREATESTRUCT`의 `hInstance`로 세 컨트롤을 만들고, `WM_COMMAND`에서 버튼 ID를 확인한 뒤 `GetDlgItemText`로 EDIT 내용을 읽어 `MessageBox`로 보여 줍니다.
 
 ---
 

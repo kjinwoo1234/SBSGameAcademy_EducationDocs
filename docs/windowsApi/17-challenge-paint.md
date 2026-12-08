@@ -50,9 +50,9 @@ case WM_LBUTTONUP:
 ```
 
 `WM_PAINT`에서 저장한 선분을 `MoveToEx` / `LineTo`로 모두 다시 그립니다.  
-`InvalidateRect`의 지우기 플래그를 `FALSE`로 두면 깜빡임이 줄어드는 경우가 있습니다.
+`InvalidateRect`의 세 번째 인자는 다시 그리기 전에 배경을 지울지 정합니다. 선을 그리는 동안에는 `FALSE`로 두어 배경을 지우지 않으므로 깜빡임이 줄어듭니다.
 
-메뉴에 “지우기”를 두면 `WM_COMMAND`에서 선분 목록을 비우면 됩니다.
+메뉴에 “지우기”를 두면 `WM_COMMAND`에서 선분 목록을 비우고 `InvalidateRect(hwnd, NULL, TRUE)`를 부릅니다. 이때 `FALSE`를 쓰면 배경이 지워지지 않고 목록은 비어 있어 아무것도 다시 그려지지 않으므로, 이전 선이 화면에 그대로 남습니다.
 
 ### 연습문제
 
@@ -81,7 +81,7 @@ case WM_LBUTTONUP:
 
 - 문제 1: drawing 플래그 + 선분 저장
 - 문제 2: 페인트에서 목록 전체 재그리기
-- 문제 3: 목록 clear + InvalidateRect
+- 문제 3: 목록 clear + `InvalidateRect(hwnd, NULL, TRUE)`로 배경까지 지우기
 
 ---
 

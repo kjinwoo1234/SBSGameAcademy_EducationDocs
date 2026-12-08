@@ -28,7 +28,24 @@ HCURSOR hCur = LoadCursor(hInstance, MAKEINTRESOURCE(IDC_MYCUR));
 HBITMAP hBmp = LoadBitmap(hInstance, MAKEINTRESOURCE(IDB_BALL));
 ```
 
-`MAKEINTRESOURCE`는 리소스 ID 숫자를 이름 자리에 넘기기 위한 매크로입니다. ID 이름은 리소스 헤더에 정의됩니다.
+`MAKEINTRESOURCE`는 리소스 ID 숫자를 이름 자리에 넘기기 위한 매크로입니다. ID 이름은 리소스 헤더 `resource.h`에 정의됩니다.
+
+**Windows 데스크톱 애플리케이션** 프로젝트에는 처음부터 리소스 스크립트 `프로젝트이름.rc`와 리소스 헤더 `resource.h`가 들어 있습니다. **리소스 스크립트**는 실행 파일에 넣을 리소스 목록을 적은 파일이고, **리소스 헤더**는 리소스 ID 이름과 숫자를 짝지어 둔 파일입니다. 아이콘 리소스를 하나 추가해 창 아이콘을 바꾸는 순서는 다음과 같습니다.
+
+1. **보기 → 기타 창 → 리소스 뷰**를 엽니다. 단축키는 Ctrl+Shift+E입니다.
+2. 리소스 뷰에서 `프로젝트이름.rc`를 마우스 오른쪽 단추로 누르고 **리소스 추가**를 고릅니다.
+3. 리소스 추가 창에서 **Icon**을 고르고 **새로 만들기**를 누릅니다. 아이콘 편집기가 열리고, `resource.h`에 새 ID `IDI_ICON1`이 추가됩니다.
+4. 편집기에서 아이콘에 색을 칠하고 저장합니다.
+5. 코드 파일 맨 위에 `#include "resource.h"`를 적습니다. 이 줄이 있어야 코드에서 `IDI_ICON1` 이름을 쓸 수 있습니다.
+6. 03장 `WinMain`에서 `RegisterClass(&wc);` 앞에 다음 한 줄을 더합니다.
+
+```cpp
+wc.hIcon = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_ICON1));
+```
+
+`hIcon`은 이 종류의 창이 제목 줄과 작업 표시줄에 쓸 아이콘을 담는 `WNDCLASS` 멤버입니다. 03장 코드처럼 비워 두면 Windows 기본 아이콘이 나옵니다. `LoadIcon`의 첫 인자가 `NULL`이면 Windows가 가진 기본 아이콘에서 찾고, `hInstance`이면 내 실행 파일의 리소스에서 찾습니다. 03장의 `LoadCursor(NULL, IDC_ARROW)`가 기본 화살표 커서를 쓰는 것도 같은 규칙입니다.
+
+빌드해 실행하면 제목 줄 왼쪽과 작업 표시줄의 아이콘이 직접 그린 아이콘으로 바뀝니다. `IDI_ICON1`이 정의되지 않았다는 C2065 오류가 나면 `#include "resource.h"`가 빠진 것입니다.
 
 ### 15-2 비트맵을 창에 그리기
 
@@ -77,14 +94,14 @@ DeleteDC(hdcMem);
 
 - 문제: 리소스로 아이콘을 하나 추가하고, `WNDCLASS`의 `hIcon`에 넣어 창 아이콘을 바꿔 보세요.
 - 입력: 없음
-- 출력: 제목 줄·Alt-Tab 등에 아이콘 반영
-- 조건: `LoadIcon` 사용
+- 출력: 제목 줄 왼쪽과 작업 표시줄의 아이콘이 바뀜
+- 조건: 03장 코드에서 시작, `15-1`의 순서대로 `IDI_ICON1` 추가, `LoadIcon` 사용
 
 ### 정답 포인트
 
 - 문제 1: 리소스
 - 문제 2: `BitBlt`
-- 문제 3: `wc.hIcon = LoadIcon(...)` 후 RegisterClass
+- 문제 3: 맨 위에 `#include "resource.h"`, `RegisterClass(&wc);` 앞에 `wc.hIcon = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_ICON1));`. 첫 인자를 `NULL`로 쓰면 내 아이콘이 아니라 Windows 기본 아이콘에서 찾습니다.
 
 ---
 

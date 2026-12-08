@@ -61,7 +61,7 @@ Ellipse(hdc, ballX - 10, ballY - 10, ballX + 10, ballY + 10);
 Rectangle(hdc, paddleX, paddleY, paddleX + paddleW, paddleY + 12);
 ```
 
-충돌은 입문 수준에서 **AABB**면 됩니다. 공의 중심과 패들 사각형이 겹치는지 비교합니다.
+충돌은 입문 수준에서 **점-사각형 검사**면 됩니다. 공의 중심 점이 패들 사각형 안에 들어 있는지 비교합니다.
 
 이 장에서 연결하는 것:
 
