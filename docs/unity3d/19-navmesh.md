@@ -206,7 +206,7 @@ NavMesh Surface의 Include Layers에 `Enemy`를 넣고 구우면 어떤 문제�
 
 <details><summary>정답</summary>
 
-NavMesh Agent의 Stopping Distance를 공격 거리만큼 늘립니다. 에이전트의 Radius가 몸보다 작다면 Agents 탭의 Radius도 맞춥니다.
+NavMesh Agent의 Stopping Distance를 공격 거리보다 조금 작게 늘립니다. Agents 탭의 Radius는 벽에서 띄워 굽는 여백일 뿐이고, 플레이어는 에이전트가 아니어서 피할 대상도 아니므로 겹침은 Stopping Distance로 막습니다.
 
 </details>
 

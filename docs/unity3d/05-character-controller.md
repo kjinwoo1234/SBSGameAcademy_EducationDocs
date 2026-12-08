@@ -140,6 +140,8 @@ namespace Lantern.Player
 - `controller.Move(이동량)`: 캐릭터를 그만큼 옮깁니다. 가는 길에 벽이 있으면 벽 앞에서 멈추고, 벽을 따라 미끄러집니다. 넘기는 값은 속도가 아니라 **이번 프레임의 이동량**이므로 `Time.deltaTime`을 곱합니다. Rigidbody의 `linearVelocity`에 속도를 넣을 때는 곱하지 않았던 것과 다릅니다.
 - 물리 엔진에 맡기지 않으므로 `FixedUpdate`가 아니라 `Update`에서 부릅니다.
 
+`PlayerController`를 `Player`에 붙입니다. Inspector에 **Move Speed** 칸이 4로 보이면 준비가 끝났습니다.
+
 실행하고 `WASD`를 눌러 봅니다. 모험가가 바닥을 미끄러지듯 움직이고 벽에 막힙니다. 아직 몸이 돌지 않고, 계단 끝에서 떨어지지도 않습니다. 회전은 Chapter 07에서 다루고, 떨어지는 것은 지금 고칩니다.
 
 ### 05-6 직접 만드는 중력

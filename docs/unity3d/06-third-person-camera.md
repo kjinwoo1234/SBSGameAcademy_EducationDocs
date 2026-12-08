@@ -149,7 +149,7 @@ namespace Lantern.Core
 2. `Player` 오브젝트의 Layer를 `Player`로 바꾼다. 자식에게도 바꿀지 물으면 **Yes, change children**을 누른다.
 3. `CM PlayerCamera`의 **Cinemachine Camera** 아래 **Add Extension** 목록에서 `CinemachineDeoccluder`를 고른다.
 4. **Collide Against**에 `Default`만 체크되어 있고 `Player`는 빠져 있는지 확인한다. 카메라는 이 목록의 레이어에 있는 콜라이더만 피한다.
-5. **Minimum Distance From Target**을 0.5로 둔다. 대상에게 이보다 가까이 붙지는 않는다.
+5. **Minimum Distance From Target**을 0.5로 둔다. 대상에게 이보다 가까이 붙지는 않는다. 가린 물체도 대상에서 이만큼 떨어진 곳부터 카메라 쪽으로 찾는다.
 6. **Avoid Obstacles** 아래 **Camera Radius**를 0.2로 둔다. 카메라를 반지름 0.2미터 공으로 보고 벽에 파고들지 않게 한다.
 
 ![Deoccluder 설정과 결과: 1 Player 레이어가 빠져 있는 Collide Against, 2 Camera Radius 0.2, 3 벽 앞으로 당겨져 캐릭터를 비추는 카메라](./img/06-deoccluder.png)
@@ -199,7 +199,7 @@ Deoccluder의 Collide Against에 `Player` 레이어까지 체크하면 어떤 �
 
 <details><summary>정답</summary>
 
-플레이어의 캡슐을 장애물로 보고 카메라가 캐릭터 몸 안으로 당겨지거나 계속 떨립니다.
+이 장 설정에서는 눈에 띄는 변화가 거의 없습니다. Deoccluder는 `CameraTarget`에서 Minimum Distance From Target 0.5와 Camera Radius 0.2를 더한 약 0.7미터 떨어진 곳부터 카메라 쪽으로 가린 물체를 찾습니다. 플레이어 캡슐은 반지름이 0.3미터라 이 검사에 잡히지 않습니다. 다만 벽에 밀려 카메라가 최소 거리까지 붙으면 반지름 0.2미터 카메라 공이 캡슐과 겹쳐 엉뚱하게 밀려날 수 있습니다. 그래서 `Player` 레이어는 빼 두는 편이 안전합니다.
 
 </details>
 

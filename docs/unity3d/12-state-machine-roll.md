@@ -454,6 +454,8 @@ void OnStateChanged(IState previous, IState next)
 
 `OnDestroy`에도 `player.StateMachine.StateChanged -= OnStateChanged;`를 더합니다. `StateMachine`은 `PlayerController`의 속성 초기값(`= new StateMachine()`)으로 객체가 만들어질 때 이미 생기므로, 이 한 줄만 보면 `Awake`에서 구독해도 됩니다. `RollState`와 비교하는 것도 상태가 바뀌는 순간이라 그때는 `RollState`가 이미 있습니다. 그래도 구독은 `Start`에 모읍니다. Chapter 17부터는 `PlayerController.Awake`에서 만들어지는 상태 객체의 이벤트도 구독하는데, 두 스크립트의 `Awake` 중 어느 쪽이 먼저 불릴지 정해져 있지 않으므로 모든 `Awake`가 끝난 뒤인 `Start`에서 해야 안전합니다.
 
+Animator에도 전이 하나를 더합니다. 착지 동작 `JumpLand`가 재생되는 동안에도 상태는 이미 지상이라 구르기를 받습니다. 그런데 Chapter 11에서 만든 `Roll` 전이는 `Locomotion`에서만 나가므로, 착지하자마자 구르면 `Roll` 트리거가 바로 쓰이지 않습니다. 그동안 `UseRootMotion`은 켜져 있으니 캐릭터는 `JumpLand` 클립의 루트 이동, 곧 0으로 제자리에 서 있다가 `Locomotion`으로 돌아간 뒤에야 늦게 구릅니다. `PlayerAnimator`에서 `JumpLand → Roll`(조건 `Roll`, Has Exit Time 끔, Duration 0.05) 전이를 만듭니다.
+
 `PlayerInputReader`에 Chapter 11에서 만든 `RollPressed`가 있는지 확인하고, Chapter 11의 `RootMotionTester`가 남아 있으면 떼어 지웁니다.
 
 ### 12-7 따라하기 — 상태로 움직이는 모험가
@@ -462,8 +464,8 @@ void OnStateChanged(IState previous, IState next)
 2. `PlayerMovementData`에 `RollDuration`과 `RollCooldown`을 더하고, `RollDuration`을 `Dodge_Forward` 클립 길이에 맞춘다.
 3. `PlayerController`를 12-4의 코드로 바꾼다.
 4. `PlayerState`, `PlayerGroundedState`, `PlayerAirborneState`, `PlayerRollState`를 만든다.
-5. `PlayerAnimation`에 `StateChanged` 구독과 `Roll` 트리거를 더한다.
-6. 실행해 걷기, 달리기, 점프, 구르기를 해 본다. 구르는 동안 점프 키가 무시되는지, 공중에서 구르기가 안 되는지, 구르기를 연타해도 0.3초 간격이 생기는지 확인한다.
+5. `PlayerAnimation`에 `StateChanged` 구독과 `Roll` 트리거를 더하고, `PlayerAnimator`에 `JumpLand → Roll` 전이를 만든다.
+6. 실행해 걷기, 달리기, 점프, 구르기를 해 본다. 구르는 동안 점프 키가 무시되는지, 공중에서 구르기가 안 되는지, 구르기를 연타해도 0.3초 간격이 생기는지 확인한다. 점프하고 착지하자마자 구르면 멈칫하지 않고 바로 굴러 나가는지도 확인한다.
 7. `A`를 누른 채 구르면 화면 왼쪽으로 즉시 돌아서 구르는지 확인한다.
 8. 2D 과정 Chapter 17처럼 `StateChanged`를 구독해 상태 이름을 Console에 찍는 줄을 잠시 넣어, 상태가 표대로 바뀌는지 확인한 뒤 지운다.
 
@@ -481,20 +483,21 @@ void OnStateChanged(IState previous, IState next)
 
 ### 2. 공중에서 한 번 구르기
 
-공중에서도 한 번 구를 수 있게 하려면 어느 파일의 어디를 바꾸면 되는지 쓰고, 더할 코드를 쓰세요. 착지하기 전까지는 한 번만 구를 수 있어야 합니다.
+공중에서도 한 번 구를 수 있게 하려면 어느 파일의 어디를 바꾸면 되는지 쓰고, 더할 코드와 `PlayerAnimator`에 더할 전이를 쓰세요. 착지하기 전까지는 한 번만 구를 수 있어야 합니다.
 
 <details><summary>정답</summary>
 
-`PlayerAirborneState.cs`의 `Tick`에 지상 상태와 같은 구르기 갈래를 더하고, 공중에서 이미 굴렀는지 기억할 필드를 둡니다. 구르기가 끝나고 공중 상태로 돌아와도 같은 상태 객체이므로 값이 남아 있고, 착지할 때 되돌립니다.
+`PlayerAirborneState.cs`의 `Tick`에 지상 상태와 같은 구르기 갈래를 더하고, 공중에서 이미 굴렀는지 기억할 필드를 둡니다. 구르기가 끝나고 공중 상태로 돌아와도 같은 상태 객체이므로 값이 남아 있습니다.
 
 ```csharp
 bool airRollUsed;
+
+public void ResetAirRoll() => airRollUsed = false;
 
 public override void Tick()
 {
     if (Player.IsGrounded)
     {
-        airRollUsed = false;
         Player.StateMachine.ChangeState(Player.GroundedState);
         return;
     }
@@ -512,6 +515,16 @@ public override void Tick()
     Player.Locomote();
 }
 ```
+
+되돌리는 곳은 공중 상태가 아니라 `PlayerGroundedState.cs`의 `Enter`입니다.
+
+```csharp
+public override void Enter() => Player.AirborneState.ResetAirRoll();
+```
+
+구르기는 0.8초인데 점프 체공은 Chapter 08의 `TimeToJumpApex` 0.35초의 두 배인 약 0.7초라, 공중에서 구르면 대개 구르는 중에 착지합니다. 그러면 구르기가 끝날 때 `ReturnToMovement`가 바로 `GroundedState`로 보내고, 공중 상태 `Tick`의 착지 갈래는 거치지 않습니다. 착지 갈래에서 되돌리면 `airRollUsed`가 `true`로 남아 다음 체공에서 구를 수 없습니다. 지상 상태로 들어오는 길은 어느 쪽이든 `Enter`를 지나므로 여기서 되돌려야 빠지지 않습니다.
+
+Animator에는 `JumpStart → Roll`과 `JumpAir → Roll`(조건 `Roll`, Has Exit Time 끔, Duration 0.05)을 더합니다. `Roll` 전이가 `Locomotion`과 `JumpLand`에서만 나가면 공중에서는 트리거가 쓰이지 않아 구르는 동작이 나오지 않습니다. 그동안 `UseRootMotion`이 켜져 있어 수평 이동이 점프 클립의 루트 이동, 곧 0이 되어 캐릭터가 허공에서 멈춥니다. 구르기가 공중에서 끝나면 `Roll → Locomotion` 다음 `Locomotion → JumpAir`가 이어 받습니다.
 
 </details>
 

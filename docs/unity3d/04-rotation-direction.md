@@ -119,7 +119,7 @@ public class Wanderer : MonoBehaviour
 
 2D 과정에서 마법사가 화염구를 기사 쪽으로 겨눌 때 쓴 것과 같은 뺄셈입니다. 이번에는 결과가 `Vector3`입니다.
 
-Cylinder 하나를 만들어 이름을 `Turret`으로 짓고, 아래 `LookAtTarget`을 붙입니다. **Target** 칸에는 Chapter 03의 `Adventurer`를 끌어다 놓습니다.
+Cylinder 하나를 만들어 이름을 `Turret`으로 짓습니다. Cylinder는 위아래 축을 중심으로 둥근 모양이라 혼자서는 돌아도 눈에 보이지 않습니다. 그래서 Cube 하나를 `Turret`의 자식으로 넣어 앞(+z)으로 튀어나온 포신을 만듭니다. 포신은 Position (0, 0.5, 0.6), Scale (0.2, 0.2, 1)입니다. 그다음 `Turret`에 아래 `LookAtTarget`을 붙입니다. **Target** 칸에는 Chapter 03의 `Adventurer`를 끌어다 놓습니다.
 
 ```csharp
 using UnityEngine;

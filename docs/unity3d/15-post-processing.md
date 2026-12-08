@@ -63,7 +63,18 @@ ACES로 바꾸면 화면이 조금 어두워지고 대비가 커집니다. 이 �
 | Intensity | 번지는 세기 |
 | Scatter | 얼마나 넓게 번지는가 |
 
-등불 불씨만 번지게 하려면 불씨 머티리얼을 밝게 만들어야 합니다. 이때 쓰는 것이 **Emission**입니다. Emission은 빛을 받지 않아도 스스로 빛나는 색입니다. 불씨 머티리얼의 Inspector(Chapter 02)에서 **Emission**을 켜고, 그 색 칸을 눌러 **Intensity**를 2쯤으로 올리면 Threshold 1을 넘어서 번집니다.
+등불 불씨만 번지게 하려면 등불을 밝게 만들어야 합니다. 이때 쓰는 것이 **Emission**입니다. Emission은 빛을 받지 않아도 스스로 빛나는 색입니다.
+
+길가의 `LanternPost`와 15-7에서 허리에 다는 `Lantern_Hand`는 모두 `KayKit_Dungeon`의 `torch_lit` 모델을 씁니다. 이 모델의 머티리얼 `texture`는 FBX 안에 들어 있어 Inspector에서 잠겨 있습니다. 게다가 불꽃과 손잡이가 그림 한 장 `dungeon_texture.png`를 나눠 쓰고, 기둥이나 술통 같은 다른 Dungeon 소품도 같은 그림을 씁니다. 그래서 등불 전용 머티리얼을 새로 만들어 `torch_lit`에만 끼웁니다.
+
+1. Project 창의 `_Lantern/Materials`에서 **Create > Material**로 `Lantern_Glow`를 만든다. Shader는 `Universal Render Pipeline/Lit` 그대로 둔다.
+2. **Base Map**에 `KayKit_Dungeon`의 `dungeon_texture.png`를 넣는다.
+3. **Emission**에 체크하고, 나타난 **Emission Map**에도 `dungeon_texture.png`를 넣는다. 그 옆 색 칸을 눌러 흰색으로 두고 **Intensity**를 2로 올린다.
+4. Project 창에서 `torch_lit.fbx`를 선택하고 Inspector의 **Materials** 탭을 연다. Chapter 03-4에서 본 **Remapped Materials** 목록의 `texture` 칸에 `Lantern_Glow`를 끌어 넣고 **Apply**를 누른다.
+
+Remapped Materials는 이 FBX 파일 하나의 머티리얼 자리만 바꿉니다. 그래서 `torch_lit`을 쓰는 `LanternPost`와 `Lantern_Hand`만 바뀌고 다른 소품은 빛나지 않습니다. Emission Map에 같은 그림을 넣었으므로 밝은 불꽃 칸은 강하게, 어두운 손잡이 칸은 덜 빛납니다.
+
+Emission 색 창의 Intensity는 1 올릴 때마다 밝기가 두 배가 되는 값입니다. 화면의 보통 흰색을 밝기 1이라 하면 Intensity 2는 그 네 배라서 Threshold 1을 넘어 번집니다.
 
 ### 15-5 Color Adjustments와 Vignette
 
@@ -127,7 +138,7 @@ Local Volume은 **카메라의 위치**로 들어왔는지 판단합니다. 플�
 
 1. `Global Volume`의 Profile을 `Stage01_Volume`으로 만들고, `Main Camera`의 Post Processing을 켠다.
 2. Tonemapping(ACES), Bloom, Color Adjustments, Vignette을 넣어 15-3~15-5의 값으로 맞춘다.
-3. 등불 불씨 머티리얼의 Emission을 켜 Bloom으로 번지게 한다.
+3. Emission을 켠 `Lantern_Glow` 머티리얼을 만들어 `torch_lit.fbx`의 Remapped Materials에 끼우고, 등불이 Bloom으로 번지는지 본다.
 4. Lighting 창에서 Exponential Squared 안개를 켠다.
 5. 모험가 허리에 `Lantern_Hand`와 Realtime Point Light를 단다.
 6. 사원 안에 `TempleVolume`을 만들어 들어가면 어둡고 푸르게 바뀌게 한다.

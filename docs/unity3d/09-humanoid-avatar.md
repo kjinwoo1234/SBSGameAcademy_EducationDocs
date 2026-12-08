@@ -78,11 +78,11 @@ Unity는 뼈 이름과 위치를 보고 약속의 이름표를 스스로 연결�
 |---|---|---|---|
 | Loop Time | 끝나면 처음부터 반복 | 켬 | 끔 |
 | Loop Pose | 끝과 처음 자세를 맞춰 이음매를 없앤다 | 켬 | 끔 |
-| Root Transform Rotation > Bake Into Pose | 동작 중 몸이 도는 것을 자세에만 넣어, 캐릭터가 보는 방향은 바꾸지 않는다 | 켬 | 켬 |
-| Root Transform Position (Y) > Bake Into Pose | 동작 중 몸이 오르내리는 것을 제자리로 바꾼다 | 켬 | 켬 |
-| Root Transform Position (XZ) > Bake Into Pose | 동작 중 몸이 앞으로 가는 것을 제자리로 바꾼다 | 켬 | Chapter 11에서 정한다 |
+| Root Transform Rotation > Bake Into Pose | 동작 중 몸이 도는 것을 자세에만 남기고, 캐릭터가 보는 방향은 돌리지 않는다 | 켬 | 켬 |
+| Root Transform Position (Y) > Bake Into Pose | 동작 중 몸이 오르내리는 것을 자세에만 남기고, 캐릭터 높이는 바꾸지 않는다 | 켬 | 켬 |
+| Root Transform Position (XZ) > Bake Into Pose | 동작 중 몸이 앞으로 가는 것을 자세에만 남기고, 캐릭터 위치는 옮기지 않는다 | 켬 | Chapter 11에서 정한다 |
 
-**루트**(Root)는 캐릭터 전체의 위치를 대표하는 점입니다. 동작을 기록한 사람은 실제로 걸으며 앞으로 나아갔기 때문에, 동작 파일에도 "몸이 앞으로 몇 미터 갔다"가 들어 있습니다. **Bake Into Pose**를 켜면 이 이동을 루트가 아니라 몸의 자세에 넣어, 그 클립을 **제자리 동작**으로 다룹니다. Animator의 **Apply Root Motion**을 켜면 루트의 이동이 캐릭터를 실제로 옮기는데(Chapter 11), 이 게임의 걷기와 달리기는 Character Controller가 옮기므로 제자리 동작으로 만들어 둡니다. 그렇지 않고 Apply Root Motion까지 켜면 코드로 한 번, 동작으로 또 한 번 움직여 두 배로 미끄러집니다.
+**루트**(Root)는 캐릭터 전체의 위치를 대표하는 점입니다. 동작을 기록한 사람은 실제로 걸으며 앞으로 나아갔기 때문에, 동작 파일에도 "몸이 앞으로 몇 미터 갔다"가 들어 있을 수 있습니다. **Bake Into Pose**를 끄면 이 이동을 루트의 이동으로 뽑아내고, Animator의 **Apply Root Motion**을 켜면 루트의 이동이 캐릭터를 실제로 옮깁니다(Chapter 11). Bake Into Pose를 켜면 이동을 루트로 뽑지 않고 몸의 자세에 그대로 남깁니다. 루트가 움직이지 않으므로 Apply Root Motion을 켜도 그 클립은 캐릭터를 옮기지 않습니다. 이 게임의 걷기와 달리기는 Character Controller가 옮기므로 Bake Into Pose를 켜 둡니다. 그렇지 않고 Apply Root Motion까지 켜면 코드로 한 번, 동작으로 또 한 번 움직여 두 배로 미끄러집니다. 자세에 남은 이동은 화면에 그대로 보이므로, 실제로 앞으로 나아가는 클립에 켜면 몸이 앞으로 가다가 반복할 때 처음 자리로 튀어 돌아옵니다. 이 장의 KayKit 클립은 처음부터 그 자리에서 움직이는 **제자리 동작**이라 이런 일이 없습니다.
 
 설정 아래의 초록 불은 "이 클립의 끝과 처음이 잘 맞는다"는 뜻입니다. **loop match**가 빨간 불이면 이음매에서 몸이 튑니다. Loop Pose를 켜면 대부분 해결됩니다.
 

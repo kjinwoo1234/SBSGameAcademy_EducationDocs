@@ -180,13 +180,14 @@ if (input.JumpPressed && CanJump())
 | Locomotion → JumpStart | `Jump` | 끔 | 0.05 |
 | JumpStart → JumpAir | 없음 | 켬(Exit Time 0.8) | 0.1 |
 | Locomotion → JumpAir | `Grounded` false | 끔 | 0.15 |
+| JumpAir → JumpStart | `Jump` | 끔 | 0.05 |
 | JumpAir → JumpLand | `Grounded` true | 끔 | 0.05 |
 | JumpStart → JumpLand | `Grounded` true, `VerticalSpeed` Less 0 | 끔 | 0.05 |
 | JumpLand → Locomotion | 없음 | 켬(Exit Time 0.6) | 0.15 |
 
 ![Animator 창의 상태와 전이: 1 기본 상태 Locomotion, 2 JumpStart, 3 JumpAir, 4 JumpLand, 5 각 상태를 잇는 화살표](./img/10-jump-states.png)
 
-`Locomotion → JumpAir`는 점프 없이 단에서 걸어 떨어질 때를 위한 전이입니다. `JumpStart → JumpLand`는 낮은 턱으로 뛰어올라 `JumpStart`가 끝나기도 전에 착지했을 때를 위한 전이입니다. `VerticalSpeed` 조건은 내려오는 중일 때만 착지로 보도록 한 번 더 확인하는 안전장치입니다. Chapter 08에서 오르는 중(`rising`)에는 `IsGrounded`를 `false`로 두었으므로 보통은 `Grounded`만으로도 맞게 동작하지만, 바닥 판정 코드를 나중에 고쳐도 점프 직후 착지 동작이 나오지 않게 막아 줍니다.
+`Locomotion → JumpAir`는 점프 없이 단에서 걸어 떨어질 때를 위한 전이입니다. `JumpAir → JumpStart`는 발판 끝을 지나 떨어지기 시작한 뒤 Chapter 08의 코요테 타임 안에 점프했을 때를 위한 전이입니다. 이때 Animator는 이미 `JumpAir`에 있으므로 이 전이가 없으면 `Jump` 트리거를 받아 줄 전이가 없습니다. 트리거는 어떤 전이가 받아 쓸 때까지 켜진 채 남으므로, 착지해 `Locomotion`으로 돌아오는 순간 땅에서 `JumpStart`가 재생됩니다. `JumpStart → JumpLand`는 낮은 턱으로 뛰어올라 `JumpStart`가 끝나기도 전에 착지했을 때를 위한 전이입니다. `VerticalSpeed` 조건은 내려오는 중일 때만 착지로 보도록 한 번 더 확인하는 안전장치입니다. Chapter 08에서 오르는 중(`rising`)에는 `IsGrounded`를 `false`로 두었으므로 보통은 `Grounded`만으로도 맞게 동작하지만, 바닥 판정 코드를 나중에 고쳐도 점프 직후 착지 동작이 나오지 않게 막아 줍니다.
 
 `JumpLand → Locomotion`은 착지 동작이 다 끝날 때까지 기다리지 않도록 Exit Time을 0.6으로 둡니다. 착지하자마자 바로 달려 나가고 싶은 플레이어를 붙잡아 두면 답답하기 때문입니다.
 
@@ -196,7 +197,7 @@ if (input.JumpPressed && CanJump())
 2. `PlayerMovementData`를 `WalkSpeed`, `RunSpeed`, `Acceleration`으로 나누고, `PlayerController`에 `currentSpeed`와 `Jumped` 이벤트를 더한다.
 3. `PlayerAnimator`에 파라미터 넷을 만들고 `Locomotion` 블렌드 트리를 Threshold 0, 2, 5.5로 만든다.
 4. `PlayerAnimation`을 `Player`에 붙이고 Animator 칸에 `Visual`을 넣는다.
-5. 점프 상태 셋과 10-6의 전이 여섯 개를 만든다.
+5. 점프 상태 셋과 10-6의 전이 일곱 개를 만든다.
 6. 실행해 걷기, 달리기, 멈추기, 점프, 단에서 걸어 떨어지기를 해 본다.
 7. 실행 중 Animator 창을 열어 두고 파란 막대가 어느 상태에 있는지, Speed 값이 어떻게 바뀌는지 본다.
 

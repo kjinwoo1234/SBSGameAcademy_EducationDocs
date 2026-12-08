@@ -243,7 +243,7 @@ if (Player.Input.AimHeld)
 
 ### 18-6 카메라 당기기
 
-조준할 때 카메라가 캐릭터에 다가오고 시야가 조금 좁아지면 "겨누고 있다"는 느낌이 듭니다. `CM PlayerCamera`의 반지름과 시야각을 조준 상태에 맞춰 부드럽게 바꿉니다. `Scripts/Player`에 만들어 `CM PlayerCamera`에 붙입니다.
+조준할 때 카메라가 캐릭터에 다가오고 시야가 조금 좁아지면 "겨누고 있다"는 느낌이 듭니다. 그런데 Chapter 06에서 Rotation Composer의 Screen Position을 기본값 (0, 0)으로 두었으므로 `CameraTarget`, 즉 모험가의 머리가 늘 화면 가운데에 옵니다. 조준점도 화면 가운데에 그리므로 그대로 두면 조준점이 모험가 머리에 겹쳐 겨누는 대상이 보이지 않습니다. 그래서 조준할 때는 Screen Position x를 옮겨 모험가를 화면 왼쪽으로 비키게 합니다. 어깨 너머로 겨누는 **어깨 시점**이 됩니다. `CM PlayerCamera`의 반지름, 시야각, Screen Position x를 조준 상태에 맞춰 부드럽게 바꿉니다. `Scripts/Player`에 만들어 `CM PlayerCamera`에 붙입니다.
 
 ```csharp
 using Unity.Cinemachine;
@@ -254,7 +254,7 @@ namespace Lantern.Player
     /// <summary>
     /// 플레이어가 조준 상태일 때 Cinemachine 카메라를 당기고 시야를 좁힌다.
     /// </summary>
-    [RequireComponent(typeof(CinemachineCamera), typeof(CinemachineOrbitalFollow))]
+    [RequireComponent(typeof(CinemachineCamera), typeof(CinemachineOrbitalFollow), typeof(CinemachineRotationComposer))]
     public sealed class AimCameraZoom : MonoBehaviour
     {
         [SerializeField] PlayerController player;
@@ -262,17 +262,21 @@ namespace Lantern.Player
         [SerializeField] float aimRadius = 2f;
         [SerializeField] float normalFov = 50f;
         [SerializeField] float aimFov = 40f;
+        [Tooltip("조준할 때 캐릭터를 둘 화면 가로 자리. 0이 가운데, -0.5가 왼쪽 끝")]
+        [SerializeField] float aimScreenX = -0.25f;
         [Tooltip("1초에 바뀌는 정도. 클수록 빨리 당겨진다")]
         [SerializeField] float blendSpeed = 8f;
 
         CinemachineCamera cinemachineCamera;
         CinemachineOrbitalFollow orbitalFollow;
+        CinemachineRotationComposer rotationComposer;
         float blend;
 
         void Awake()
         {
             cinemachineCamera = GetComponent<CinemachineCamera>();
             orbitalFollow = GetComponent<CinemachineOrbitalFollow>();
+            rotationComposer = GetComponent<CinemachineRotationComposer>();
         }
 
         void LateUpdate()
@@ -283,6 +287,8 @@ namespace Lantern.Player
             orbitalFollow.Radius = Mathf.Lerp(normalRadius, aimRadius, blend);
 
             cinemachineCamera.Lens.FieldOfView = Mathf.Lerp(normalFov, aimFov, blend);
+
+            rotationComposer.Composition.ScreenPosition.x = Mathf.Lerp(0f, aimScreenX, blend);
         }
     }
 }
@@ -294,9 +300,10 @@ namespace Lantern.Player
 - `blend`: 0이면 평소, 1이면 조준입니다. `MoveTowards`로 1초에 8씩, 즉 약 0.13초에 걸쳐 바뀝니다.
 - `Mathf.Lerp(a, b, t)`: a와 b 사이에서 t 비율만큼 간 값입니다. t가 0이면 a, 1이면 b, 0.5면 가운데입니다. **선형 보간**이라고 부릅니다.
 - `cinemachineCamera.Lens.FieldOfView = …`: `Lens`는 `LensSettings` 구조체이지만 `CinemachineCamera`의 프로퍼티가 아니라 **필드**라서 안쪽 값을 바로 고칠 수 있습니다. `transform.position`처럼 구조체를 돌려주는 프로퍼티였다면 복사본을 꺼내 고친 뒤 다시 넣어야 합니다.
+- `rotationComposer.Composition.ScreenPosition.x = …`: `Composition`도 `Lens`처럼 필드이고 그 안의 `ScreenPosition`도 필드라서 x 값만 바로 고칠 수 있습니다. 평소에는 0이라 모험가가 가운데에 있고, 조준하면 -0.25로 옮겨 모험가가 화면 왼쪽 4분의 1 자리로 비킵니다. 반지름 2m, 시야각 40도에서 모험가의 오른쪽 어깨는 화면 가운데에서 왼쪽으로 35cm쯤 떨어지므로 조준점이 몸에 가리지 않습니다.
 - `LateUpdate`: 모든 `Update`가 끝난 뒤에 불립니다. 이번 프레임에 상태가 바뀐 것까지 반영합니다.
 
-**Player** 칸에 `Player`를 넣습니다. 조준 중에는 Deoccluder가 있어도 카메라가 캐릭터에 가까우므로 시야가 가려질 수 있습니다. 그럴 때는 Orbital Follow의 Vertical Axis 값을 조금 올려 어깨 위에서 보게 하면 낫습니다.
+**Player** 칸에 `Player`를 넣습니다. 실행해 조준하면 모험가가 화면 왼쪽으로 비키고 화면 가운데가 비어 겨누는 대상이 보이는지 확인합니다. 모험가가 아직 조준점에 걸치면 Aim Screen X를 -0.3쯤으로 더 옮깁니다.
 
 ### 18-7 조준점과 조준 동작
 
