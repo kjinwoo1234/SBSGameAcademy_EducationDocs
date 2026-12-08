@@ -89,7 +89,7 @@ Network Manager 컴포넌트의 **Run In Background**는 켜 둡니다. 켜져 �
 
 `DefaultNetworkPrefabs` 파일을 Project 창에서 골라 보면 `Player`가 목록에 들어 있습니다. NGO는 Network Object가 붙은 프리팹을 만들 때마다 이 목록에 자동으로 넣고, NetworkManager의 **Network Prefabs Lists** 칸은 처음부터 이 목록을 가리킵니다. 네트워크로 만들 프리팹은 모든 컴퓨터가 같은 목록을 가지고 있어야 "3번 프리팹을 만들어라" 같은 말이 통합니다.
 
-마지막으로 **File > Build Profiles**의 **Scene List**에 `Arena`를 넣습니다. 2D 과정 Chapter 35에서 한 것처럼 씬을 연 채 **Add Open Scenes**를 누릅니다. NGO는 서버와 클라이언트가 같은 씬을 열도록 맞춰 주는데, 그러려면 씬이 목록에 있어야 합니다.
+마지막으로 **File > Build Profiles**의 **Scene List**에 `Arena`를 넣습니다. 2D 과정 Chapter 35에서 한 것처럼 씬을 연 채 **Add Open Scenes**를 누릅니다. 템플릿이 넣어 둔 `SampleScene`이 목록 맨 위에 있으면 빌드한 게임이 그 씬으로 시작하므로, `SampleScene`은 목록에서 지워 `Arena`가 맨 위에 오게 합니다. NGO는 서버와 클라이언트가 같은 씬을 열도록 맞춰 주는데, 그러려면 씬이 목록에 있어야 합니다.
 
 ### 02-5 시작 버튼 만들기
 

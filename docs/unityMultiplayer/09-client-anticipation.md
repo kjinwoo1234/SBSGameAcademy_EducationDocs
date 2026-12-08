@@ -34,10 +34,13 @@ Multiplayer Play Mode로 두 창을 띄워 호스트와 클라이언트로 접�
 
 1. **Window > Package Manager > Unity Registry**에서 `Multiplayer Tools`를 찾아 **Install**을 누른다.
 2. Hierarchy에서 `NetworkManager`를 고르고 **Add Component > Netcode > Network Simulator**를 붙인다.
-3. **Connection Preset**을 `Custom`으로 고른다.
-4. **Packet Delay (+ms)**에 `100`을 넣는다. **Packet Jitter (±ms)**와 **Packet Loss (%)**는 `0`으로 둔다.
+3. Project 창에서 `_NetArena` 폴더를 고르고 **+ > Multiplayer > NetworkSimulatorPresetAsset**으로 회선 설정 에셋을 만들어 이름을 `Delay100`으로 짓는다.
+4. `Delay100`을 Network Simulator의 **Custom Preset** 칸에 끌어다 놓는다. **Connection Preset**이 저절로 `Custom`이 된다.
+5. **Packet Delay (+ms)**에 `100`을 넣는다. **Packet Jitter (±ms)**와 **Packet Loss (%)**는 `0`으로 둔다.
 
-![NetworkManager의 Network Simulator 컴포넌트. 번호 1 Connection Preset Custom, 2 Packet Delay (+ms) 100, 3 Packet Jitter와 Packet Loss 0 을 표시]()
+**Connection Preset**에서 `Custom`만 고르고 Custom Preset 칸을 비워 두면, 아래 값 칸이 흐리게 잠겨 고칠 수 없습니다. 고친 값은 `Delay100` 에셋에 저장됩니다.
+
+![Network Simulator 컴포넌트: 1 Connection Preset Custom, 2 Custom Preset의 Delay100, 3 Packet Delay (+ms) 100, 4 Packet Jitter와 Packet Loss 0](./img/09-network-simulator.png)
 
 | 칸 | 하는 일 |
 |---|---|
@@ -63,7 +66,7 @@ Multiplayer Play Mode로 두 창을 띄워 호스트와 클라이언트로 접�
 2. **Add Component > Netcode > Anticipated Network Transform**을 붙인다.
 3. **NetworkTransform Properties**를 펼쳐 **Authority Mode**가 `Server`인지 본다.
 
-![Player 프리팹의 Anticipated Network Transform. 번호 1 컴포넌트 이름, 2 NetworkTransform Properties의 Authority Mode Server, 3 Interpolate 칸이 없는 것 을 표시]()
+![Player 프리팹의 Anticipated Network Transform: 1 컴포넌트 이름, 2 NetworkTransform Properties의 Authority Mode Server, 3 Configurations 묶음의 끝. Network Transform이라면 이 아래에 Interpolate 칸이 있다](./img/09-anticipated-network-transform.png)
 
 Network Transform에 있던 **Interpolate** 칸이 보이지 않습니다. 이 컴포넌트는 받은 위치 사이를 채우는 일을 스스로 하지 않고 꺼 둡니다. 채우는 방법은 09-6에서 직접 정합니다.
 
@@ -106,10 +109,14 @@ namespace NetArena.Player
 
         public override void OnNetworkSpawn()
         {
-            if (IsServer)
-                anticipated.Teleport(SpawnPosition(OwnerClientId), Quaternion.identity, transform.localScale);
             if (IsOwner)
                 input.JumpPressed += OnJumpPressed;
+        }
+
+        protected override void OnNetworkPostSpawn()
+        {
+            if (IsServer)
+                anticipated.AnticipateMove(SpawnPosition(OwnerClientId));
         }
 
         public override void OnNetworkDespawn()
@@ -174,7 +181,7 @@ namespace NetArena.Player
 - `SetMoveRpc`, `JumpRpc`: Chapter 04-7처럼 `InvokePermission = RpcInvokePermission.Owner`를 붙여, 남의 캐릭터를 움직이는 요청을 막습니다. 보내는 것은 "어느 쪽으로 가고 싶다"는 입력뿐이고, 속도와 위치는 서버가 자기 값으로 계산합니다.
 - `if (!IsServer) return;`: 여기서부터는 서버만 실행합니다. 계산은 Chapter 04-8의 걷기와 점프 그대로입니다.
 - `anticipated.AnticipateMove(position)`, `AnticipateRotate(...)`: 지금은 `transform.position`과 `transform.rotation`에 값을 넣는 것과 같습니다. 서버가 부르면 그 값이 곧 정답이 되기 때문입니다. 이름의 뜻은 09-4에서 봅니다.
-- `OnNetworkSpawn`의 `anticipated.Teleport(...)`: 시작 자리도 서버가 정합니다. Chapter 06-5의 `Teleport`와 같은 함수이고, 서버는 위치를 정할 권한이 있으므로 RPC 없이 바로 부릅니다.
+- `OnNetworkPostSpawn`의 `anticipated.AnticipateMove(...)`: 시작 자리도 서버가 정합니다. 서버는 위치를 정할 권한이 있으므로 RPC 없이 바로 부릅니다. `OnNetworkPostSpawn`은 이 오브젝트의 모든 NetworkBehaviour가 `OnNetworkSpawn`을 마친 뒤에 불립니다. `OnNetworkSpawn`에서 부르면 Anticipated Network Transform이 아직 준비되지 않아 위치가 바뀌지 않습니다. `Teleport`를 쓰지 않는 이유도 있습니다. 클라이언트의 캐릭터는 서버가 접속을 처리하는 프레임 맨 앞에서 만들어지는데, 그 순간 `Teleport`로 옮긴 위치는 이 컴포넌트가 곧바로 처음 자리로 되돌립니다. `AnticipateMove`는 컴포넌트가 기억하는 상태까지 함께 바꾸므로 되돌려지지 않습니다.
 - `AnticipatedNetworkTransform`: `using Unity.Netcode.Components;`에 들어 있습니다.
 
 부활도 이제 서버가 직접 옮길 수 있습니다. `PlayerHealth`의 `Respawn`에서 `TeleportRpc`를 부르던 줄을 바꾸고, `TeleportRpc` 함수는 지웁니다. `networkTransform`은 `GetComponent<NetworkTransform>()`으로 가져온 그대로 둡니다. Anticipated Network Transform도 Network Transform의 한 종류라 그대로 찾아집니다.
@@ -368,7 +375,7 @@ NetArena는 이제 마지막 방식을 씁니다. Chapter 07-7 포트폴리오 �
 ### 09-9 따라하기 — 예측 이동
 
 1. 09-1의 속도 두 배 줄로 소유자 권한에서는 클라이언트가 속도를 속일 수 있는 것을 확인하고 되돌린다.
-2. Multiplayer Tools를 설치하고 `NetworkManager`에 Network Simulator를 붙여 Packet Delay를 100으로 둔다. 소유자 권한에서 호스트 창의 1번 캐릭터가 늦게 움직이는 것을 본다.
+2. Multiplayer Tools를 설치하고 `NetworkManager`에 Network Simulator를 붙인다. `Delay100` 에셋을 Custom Preset에 넣고 Packet Delay를 100으로 둔다. 소유자 권한에서 호스트 창의 1번 캐릭터가 늦게 움직이는 것을 본다.
 3. `Player` 프리팹의 Network Transform을 Anticipated Network Transform으로 바꾸고, `PlayerMovement`를 09-3의 코드로 바꾼다. `PlayerHealth`의 부활을 서버의 `Teleport`로 바꾸고 `TeleportRpc`를 지운다. 클라이언트 캐릭터가 0.4초쯤 늦게 출발하는 것을 본다.
 4. `Update`의 서버 검사를 `if (!IsServer && !IsOwner) return;`으로 바꾸고 `OnJumpPressed`에 `Jump();`를 더한다. 바로 출발했다가 2미터쯤 끌려가는 것을 본다.
 5. `StaleDataHandling`을 `Ignore`로 두고 `AnticipateMove`에 위치 검사를 붙인다. 끌려가지 않는 대신 다른 사람 캐릭터가 끊기는 것을 본다.

@@ -216,7 +216,7 @@ Player 1 체력 100 -> 90
 3D 과정 Chapter 22의 World Space Canvas로 캐릭터 머리 위에 체력바를 띄웁니다.
 
 1. `Player` 프리팹을 열고 자식으로 **UI > Canvas**를 만들어 `HealthBarCanvas`로 짓는다. Render Mode `World Space`, Width 100, Height 12, Scale (0.01, 0.01, 0.01), Position (0, 1.3, 0).
-2. 아래에 검은 `Background` Image와 빨간 `Fill` Image를 둔다. 둘 다 앵커를 늘림으로 두고, Fill의 Image Type을 `Filled`, Fill Method를 `Horizontal`로 둔다.
+2. 아래에 검은 `Background` Image와 빨간 `Fill` Image를 둔다. 둘 다 앵커를 늘림으로 둔다. Fill의 **Source Image**에 기본 그림 `UISprite`를 고른 뒤 Image Type을 `Filled`, Fill Method를 `Horizontal`로 둔다. Source Image가 비어 있으면 Image Type 칸이 보이지 않는다.
 3. `HealthBarCanvas`에 04-5의 `Billboard`를 붙인다.
 
 `UI` 폴더에 `HealthBar`를 만들어 `HealthBarCanvas`에 붙이고, **Health**에 프리팹 루트의 `PlayerHealth`, **Fill**에 `Fill` Image를 넣습니다.
