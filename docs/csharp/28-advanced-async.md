@@ -367,7 +367,7 @@ class Program
 
 `IsCompleted`는 Chapter 20의 20-11에서 점을 찍을 때 썼습니다. 실패한 작업도 "끝난" 작업이므로 `IsCompleted`는 `true`입니다. 성공과 실패를 나누려면 `IsCompletedSuccessfully`와 `IsFaulted`를 씁니다.
 
-여러 작업이 실패하면 `await Task.WhenAll(...)`은 그중 인자 순서로 첫 번째 작업의 예외 하나만 던집니다. 나머지 실패는 `catch`에 오지 않으므로, 실패한 작업을 빠짐없이 알아야 할 때는 위처럼 각 작업의 `IsFaulted`를 확인합니다.
+여러 작업이 실패하면 `await Task.WhenAll(...)`은 그중 가장 먼저 실패한 작업의 예외 하나만 던집니다. 나머지 실패는 `catch`에 오지 않으므로, 실패한 작업을 빠짐없이 알아야 할 때는 위처럼 각 작업의 `IsFaulted`를 확인합니다.
 
 ### 28-6 `Task.WhenAny`
 
@@ -1476,7 +1476,7 @@ class Program
 }
 ```
 
-두 작업이 실패했지만 `catch`에는 리스트 순서로 앞선 사운드의 예외 하나만 옵니다. 이펙트의 실패는 `IsFaulted`로 각 작업을 확인해야 알 수 있습니다.
+두 작업이 실패했지만 `catch`에는 먼저 실패한 사운드의 예외 하나만 옵니다. 사운드는 0.2초, 이펙트는 0.25초에 실패하기 때문입니다. 이펙트의 실패는 `IsFaulted`로 각 작업을 확인해야 알 수 있습니다.
 
 </details>
 
