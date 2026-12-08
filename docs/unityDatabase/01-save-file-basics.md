@@ -342,16 +342,14 @@ if (keyboard.gKey.wasPressedThisFrame)
 동전 수와 플레이어 이름 두 값을 한 파일에 저장하세요. 파일 이름은 `profile.txt`, 첫 줄에 이름, 둘째 줄에 동전 수를 적고, 불러올 때 두 값을 모두 되돌립니다.
 - 입력: 이름은 코드에 `"Arin"`으로 고정, 동전은 C 키로 늘림
 - 출력: F9를 누르면 `Arin의 동전: 3`
-- 조건: 저장은 `File.WriteAllText`에 `
-`으로 두 줄, 불러오기는 C# 과정 Chapter 15의 `File.ReadAllLines` 사용. 경로는 `Path.Combine`으로 만들 것
+- 조건: 저장은 `File.WriteAllText`에 `\n`으로 두 줄, 불러오기는 C# 과정 Chapter 15의 `File.ReadAllLines` 사용. 경로는 `Path.Combine`으로 만들 것
 
 <details><summary>정답</summary>
 
 저장은 다음과 같습니다.
 
 ```csharp
-File.WriteAllText(path, playerName + "
-" + coins);
+File.WriteAllText(path, playerName + "\n" + coins);
 ```
 
 불러오기는 다음과 같습니다.
