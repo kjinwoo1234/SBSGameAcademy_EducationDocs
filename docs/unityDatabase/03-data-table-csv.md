@@ -542,8 +542,7 @@ namespace Lantern.EditorTools
             }
 
             int count = 0;
-            string[] lines = table.text.Split('
-');
+            string[] lines = table.text.Split('\n');
 
             for (int i = 1; i < lines.Length; i++)
             {

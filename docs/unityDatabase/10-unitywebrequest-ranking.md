@@ -516,8 +516,7 @@ namespace Lantern.Ranking
 
 ```csharp
 string mark = i == 0 ? "★ " : "";
-text += $"{mark}{i + 1}. {list.Entries[i].Name}  {list.Entries[i].Score}
-";
+text += $"{mark}{i + 1}. {list.Entries[i].Name}  {list.Entries[i].Score}\n";
 ```
 
 </details>

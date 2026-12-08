@@ -453,7 +453,7 @@ Lantern은 첫째를 고릅니다. 다른 방법을 섞을 때도 "저장된 순
 4. 이어하기 버튼 아래에 **UI > Text - TextMeshPro**로 `SaveInfoText`를 작은 회색 글로 둔다. 글자는 모두 2D 과정 Chapter 29의 한글 폰트 에셋을 쓴다.
 5. **File > Build Profiles**의 **Scene List**에 `Title`을 넣고 맨 위 0번으로 끌어 올린다. `Stage01`은 그 아래 1번이다.
 
-`Scripts/UI`에 `TitleMenu`를 만들어 `Canvas`에 붙입니다.
+`Scripts/UI`에 `TitleMenu`를 만들어 `Canvas`에 붙입니다. 붙인 뒤 Inspector의 **New Game Button**, **Continue Button**, **Quit Button** 칸에 Hierarchy의 `NewGameButton`, `ContinueButton`, `QuitButton`을, **Save Info Text** 칸에 `SaveInfoText`를 끌어 넣습니다. 칸이 하나라도 비어 있으면 `Awake`의 첫 줄에서 `NullReferenceException`이 나고 버튼이 아무 일도 하지 않습니다.
 
 ```csharp
 using Lantern.Save;
@@ -536,7 +536,7 @@ namespace Lantern.UI
 5. 물약을 줍고, 해골 하나를 쓰러뜨리고, 맞아서 체력을 줄인 뒤 체크포인트에 닿는다. `save_0.json`을 열어 값을 확인한다.
 6. 플레이를 멈췄다 `Stage01`을 다시 실행해, 체크포인트 옆에서 같은 체력과 인벤토리로 시작하는지, 쓰러뜨린 해골과 주운 물약이 없는지 확인한다.
 7. 일부러 쓰러져서 3초 뒤 체크포인트에서 다시 시작하는지 확인한다.
-8. `Title` 씬과 `TitleMenu`를 만들고 Build Profiles에서 0번으로 둔다. `Title`에서 실행해 이어하기가 저장 시각과 함께 켜져 있는지, 눌러서 이어지는지, 새 게임을 누르면 처음부터 시작하는지, 체크포인트에 닿기 전에 플레이를 멈추고 `Title`에서 다시 실행하면 이어하기가 꺼져 있는지 확인한다.
+8. `Title` 씬과 `TitleMenu`를 만들고, `TitleMenu`의 버튼 세 칸과 글 칸에 각 버튼과 `SaveInfoText`를 넣은 뒤 Build Profiles에서 0번으로 둔다. `Title`에서 실행해 이어하기가 저장 시각과 함께 켜져 있는지, 눌러서 이어지는지, 새 게임을 누르면 처음부터 시작하는지, 체크포인트에 닿기 전에 플레이를 멈추고 `Title`에서 다시 실행하면 이어하기가 꺼져 있는지 확인한다.
 
 혼자 하는 게임의 저장은 Lantern처럼 파일로, 아이템 기록처럼 찾고 모을 일이 많은 데이터는 Chapter 08의 SQLite로, 여러 사람이 함께 보는 데이터는 Chapter 09~10의 서버로 나눠 맡깁니다. 서버와 클라이언트가 실시간으로 주고받는 방법은 [C# 소켓 프로그래밍](../csharpSocket/README.md)과 [유니티 멀티플레이](../unityMultiplayer/README.md) 과정에서 이어집니다.
 

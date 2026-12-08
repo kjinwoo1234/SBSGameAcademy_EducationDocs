@@ -198,7 +198,7 @@ using (SqliteConnection connection = new SqliteConnection(connectionString))
 
 - `while (reader.Read())`: 행이 있는 동안 돕니다. 처음 `Read()`가 첫 행으로 갑니다. C# 과정 Chapter 32에서 본 `MoveNext()`와 같은 모양입니다.
 - `reader.GetInt32(0)`: 0번 열 `slot_index`를 `int`로 꺼냅니다. `GetString(1)`은 1번 열 `item_id`입니다. 열의 자료형과 다른 함수를 쓰면 예외가 납니다.
-- `SqliteDataReader`도 `using`으로 닫습니다. 리더가 열려 있는 동안에는 같은 연결로 다른 명령을 실행할 수 없습니다.
+- `SqliteDataReader`도 `using`으로 닫습니다. 리더가 열려 있는 동안에는 그 리더를 만든 명령 객체로 다른 SQL을 실행할 수 없습니다. 다른 SQL은 `CreateCommand()`로 새 명령을 만들어 실행합니다.
 
 | 함수 | 쓰는 SQL | 돌려주는 것 |
 |---|---|---|
