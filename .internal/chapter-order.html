@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>유니티 과정 장 순서</title>
+<!--
+장을 노드로 놓고 가르치는 순서를 보여 주는 그래프.
+데이터는 아래 script의 두 값이다.
+  S: 과목 목록. k 과목 키, n 과목 이름, t 장 제목을 | 로 이은 것(Git만 00장부터, 나머지는 01장부터).
+  X: 과목 사이 선수 관계. "A<B" 는 A 장을 배우기 전에 B 장을 끝낸다는 뜻. 끝의 ~ 는 장 하나의 관계가 아니라 과목 전체의 선수 범위다. 예: al1<cs16~ 는 알고리즘 과목을 시작하기 전에 C# 16장까지 끝낸다는 뜻이고, 과목 README의 선수지식에 적힌 내용이다.
+과목 안에서는 장 번호 순서대로 배운다.
+-->
+<style>:root{--border-strong:#999;--text-primary:#222;--text-secondary:#555;--bg-neutral:#E6E6B8;--bg-tint-blue:#CFE2F3;--text-tint-blue:#1C4587;--bg-tint-violet:#D9D2E9;--text-tint-violet:#351C75;--bg-tint-yellow:#FFF2CC;--text-tint-yellow:#7F6000;--bg-tint-magenta:#EAD1DC;--text-tint-magenta:#741B47;--bg-tint-green:#D9EAD3;--text-tint-green:#274E13;--bg-tint-aqua:#D0E0E3;--text-tint-aqua:#0C343D;--bg-tint-red:#F4CCCC;--text-tint-red:#660000;--bg-tint-orange:#FCE5CD;--text-tint-orange:#783F04;}body{font-family:sans-serif;margin:16px}.sr-only{position:absolute;left:-9999px}</style>
+</head>
+<body>
+<h2 class="sr-only">마크다운을 포함한 9개 과목 150개 장을 노드로 놓고, 문서에 적힌 선수 관계에 따라 위에서 아래로 가르치는 순서를 보여 주는 그래프</h2>
+<style>
+#g{position:relative;width:680px;max-width:100%}
+#g .n{position:absolute;width:70px;height:18px;line-height:18px;font-size:11px;padding:0 3px;box-sizing:border-box;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border:0.5px solid var(--border-strong)}
+#g .hd{position:absolute;top:0;width:70px;font-size:12px;font-weight:500;text-align:center;color:var(--text-secondary)}
+#g.sel .n{opacity:.25}
+#g.sel .n.on{opacity:1}
+#g .n.me{border:1.5px solid var(--text-primary)}
+#g svg{position:absolute;left:0;top:0;pointer-events:none}
+</style>
+<div id="info" style="font-size:13px;color:var(--text-secondary);min-height:60px;margin:0 0 8px"></div>
+<div id="g"></div>
+<script>
+const S=[
+{k:'cs',n:'C#',h:'blue',t:'출력|변수와 자료형|입력|연산자|조건문|반복문|배열|메서드|클래스와 객체|프로퍼티|static|상속|다형성과 인터페이스|예외 처리|파일 입출력|제네릭|람다|LINQ|콘솔 텍스트 RPG|async/await|메모리 관리|delegate|event|뱀/테트리스|컬렉션 심화|Null 안전성|테스트/디버깅|비동기 심화|enum|struct와 값 형식|어트리뷰트|IEnumerator와 yield|코루틴과 async 미리 보기'},
+{k:'al',n:'알고리즘',h:'violet',t:'순서도·의사코드|시간 복잡도|2차원 배열 콘솔 맵|struct로 Vector2|내적, 시야 판정|각도, sin·cos|Lerp와 이징|충돌 판정|가중치 랜덤, 셔플|상태 머신|게임 루프, 델타 타임|List와 Queue|BFS 최단 경로|따라오는 적|랜덤 워크 던전|콘솔 미니 로그라이크|A* 미리 보기|수학 기초 문제|재귀|재귀 플러드 필|버블·선택·삽입 정렬|이진 탐색, List 정렬|스택과 큐 만들기|연결 리스트|트리와 그래프'},
+{k:'gi',n:'Git',h:'yellow',s:0,t:'빠른 실습|SourceTree, GitHub 화면|혼자 버전 관리|여럿이 협업|둘 이상의 원격|실무 사례|GitHub 활용|CLI 명령어|CLI 브랜치|내부 동작 원리|브랜치 전략|GitHub Flow|GitLab Flow|Git Flow|전략 비교, Fork|Issues|Milestones|Projects'},
+{k:'md',n:'마크다운',h:'',t:'마크다운 기초 문법|README와 학습노트'},
+{k:'so',n:'소켓',h:'magenta',t:'IP와 포트, TCP/UDP|TCP 에코|async 여러 접속|콘솔 채팅 서버|메시지 규칙|유니티 채팅 클라'},
+{k:'u2',n:'유니티 2D',h:'green',t:'설치와 첫 프로젝트|씬과 게임 오브젝트|컴포넌트와 첫 스크립트|스크립트로 움직이기|에셋, 스프라이트|입력 시스템|물리와 충돌|점프와 바닥 판정|손맛 있는 점프|ScriptableObject|타일맵, 팔레트|그리기 순서|타일맵 충돌|카메라|스프라이트 애니메이션|애니메이터 컨트롤러|상태 머신과 구르기|공격 판정과 콤보|체력과 피해|타격감|프리팹과 첫 적|적 AI 상태|원거리 적, 투사체|파티클 공격 예고|보스|함정, 체크포인트|회복 아이템|UI 기초, 체력바|한글 폰트, 게임 흐름|NPC 대화|타이틀, 씬 전환|사운드|일시정지, 설정 저장|테스트|빌드와 포트폴리오|Android 빌드'},
+{k:'u3',n:'유니티 3D',h:'aqua',t:'3D 프로젝트, Scene 뷰|메시와 머티리얼|3D 모델 가져오기|3D 회전과 방향|Character Controller|3인칭 카메라|카메라 기준 이동|점프와 경사로|휴머노이드 리그|이동 블렌드 트리|루트 모션, 이벤트|상태 머신과 구르기|Terrain|라이팅과 그림자|포스트 프로세싱|3D 물리와 판정|근접 공격과 무기|조준과 투사체|NavMesh|적 AI|보스: 돌 골렘|월드 공간 UI|3D 사운드, 믹서|최적화와 빌드|URP 구조|Shader Graph|3D 파티클|스태미나, 쿨다운 HUD|인벤토리'},
+{k:'mp',n:'멀티플레이',h:'red',t:'서버 권한, 호스트|NetworkManager|NetworkObject|RPC|NetworkVariable|서버 판정 공격|미니게임 완성|Relay와 Lobby|클라이언트 예측'},
+{k:'db',n:'DB',h:'orange',t:'파일 저장|JsonUtility 세이브|CSV, 데이터 테이블|관계형 DB, SELECT|INSERT·UPDATE·DELETE|키와 JOIN|게임 DB 설계|유니티에서 SQLite|웹 API, 랭킹 서버|UnityWebRequest|Lantern 세이브·로드'}];
+const X='md2<gi0,al1<cs16~,al3<cs24,al4<cs30,u23<cs12,u26<cs23,u217<cs26,u218<cs30,u235<gi2,u31<u235~,db1<cs33~,db1<u329,so1<cs29,so3<cs33,so6<u231,mp1<so6,mp2<u31,mp3<u35,mp4<u322,mp6<u325';
+const DEF='노드를 누르면 그 장의 선수 장과 다음 장만 남습니다. 같은 높이의 장은 같은 시기에 가르칠 수 있습니다. 실선은 장 본문이 가리키는 선수 장, 점선은 과목 README의 선수지식에만 적힌 관계입니다.';
+const N={},pre={},nxt={},dash={};
+S.forEach((s,li)=>s.t.split('|').forEach((t,i)=>{const no=(s.s===0?i:i+1),id=s.k+no;N[id]={id,s,li,no,t,d:0};pre[id]=[];nxt[id]=[];if(i>0){const p=s.k+(no-1);pre[id].push(p);nxt[p].push(id);}}));
+function pid(x){for(const s of S){if(x.startsWith(s.k)){const r=x.slice(s.k.length);if(/^\d+$/.test(r)&&N[s.k+r])return s.k+r;}}return null;}
+X.split(',').forEach(e=>{const d=e.endsWith('~');if(d)e=e.slice(0,-1);const [a,b]=e.split('<').map(pid);if(a&&b){pre[a].push(b);nxt[b].push(a);if(d)dash[b+'>'+a]=1;}});
+let ch=true;while(ch){ch=false;for(const id in N){let d=0;pre[id].forEach(p=>d=Math.max(d,N[p].d+1));if(d!==N[id].d){N[id].d=d;ch=true;}}}
+const g=document.getElementById('g'),info=document.getElementById('info'),LW=75,NW=70,RH=22,TOP=24;info.textContent=DEF;
+let maxd=0;for(const id in N)maxd=Math.max(maxd,N[id].d);
+const H=TOP+(maxd+1)*RH+10;g.style.height=H+'px';
+const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('width',680);svg.setAttribute('height',H);g.appendChild(svg);
+S.forEach((s,li)=>{const h=document.createElement('div');h.className='hd';h.style.left=(li*LW+3)+'px';h.textContent=s.n;g.appendChild(h);});
+const P={},EL={},ED=[];
+for(const id in N){const n=N[id];P[id]={x:n.li*LW+3,y:TOP+n.d*RH};}
+for(const id in N)pre[id].forEach(p=>{const a=P[p],b=P[id],x1=a.x+NW/2,y1=a.y+18,x2=b.x+NW/2,y2=b.y,pa=document.createElementNS(ns,'path'),cross=x1!==x2;
+pa.setAttribute('d',cross?`M${x1} ${y1}C${x1} ${y1+30},${x2} ${y2-30},${x2} ${y2}`:`M${x1} ${y1}L${x2} ${y2}`);pa.setAttribute('fill','none');pa.setAttribute('stroke','#888780');pa.setAttribute('stroke-width',1);pa.setAttribute('opacity',cross?0.6:0.7);if(dash[p+'>'+id])pa.setAttribute('stroke-dasharray','4 3');svg.appendChild(pa);ED.push({p,c:id,pa,cross});});
+for(const id in N){const n=N[id],e=document.createElement('div');e.className='n';e.style.left=P[id].x+'px';e.style.top=P[id].y+'px';e.style.background=n.s.h?'var(--bg-tint-'+n.s.h+')':'var(--bg-neutral)';e.style.color=n.s.h?'var(--text-tint-'+n.s.h+')':'var(--text-primary)';e.textContent=String(n.no).padStart(2,'0')+' '+n.t;e.title=n.s.n+' '+n.no+' '+n.t;e.onclick=()=>pick(id);g.appendChild(e);EL[id]=e;}
+const nm=id=>N[id].s.n+' '+String(N[id].no).padStart(2,'0')+' '+N[id].t;
+let cur=null;
+function pick(id){for(const k in EL)EL[k].classList.remove('on','me');
+if(cur===id){cur=null;g.classList.remove('sel');ED.forEach(e=>{e.pa.setAttribute('opacity',e.cross?0.6:0.7);e.pa.setAttribute('stroke-width',1);});info.textContent=DEF;return;}
+cur=id;g.classList.add('sel');EL[id].classList.add('on','me');pre[id].forEach(p=>EL[p].classList.add('on'));nxt[id].forEach(p=>EL[p].classList.add('on'));
+ED.forEach(e=>{const on=e.p===id||e.c===id;e.pa.setAttribute('opacity',on?1:0.08);e.pa.setAttribute('stroke-width',on?1.5:1);});
+info.innerHTML='<span style="color:var(--text-primary);font-weight:500"></span><br>먼저: <span></span><br>다음: <span></span>';const sp=info.querySelectorAll('span');sp[0].textContent=nm(id);sp[1].textContent=pre[id].map(nm).join(', ')||'없음';sp[2].textContent=nxt[id].map(nm).join(', ')||'없음';}
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 
 ## 구조
 - 과목별 문서는 `docs/<과목>/NN-주제.md`, 목차는 각 과목 `README.md`, 주차표는 `curriculum.md`.
+- 유니티 과정에서 과목 사이에 어떤 장을 먼저 가르치는지는 `.internal/chapter-order.html`에 있다. 브라우저로 열면 그래프이고, 파일 안 `S`와 `X` 값이 데이터다. README와 `docs/`에서는 이 파일로 링크하지 않는다.
 - 장 형식 검사는 `.githooks/check-lecture.ps1`이 한다. 연습문제 0~5개와 정답, 메타 문구, 이미지 경로를 본다. 형식을 확인하려고 다른 장을 읽지 말고 이 스크립트를 돌린다.
   `powershell -NoProfile -File .githooks/check-lecture.ps1 docs/cpp/11-class.md`
 
