@@ -8,6 +8,7 @@
 - `Dictionary<TKey, TValue>`로 키에 값을 저장하고, `ContainsKey`와 `TryGetValue`로 없는 키를 안전하게 조회할 수 있다.
 - `Dictionary`에 값을 추가하는 `Add`와 인덱서의 차이를 설명하고, 개수를 세는 패턴을 쓸 수 있다.
 - `HashSet<T>`로 중복을 없애고 포함 여부를 확인할 수 있다.
+- `List<T>`에 담은 `struct`를 "꺼내서 고치고 다시 넣기"로 바꿀 수 있다.
 - 하려는 일에 맞는 컬렉션을 고를 수 있다.
 
 ## 본문
@@ -1269,7 +1270,86 @@ class Program
 
 새 닉네임을 등록할 때 이미 쓰는 이름인지 검사하는 일도 해시셋이 맞습니다. 등록된 닉네임을 해시셋에 담아 두고 `Add`가 `false`를 돌려주면 "이미 사용 중인 닉네임입니다"를 출력합니다.
 
-### 25-16 컬렉션 고르기
+### 25-16 `List<T>`에 담은 `struct`
+
+Chapter 30에서 `struct`를 배열에 담으면 `arr[0].X = 7;`로 배열 안의 값을 바로 바꿀 수 있었습니다. 배열과 `List<T>`는 둘 다 `[인덱스]`로 요소를 꺼내지만, `struct`를 담았을 때는 다르게 동작합니다.
+
+- 배열의 요소 `arr[0]`은 배열 안의 칸, 곧 변수 그 자체입니다. `arr[0].X = 7;`은 배열 안의 값을 바로 바꿉니다.
+- `List<T>`의 `list[0]`은 **인덱서**라는 특별한 프로퍼티를 부르는 것입니다. 프로퍼티처럼 `get`이 복사본을 돌려주므로 `list[0].X = 7;`은 CS1612 오류가 납니다.
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+struct Vec2
+{
+    public float X;
+    public float Y;
+
+    public Vec2(float x, float y)
+    {
+        X = x;
+        Y = y;
+    }
+
+    public override string ToString()
+    {
+        return $"({X}, {Y})";
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Vec2[] arr = new Vec2[1];
+        arr[0].X = 7;
+        Console.WriteLine($"배열 arr[0]: {arr[0]}");
+
+        List<Vec2> list = new List<Vec2> { new Vec2(0, 0) };
+        // list[0].X = 7;
+
+        Vec2 item = list[0];
+        item.X = 7;
+        Console.WriteLine($"꺼내서 고친 뒤 list[0]: {list[0]}");
+
+        list[0] = item;
+        Console.WriteLine($"다시 넣은 뒤 list[0]: {list[0]}");
+    }
+}
+```
+
+**실행 결과**
+
+```text
+배열 arr[0]: (7, 0)
+꺼내서 고친 뒤 list[0]: (0, 0)
+다시 넣은 뒤 list[0]: (7, 0)
+```
+
+- `arr[0].X = 7;`로 배열 안의 칸이 바로 `(7, 0)`이 되었습니다.
+- `list[0]`을 `item`에 꺼내 고쳐도 리스트 안의 값은 `(0, 0)`입니다.
+- `list[0] = item;`으로 인덱서의 `set`을 불러 다시 넣어야 `(7, 0)`이 됩니다. Chapter 30의 "꺼내서 고치고 다시 넣기"와 같은 방법입니다.
+
+주석으로 막아 둔 `list[0].X = 7;`을 풀면 다음 빌드 오류가 납니다.
+
+**빌드 오류**
+
+```text
+Program.cs(30,9): error CS1612: 'List<Vec2>.this[int]'은(는) 변수가 아니므로 해당 반환 값을 수정할 수 없습니다.
+```
+
+`this[int]`는 `List<Vec2>`의 인덱서를 가리키는 이름입니다. Chapter 30의 `mover.Position.X = 7;`과 같은 이유로 막힌 것입니다.
+
+| 코드 | 결과 | 이유 |
+|---|---|---|
+| `arr[0].X = 7;` | 배열 안의 값이 바뀜 | 배열 요소는 변수 그 자체 |
+| `list[0].X = 7;` | CS1612 빌드 오류 | 인덱서가 복사본을 돌려줌 |
+| `Vec2 item = list[0]; item.X = 7; list[0] = item;` | 리스트 안의 값이 바뀜 | 고친 값을 통째로 다시 넣음 |
+
+담긴 것이 `class` 객체라면 이런 일이 없습니다. `List<Player>`의 `list[0]`이 돌려주는 것은 참조의 복사본이고, 그 참조가 가리키는 객체는 하나뿐이므로 `list[0].Hp = 50;`이 객체를 바로 바꿉니다. `Queue<T>`, `Stack<T>`, `Dictionary<TKey, TValue>`에 담은 `struct`도 꺼낼 때마다 복사본이 나옵니다. 복사본 문제는 `struct`를 담았을 때만 생깁니다.
+
+### 25-17 컬렉션 고르기
 
 같은 일을 여러 컬렉션으로 할 수 있지만, 하려는 일에 맞는 것을 고르면 코드가 짧아지고 실수가 줄어듭니다. 고르는 기준은 데이터를 **어떻게 꺼내 쓰는가**입니다.
 

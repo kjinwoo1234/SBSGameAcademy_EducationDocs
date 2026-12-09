@@ -18,6 +18,8 @@
 
 ## 목차
 
+장은 아래 목차에 적힌 순서대로 배웁니다. Chapter 30은 장 번호와 달리 Chapter 13 바로 다음에 배웁니다.
+
 ### Part 01. C# 문법 기초
 - [Chapter 01 출력](./01-output.md)
 - [Chapter 02 변수와 자료형](./02-variables.md)
@@ -34,6 +36,7 @@
 - [Chapter 11 static](./11-static.md)
 - [Chapter 12 상속](./12-inheritance.md)
 - [Chapter 13 다형성과 인터페이스](./13-polymorphism.md)
+- [Chapter 30 struct와 값 형식](./30-struct-value-type.md)
 
 ### Part 03. 실전 문법 확장
 - [Chapter 14 예외 처리](./14-exception-handling.md)
@@ -62,7 +65,6 @@
 
 ### Part 08. 유니티로 넘어가기 전에
 - [Chapter 29 enum](./29-enum.md)
-- [Chapter 30 struct와 값 형식](./30-struct-value-type.md)
 - [Chapter 31 어트리뷰트](./31-attribute.md)
 - [Chapter 32 IEnumerator와 yield](./32-ienumerator-yield.md)
 - [Chapter 33 유니티의 코루틴과 async 미리 보기](./33-unity-coroutine-async.md)

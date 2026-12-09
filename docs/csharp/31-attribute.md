@@ -1769,6 +1769,6 @@ class Program
 
 ---
 
-[<< 이전 문서](./30-struct-value-type.md) / [다음 문서 >>](./32-ienumerator-yield.md)
+[<< 이전 문서](./29-enum.md) / [다음 문서 >>](./32-ienumerator-yield.md)
 
 [상위 문서로 돌아가기](./README.md)

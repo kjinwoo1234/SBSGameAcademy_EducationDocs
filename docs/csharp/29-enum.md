@@ -1917,6 +1917,6 @@ class Program
 
 ---
 
-[<< 이전 문서](./28-advanced-async.md) / [다음 문서 >>](./30-struct-value-type.md)
+[<< 이전 문서](./28-advanced-async.md) / [다음 문서 >>](./31-attribute.md)
 
 [상위 문서로 돌아가기](./README.md)
