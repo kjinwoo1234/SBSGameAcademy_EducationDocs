@@ -192,11 +192,10 @@ class Program
 
 그래서 `i`를 √n까지만 키우면서 약수 `i`를 찾을 때마다 짝 `n / i`도 함께 얻으면 됩니다. 반복 조건은 `i <= Math.Sqrt(n)` 대신 `i * i <= n`으로 씁니다. 실수 계산을 피하고 정수끼리만 비교하는 편이 안전합니다. `36 = 6 × 6`처럼 짝이 같은 수이면 한 번만 넣어야 한다는 점도 챙깁니다.
 
-작은 약수는 `small` 목록에 차례로 쌓이고, 짝인 큰 약수는 `big` 목록에 큰 것부터 쌓입니다. 그래서 출력할 때 `big`은 뒤에서부터 읽습니다. 아래를 실행해 36의 약수가 작은 순으로 나오고 검사 횟수가 6번인지 확인해 보세요.
+작은 약수는 `small` 배열에 차례로 쌓이고, 짝인 큰 약수는 `big` 배열에 큰 것부터 쌓입니다. 그래서 출력할 때 `big`은 뒤에서부터 읽습니다. `n`의 약수는 많아도 `n`개이므로 두 배열은 `n`칸으로 만들고, 지금까지 몇 칸을 채웠는지는 `smallCount`와 `bigCount`로 셉니다. 아래를 실행해 36의 약수가 작은 순으로 나오고 검사 횟수가 6번인지 확인해 보세요.
 
 ```csharp
 using System;
-using System.Collections.Generic;
 
 class Program
 {
@@ -204,27 +203,31 @@ class Program
     {
         int n = 36;
         int checks = 0;
-        List<int> small = new List<int>();
-        List<int> big = new List<int>();
+        int[] small = new int[n];
+        int[] big = new int[n];
+        int smallCount = 0;
+        int bigCount = 0;
 
         for (int i = 1; i * i <= n; i++)
         {
             checks++;
             if (n % i == 0)
             {
-                small.Add(i);
+                small[smallCount] = i;
+                smallCount++;
                 if (i != n / i)
                 {
-                    big.Add(n / i);
+                    big[bigCount] = n / i;
+                    bigCount++;
                 }
             }
         }
 
-        foreach (int d in small)
+        for (int k = 0; k < smallCount; k++)
         {
-            Console.Write(d + " ");
+            Console.Write(small[k] + " ");
         }
-        for (int k = big.Count - 1; k >= 0; k--)
+        for (int k = bigCount - 1; k >= 0; k--)
         {
             Console.Write(big[k] + " ");
         }
@@ -244,7 +247,8 @@ class Program
 
 **코드 해석**
 - `i * i <= n`은 `i`가 √n 이하인 동안만 반복합니다. 36이면 `i`는 1부터 6까지입니다.
-- `small.Add(i)`로 작은 쪽을, `big.Add(n / i)`로 짝인 큰 쪽을 넣습니다. `i != n / i` 검사 덕분에 6은 한 번만 들어갑니다.
+- `small[smallCount] = i`로 작은 쪽을, `big[bigCount] = n / i`로 짝인 큰 쪽을 다음 빈칸에 넣고, 넣을 때마다 개수를 1 늘립니다. `i != n / i` 검사 덕분에 6은 한 번만 들어갑니다.
+- 배열은 `n`칸이지만 값이 든 칸은 앞쪽 `smallCount`칸, `bigCount`칸뿐입니다. 그래서 출력할 때 `Length`가 아니라 두 개수까지만 읽습니다.
 - `big`에는 36, 18, 12, 9 순서로 들어갔으므로 `for`를 뒤에서부터 돌려 9, 12, 18, 36 순서로 찍습니다.
 - `i * i`는 `n`이 21억 가까이 크면 `int` 범위를 넘습니다. 그만큼 큰 수를 다룰 때는 `long`을 씁니다.
 
