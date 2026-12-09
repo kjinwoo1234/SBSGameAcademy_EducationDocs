@@ -7,7 +7,7 @@
 장을 노드로 놓고 가르치는 순서를 보여 주는 그래프.
 데이터는 아래 script의 두 값이다.
   S: 과목 목록. k 과목 키, n 과목 이름, t 장 제목을 | 로 이은 것(Git만 00장부터, 나머지는 01장부터).
-  X: 과목 사이 선수 관계. "A<B" 는 A 장을 배우기 전에 B 장을 끝낸다는 뜻. 끝의 ~ 는 장 하나의 관계가 아니라 과목 전체의 선수 범위다. 예: u31<u235~ 는 유니티 3D 과목을 시작하기 전에 유니티 2D 35장까지 끝낸다는 뜻이고, 과목 README의 선수지식에 적힌 내용이다.
+  X: 과목 사이 선수 관계. "A<B" 는 A 장을 배우기 전에 B 장을 끝낸다는 뜻. 끝의 ~ 는 장 본문에 그 장 번호가 적혀 있지 않고, 과목 README의 선수지식과 장에서 쓰는 문법으로 판단한 관계다. 예: al9<cs16~ 는 알고리즘 09장에서 List를 처음 쓰므로 C# 16장을 먼저 끝낸다는 뜻이다.
 과목 안에서는 장 번호 순서대로 배운다.
 -->
 <style>:root{--border-strong:#999;--text-primary:#222;--text-secondary:#555;--bg-neutral:#E6E6B8;--bg-tint-blue:#CFE2F3;--text-tint-blue:#1C4587;--bg-tint-violet:#D9D2E9;--text-tint-violet:#351C75;--bg-tint-yellow:#FFF2CC;--text-tint-yellow:#7F6000;--bg-tint-magenta:#EAD1DC;--text-tint-magenta:#741B47;--bg-tint-green:#D9EAD3;--text-tint-green:#274E13;--bg-tint-aqua:#D0E0E3;--text-tint-aqua:#0C343D;--bg-tint-red:#F4CCCC;--text-tint-red:#660000;--bg-tint-orange:#FCE5CD;--text-tint-orange:#783F04;}body{font-family:sans-serif;margin:16px}.sr-only{position:absolute;left:-9999px}</style>
@@ -36,7 +36,7 @@ const S=[
 {k:'u3',n:'유니티 3D',h:'aqua',t:'3D 프로젝트, Scene 뷰|메시와 머티리얼|3D 모델 가져오기|3D 회전과 방향|Character Controller|3인칭 카메라|카메라 기준 이동|점프와 경사로|휴머노이드 리그|이동 블렌드 트리|루트 모션, 이벤트|상태 머신과 구르기|Terrain|라이팅과 그림자|포스트 프로세싱|3D 물리와 판정|근접 공격과 무기|조준과 투사체|NavMesh|적 AI|보스: 돌 골렘|월드 공간 UI|3D 사운드, 믹서|최적화와 빌드|URP 구조|Shader Graph|3D 파티클|스태미나, 쿨다운 HUD|인벤토리'},
 {k:'mp',n:'멀티플레이',h:'red',t:'서버 권한, 호스트|NetworkManager|NetworkObject|RPC|NetworkVariable|서버 판정 공격|미니게임 완성|Relay와 Lobby|클라이언트 예측'},
 {k:'db',n:'DB',h:'orange',t:'파일 저장|JsonUtility 세이브|CSV, 데이터 테이블|관계형 DB, SELECT|INSERT·UPDATE·DELETE|키와 JOIN|게임 DB 설계|유니티에서 SQLite|웹 API, 랭킹 서버|UnityWebRequest|Lantern 세이브·로드'}];
-const X='md2<gi0,al1<cs8,al9<cs16~,al3<cs24,al4<cs30,u23<cs12,u26<cs23,u217<cs26,u218<cs30,u235<gi2,u31<u235~,db1<cs33~,db1<u329,so1<cs29,so3<cs33,so6<u231,mp1<so6,mp2<u31,mp3<u35,mp4<u322,mp6<u325';
+const X='md2<gi0,al1<cs8,al9<cs16~,al3<cs24,al4<cs30,u23<cs12,u26<cs23,u217<cs26,u218<cs30,u235<gi2,u31<u22~,u33<u25,u35<u29,u36<u214,u39<u216,u310<u219,u316<u223,u318<u228,u320<u231,u323<u233,u324<u235,db1<cs15,db10<cs33,db1<u329,so1<cs29,so3<cs33,so6<u231,mp1<so6,mp2<u31,mp3<u35,mp4<u322,mp6<u325';
 const DEF='노드를 누르면 그 장의 선수 장과 다음 장만 남습니다. 같은 높이의 장은 같은 시기에 가르칠 수 있습니다. 실선은 장 본문이 가리키는 선수 장, 점선은 과목 README의 선수지식에만 적힌 관계입니다.';
 const N={},pre={},nxt={},dash={};
 S.forEach((s,li)=>s.t.split('|').forEach((t,i)=>{const no=(s.s===0?i:i+1),id=s.k+no;N[id]={id,s,li,no,t,d:0};pre[id]=[];nxt[id]=[];if(i>0){const p=s.k+(no-1);pre[id].push(p);nxt[p].push(id);}}));
