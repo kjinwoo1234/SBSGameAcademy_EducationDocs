@@ -46,116 +46,31 @@ Windows 프로그래밍
 
 ## 유니티 과정 장 순서
 
-과목 안에서는 장 번호 순서대로 배웁니다. 아래 그림과 표는 다른 과목의 장을 먼저 끝내야 하는 자리만 모은 것입니다. 실선은 장 본문에서 그 장을 가리키는 경우이고, 점선은 과목 README의 선수지식에만 적힌 경우입니다.
+과목 안에서는 장 번호 순서대로 배웁니다. 아래 그림과 표는 다른 과목의 장을 먼저 끝내야 하는 자리만 모은 것입니다. 그림의 선 위 숫자는 왼쪽이 먼저 끝낼 장, 오른쪽이 배울 장의 번호입니다. 실선은 장 본문에서 그 장을 가리키는 경우이고, 점선은 과목 README의 선수지식에만 적힌 경우입니다.
 
 ```mermaid
-flowchart LR
-  subgraph cs["C#"]
-    direction TB
-    cs12["12 상속"]
-    cs16["16 제네릭"]
-    cs23["23 event"]
-    cs24["24 콘솔 제어로 뱀/테트리스 만들기"]
-    cs26["26 Null 안전성"]
-    cs29["29 enum"]
-    cs30["30 struct와 값 형식"]
-    cs33["33 유니티의 코루틴과 async 미리 보기"]
-    cs12 ~~~ cs16
-    cs16 ~~~ cs23
-    cs23 ~~~ cs24
-    cs24 ~~~ cs26
-    cs26 ~~~ cs29
-    cs29 ~~~ cs30
-    cs30 ~~~ cs33
-  end
-  subgraph gi["Git"]
-    direction TB
-    gi0["00 빠른 실습으로 Git, GitHub 감 익히기"]
-    gi2["02 혼자서 Git으로 버전 관리하기"]
-    gi0 ~~~ gi2
-  end
-  subgraph md["마크다운"]
-    direction TB
-    md2["02 README와 학습노트"]
-  end
-  subgraph al["알고리즘"]
-    direction TB
-    al1["01 알고리즘과 순서도·의사코드"]
-    al3["03 2차원 배열로 만드는 콘솔 맵"]
-    al4["04 struct로 만드는 Vector2"]
-    al1 ~~~ al3
-    al3 ~~~ al4
-  end
-  subgraph so["C# 소켓"]
-    direction TB
-    so1["01 IP와 포트, TCP와 UDP"]
-    so3["03 async로 여러 접속 받기"]
-    so6["06 유니티 채팅 클라이언트"]
-    so1 ~~~ so3
-    so3 ~~~ so6
-  end
-  subgraph u2["유니티 2D"]
-    direction TB
-    u23["03 컴포넌트와 첫 스크립트"]
-    u26["06 입력 시스템"]
-    u217["17 상태 머신과 구르기"]
-    u218["18 공격 판정과 콤보"]
-    u231["31 타이틀 화면과 씬 전환"]
-    u235["35 빌드와 포트폴리오"]
-    u23 ~~~ u26
-    u26 ~~~ u217
-    u217 ~~~ u218
-    u218 ~~~ u231
-    u231 ~~~ u235
-  end
-  subgraph u3["유니티 3D"]
-    direction TB
-    u31["01 3D 프로젝트와 Scene 뷰"]
-    u35["05 Character Controller로 걷기"]
-    u322["22 월드 공간 UI"]
-    u325["25 URP 구조와 렌더링 순서"]
-    u329["29 인벤토리와 드래그 앤 드롭"]
-    u31 ~~~ u35
-    u35 ~~~ u322
-    u322 ~~~ u325
-    u325 ~~~ u329
-  end
-  subgraph mp["유니티 멀티플레이"]
-    direction TB
-    mp1["01 서버 권한, 호스트, P2P"]
-    mp2["02 NetworkManager로 호스트와 클라이언트 접속"]
-    mp3["03 NetworkObject와 NetworkTransform"]
-    mp4["04 RPC로 요청 보내기"]
-    mp6["06 서버가 판정하는 공격"]
-    mp1 ~~~ mp2
-    mp2 ~~~ mp3
-    mp3 ~~~ mp4
-    mp4 ~~~ mp6
-  end
-  subgraph db["유니티 데이터베이스"]
-    direction TB
-    db1["01 저장이 필요한 이유와 파일 저장"]
-  end
-  gi0 --> md2
-  cs16 -.-> al1
-  cs24 --> al3
-  cs30 --> al4
-  cs12 --> u23
-  cs23 --> u26
-  cs26 --> u217
-  cs30 --> u218
-  gi2 --> u235
-  u235 -.-> u31
-  cs33 -.-> db1
-  u329 --> db1
-  cs29 --> so1
-  cs33 --> so3
-  u231 --> so6
-  so6 --> mp1
-  u31 --> mp2
-  u35 --> mp3
-  u322 --> mp4
-  u325 --> mp6
+flowchart TD
+  cs["C#"]
+  gi["Git"]
+  md["마크다운"]
+  al["알고리즘"]
+  so["C# 소켓"]
+  u2["유니티 2D"]
+  u3["유니티 3D"]
+  mp["유니티 멀티플레이"]
+  db["유니티 데이터베이스"]
+  gi -->|"00 → 02"| md
+  cs -.->|"16 → 01"| al
+  cs -->|"24 → 03<br/>30 → 04"| al
+  cs -->|"12 → 03<br/>23 → 06<br/>26 → 17<br/>30 → 18"| u2
+  gi -->|"02 → 35"| u2
+  cs -->|"29 → 01<br/>33 → 03"| so
+  u2 -->|"31 → 06"| so
+  u2 -.->|"35 → 01"| u3
+  so -->|"06 → 01"| mp
+  u3 -->|"01 → 02<br/>05 → 03<br/>22 → 04<br/>25 → 06"| mp
+  cs -.->|"33 → 01"| db
+  u3 -->|"29 → 01"| db
 ```
 
 | 배울 장 | 먼저 끝낼 장 | 근거 |
