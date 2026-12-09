@@ -10,11 +10,11 @@
 
 - 알고리즘 장마다 장 전체에 필요한 가장 뒤 C# 장 하나만 `X`에 적는다. 그보다 앞의 C# 장은 C# 과목의 장 순서로 따라온다.
 - `chapter-order.html` 머리 주석이 절 단위 예외로 적어 둔 절은 뺀다. 19-6, 19-7과 19장 연습문제 3은 C# 11이 필요하고 21-6은 C# 09가 필요하다.
-- 알고리즘 과목의 장 순서로 이미 따라오는 관계는 `X`에 적지 않는다. 알고리즘 05장은 04장 뒤에 배우고 04장이 C# 30 뒤이므로 `al5<cs30`은 적지 않는다. `B`에 든 18장과 21장은 앞 번호 장에서 이어지지 않으므로 따로 적는다.
+- 알고리즘 과목의 장 순서로 이미 따라오는 관계는 `X`에 적지 않는다. 알고리즘 05장은 04장 뒤에 배우고 04장이 C# 30 뒤이므로 `al5<cs30`은 적지 않는다. 04장은 03장 뒤라 C# 24 뒤에 오지만 본문이 C# 30을 직접 가리키므로 `al4<cs30`은 적어 둔다. `al20<cs30`, `al23<cs30`도 같은 이유로 남긴다. `B`에 든 18장과 21장은 앞 번호 장에서 이어지지 않으므로 따로 적는다.
 
-## C# 30장을 13장 다음으로 옮긴 뒤
+## C# 30장의 자리
 
-C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다. 구조체 첫 소개도 C# 21-1에서 30-1로 옮겼고, `List<T>`에 담은 struct는 C# 30-9에서 25-16으로 옮겼다. 그래서 아래 표에서 「가장 뒤 C# 장」이 cs 30인 장은 가르치는 순서로는 cs 30이 가장 뒤가 아니다. 가르치는 순서로 가장 뒤인 장은 09·12·13·15·17·20·23장이 cs 25, 10·16장이 cs 29, 14장이 cs 24이고 04~08장은 cs 30 그대로다. `X`에는 `al9<cs25`, `al10<cs29`를 더했고 `al4<cs30`, `al20<cs30`, `al23<cs30`은 그대로 두었다. 아래 요약 표와 관계 표의 cs 21-1 struct 행, cs 30 행의 줄 번호와 인용문은 옮기기 전 문서 기준이다.
+C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다. 아래에서 「가장 뒤 C# 장」은 장 번호가 아니라 가르치는 순서로 가장 뒤인 장이다. 순서는 cs 01~13, cs 30, cs 14~29, cs 31~33이다. 구조체 첫 소개는 cs 30-1이고, `List<T>`에 담은 struct는 cs 25-16이 가르친다.
 
 ## 장별 요약
 
@@ -28,21 +28,21 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 | 06 각도, sin·cos | cs 30 | 06-2~06-5, 연습 2 | cs 08 | 04장 뒤라 적지 않음 |
 | 07 Lerp와 이징 | cs 30 | 07-3, 연습 2 | cs 08 | 04장 뒤라 적지 않음 |
 | 08 충돌 판정 | cs 30 | 모든 절 | 뺄 절 없음 | 04장 뒤라 적지 않음 |
-| 09 가중치 랜덤, 셔플 | cs 25 | 09-7 | cs 24 | 04장 뒤라 적지 않음 |
-| 10 상태 머신 | cs 29 | 10-2를 뺀 모든 코드 절 | cs 08 | 04장 뒤라 적지 않음 |
-| 11 게임 루프, 델타 타임 | cs 24 | 11-2, 11-7, 연습 2·3 | cs 20 | 04장 뒤라 적지 않음 |
-| 12 List와 Queue | cs 30 | 12-1, 12-2, 12-6, 연습 1 | cs 25 | 04장 뒤라 적지 않음 |
-| 13 BFS 최단 경로 | cs 30 | 13-1부터 모든 절 | 뺄 절 없음 | 04장 뒤라 적지 않음 |
-| 14 따라오는 적 | cs 30 | 모든 절 | 뺄 절 없음 | 04장 뒤라 적지 않음 |
-| 15 랜덤 워크 던전 | cs 30 | 15-2부터 모든 절 | cs 08 | 04장 뒤라 적지 않음 |
-| 16 콘솔 미니 로그라이크 | cs 30 | 16-1부터 모든 절 | 뺄 절 없음 | 04장 뒤라 적지 않음 |
-| 17 A* 미리 보기 | cs 25 | 17-2 | cs 08 | 04장 뒤라 적지 않음 |
+| 09 가중치 랜덤, 셔플 | cs 25 | 09-7 | cs 24 | `al9<cs25` |
+| 10 상태 머신 | cs 29 | 10-2를 뺀 모든 코드 절 | cs 08 | `al10<cs29` |
+| 11 게임 루프, 델타 타임 | cs 24 | 11-2, 11-7, 연습 2·3 | cs 20 | 10장 뒤라 적지 않음 |
+| 12 List와 Queue | cs 25 | 12-2~12-6, 연습 | 뺄 절 없음 | 10장 뒤라 적지 않음 |
+| 13 BFS 최단 경로 | cs 25 | 13-2부터 모든 절 | cs 30 | 10장 뒤라 적지 않음 |
+| 14 따라오는 적 | cs 24 | 14-1, 14-5 | cs 30 | 10장 뒤라 적지 않음 |
+| 15 랜덤 워크 던전 | cs 25 | 연습 | cs 24 | 10장 뒤라 적지 않음 |
+| 16 콘솔 미니 로그라이크 | cs 29 | 16-1, 16-4 | cs 25 | 10장 뒤라 적지 않음 |
+| 17 A* 미리 보기 | cs 25 | 17-2 | cs 08 | 10장 뒤라 적지 않음 |
 | 18 수학 기초 문제 | cs 08 | 18-5~18-8, 연습 2·3 | cs 07 | `al18<cs8` |
 | 19 재귀 | cs 11 | 19-6, 19-7, 연습 3 | cs 08 | 18장 뒤라 적지 않음 |
-| 20 재귀 플러드 필 | cs 30 | 20-6, 연습 3 | cs 11 | `al20<cs30` |
+| 20 재귀 플러드 필 | cs 25 | 20-6, 연습 | cs 11 | `al20<cs30`, C# 25는 `al20<al13`으로 따라옴 |
 | 21 버블·선택·삽입 정렬 | cs 09 | 21-6 | cs 08 | `al21<cs8` |
 | 22 이진 탐색, List 정렬 | cs 17 | 22-6, 22-7, 연습 2 | cs 16 | `al22<cs17` |
-| 23 스택과 큐 만들기 | cs 30 | 23-6, 연습 3 | cs 25 | `al23<cs30` |
+| 23 스택과 큐 만들기 | cs 25 | 23-1, 23-5, 연습 3 | cs 14 | `al23<cs30`, C# 25는 `al23<al20`으로 따라옴 |
 | 24 연결 리스트 | cs 21 | 머리말, 24-2, 24-6 | cs 16 | 23장 뒤라 적지 않음 |
 | 25 트리와 그래프 | cs 25 | 25-6, 연습 3 | cs 16 | 23장 뒤라 적지 않음 |
 
@@ -108,11 +108,11 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 | al 04-4 | 타입 안의 인스턴스 메서드 | L205 「public float Length()」 | cs 09-4 | L238 「클래스에는 필드뿐 아니라 메서드도 넣을 수 있습니다」 |
 | al 04-1 | 생성자 | L30 「public Vec2(float x, float y)」 | cs 09-7 | L513 「생성자는 `new`로 객체를 만들 때 자동으로 불리는 특별한 메서드입니다」 |
 | al 04-1 | ToString 재정의 | L36 「public override string ToString()」 | cs 13-7 | L701 「`ToString()`을 재정의할 때는 반드시 `public override string ToString()`으로 적습니다」 |
-| al 04-1 | struct 선언과 값 형식 | L10 「Chapter 30은 Chapter 21의 값 형식 설명을 이어받으므로」 | cs 21-1 | L51 「`class` 대신 **`struct`**라고 쓰면 값 형식이 만들어집니다」 |
-| al 04-1 | struct의 생성자·메서드 (Vec2) | L16 「C# 과정 Chapter 30에서 만든 `struct Vec2`가 바로 2차원 벡터입니다」 | cs 30-1 | L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
-| al 04-1 | struct의 ToString 재정의 | L10 「`struct`, 생성자, `ToString` 재정의, 연산자 오버로딩을 그대로 씁니다」 | cs 30-2 | L89 「Chapter 13에서 `class`에 하던 대로 `public override string ToString()`을 만들어」 |
-| al 04-2 | 연산자 오버로딩 + - | L88 「C# 과정 Chapter 30의 연산자 오버로딩으로 `+`와 `-`를 정의합니다」 | cs 30-10 | L715 「메서드 이름 자리에 `operator +`처럼 `operator`와 기호를 씁니다」 |
-| al 04-3 | 연산자 오버로딩 * (Vec2 * float) | L148 「public static Vec2 operator *(Vec2 v, float k)」 | cs 30-11 | L801 「왼쪽이 `Vec2`, 오른쪽이 `float`인 `operator *`를 정의하고」 |
+| al 04-1 | struct 선언과 값 형식 | L10 「이 장은 C# 과정 Chapter 30 **struct와 값 형식**의 `struct`」 | cs 30-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
+| al 04-1 | struct의 생성자·메서드 (Vec2) | L16 「C# 과정 Chapter 30에서 만든 `struct Vec2`가 바로 2차원 벡터입니다」 | cs 30-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 04-1 | struct의 ToString 재정의 | L10 「`struct`, 생성자, `ToString` 재정의, 연산자 오버로딩을 그대로 씁니다」 | cs 30-2 | L107 「Chapter 13에서 `class`에 하던 대로 `public override string ToString()`을 만들어」 |
+| al 04-2 | 연산자 오버로딩 + - | L88 「C# 과정 Chapter 30의 연산자 오버로딩으로 `+`와 `-`를 정의합니다」 | cs 30-10 | L744 「메서드 이름 자리에 `operator +`처럼 `operator`와 기호를 씁니다」 |
+| al 04-3 | 연산자 오버로딩 * (Vec2 * float) | L148 「public static Vec2 operator *(Vec2 v, float k)」 | cs 30-11 | L830 「왼쪽이 `Vec2`, 오른쪽이 `float`인 `operator *`를 정의하고」 |
 | al 05-1 | 출력 Console.WriteLine | L52 「Console.WriteLine($"Dot{a}{b} = {Vec2.Dot(a, b)}");」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다」 |
 | al 05-1 | float 자료형과 f 리터럴, 문자열 보간 | L23 「public float X;」 | cs 02-6 | L378 「`float` 리터럴은 숫자 뒤에 `f`를 붙입니다」 |
 | al 05-1 | 산술·비교 연산자 | L34 「return a.X * b.X + a.Y * b.Y;」 | cs 04-2 | L77 「**산술 연산자**는 숫자를 계산하는 연산자입니다」 |
@@ -126,9 +126,9 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 | al 05-1 | 생성자와 new | L47 「Vec2 a = new Vec2(1, 0);」 | cs 09-7 | L513 「생성자는 `new`로 객체를 만들 때 자동으로 불리는 특별한 메서드입니다」 |
 | al 05-1 | public 필드 | L23 「public float X;」 | cs 09-9 | L728 「지금까지는 필드에 `public`을 붙였기 때문에」 |
 | al 05-1 | ToString 재정의 | L37 「public override string ToString()」 | cs 13-7 | L631 「`ToString()`을 재정의하면 객체를 바로 출력할 수 있습니다」 |
-| al 05-1 | struct 선언 | L21 「struct Vec2」 | cs 21-1 | L51 「`class` 대신 **`struct`**라고 쓰면 값 형식이 만들어집니다」 |
-| al 05-1 | struct에 생성자·메서드 넣기 | L26 「public Vec2(float x, float y)」 | cs 30-1 | L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
-| al 05-2 | 연산자 오버로딩 | L113 「public static Vec2 operator -(Vec2 a, Vec2 b)」 | cs 30-10 | L703 「연산자의 뜻을 정해 주는 것을 **연산자 오버로딩**이라고 합니다」 |
+| al 05-1 | struct 선언 | L21 「struct Vec2」 | cs 30-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
+| al 05-1 | struct에 생성자·메서드 넣기 | L26 「public Vec2(float x, float y)」 | cs 30-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 05-2 | 연산자 오버로딩 | L113 「public static Vec2 operator -(Vec2 a, Vec2 b)」 | cs 30-10 | L732 「연산자의 뜻을 정해 주는 것을 **연산자 오버로딩**이라고 합니다」 |
 | al 06-1 | 콘솔 출력 Console.WriteLine | L43 「Console.WriteLine($"π = {Math.PI}");」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다.」 |
 | al 06-1 | float 자료형, 문자열 보간과 서식 | L31 「static float DegToRad(float degrees)」 | cs 02-6 | L378 「**`float`**도 실수 자료형입니다.」 |
 | al 06-1 | 캐스트 `(float)`, 연습 3의 나머지 `%` | L33 「return degrees * (float)Math.PI / 180;」 | cs 04-3 | L139 「값 앞에 괄호로 타입 이름을 적으면 그 값을 그 타입으로 바꿉니다.」 |
@@ -142,10 +142,10 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 | al 06-2 | 타입 안의 인스턴스 메서드 | L124 「public float Length()」 | cs 09-4 | L238 「클래스에는 필드뿐 아니라 메서드도 넣을 수 있습니다.」 |
 | al 06-2 | 생성자와 new | L103 「public Vec2(float x, float y)」 | cs 09-7 | L513 「생성자는 `new`로 객체를 만들 때 자동으로 불리는 특별한 메서드입니다.」 |
 | al 06-2 | ToString 재정의 | L145 「public override string ToString()」 | cs 13-7 | L701 「`ToString()`을 재정의할 때는 반드시 `public override string ToString()`으로 적습니다.」 |
-| al 06-2 | struct | L98 「struct Vec2」 | cs 21-1 | L51 「`class` 대신 **`struct`**라고 쓰면 값 형식이 만들어집니다.」 |
-| al 06-2 | 생성자와 메서드를 가진 struct | L103 「public Vec2(float x, float y)」 | cs 30-1 | L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다.」 |
-| al 06-2 | 연산자 오버로딩 | L109 「public static Vec2 operator +(Vec2 a, Vec2 b)」 | cs 30-10 | L715 「메서드 이름 자리에 `operator +`처럼 `operator`와 기호를 씁니다.」 |
-| al 06-4 | 본문이 C# 30장을 직접 가리킴, deltaTime | L233 「프레임 사이 시간을 C# 과정 Chapter 30처럼 `deltaTime`이라는 변수에 둡니다.」 | cs 30-11 | L799 「한 프레임에 걸린 시간을 흔히 `deltaTime`이라고 부릅니다.」 |
+| al 06-2 | struct | L98 「struct Vec2」 | cs 30-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
+| al 06-2 | 생성자와 메서드를 가진 struct | L103 「public Vec2(float x, float y)」 | cs 30-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다.」 |
+| al 06-2 | 연산자 오버로딩 | L109 「public static Vec2 operator +(Vec2 a, Vec2 b)」 | cs 30-10 | L744 「메서드 이름 자리에 `operator +`처럼 `operator`와 기호를 씁니다.」 |
+| al 06-4 | 본문이 C# 30장을 직접 가리킴, deltaTime | L233 「프레임 사이 시간을 C# 과정 Chapter 30처럼 `deltaTime`이라는 변수에 둡니다.」 | cs 30-11 | L828 「한 프레임에 걸린 시간을 흔히 `deltaTime`이라고 부릅니다.」 |
 | al 07-1 | 콘솔 출력 | L40 「Console.WriteLine($"t={t}: 문 높이 {Lerp(closed, open, t)}");」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다」 |
 | al 07-1 | float 변수와 f 리터럴 | L34 「float closed = 0;」 | cs 02-6 | L378 「`float` 리터럴은 숫자 뒤에 `f`를 붙입니다」 |
 | al 07-2 | 정수 나눗셈과 실수 나눗셈 | L125 「둘 다 `float`라 실수 나눗셈입니다」 | cs 04-3 | L134 「피연산자가 둘 다 정수이면 결과도 정수입니다」 |
@@ -158,12 +158,12 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 | al 07-1 | 반환값과 return | L29 「return a + (b - a) * t;」 | cs 08-4 | L551 「본문에서 `return 값;`으로 값을 돌려줍니다」 |
 | al 07-3 | 생성자 | L143 「public Vec2(float x, float y)」 | cs 09-7 | L513 「생성자는 `new`로 객체를 만들 때 자동으로 불리는 특별한 메서드입니다」 |
 | al 07-3 | ToString 재정의 | L169 「public override string ToString()」 | cs 13-7 | L631 「`ToString()`은 `object`에 `virtual`로 정의되어 있고」 |
-| al 07-3 | struct | L138 「struct Vec2」 | cs 21-1 | L51 「`class` 대신 **`struct`**라고 쓰면 값 형식이 만들어집니다」 |
-| al 07-3 | struct의 필드·생성자 | L143 「public Vec2(float x, float y)」 | cs 30-1 | L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
-| al 07-3 | struct의 ToString 재정의 | L169 「public override string ToString()」 | cs 30-2 | L89 「`public override string ToString()`을 만들어 원하는 모양을 돌려주면 됩니다」 |
-| al 07-3 | 연산자 오버로딩 +, - | L149 「public static Vec2 operator +(Vec2 a, Vec2 b)」 | cs 30-10 | L703 「연산자의 뜻을 정해 주는 것을 **연산자 오버로딩**이라고 합니다」 |
-| al 07-3 | 연산자 오버로딩 * | L159 「public static Vec2 operator *(Vec2 v, float k)」 | cs 30-11 | L801 「왼쪽이 `Vec2`, 오른쪽이 `float`인 `operator *`를 정의하고」 |
-| al 07 연습 | 연산자 오버로딩 +, - (문제 2 정답) | L495 「public static Vec2 operator +(Vec2 a, Vec2 b)」 | cs 30-10 | L703 「연산자의 뜻을 정해 주는 것을 **연산자 오버로딩**이라고 합니다」 |
+| al 07-3 | struct | L138 「struct Vec2」 | cs 30-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
+| al 07-3 | struct의 필드·생성자 | L143 「public Vec2(float x, float y)」 | cs 30-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 07-3 | struct의 ToString 재정의 | L169 「public override string ToString()」 | cs 30-2 | L107 「`public override string ToString()`을 만들어 원하는 모양을 돌려주면 됩니다」 |
+| al 07-3 | 연산자 오버로딩 +, - | L149 「public static Vec2 operator +(Vec2 a, Vec2 b)」 | cs 30-10 | L732 「연산자의 뜻을 정해 주는 것을 **연산자 오버로딩**이라고 합니다」 |
+| al 07-3 | 연산자 오버로딩 * | L159 「public static Vec2 operator *(Vec2 v, float k)」 | cs 30-11 | L830 「왼쪽이 `Vec2`, 오른쪽이 `float`인 `operator *`를 정의하고」 |
+| al 07 연습 | 연산자 오버로딩 +, - (문제 2 정답) | L495 「public static Vec2 operator +(Vec2 a, Vec2 b)」 | cs 30-10 | L732 「연산자의 뜻을 정해 주는 것을 **연산자 오버로딩**이라고 합니다」 |
 | al 08-1 | 출력 Console.WriteLine | L99 「Console.WriteLine($"버튼 범위 {button}");」 | cs 01-6 | L7 「`Console.WriteLine`과 `Console.Write`로 글자를 출력하고」 |
 | al 08-1 | 문자열 보간 | L63 「return $"({X}, {Y})";」 | cs 02-14 | L886 「이것을 **문자열 보간**이라고 합니다」 |
 | al 08-1 | 비교 연산자와 && | L92 「return p.X >= r.X && p.X <= r.X + r.Width」 | cs 04-9 | L621 「양쪽이 모두 `true`일 때만」 |
@@ -179,11 +179,11 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 | al 08-5 | 클래스 이름으로 부르는 정적 메서드 | L297 「`Collision.CircleCircle(…)`처럼 클래스 이름으로 부릅니다」 | cs 11-4 | L218 「이런 메서드를 **정적 메서드**라고 하며」 |
 | al 08-5 | static 필드 | L391 「`static` 필드 `total`, `passed`로 개수를 셉니다」 | cs 11-2 | L101 「이런 필드를 **정적 필드**라고 합니다」 |
 | al 08-1 | ToString 재정의 | L61 「public override string ToString()」 | cs 13-7 | L631 「`ToString()`은 `object`에 `virtual`로 정의되어 있고」 |
-| al 08-1 | struct | L15 「Chapter 04의 `Vec2`처럼 `struct Rect`로 묶습니다」 | cs 21-1 | L51 「`class` 대신 **`struct`**라고 쓰면 값 형식이 만들어집니다」 |
-| al 08-1 | struct의 생성자와 메서드 | L74 「public Rect(float x, float y, float width, float height)」 | cs 30-1 | L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
-| al 08-1 | struct의 ToString 재정의 | L82 「public override string ToString()」 | cs 30-2 | L89 「`public override string ToString()`을 만들어 원하는 모양을 돌려주면 됩니다」 |
-| al 08-1 | 연산자 오버로딩 | L46 「public static Vec2 operator -(Vec2 a, Vec2 b)」 | cs 30-10 | L703 「연산자의 뜻을 정해 주는 것을 **연산자 오버로딩**이라고 합니다」 |
-| al 08-2 | 연산자 오버로딩 사용 | L136 「return (p - center).Length() <= radius;」 | cs 30-10 | L739 「public static Vec2 operator -(Vec2 a, Vec2 b)」 |
+| al 08-1 | struct | L15 「Chapter 04의 `Vec2`처럼 `struct Rect`로 묶습니다」 | cs 30-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
+| al 08-1 | struct의 생성자와 메서드 | L74 「public Rect(float x, float y, float width, float height)」 | cs 30-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 08-1 | struct의 ToString 재정의 | L82 「public override string ToString()」 | cs 30-2 | L107 「`public override string ToString()`을 만들어 원하는 모양을 돌려주면 됩니다」 |
+| al 08-1 | 연산자 오버로딩 | L46 「public static Vec2 operator -(Vec2 a, Vec2 b)」 | cs 30-10 | L732 「연산자의 뜻을 정해 주는 것을 **연산자 오버로딩**이라고 합니다」 |
+| al 08-2 | 연산자 오버로딩 사용 | L136 「return (p - center).Length() <= radius;」 | cs 30-10 | L768 「public static Vec2 operator -(Vec2 a, Vec2 b)」 |
 | al 09-1 | 출력 Console.WriteLine | L30 「Console.WriteLine($"{i}번째 주사위: {dice}");」 | cs 01-5 | L237 「큰따옴표 안의 글자가 콘솔 창에 나왔습니다」 |
 | al 09-5 | 출력 서식 `:F1`, 문자열 보간 | L228 「C# Chapter 02에서 본 대로 소수 첫째 자리까지만」 | cs 02-15 | L956 「Console.WriteLine($"F1: {hitRate:F1}");」 |
 | al 09-5 | 정수 나눗셈과 실수 나눗셈 | L228 「C# Chapter 04의 정수 나눗셈 문제를 피할 수 있습니다」 | cs 04-3 | L134 「피연산자가 둘 다 정수이면 결과도 정수입니다」 |
@@ -197,8 +197,8 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 | al 09-4 | 반환값 return | L219 「`PickIndex`는 아이템 이름이 아니라 **인덱스**를 돌려줍니다」 | cs 08-4 | L551 「본문에서 `return 값;`으로 값을 돌려줍니다」 |
 | al 09-6 | 배열을 메서드에 넘기기 | L358 「배열은 참조로 넘어가므로 `Shuffle` 안에서 섞은 결과가」 | cs 08-10 | L1469 「메서드 안에서 배열의 요소를 바꾸면 호출한 쪽의 배열도 바뀝니다」 |
 | al 09-1 | Random 객체와 Next | L12 「C# Chapter 24에서 뱀 게임의 먹이 자리를 정할 때」 | cs 24-7 | L472 「C#에서는 **`Random`** 클래스의 객체를 만들고」 |
-| al 09-7 | Dictionary<string, int> | L367 「나온 순서를 C# Chapter 25의 `Dictionary`로 셉니다」 | cs 25-10 | L747 「는 **키**와 **값**을 한 쌍으로 담는 컬렉션입니다」 |
-| al 09-7 | Dictionary 인덱서로 넣기 | L404 「right[order] = 0;」 | cs 25-12 | L921 「딕셔너리에 쌍을 넣는 방법은 두 가지입니다」 |
+| al 09-7 | Dictionary<string, int> | L367 「나온 순서를 C# Chapter 25의 `Dictionary`로 셉니다」 | cs 25-10 | L748 「는 **키**와 **값**을 한 쌍으로 담는 컬렉션입니다」 |
+| al 09-7 | Dictionary 인덱서로 넣기 | L404 「right[order] = 0;」 | cs 25-12 | L922 「딕셔너리에 쌍을 넣는 방법은 두 가지입니다」 |
 | al 10-1 | enum 선언과 enum 변수 (본문이 C# 29장을 직접 가리킴) | L12 「C# Chapter 29에서 `enum`으로 "정해진 몇 가지 중 하나"인 값을 만들고」 | cs 29-2 | L103 「C#에서는 `enum` 예약어로 선언합니다.」 |
 | al 10-1 | enum 값을 `case`로 나누는 switch | L51 「case MonsterState.Idle:」 | cs 29-4 | L279 「`case` 뒤에 `enum` 멤버를 적고, 멤버마다 할 일을 씁니다.」 |
 | al 10-1 | enum 값을 출력하면 멤버 이름이 나옴 | L44 「Console.WriteLine($"지금 상태: {state}");」 | cs 29-9 | L628 「지금까지 `Console.WriteLine(state)`가 이름을 출력한 것도」 |
@@ -240,23 +240,23 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 | al 12-2 | foreach | L180 「foreach (Cell e in enemies)」 | cs 07-7 | L399 「값을 처음부터 끝까지 읽기만 할 때는 **`foreach`** 문이 더 간단합니다」 |
 | al 12-2 | static 메서드 정의와 반환 | L131 「static List<Cell> FindEnemies(char[,] map)」 | cs 08-4 | L550 「메서드 이름 앞에 `void` 대신 돌려줄 값의 타입을 적습니다」 |
 | al 12-1 | override ToString | L32 「public override string ToString()」 | cs 13-7 | L631 「그래서 `ToString()`을 재정의하면 객체를 바로 출력할 수 있습니다」 |
-| al 12-1 | struct | L21 「struct Cell」 | cs 21-1 | L51 「`class` 대신 **`struct`**라고 쓰면 값 형식이 만들어집니다」 |
-| al 12-1 | struct 생성자 | L26 「public Cell(int x, int y)」 | cs 30-1 | L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
-| al 12-1 | struct 대입은 값 복사, 본문이 C# 30장을 지목 | L66 「C# Chapter 30에서 본 대로 `next.X`를 바꿔도 `player`는 그대로입니다」 | cs 30-3 | L141 「`struct` 변수를 다른 변수에 대입하면 필드 전체가 복사됩니다」 |
+| al 12-1 | struct | L21 「struct Cell」 | cs 30-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
+| al 12-1 | struct 생성자 | L26 「public Cell(int x, int y)」 | cs 30-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 12-1 | struct 대입은 값 복사, 본문이 C# 30장을 지목 | L66 「C# Chapter 30에서 본 대로 `next.X`를 바꿔도 `player`는 그대로입니다」 | cs 30-3 | L159 「`struct` 변수를 다른 변수에 대입하면 필드 전체가 복사됩니다」 |
 | al 12-2 | List<T>와 Add | L133 「List<Cell> enemies = new List<Cell>();」 | cs 16-11 | L854 「리스트는 요소를 넣을 때마다 저절로 늘어나는 배열입니다」 |
-| al 12-2 | List 안 struct 요소 수정 CS1612, 본문이 C# 30장을 지목 | L75 「C# Chapter 30에서 본 대로 `List`의 `enemies[i]`는 **복사본**을 돌려주므로」 | cs 30-9 | L619 「`get`이 복사본을 돌려주므로 `list[0].X = 7;`은 CS1612 오류가 납니다」 |
+| al 12-2 | List 안 struct 요소 수정 CS1612, 본문이 C# 25장을 지목 | L75 「C# Chapter 25에서 본 대로 `List`의 `enemies[i]`는 **복사본**을 돌려주므로」 | cs 25-16 | L1278 「`get`이 복사본을 돌려주므로 `list[0].X = 7;`은 CS1612 오류가 납니다」 |
 | al 12-3 | List<T>.RemoveAt | L227 「wrong.RemoveAt(i);」 | cs 16-12 | L944 「그 인덱스의 요소를 뺌, 뒤 요소는 한 칸씩 당겨짐」 |
-| al 12-3 | 컬렉션 이니셜라이저, 본문이 C# 25장을 지목 | L253 「C# Chapter 25에서 본 것처럼 만들면서 값을 채우는 모양입니다」 | cs 25-2 | L71 「이렇게 만들면서 요소를 넣는 문법을 **컬렉션 이니셜라이저**라고 합니다」 |
-| al 12-4 | Queue<T>, Enqueue, Dequeue, 본문이 C# 25장을 지목 | L268 「C# Chapter 25의 **`Queue`**가 바로 이 일을 합니다」 | cs 25-6 | L428 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
+| al 12-3 | 컬렉션 이니셜라이저, 본문이 C# 25장을 지목 | L253 「C# Chapter 25에서 본 것처럼 만들면서 값을 채우는 모양입니다」 | cs 25-2 | L72 「이렇게 만들면서 요소를 넣는 문법을 **컬렉션 이니셜라이저**라고 합니다」 |
+| al 12-4 | Queue<T>, Enqueue, Dequeue, 본문이 C# 25장을 지목 | L268 「C# Chapter 25의 **`Queue`**가 바로 이 일을 합니다」 | cs 25-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
 | al 12-4 | while | L289 「while (plan.Count > 0)」 | cs 06-3 | L76 「**`while`**은 조건식이 참인 동안 블록을 되풀이하는 반복문입니다」 |
-| al 12-5 | Queue<T> | L334 「Queue<char> buffer = new Queue<char>();」 | cs 25-6 | L428 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
-| al 12-6 | Queue<T>에 struct 담기 | L420 「Queue<Cell> cells = new Queue<Cell>();」 | cs 25-6 | L428 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
-| al 12-6 | struct 생성자 | L423 「cells.Enqueue(new Cell(0, 0));」 | cs 30-1 | L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
-| al 12-6 | Stack<T>, 본문이 C# 25장을 지목 | L461 「같은 코드에서 `Queue`를 C# Chapter 25의 `Stack`으로 바꾸면 결과가 완전히 달라집니다」 | cs 25-8 | L597 「이 모양을 프로그램으로 옮긴 컬렉션이 `Stack<T>`입니다」 |
-| al 12 연습 | struct 생성자 | L495 「public Cell(int x, int y)」 | cs 30-1 | L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 12-5 | Queue<T> | L334 「Queue<char> buffer = new Queue<char>();」 | cs 25-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
+| al 12-6 | Queue<T>에 struct 담기 | L420 「Queue<Cell> cells = new Queue<Cell>();」 | cs 25-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
+| al 12-6 | struct 생성자 | L423 「cells.Enqueue(new Cell(0, 0));」 | cs 30-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 12-6 | Stack<T>, 본문이 C# 25장을 지목 | L461 「같은 코드에서 `Queue`를 C# Chapter 25의 `Stack`으로 바꾸면 결과가 완전히 달라집니다」 | cs 25-8 | L598 「이 모양을 프로그램으로 옮긴 컬렉션이 `Stack<T>`입니다」 |
+| al 12 연습 | struct 생성자 | L495 「public Cell(int x, int y)」 | cs 30-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
 | al 12 연습 | List<T>와 Add | L527 「List<Cell> gold = new List<Cell>();」 | cs 16-11 | L854 「리스트는 요소를 넣을 때마다 저절로 늘어나는 배열입니다」 |
-| al 12 연습 | 컬렉션 이니셜라이저 | L587 「List<int> hp = new List<int> { 3, 0, 7, 0, 0, 2, 0 };」 | cs 25-2 | L71 「이렇게 만들면서 요소를 넣는 문법을 **컬렉션 이니셜라이저**라고 합니다」 |
-| al 12 연습 | Queue<T> | L631 「Queue<char> buffer = new Queue<char>();」 | cs 25-6 | L428 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
+| al 12 연습 | 컬렉션 이니셜라이저 | L587 「List<int> hp = new List<int> { 3, 0, 7, 0, 0, 2, 0 };」 | cs 25-2 | L72 「이렇게 만들면서 요소를 넣는 문법을 **컬렉션 이니셜라이저**라고 합니다」 |
+| al 12 연습 | Queue<T> | L631 「Queue<char> buffer = new Queue<char>();」 | cs 25-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
 | al 13-1 | Console.WriteLine 출력 | L92 「Console.WriteLine($"{c}의 이웃");」 | cs 01-6 | L253 「### 01-6 `Console.WriteLine`」 |
 | al 13-1 | 문자열 보간 | L97 「갈 수 있나? {IsWalkable(map, nx, ny)}");」 | cs 02-14 | L886 「문자열 앞에 `$`를 붙이면 문자열 안의 `{ }` 자리에 변수 값을 넣을 수 있습니다.」 |
 | al 13-3 | 단락 평가 | L276 「C# Chapter 04의 단락 평가 덕분에, 맵 밖이면 `IsWalkable`이 `false`로 끝나」 | cs 04-10 | L692 「왼쪽만 보고 결과가 정해지면 계산을 거기서 끊는다는 뜻으로 이것을 **단락 평가**라고 합니다.」 |
@@ -274,11 +274,11 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 | al 13-1 | ToString 재정의 | L39 「public override string ToString()」 | cs 13-7 | L631 「`ToString()`은 `object`에 `virtual`로 정의되어 있고」 |
 | al 13-5 | List<T>, Count | L429 「List<Cell> path = new List<Cell>();」 | cs 16-11 | L854 「가장 많이 쓰는 것이 **리스트** `List<T>`입니다.」 |
 | al 13-5 | List의 Insert(0, 값) | L438 「path.Insert(0, c);」 | cs 16-12 | L943 「그 인덱스에 값을 끼워 넣음, 뒤 요소는 한 칸씩 밀림」 |
-| al 13-1 | struct | L28 「struct Cell」 | cs 21-1 | L51 「`class` 대신 **`struct`**라고 쓰면 값 형식이 만들어집니다.」 |
-| al 13-2 | Queue<T>, Enqueue, Dequeue, Count | L153 「Queue<Cell> cells = new Queue<Cell>();」 | cs 25-6 | L428 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다.」 |
-| al 13-1 | struct의 생성자 | L33 「public Cell(int x, int y)」 | cs 30-1 | L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다.」 |
-| al 13-1 | struct의 ToString 재정의 | L41 「return $"({X}, {Y})";」 | cs 30-2 | L89 「Chapter 13에서 `class`에 하던 대로 `public override string ToString()`을 만들어」 |
-| al 13-5 | struct 배열 | L459 「Cell[,] parent = new Cell[map.GetLength(0), map.GetLength(1)];」 | cs 30-9 | L618 「배열의 요소 `arr[0]`은 배열 안의 칸, 곧 변수 그 자체입니다.」 |
+| al 13-1 | struct | L28 「struct Cell」 | cs 30-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
+| al 13-2 | Queue<T>, Enqueue, Dequeue, Count | L153 「Queue<Cell> cells = new Queue<Cell>();」 | cs 25-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다.」 |
+| al 13-1 | struct의 생성자 | L33 「public Cell(int x, int y)」 | cs 30-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다.」 |
+| al 13-1 | struct의 ToString 재정의 | L41 「return $"({X}, {Y})";」 | cs 30-2 | L107 「Chapter 13에서 `class`에 하던 대로 `public override string ToString()`을 만들어」 |
+| al 13-5 | struct 배열 | L459 「Cell[,] parent = new Cell[map.GetLength(0), map.GetLength(1)];」 | cs 30-9 | L638 「배열의 요소 `arr[0]`은 배열 안의 칸, 곧 변수 그 자체입니다.」 |
 | al 14-1 | 콘솔 출력 Console.WriteLine | L89 「Console.WriteLine();」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다」 |
 | al 14-1 | 변수, 문자열 보간 | L120 「Console.WriteLine($"턴 {turn}  적 {enemies.Count}마리  Esc로 끝내기   ");」 | cs 02-14 | L886 「문자열 앞에 `$`를 붙이면 문자열 안의 `{ }` 자리에 변수 값을 넣을 수 있습니다」 |
 | al 14 연습 | 나머지 연산 % | L577 「나머지 연산 `%`는 C# Chapter 04에서 배웠습니다」 | cs 04-4 | L232 「`%`는 나눗셈의 **나머지**를 구하는 연산자입니다」 |
@@ -294,14 +294,14 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 | al 14-4 | static 필드 | L326 「Cell n = new Cell(e.X + DirX[d], e.Y + DirY[d]);」 | cs 11-2 | L101 「필드 선언 앞에 `static`을 붙이면 그 필드는 객체가 아니라 클래스에 하나만 생깁니다」 |
 | al 14-2 | ToString 재정의한 값의 보간 출력 | L214 「Console.WriteLine($"{turn}턴: 적 {enemy}");」 | cs 13-7 | L701 「`ToString()`을 재정의할 때는 반드시 `public override string ToString()`으로 적습니다」 |
 | al 14-1 | List<T> 생성, Add, Count, 인덱스 | L36 「List<Cell> enemies = new List<Cell>();」 | cs 16-11 | L854 「리스트는 요소를 넣을 때마다 저절로 늘어나는 배열입니다」 |
-| al 14-2 | struct 값 복사 | L248 「`Cell`은 값 복사이기 때문입니다」 | cs 21-1 | L51 「`class` 대신 **`struct`**라고 쓰면 값 형식이 만들어집니다」 |
+| al 14-2 | struct 값 복사 | L248 「`Cell`은 값 복사이기 때문입니다」 | cs 30-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
 | al 14-1 | Console.SetCursorPosition | L70 「Console.SetCursorPosition(0, 0);」 | cs 24-2 | L84 「**`Console.SetCursorPosition(x, y)`**는 커서를 원하는 칸으로 옮깁니다」 |
 | al 14-1 | Console.CursorVisible | L114 「Console.CursorVisible = false;」 | cs 24-2 | L145 「**`Console.CursorVisible = false;`**는 깜빡이는 커서를 숨깁니다」 |
 | al 14-1 | Console.Clear | L115 「Console.Clear();」 | cs 24-3 | L161 「화면 전체를 지우고 커서를 `(0, 0)`으로」 |
 | al 14-1 | Console.ReadKey, ConsoleKey | L122 「ConsoleKey key = Console.ReadKey(true).Key;」 | cs 24-4 | L221 「**`Console.ReadKey(true)`**는 키보드의 키 하나를 읽습니다」 |
 | al 14-5 | Console.ReadKey, ConsoleKey | L441 「ConsoleKey key = Console.ReadKey(true).Key;」 | cs 24-4 | L231 「그 가운데 `.Key`가 어떤 키인지를 나타내는 **`ConsoleKey`** 타입의 값입니다」 |
-| al 14-1 | 생성자가 있는 struct | L27 「return new Cell(x, y);」 | cs 30-1 | L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
-| al 14-2 | struct를 메서드에 넘기면 복사본 | L248 「로 받아야 적이 움직입니다」 | cs 30-5 | L300 「`struct`를 메서드의 인자로 넘기면 매개변수에 복사본이 들어갑니다」 |
+| al 14-1 | 생성자가 있는 struct | L27 「return new Cell(x, y);」 | cs 30-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 14-2 | struct를 메서드에 넘기면 복사본 | L248 「로 받아야 적이 움직입니다」 | cs 30-5 | L320 「`struct`를 메서드의 인자로 넘기면 매개변수에 복사본이 들어갑니다」 |
 | al 15-1 | 출력 Console.Write, Console.WriteLine | L42 「Console.Write(map[y, x]);」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다.」 |
 | al 15-3 | float와 f 리터럴, 문자열 보간 | L149 「float floorRatio = 0.4f;」 | cs 02-6 | L378 「`float` 리터럴은 숫자 뒤에 `f`를 붙입니다.」 |
 | al 15-3 | 캐스트 (int) | L201 「`(int)`는 C# Chapter 04의 캐스트로, `89.6`에서 소수 부분을 버립니다.」 | cs 04-3 | L139 「값 앞에 괄호로 타입 이름을 적으면 그 값을 그 타입으로 바꿉니다. 이것을 **캐스트**라고 합니다.」 |
@@ -322,9 +322,9 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 | al 15-5 | using System.Collections.Generic | L313 「15-4 코드의 맨 위에 `using System.Collections.Generic;`을 더하고」 | cs 16-11 | L856 「맨 위에 `using System.Collections.Generic;`을 적습니다.」 |
 | al 15-5 | RemoveAt | L336 「freeCells.RemoveAt(index);」 | cs 16-12 | L1003 「`RemoveAt(2)`는 그때 2번에 있던 `방패`를 뺐습니다.」 |
 | al 15-2 | Random, Next, 시드를 넣은 Random | L100 「int d = random.Next(4);」 | cs 24-7 | L472 「C#에서는 **`Random`** 클래스의 객체를 만들고 **`Next`** 메서드로 난수를 받습니다.」 |
-| al 15 연습 | Queue<T>, Enqueue, Dequeue | L879 「Queue<Cell> queue = new Queue<Cell>();」 | cs 25-6 | L428 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다.」 |
-| al 15-2 | 생성자가 있는 struct | L95 「Cell walker = new Cell(width / 2, height / 2);」 | cs 30-1 | L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다.」 |
-| al 15 연습 | struct 정의 | L508 「public Cell(int x, int y)」 | cs 30-1 | L18 「만드는 모양도 거의 같고, 맨 앞의 예약어만 `struct`입니다.」 |
+| al 15 연습 | Queue<T>, Enqueue, Dequeue | L879 「Queue<Cell> queue = new Queue<Cell>();」 | cs 25-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다.」 |
+| al 15-2 | 생성자가 있는 struct | L95 「Cell walker = new Cell(width / 2, height / 2);」 | cs 30-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다.」 |
+| al 15 연습 | struct 정의 | L508 「public Cell(int x, int y)」 | cs 30-1 | L19 「만드는 모양도 거의 같고, 맨 앞의 예약어만 `struct`입니다.」 |
 | al 16-3 | 출력 Console.WriteLine, Console.Write | L229 「Console.WriteLine();」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다」 |
 | al 16-1 | const, 자료형 int·float·bool·char·string, 문자열 보간 | L74 「const int Width = 40;」 | cs 02-11 | L680 「자료형 앞에 `const`를 붙이면 값을 바꿀 수 없는 **상수**가 됩니다」 |
 | al 16-3 | 비교·논리 연산자, 복합 대입, 증감 | L193 「return a.X == b.X && a.Y == b.Y;」 | cs 04-9 | L617 「**논리 연산자**는 `bool` 값을 묶거나 뒤집어 새 `bool` 값을 만듭니다」 |
@@ -344,18 +344,18 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 | al 16-1 | static 필드 | L41 「C# Chapter 11의 **`static` 필드**로 `Program` 안에 한 번만 둡니다」 | cs 11-2 | L101 「필드 선언 앞에 `static`을 붙이면 그 필드는 객체가 아니라 클래스에 하나만 생깁니다」 |
 | al 16-1 | List<T> | L96 「static List<Enemy> enemies;」 | cs 16-11 | L854 「C#이 준비한 컬렉션 가운데 가장 많이 쓰는 것이 **리스트** `List<T>`입니다」 |
 | al 16-2 | List<T>의 Count, RemoveAt, for 순회 | L123 「freeCells.RemoveAt(index);」 | cs 16-12 | L1003 「`RemoveAt(2)`는 그때 2번에 있던 `방패`를 뺐습니다」 |
-| al 16-1 | struct 선언 | L43 「Chapter 12의 `struct Cell`을 그대로 붙여 넣습니다」 | cs 21-1 | L51 「`class` 대신 **`struct`**라고 쓰면 값 형식이 만들어집니다」 |
+| al 16-1 | struct 선언 | L43 「Chapter 12의 `struct Cell`을 그대로 붙여 넣습니다」 | cs 30-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
 | al 16-1 | Random, Next | L93 「static Random random;」 | cs 24-7 | L472 「C#에서는 **`Random`** 클래스의 객체를 만들고」 |
 | al 16-3 | Console.SetCursorPosition | L210 「Console.SetCursorPosition(0, 0);」 | cs 24-2 | L84 「**`Console.SetCursorPosition(x, y)`**는 커서를 원하는 칸으로 옮깁니다」 |
 | al 16-3 | Console.CursorVisible | L296 「Console.CursorVisible = false;」 | cs 24-2 | L145 「**`Console.CursorVisible = false;`**는 깜빡이는 커서를 숨깁니다」 |
 | al 16-3 | Console.Clear | L297 「Console.Clear();」 | cs 24-3 | L154 「**`Console.Clear()`**는 화면을 모두 지우고」 |
 | al 16-3 | Console.ReadKey(true) | L304 「ConsoleKey key = Console.ReadKey(true).Key;」 | cs 24-4 | L221 「**`Console.ReadKey(true)`**는 키보드의 키 하나를 읽습니다」 |
 | al 16-3 | ConsoleKey | L244 「if (key == ConsoleKey.UpArrow」 | cs 24-4 | L232 「`ConsoleKey`도 `ConsoleColor`처럼 이름이 정해진 값입니다」 |
-| al 16-7 | Queue<T> | L646 「Queue<Cell> queue = new Queue<Cell>();」 | cs 25-6 | L428 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
+| al 16-7 | Queue<T> | L646 「Queue<Cell> queue = new Queue<Cell>();」 | cs 25-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
 | al 16-1 | enum | L46 「enum MonsterState」 | cs 29-2 | L103 「**열거형**은 정해진 선택지 몇 개에 이름을 붙여 만든 새 타입입니다」 |
 | al 16-4 | enum과 switch | L391 「case MonsterState.Patrol:」 | cs 29-4 | L279 「`case` 뒤에 `enum` 멤버를 적고, 멤버마다 할 일을 씁니다」 |
-| al 16-7 | struct의 생성자 | L554 「public Cell(int x, int y)」 | cs 30-1 | L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
-| al 16-1 | List<T>에 든 struct는 복사본 | L106 「C# Chapter 30에서 본 대로 `List`에 든 `struct`는 꺼낼 때마다 복사본이라」 | cs 30-9 | L619 「`List<T>`의 `list[0]`은 **인덱서**라는 특별한 프로퍼티를 부르는 것입니다」 |
+| al 16-7 | struct의 생성자 | L554 「public Cell(int x, int y)」 | cs 30-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 16-1 | List<T>에 든 struct는 복사본 | L106 「C# Chapter 25에서 본 대로 `List`에 든 `struct`는 꺼낼 때마다 복사본이라」 | cs 25-16 | L1278 「`List<T>`의 `list[0]`은 **인덱서**라는 특별한 프로퍼티를 부르는 것입니다」 |
 | al 17-2 | 출력 Console.Write | L92 「Console.Write(map[y, x]);」 | cs 01-7 | L351 「`Console.Write`는 `WriteLine`처럼 글자를 출력하지만」 |
 | al 17-2 | 변수, 문자열 보간 | L96 「Console.WriteLine($"도착까지 꺼낸 칸 {taken}개, 실제 최단 거리 16걸음");」 | cs 02-14 | L886 「문자열 앞에 `$`를 붙이면 문자열 안의 `{ }` 자리에 변수 값을 넣을 수 있습니다」 |
 | al 17-2 | 논리 연산자 &&, ! | L57 「if (IsWalkable(map, nx, ny) && !visited[ny, nx])」 | cs 04-9 | L617 「**논리 연산자**는 `bool` 값을 묶거나 뒤집어 새 `bool` 값을 만듭니다」 |
@@ -367,7 +367,7 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 | al 17-2 | static 메서드 정의, 매개변수 | L35 「static int CountUntilGoal(char[,] map, Cell start, Cell goal)」 | cs 08-3 | L355 「메서드 정의의 괄호 안에 선언한 변수를 **매개변수**(parameter)라고 하고」 |
 | al 17-2 | 반환값 return | L49 「return taken;」 | cs 08-4 | L550 「메서드 이름 앞에 `void` 대신 돌려줄 값의 타입을 적습니다」 |
 | al 17-2 | 메서드에 넘긴 배열의 요소 바꾸기 | L51 「map[c.Y, c.X] = '+';」 | cs 08-10 | L1469 「메서드 안에서 배열의 요소를 바꾸면 호출한 쪽의 배열도 바뀝니다」 |
-| al 17-2 | Queue<T> | L38 「Queue<Cell> queue = new Queue<Cell>();」 | cs 25-6 | L428 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
+| al 17-2 | Queue<T> | L38 「Queue<Cell> queue = new Queue<Cell>();」 | cs 25-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
 | al 17-3 | 문자열 인덱스 | L156 「if (lines[y][x] == '#')」 | cs 07-13 | L834 「배열처럼 `[인덱스]`로 문자 하나를 꺼낼 수 있고」 |
 | al 17-3 | static 메서드 정의, 매개변수 | L136 「static int Manhattan(int x1, int y1, int x2, int y2)」 | cs 08-3 | L355 「메서드 정의의 괄호 안에 선언한 변수를 **매개변수**(parameter)라고 하고」 |
 | al 17 연습 | 메서드 호출 | L277 「Console.WriteLine($"(0, 0): {Manhattan(0, 0, 6, 2)}");」 | cs 08-2 | L127 「만든 메서드를 이름으로 불러 실행하는 것을 **호출**한다고 합니다」 |
@@ -418,12 +418,12 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 | al 20-5 | static 필드 | L307 「static int painted = 0;」 | cs 11-2 | L101 「필드 선언 앞에 `static`을 붙이면 그 필드는 객체가 아니라 클래스에 하나만 생깁니다」 |
 | al 20-6 | 생성자 | L385 「public Cell(int x, int y)」 | cs 09-7 | L513 「생성자는 `new`로 객체를 만들 때 자동으로 불리는 특별한 메서드입니다」 |
 | al 20-6 | ToString 재정의 | L391 「public override string ToString()」 | cs 13-7 | L701 「`ToString()`을 재정의할 때는 반드시 `public override string ToString()`으로 적습니다」 |
-| al 20-6 | struct | L380 「struct Cell」 | cs 21-1 | L51 「`class` 대신 **`struct`**라고 쓰면 값 형식이 만들어집니다」 |
-| al 20-6 | Stack<T> | L372 「이 일을 C# Chapter 25의 `Stack`에 직접 맡기면 됩니다」 | cs 25-8 | L597 「이 모양을 프로그램으로 옮긴 컬렉션이 `Stack<T>`입니다」 |
-| al 20-6 | 생성자가 있는 struct | L385 「public Cell(int x, int y)」 | cs 30-1 | L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 20-6 | struct | L380 「struct Cell」 | cs 30-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
+| al 20-6 | Stack<T> | L372 「이 일을 C# Chapter 25의 `Stack`에 직접 맡기면 됩니다」 | cs 25-8 | L598 「이 모양을 프로그램으로 옮긴 컬렉션이 `Stack<T>`입니다」 |
+| al 20-6 | 생성자가 있는 struct | L385 「public Cell(int x, int y)」 | cs 30-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
 | al 20 연습 | 1차원 배열 초기화 목록 | L647 「char[] labels = { 'A', 'B', 'C' };」 | cs 07-3 | L167 「중괄호 안에 값을 쉼표로 나열한 것을 **초기화 목록**이라고 합니다」 |
-| al 20 연습 | Stack<T> | L724 「Stack<Cell> stack = new Stack<Cell>();」 | cs 25-8 | L597 「이 모양을 프로그램으로 옮긴 컬렉션이 `Stack<T>`입니다」 |
-| al 20 연습 | 생성자가 있는 struct | L699 「public Cell(int x, int y)」 | cs 30-1 | L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 20 연습 | Stack<T> | L724 「Stack<Cell> stack = new Stack<Cell>();」 | cs 25-8 | L598 「이 모양을 프로그램으로 옮긴 컬렉션이 `Stack<T>`입니다」 |
+| al 20 연습 | 생성자가 있는 struct | L699 「public Cell(int x, int y)」 | cs 30-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
 | al 21-1 | 콘솔 출력 Console.Write | L34 「Console.Write(v + " ");」 | cs 01-7 | L351 「글자를 출력하지만 **줄을 바꾸지 않습니다**」 |
 | al 21-1 | 변수 선언과 대입 | L25 「int temp = a[i];」 | cs 02-2 | L107 「변수를 다루는 동작은 세 가지입니다.」 |
 | al 21 연습 | 문자열 Length | L603 「while (j >= 0 && words[j].Length > key.Length)」 | cs 03-10 | L821 「**`Length`**는 문자열에 든 글자 수입니다.」 |
@@ -487,13 +487,13 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 | al 23-2 | throw | L91 「문제가 있으면 C# Chapter 14의 `throw`로 뜻이 분명한 메시지를 던집니다」 | cs 14-9 | L639 「**`throw`** 문으로 예외 객체를 던집니다」 |
 | al 23-2 | try-catch | L150 「catch (Exception ex)」 | cs 14-3 | L137 「예외가 날 수 있는 코드를 `try` 블록에 넣고, 예외가 났을 때 할 일을 `catch` 블록에 적습니다」 |
 | al 23-2 | catch의 예외 변수 ex.Message | L152 「Console.WriteLine(ex.Message);」 | cs 14-4 | L222 「잡은 예외 객체를 그 변수로 받습니다」 |
-| al 23-6 | struct 값 형식, 넣을 때 복사 | L498 「`Cell`은 `struct`라서 넣는 순간의 값이 복사되어 저장됩니다」 | cs 21-1 | L51 「`class` 대신 **`struct`**라고 쓰면 값 형식이 만들어집니다」 |
-| al 23-1 | Stack<T>, Queue<T>의 꺼내는 순서 | L12 「C# Chapter 25에서 `Stack<T>`는 나중에 넣은 값이 먼저 나오고」 | cs 25-8 | L597 「이 모양을 프로그램으로 옮긴 컬렉션이 `Stack<T>`입니다」 |
-| al 23-5 | Stack<T> 선언, Push, Pop | L322 「Stack<char> open = new Stack<char>();」 | cs 25-8 | L597 「이 모양을 프로그램으로 옮긴 컬렉션이 `Stack<T>`입니다」 |
-| al 23-5 | Stack<T>의 Count로 빈 스택 검사 | L332 「if (open.Count == 0)」 | cs 25-9 | L673 「빈 스택의 예외는 큐와 마찬가지로 꺼내기 전에 `Count`를 확인하거나」 |
-| al 23-6 | struct에 생성자 넣기 | L389 「public Cell(int x, int y)」 | cs 30-1 | L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
-| al 23-6 | struct의 ToString 재정의 | L497 「`{player}`처럼 문자열에 넣으면 `ToString`이 `(x, y)` 모양으로 찍어 줍니다」 | cs 30-2 | L89 「`struct`도 마찬가지입니다」 |
-| al 23 연습 | struct Cell, Stack<Cell> | L716 「Stack<Cell> redo = new Stack<Cell>();」 | cs 30-1 | L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 23-6 | struct 값 형식, 넣을 때 복사 | L498 「`Cell`은 `struct`라서 넣는 순간의 값이 복사되어 저장됩니다」 | cs 30-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
+| al 23-1 | Stack<T>, Queue<T>의 꺼내는 순서 | L12 「C# Chapter 25에서 `Stack<T>`는 나중에 넣은 값이 먼저 나오고」 | cs 25-8 | L598 「이 모양을 프로그램으로 옮긴 컬렉션이 `Stack<T>`입니다」 |
+| al 23-5 | Stack<T> 선언, Push, Pop | L322 「Stack<char> open = new Stack<char>();」 | cs 25-8 | L598 「이 모양을 프로그램으로 옮긴 컬렉션이 `Stack<T>`입니다」 |
+| al 23-5 | Stack<T>의 Count로 빈 스택 검사 | L332 「if (open.Count == 0)」 | cs 25-9 | L674 「빈 스택의 예외는 큐와 마찬가지로 꺼내기 전에 `Count`를 확인하거나」 |
+| al 23-6 | struct에 생성자 넣기 | L389 「public Cell(int x, int y)」 | cs 30-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 23-6 | struct의 ToString 재정의 | L497 「`{player}`처럼 문자열에 넣으면 `ToString`이 `(x, y)` 모양으로 찍어 줍니다」 | cs 30-2 | L107 「`struct`도 마찬가지입니다」 |
+| al 23 연습 | struct Cell, Stack<Cell> | L716 「Stack<Cell> redo = new Stack<Cell>();」 | cs 30-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
 | al 24 | 참조 형식(class 변수는 객체를 가리킨다), 본문이 직접 지정 | L10 「C# 과정 Chapter 21 **메모리 관리**의 21-1」 | cs 21-1 | L44 「변수 칸에 참조가 들어가고 실제 객체는 힙에 있는 타입을 **참조 형식**이라고 합니다」 |
 | al 24-1 | 출력 Console.WriteLine | L43 「Console.WriteLine();」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다」 |
 | al 24-1 | 변수, 문자열 보간 | L44 「Console.WriteLine($"옮긴 횟수: {moves}");」 | cs 02-14 | L882 「이럴 때 쓰는 것이 문자열 보간입니다」 |
@@ -536,8 +536,8 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 | al 25-1 | List<T>, Add | L24 「노드마다 자식 목록을 `List`로 들고 있게 합니다」 | cs 16-11 | L854 「리스트는 요소를 넣을 때마다 저절로 늘어나는 배열입니다」 |
 | al 25-1 | List<T>를 foreach로 순회 | L46 「foreach (SkillNode child in node.Children)」 | cs 16-12 | L939 「리스트도 배열처럼 `for`와 `foreach`로 돕니다」 |
 | al 25 연습 | List<T>.Count | L527 「if (node.Children.Count == 0)」 | cs 16-11 | L899 「요소 개수는 `Count`로 읽고, 처음에는 0입니다」 |
-| al 25-6 | Queue<T>, Enqueue, Dequeue | L412 「Queue<int> queue = new Queue<int>();」 | cs 25-6 | L428 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
-| al 25 연습 | Queue<T> (연습 3) | L655 「Queue<int> queue = new Queue<int>();」 | cs 25-6 | L428 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
+| al 25-6 | Queue<T>, Enqueue, Dequeue | L412 「Queue<int> queue = new Queue<int>();」 | cs 25-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
+| al 25 연습 | Queue<T> (연습 3) | L655 「Queue<int> queue = new Queue<int>();」 | cs 25-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
 
 ## 판정 필요
 
@@ -558,7 +558,7 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 - al 04-7 DivideByZeroException: 본문은 C# 14장을 가리키지만 이 예외와 `NaN`을 처음 설명하는 곳은 C# 04-5다. 또 이 문장은 정수와 비교하는 언급이고 예제 코드는 예외 처리를 쓰지 않는다. L366 「정수였다면 C# 과정 Chapter 14의 `DivideByZeroException`으로 프로그램이 멈추지만」 / cs 04 L314 「`DivideByZeroException`은 "0으로 나누려 했다"는 예외이고」
 - al 05-1 static 메서드를 타입 안에 두고 타입 이름으로 부르기: al 05 L16 「`Vec2` 안에 `static` 메서드 `Dot`으로 둡니다」는 설명 없이 쓰고, 알고리즘 앞 장 al 04 L246 「`static`이라 `Vec2.Distance(a, b)`처럼 타입 이름으로 부릅니다」가 한 문장으로만 설명한다. 이 한 문장이 처음 보는 사람용 설명인지, cs 11 L218 「객체 없이 `클래스이름.메서드()`로 호출합니다」를 선수로 가정한 것인지 애매하다. 어느 쪽이든 가장 뒤 장 cs 30에는 영향이 없다.
 - al 06-2 static 메서드를 타입 이름으로 부르기 `Vec2.FromAngle`: 이 장은 설명 없이 쓴다. 알고리즘 04장에 한 문장짜리 설명이 있어 cs 11-4가 선수인지 애매하다. al 06 L91 「이것을 `Vec2`의 `static` 메서드 `FromAngle`로 묶어」 / al 04 L246 「`static`이라 `Vec2.Distance(a, b)`처럼 타입 이름으로 부릅니다.」 / cs 11 L218 「객체 없이 `클래스이름.메서드()`로 호출합니다.」
-- al 06-2 `Vec2` 전체: 이 장은 struct, 생성자, 연산자 오버로딩을 설명하지 않고 알고리즘 04장 것을 이어 쓴다. 04장도 스스로 가르치지 않고 C# 30장과 21장을 먼저 읽으라고 한다. 그래서 위 표에 cs 21, cs 30 관계로 넣었는데, 이것을 al 06의 직접 관계로 둘지 al 04를 거친 관계로 둘지는 정해야 한다. al 06 L93 「Chapter 04의 연산자와 `Length`에 각도 메서드 두 개를 더했고」 / al 04 L10 「`struct`, 생성자, `ToString` 재정의, 연산자 오버로딩을 그대로 씁니다.」
+- al 06-2 `Vec2` 전체: 이 장은 struct, 생성자, 연산자 오버로딩을 설명하지 않고 알고리즘 04장 것을 이어 쓴다. 04장도 스스로 가르치지 않고 C# 30장을 먼저 읽으라고 한다. 그래서 위 표에 cs 30 관계로 넣었는데, 이것을 al 06의 직접 관계로 둘지 al 04를 거친 관계로 둘지는 정해야 한다. al 06 L93 「Chapter 04의 연산자와 `Length`에 각도 메서드 두 개를 더했고」 / al 04 L10 「`struct`, 생성자, `ToString` 재정의, 연산자 오버로딩을 그대로 씁니다.」
 - al 06-6 2차원 배열: 알고리즘 03장이 `char[,]`를 다시 설명하면서도 C# 07장에서 배웠다고 적는다. 위 표에는 cs 07-16 관계로 넣었다. al 06 L329 「Chapter 03처럼 `char[,]` 격자를 공백으로 채우고」 / al 03 L123 「C# 과정 Chapter 07에서 `int[,]`로 배운 2차원 배열입니다.」
 - al 07-3: `Vec2` 안의 `static` 메서드를 타입 이름으로 부른다. 이 장은 설명하지 않고, 알고리즘 04장이 한 문장으로만 설명한다. 정적 메서드를 처음 가르치는 곳은 cs 11-4다. 알고리즘 04장의 한 문장을 스스로 가르친 것으로 볼지 정해야 한다. L133 「`Vec2` 안에 `static` 메서드 `Lerp`를 덧붙입니다」 / algorithm/04-vector2-struct.md L246 「`static`이라 `Vec2.Distance(a, b)`처럼 타입 이름으로 부릅니다」 / cs 11 L218 「객체 없이 `클래스이름.메서드()`로 호출합니다」
 - al 08-1: struct, 생성자, ToString 재정의, 연산자 오버로딩은 이 장이 설명하지 않고 알고리즘 04장의 `Vec2`를 가리키는데, 알고리즘 04장도 스스로 가르치지 않고 cs 30을 먼저 읽으라고 한다. al 08에서 cs 30으로 직접 관계를 그릴지, al 04를 거친 간접 관계로 둘지는 본문만으로 정해지지 않는다. L15 「Chapter 04의 `Vec2`처럼 `struct Rect`로 묶습니다」 / al 04 L10 「연산자 오버로딩을 그대로 씁니다」 / cs 30 L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」
@@ -569,12 +569,12 @@ C# 30장 struct는 장 번호와 달리 13장 다음, 14장 앞에 가르친다.
 - al 12-2: 본문은 `List`를 C# 25장 것으로 지목하지만 `List<T>`를 처음 가르치는 곳은 cs 16-11이다. 위 표에는 cs 16-11로 적었다. L71 「C# Chapter 25의 **`List`**는 `Add`로 얼마든지 늘릴 수 있습니다」 / cs 25 L17 「가장 많이 쓰는 컬렉션으로 `List<T>`를 만났습니다」
 - al 12-3: 본문은 `RemoveAt`을 C# 24장에서 쓴 것으로 지목하지만 처음 가르치는 곳은 cs 16-12이고, C# 24장도 16장 것이라고 적는다. 위 표에는 cs 16-12로 적었다. L210 「C# Chapter 24의 뱀 꼬리에서 쓴 `RemoveAt(인덱스)`가 그 자리의 원소를 빼고」 / cs 24 L873 「Chapter 16의 `List<T>` 메서드 두 개로 이것을 합니다」
 - al 12-5: `const`를 메서드 밖 클래스 안에 적는다. cs 02-11은 `Main` 안의 `const`만 가르치고, 클래스 안 상수는 cs 11-7에서 처음 설명한다. 알고리즘 10장이 같은 모양을 먼저 쓰지만 자리를 설명하지는 않는다. cs 02로 볼지 cs 11로 볼지 정해야 한다. L328 「const int MaxBuffer = 2;」 / cs 02 L680 「자료형 앞에 `const`를 붙이면 값을 바꿀 수 없는 **상수**가 됩니다」 / cs 11 L478 「클래스 안에 `public const int StartLevel = 1;`처럼 적은 **상수**는」 / al 10 L108 「코드에서 `const` 상수로 이름을 붙여 둡니다」
-- al 12-1: `struct` 예약어와 대입 복사는 cs 21-1이 먼저 가르치지만 본문은 C# 30장을 지목한다. 표에는 `struct` 예약어를 cs 21-1로, 값 복사를 본문이 지목한 cs 30-3으로 적었다. L66 「C# Chapter 30에서 본 대로 `next.X`를 바꿔도 `player`는 그대로입니다」 / cs 21 L98 「`Point b = a;`는 `a` 칸의 내용 `X = 10`을 `b` 칸에 통째로 복사합니다」
+- al 12-1: `struct` 예약어는 cs 30-1이, 대입 복사는 cs 30-3이 가르치고 본문도 C# 30장을 지목한다. 표에는 `struct` 예약어를 cs 30-1로, 값 복사를 cs 30-3으로 적었다. L66 「C# Chapter 30에서 본 대로 `next.X`를 바꿔도 `player`는 그대로입니다」 / cs 21 L98 「`Point b = a;`는 `a` 칸의 내용 `X = 10`을 `b` 칸에 통째로 복사합니다」
 - al 13-5: 본문은 `Insert(0, 값)`의 출처로 C# 24장을 가리키지만, C# 본문에서는 16-12가 먼저 가르친다. 관계 표에는 가장 앞 장인 cs 16-12로 적었다. 본문이 가리킨 cs 24를 따를지 정해야 한다. L386 「C# Chapter 24의 `Insert(0, 값)`으로 목록 **맨 앞**에 넣으면」 / cs 24 L877 「인덱스 `0`, 곧 맨 앞에 새 머리를 넣는다.」
 - al 13-2: `Queue`를 이 장은 설명 없이 쓰고, 알고리즘 12장도 스스로 가르치지 않고 C# 25장을 가리킨다. 그래서 cs 25-6 관계로 적었지만, 알고리즘 12장을 거쳐 오는 관계로만 볼지는 정해야 한다. L121 「Chapter 12-6에서 칸을 꺼낼 때마다 이웃을 큐에 넣었더니」 / al 12 L268 「C# Chapter 25의 **`Queue`**가 바로 이 일을 합니다.」
 - al 13-1: `struct Cell`도 같은 경우다. 이 장은 알고리즘 12장과 같다고만 하고, 알고리즘 12장과 04장은 C# 30장을 선수로 둔다. L23 「`Cell`은 Chapter 12와 같습니다.」 / al 12 L66 「C# Chapter 30에서 본 대로 `next.X`를 바꿔도 `player`는 그대로입니다.」 / al 04 L10 「이 장은 C# 과정 Chapter 30 **struct와 값 형식**의 `struct`, 생성자, `ToString` 재정의」
 - al 15-6: 본문은 `Bfs`를 호출만 하고, `Queue<T>`를 쓰는 `Bfs` 몸통은 알고리즘 13장에서 붙여 넣게 한다. 이 장 본문 코드에는 `Queue`가 없고 연습문제 3 정답에만 나온다. 15-6이 cs 25를 필요로 한다고 볼지 정해야 한다. L391 「15-5 코드의 `Program` 안에 Chapter 13의 `IsWalkable`과 `Bfs`를 붙여 넣고」 / al 13 L230 「Queue<Cell> queue = new Queue<Cell>();」 / cs 25 L428 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다.」
-- al 15-2: `Cell` 정의는 본문에 없고 알고리즘 12장 것을 붙이게 한다. 표에는 생성자가 있는 struct를 처음 가르치는 cs 30-1로 적었다. cs 21은 필드만 있는 struct만 가르친다. 본문 15-2~15-6을 cs 30 선수로 볼지, 알고리즘 12장을 거친 간접 관계로만 볼지 정해야 한다. L85 「15-1 코드의 `class Program` 위에 Chapter 12의 `Cell`을 붙이고」 / al 12 L14 「Chapter 04에서 실수 두 개를 `struct Vec2`로 묶었던 것처럼, 칸 좌표 두 개도 하나로 묶으면 됩니다.」 / cs 21 L51 「여기서는 필드만 있는 가장 작은 `struct`만 씁니다.」
+- al 15-2: `Cell` 정의는 본문에 없고 알고리즘 12장 것을 붙이게 한다. 표에는 생성자가 있는 struct를 처음 가르치는 cs 30-1로 적었다. 본문 15-2~15-6을 cs 30 선수로 볼지, 알고리즘 12장을 거친 간접 관계로만 볼지 정해야 한다. L85 「15-1 코드의 `class Program` 위에 Chapter 12의 `Cell`을 붙이고」 / al 12 L14 「Chapter 04에서 실수 두 개를 `struct Vec2`로 묶었던 것처럼, 칸 좌표 두 개도 하나로 묶으면 됩니다.」 / cs 21 L51 「여기서는 필드만 있는 가장 작은 `struct`만 씁니다.」
 - al 16-8: 확장 아이디어 표의 한 칸이 C# 15장을 직접 가리키지만, 발표용 선택 과제이고 이 장에 파일 입출력 코드는 없다. 필수 선수 관계로 볼지 정해야 한다. L1091 「게임 끝에 금화 수를 파일에 쓰고 다음 실행에 읽기」 / cs 15 L75 「**`File.WriteAllText(경로, 내용)`**는 문자열 하나를 통째로 파일에 씁니다」
 - al 16-7: `Queue<T>`는 이 장 본문이 새로 쓰는 문법이 아니라 알고리즘 13장의 `Bfs`를 그대로 붙여 넣은 코드에만 나온다. 이 장의 관계로 둘지 알고리즘 12·13장의 관계로만 둘지 정해야 한다. L116 「내용은 한 글자도 바꾸지 않습니다」 / cs 25 L428 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」
 - al 17-2 struct Cell과 생성자: 이 장에는 `struct Cell` 선언이 없고 Chapter 13 코드의 것을 그대로 두라고만 한다. 이 장 코드에 보이는 것은 `new Cell(x, y)`와 `.X`, `.Y`뿐이라, cs 30을 이 장의 선수로 넣을지 al 12·13을 거쳐서만 필요한 것으로 볼지 본문만으로 정할 수 없다. L32 「`Cell`, `DirX`, `DirY`, `LoadMap`, `IsWalkable`은 그대로 둡니다」, L60 「queue.Enqueue(new Cell(nx, ny));」 / al 12 L66 「C# Chapter 30에서 본 대로 `next.X`를 바꿔도 `player`는 그대로입니다」 / cs 30 L18 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」
