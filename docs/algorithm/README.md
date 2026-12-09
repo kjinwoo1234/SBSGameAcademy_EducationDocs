@@ -1,9 +1,10 @@
 # 게임 알고리즘 자습 자료
 
 C# 문법을 배운 사람이 **게임에 자주 쓰는 계산과 알고리즘**을 콘솔 프로그램으로 직접 만들어 보는 자료입니다.
-Part 01에서는 벡터, 충돌, 랜덤, 상태 머신, 길 찾기처럼 게임 안에서 바로 쓰는 것을 배우고, 마지막에 콘솔 미니 로그라이크 한 편을 완성합니다.
-Part 02에서는 재귀, 정렬, 탐색, 자료구조처럼 문제를 푸는 기본기를 다집니다.
-장 번호는 배우는 순서입니다. 앞 장에서 만든 코드와 약속(맵 글자, `Vec2`, `Cell`)을 뒤 장에서 그대로 쓰므로 순서대로 진행합니다.
+Part 01에서는 순서도, 시간 복잡도, 수학 기초 문제, 재귀, 정렬, 이진 탐색처럼 문제를 푸는 기본기를 다집니다. C# 과정 Chapter 08 메서드까지 배웠으면 시작할 수 있습니다.
+Part 02에서는 벡터, 충돌, 랜덤, 상태 머신, 길 찾기처럼 게임 안에서 바로 쓰는 것을 배우고, 마지막에 콘솔 미니 로그라이크 한 편을 완성합니다.
+Part 03에서는 플러드 필, 스택과 큐, 연결 리스트, 트리와 그래프를 직접 만듭니다.
+장은 아래 목차에 적힌 순서대로 배웁니다. Chapter 18, 19, 21, 22는 장 번호와 달리 Chapter 02 바로 다음에 배우고, Chapter 20은 Chapter 17 다음에 배웁니다. 앞 장에서 만든 코드와 약속(맵 글자, `Vec2`, `Cell`)을 뒤 장에서 그대로 쓰므로 순서대로 진행합니다.
 
 ## 권장 대상
 
@@ -31,10 +32,17 @@ Part 02에서는 재귀, 정렬, 탐색, 자료구조처럼 문제를 푸는 기
 
 ## 목차
 
-### Part 01. 게임 알고리즘
+### Part 01. 알고리즘 기초
 
 - [Chapter 01 알고리즘과 순서도·의사코드](./01-algorithm-flowchart.md)
 - [Chapter 02 반복 횟수로 보는 시간 복잡도](./02-time-complexity.md)
+- [Chapter 18 수학 기초 문제](./18-math-basics.md)
+- [Chapter 19 재귀: 팩토리얼과 피보나치](./19-recursion.md)
+- [Chapter 21 버블·선택·삽입 정렬](./21-simple-sort.md)
+- [Chapter 22 이진 탐색과 List 정렬](./22-binary-search-sort.md)
+
+### Part 02. 게임 알고리즘
+
 - [Chapter 03 2차원 배열로 만드는 콘솔 맵](./03-grid-map.md)
 - [Chapter 04 struct로 만드는 Vector2](./04-vector2-struct.md)
 - [Chapter 05 내적으로 앞뒤와 시야 판정](./05-dot-product.md)
@@ -51,13 +59,9 @@ Part 02에서는 재귀, 정렬, 탐색, 자료구조처럼 문제를 푸는 기
 - [Chapter 16 콘솔 미니 로그라이크](./16-mini-roguelike.md)
 - [Chapter 17 A* 미리 보기](./17-astar-preview.md)
 
-### Part 02. 알고리즘 응용 및 문제해결
+### Part 03. 자료구조와 그래프 탐색
 
-- [Chapter 18 수학 기초 문제](./18-math-basics.md)
-- [Chapter 19 재귀: 팩토리얼과 피보나치](./19-recursion.md)
 - [Chapter 20 재귀로 플러드 필](./20-flood-fill.md)
-- [Chapter 21 버블·선택·삽입 정렬](./21-simple-sort.md)
-- [Chapter 22 이진 탐색과 List 정렬](./22-binary-search-sort.md)
 - [Chapter 23 스택과 큐 직접 만들기](./23-stack-queue.md)
 - [Chapter 24 연결 리스트](./24-linked-list.md)
 - [Chapter 25 트리와 그래프, DFS와 BFS](./25-tree-graph.md)
