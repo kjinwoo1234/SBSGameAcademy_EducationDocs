@@ -19,8 +19,9 @@
 알고리즘
 - [게임 알고리즘과 문제 해결](./docs/algorithm/README.md)
 
-버전관리툴
+버전관리툴, 문서 작성
 - [Git](./docs/git/README.md)
+- [마크다운](./docs/markdown/README.md)
 
 Windows 프로그래밍
 - [Win32 API](./docs/windowsApi/README.md)
