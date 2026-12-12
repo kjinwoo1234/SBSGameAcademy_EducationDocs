@@ -1,7 +1,7 @@
 # Chapter 15 List와 Queue로 할 일 관리하기
 
 ## 학습 목표
-- 격자 칸 좌표를 `struct Cell`로 묶고, `List<Cell>`로 맵 위의 적 목록을 만들고 고칠 수 있다.
+- 격자 칸 좌표를 `struct Cell`로 묶고, `List<Cell>`로 미로의 갈림길 목록을 만들고 고칠 수 있다.
 - `List`에서 원소를 지우며 돌 때 뒤에서부터 돌아야 하는 이유를 출력으로 보일 수 있다.
 - `Queue`로 행동 예약과 입력 버퍼를 만들고, 먼저 넣은 것이 먼저 나오는 성질이 길 찾기에 왜 필요한지 설명할 수 있다.
 
@@ -9,11 +9,11 @@
 
 ### 15-1 칸 좌표를 묶는 struct Cell
 
-Chapter 03에서 플레이어 위치를 `px`, `py` 두 변수로 따로 두었습니다. 플레이어 하나라면 괜찮지만, 적 다섯 마리와 계단과 금화까지 생기면 `ex1`, `ey1`, `ex2`, `ey2`처럼 변수가 끝없이 늘어납니다. 메서드에 좌표를 넘길 때도 늘 둘씩 넘겨야 하고, x와 y 순서를 헷갈리기도 쉽습니다.
+Chapter 03에서 플레이어 위치를 `px`, `py` 두 변수로 따로 두었습니다. 플레이어 하나라면 괜찮지만, 도착 칸과 갈림길 여러 곳까지 좌표로 다루려면 `gx`, `gy`, `x1`, `y1`, `x2`, `y2`처럼 변수가 끝없이 늘어납니다. 메서드에 좌표를 넘길 때도 늘 둘씩 넘겨야 하고, x와 y 순서를 헷갈리기도 쉽습니다.
 
-Chapter 08에서 실수 두 개를 `struct Vec2`로 묶었던 것처럼, 칸 좌표 두 개도 하나로 묶으면 됩니다. 다만 격자 칸 번호는 `2.5`번 칸 같은 것이 없는 **정수**입니다. 그래서 정수 `X`, `Y`를 담는 `struct`를 따로 만들고 이름을 **`Cell`**이라고 붙입니다. 칸이라는 뜻입니다. 이 장에서 만든 `Cell`을 Chapter 16부터 23까지 그대로 씁니다.
+Chapter 08에서 실수 두 개를 `struct Vec2`로 묶었던 것처럼, 칸 좌표 두 개도 하나로 묶으면 됩니다. 다만 격자 칸 번호는 `2.5`번 칸 같은 것이 없는 **정수**입니다. 그래서 정수 `X`, `Y`를 담는 `struct`를 따로 만들고 이름을 **`Cell`**이라고 붙입니다. 칸이라는 뜻입니다. 이 장에서 만든 `Cell`을 Chapter 16부터 그대로 씁니다.
 
-아래를 실행해 `Cell`을 만들고, 복사하고, 비교해 보세요.
+아래를 실행해 `Cell`을 만들고, 복사하고, 비교해 보세요. 좌표는 Chapter 03 미로의 출발 칸 `(1, 1)`과 도착 칸 `(13, 7)`입니다.
 
 ```csharp
 using System;
@@ -39,16 +39,16 @@ class Program
 {
     static void Main()
     {
-        Cell player = new Cell(2, 1);
-        Cell stairs = new Cell(7, 3);
-        Console.WriteLine($"플레이어 {player}, 계단 {stairs}");
+        Cell player = new Cell(1, 1);
+        Cell goal = new Cell(13, 7);
+        Console.WriteLine($"플레이어 {player}, 도착 {goal}");
 
         Cell next = player;
         next.X += 1;
         Console.WriteLine($"한 칸 오른쪽 {next}, 원래 자리 {player}");
 
-        bool same = player.X == stairs.X && player.Y == stairs.Y;
-        Console.WriteLine($"계단 위인가? {same}");
+        bool same = player.X == goal.X && player.Y == goal.Y;
+        Console.WriteLine($"도착 칸인가? {same}");
     }
 }
 ```
@@ -56,9 +56,9 @@ class Program
 **예상 출력**
 
 ```text
-플레이어 (2, 1), 계단 (7, 3)
-한 칸 오른쪽 (3, 1), 원래 자리 (2, 1)
-계단 위인가? False
+플레이어 (1, 1), 도착 (13, 7)
+한 칸 오른쪽 (2, 1), 원래 자리 (1, 1)
+도착 칸인가? False
 ```
 
 **코드 해석**
@@ -66,15 +66,13 @@ class Program
 - `Cell next = player;`는 값 복사입니다. C# Chapter 15에서 본 대로 `next.X`를 바꿔도 `player`는 그대로입니다. "한 칸 옆이 어디인가"를 원래 위치를 망가뜨리지 않고 계산할 수 있습니다.
 - 두 칸이 같은지는 `X`끼리, `Y`끼리 비교해 `&&`로 묶습니다. 이 모양을 뒤 장에서 자주 씁니다.
 
-### 15-2 List로 적 목록 관리하기
+### 15-2 List로 갈림길 목록 관리하기
 
-적이 몇 마리일지는 맵마다 다릅니다. 배열은 만들 때 칸 수를 정해야 하지만, C# Chapter 20의 **`List`**는 `Add`로 얼마든지 늘릴 수 있습니다. 맵 그림에서 `E`를 찾을 때마다 `List<Cell>`에 그 좌표를 넣으면 적 목록이 됩니다.
+미로에서 길이 세 방향 이상으로 갈라지는 칸을 **갈림길**이라고 합니다. 벽이 아닌 칸 가운데, 위아래와 왼쪽 오른쪽 네 이웃 중 갈 수 있는 칸이 `3`개 이상인 칸입니다. 갈림길이 몇 개일지는 미로마다 다릅니다. 배열은 만들 때 칸 수를 정해야 하지만, C# Chapter 20의 **`List`**는 `Add`로 얼마든지 늘릴 수 있습니다. 미로를 한 칸씩 훑으며 갈림길을 찾을 때마다 `List<Cell>`에 그 좌표를 넣으면 갈림길 목록이 됩니다.
 
-Chapter 03에서 `@`를 찾으면 좌표를 적어 두고 그 칸을 바닥으로 바꿨습니다. 적도 똑같이 합니다. 맵 배열에는 땅 모양만 남기고, 적은 목록에 좌표로 둡니다. 그래야 적이 움직여도 맵을 고칠 필요가 없습니다.
+목록 안의 좌표를 고칠 때는 주의할 점이 하나 있습니다. C# Chapter 20에서 본 대로 `List`의 `junctions[i]`는 **복사본**을 돌려주므로 `junctions[i].X += 1;`은 컴파일 오류 CS1612가 납니다. "꺼내서, 고치고, 다시 넣기"로 씁니다.
 
-목록 안의 적을 움직일 때는 주의할 점이 하나 있습니다. C# Chapter 20에서 본 대로 `List`의 `enemies[i]`는 **복사본**을 돌려주므로 `enemies[i].X += 1;`은 컴파일 오류 CS1612가 납니다. "꺼내서, 고치고, 다시 넣기"로 씁니다.
-
-아래 코드에서 `LoadMap`과 `IsWalkable`은 Chapter 03과 같습니다. 실행해 적 세 마리를 찾고, 오른쪽이 벽이 아닌 적만 한 칸 움직이는지 확인해 보세요.
+아래 코드에서 미로와 `LoadMap`, `IsWalkable`은 Chapter 03과 같습니다. `CountExits`는 한 칸의 네 이웃 중 갈 수 있는 칸을 셉니다. 실행해 갈림길 세 곳을 찾고, 오른쪽이 벽이 아닌 갈림길만 오른쪽 길로 한 칸 들어간 좌표로 바뀌는지 확인해 보세요.
 
 ```csharp
 using System;
@@ -128,58 +126,82 @@ class Program
         return true;
     }
 
-    static List<Cell> FindEnemies(char[,] map)
+    static int CountExits(char[,] map, int x, int y)
     {
-        List<Cell> enemies = new List<Cell>();
+        int count = 0;
+        if (IsWalkable(map, x + 1, y))
+        {
+            count++;
+        }
+        if (IsWalkable(map, x - 1, y))
+        {
+            count++;
+        }
+        if (IsWalkable(map, x, y + 1))
+        {
+            count++;
+        }
+        if (IsWalkable(map, x, y - 1))
+        {
+            count++;
+        }
+        return count;
+    }
+
+    static List<Cell> FindJunctions(char[,] map)
+    {
+        List<Cell> junctions = new List<Cell>();
         for (int y = 0; y < map.GetLength(0); y++)
         {
             for (int x = 0; x < map.GetLength(1); x++)
             {
-                if (map[y, x] == 'E')
+                if (IsWalkable(map, x, y) && CountExits(map, x, y) >= 3)
                 {
-                    enemies.Add(new Cell(x, y));
-                    map[y, x] = '.';
+                    junctions.Add(new Cell(x, y));
                 }
             }
         }
-        return enemies;
+        return junctions;
     }
 
     static void Main()
     {
         string[] lines =
         {
-            "############",
-            "#@.....#..E#",
-            "#.###..#.$.#",
-            "#...#E.E...#",
-            "#.$.#....#>#",
-            "############"
+            "###############",
+            "#@  #         #",
+            "# # # ##### # #",
+            "# #   #   # # #",
+            "# ##### # # # #",
+            "#       # #   #",
+            "# ####### ### #",
+            "#         #  G#",
+            "###############"
         };
 
         char[,] map = LoadMap(lines);
-        List<Cell> enemies = FindEnemies(map);
+        List<Cell> junctions = FindJunctions(map);
 
-        Console.WriteLine($"적 {enemies.Count}마리");
-        for (int i = 0; i < enemies.Count; i++)
+        Console.WriteLine($"갈림길 {junctions.Count}개");
+        for (int i = 0; i < junctions.Count; i++)
         {
-            Console.WriteLine($"{i}번 적: {enemies[i]}");
+            Console.WriteLine($"{i}번 갈림길: {junctions[i]}");
         }
 
-        for (int i = 0; i < enemies.Count; i++)
+        for (int i = 0; i < junctions.Count; i++)
         {
-            Cell e = enemies[i];
-            if (IsWalkable(map, e.X + 1, e.Y))
+            Cell c = junctions[i];
+            if (IsWalkable(map, c.X + 1, c.Y))
             {
-                e.X += 1;
-                enemies[i] = e;
+                c.X += 1;
+                junctions[i] = c;
             }
         }
 
-        Console.WriteLine("오른쪽으로 한 칸씩 이동한 뒤");
-        foreach (Cell e in enemies)
+        Console.WriteLine("오른쪽으로 한 칸씩 들어간 뒤");
+        foreach (Cell c in junctions)
         {
-            Console.WriteLine(e);
+            Console.WriteLine(c);
         }
     }
 }
@@ -188,28 +210,29 @@ class Program
 **예상 출력**
 
 ```text
-적 3마리
-0번 적: (10, 1)
-1번 적: (5, 3)
-2번 적: (7, 3)
-오른쪽으로 한 칸씩 이동한 뒤
-(10, 1)
-(6, 3)
-(8, 3)
+갈림길 3개
+0번 갈림길: (11, 1)
+1번 갈림길: (1, 5)
+2번 갈림길: (13, 5)
+오른쪽으로 한 칸씩 들어간 뒤
+(12, 1)
+(2, 5)
+(13, 5)
 ```
 
 **코드 해석**
-- `FindEnemies`는 Chapter 03의 `FindPlayer`와 같은 두 겹 반복입니다. 다른 점은 찾은 좌표를 `out`이 아니라 `List<Cell>`에 모아 돌려준다는 것과, 여러 개를 찾는다는 것입니다.
-- 위 줄부터 찾으므로 1번 줄의 `(10, 1)`이 0번 적이 됩니다.
-- `Cell e = enemies[i];`로 꺼내고, `e.X += 1;`로 고치고, `enemies[i] = e;`로 다시 넣습니다. 마지막 줄을 빼면 목록 안의 적은 움직이지 않습니다.
-- 0번 적은 오른쪽이 벽이라 `IsWalkable`이 `false`여서 제자리입니다.
-- 읽기만 할 때는 `foreach`가 편합니다. `foreach`의 `e`도 복사본이라 `e.X += 1;`이 컴파일 오류가 나므로, 고칠 때는 인덱스 `for`를 씁니다.
+- `FindJunctions`는 Chapter 03의 `FindPlayer`와 같은 두 겹 반복입니다. 다른 점은 찾은 좌표를 `out`이 아니라 `List<Cell>`에 모아 돌려준다는 것과, 여러 개를 찾는다는 것입니다.
+- `IsWalkable(map, x, y) && CountExits(map, x, y) >= 3`은 벽이 아니면서 갈 수 있는 이웃이 `3`개 이상인 칸만 고릅니다. `(11, 1)`은 왼쪽, 오른쪽, 아래쪽으로 갈 수 있어 갈림길입니다.
+- 위 줄부터 찾으므로 1번 줄의 `(11, 1)`이 0번 갈림길이 됩니다.
+- `Cell c = junctions[i];`로 꺼내고, `c.X += 1;`로 고치고, `junctions[i] = c;`로 다시 넣습니다. 마지막 줄을 빼면 목록 안의 좌표는 바뀌지 않습니다.
+- 2번 갈림길 `(13, 5)`는 오른쪽이 벽이라 `IsWalkable`이 `false`여서 그대로입니다.
+- 읽기만 할 때는 `foreach`가 편합니다. `foreach`의 `c`도 복사본이라 `c.X += 1;`이 컴파일 오류가 나므로, 고칠 때는 인덱스 `for`를 씁니다.
 
 ### 15-3 지우면서 돌 때는 뒤에서부터
 
-적이 쓰러지면 목록에서 빼야 합니다. C# Chapter 20에서 본 `RemoveAt(인덱스)`가 그 자리의 원소를 빼고, 뒤의 원소들을 한 칸씩 앞으로 당깁니다. 이 "당긴다"가 함정입니다. 앞에서부터 돌며 지우면, 지운 자리로 당겨진 다음 원소를 검사하지 않고 건너뜁니다.
+목록에서 조건에 맞는 원소만 골라 빼야 할 때가 있습니다. C# Chapter 20에서 본 `RemoveAt(인덱스)`가 그 자리의 원소를 빼고, 뒤의 원소들을 한 칸씩 앞으로 당깁니다. 이 "당긴다"가 함정입니다. 앞에서부터 돌며 지우면, 지운 자리로 당겨진 다음 원소를 검사하지 않고 건너뜁니다.
 
-적들의 HP 목록 `{ 5, 0, 0, 3, 0 }`에서 HP가 `0` 이하인 적을 모두 빼 봅시다. 아래를 실행해 두 방법의 결과를 비교해 보세요. 한 줄로 보려고 Chapter 14의 `string.Join`을 씁니다.
+숫자 목록 `{ 5, 0, 0, 3, 0 }`에서 `0` 이하인 숫자를 모두 빼 봅시다. 아래를 실행해 두 방법의 결과를 비교해 보세요. 한 줄로 보려고 Chapter 14의 `string.Join`을 씁니다.
 
 ```csharp
 using System;
@@ -263,11 +286,11 @@ class Program
 
 ### 15-4 Queue로 행동 예약하기
 
-전략 게임에서 "오른쪽으로 두 칸 가고, 공격하고, 물약을 마셔라"처럼 명령을 미리 여러 개 넣어 두면, 캐릭터가 한 턴에 하나씩 차례로 해냅니다. 이때 명령은 **넣은 순서대로** 꺼내야 합니다. 마지막 명령부터 하면 엉뚱한 곳에서 물약을 마십니다.
+미로에서 "오른쪽으로 두 칸, 아래로 두 칸"처럼 이동 명령을 미리 여러 개 넣어 두면, 플레이어가 한 턴에 하나씩 차례로 움직입니다. 이때 명령은 **넣은 순서대로** 꺼내야 합니다. 순서가 바뀌면 벽에 막히거나 엉뚱한 칸에 도착합니다.
 
 C# Chapter 20의 **`Queue`**가 바로 이 일을 합니다. `Enqueue`로 뒤에 넣고 `Dequeue`로 앞에서 꺼내는, 먼저 넣은 것이 먼저 나오는 대기열입니다. 여기에 **`Peek()`**을 하나 더 씁니다. 맨 앞의 값을 **꺼내지 않고 보기만** 합니다. 다음 할 일을 화면에 미리 보여 줄 때 씁니다.
 
-아래를 실행해 예약한 네 행동이 넣은 순서대로 한 턴에 하나씩 실행되는지 확인해 보세요.
+아래를 실행해 예약한 네 이동이 넣은 순서대로 한 턴에 하나씩 실행되는지 확인해 보세요. 네 이동은 Chapter 03 미로의 출발 칸 `(1, 1)`에서 `(3, 3)`까지 가는 길입니다.
 
 ```csharp
 using System;
@@ -278,12 +301,12 @@ class Program
     static void Main()
     {
         Queue<string> plan = new Queue<string>();
-        plan.Enqueue("오른쪽으로 이동");
-        plan.Enqueue("오른쪽으로 이동");
-        plan.Enqueue("공격");
-        plan.Enqueue("물약 마시기");
+        plan.Enqueue("오른쪽");
+        plan.Enqueue("오른쪽");
+        plan.Enqueue("아래");
+        plan.Enqueue("아래");
 
-        Console.WriteLine($"예약된 행동 {plan.Count}개, 첫 행동: {plan.Peek()}");
+        Console.WriteLine($"예약된 이동 {plan.Count}개, 첫 이동: {plan.Peek()}");
 
         int turn = 1;
         while (plan.Count > 0)
@@ -299,11 +322,11 @@ class Program
 **예상 출력**
 
 ```text
-예약된 행동 4개, 첫 행동: 오른쪽으로 이동
-1턴: 오른쪽으로 이동 (남은 예약 3개)
-2턴: 오른쪽으로 이동 (남은 예약 2개)
-3턴: 공격 (남은 예약 1개)
-4턴: 물약 마시기 (남은 예약 0개)
+예약된 이동 4개, 첫 이동: 오른쪽
+1턴: 오른쪽 (남은 예약 3개)
+2턴: 오른쪽 (남은 예약 2개)
+3턴: 아래 (남은 예약 1개)
+4턴: 아래 (남은 예약 0개)
 ```
 
 **코드 해석**
@@ -469,19 +492,32 @@ class Program
 
 ## 연습문제
 
-### 1. 금화 목록 만들기
+### 1. 막다른 칸 목록 만들기
 
-15-2의 맵에서 금화 `$`를 모두 찾아 `List<Cell>`에 담고, 개수와 좌표를 출력하세요. 찾은 칸은 바닥 `.`으로 바꿉니다. `FindEnemies`와 같은 모양의 `FindGold` 메서드를 만들고, 출력은 `foreach`로 합니다.
+아래 미로에서 막다른 칸을 모두 찾아 `List<Cell>`에 담고, 개수와 좌표를 출력하세요. 막다른 칸은 벽이 아닌 칸 가운데 갈 수 있는 이웃이 `1`개뿐인 칸입니다. `FindJunctions`와 같은 모양의 `FindDeadEnds` 메서드를 만들고, 출력은 `foreach`로 합니다.
+
+```csharp
+string[] lines =
+{
+    "#########",
+    "#@  #   #",
+    "# # # # #",
+    "# #   # #",
+    "# ##### #",
+    "#   #  G#",
+    "#########"
+};
+```
 
 ```text
-금화 2개
-(9, 2)
-(2, 4)
+막다른 칸 2개
+(3, 5)
+(5, 5)
 ```
 
 <details><summary>정답</summary>
 
-`FindEnemies`의 `'E'`를 `'$'`로 바꾸면 `FindGold`가 됩니다.
+`FindJunctions`의 `>= 3`을 `== 1`로 바꾸면 `FindDeadEnds`가 됩니다.
 
 ```csharp
 using System;
@@ -522,40 +558,75 @@ class Program
         return map;
     }
 
-    static List<Cell> FindGold(char[,] map)
+    static bool IsWalkable(char[,] map, int x, int y)
     {
-        List<Cell> gold = new List<Cell>();
+        if (x < 0 || y < 0 || y >= map.GetLength(0) || x >= map.GetLength(1))
+        {
+            return false;
+        }
+        if (map[y, x] == '#')
+        {
+            return false;
+        }
+        return true;
+    }
+
+    static int CountExits(char[,] map, int x, int y)
+    {
+        int count = 0;
+        if (IsWalkable(map, x + 1, y))
+        {
+            count++;
+        }
+        if (IsWalkable(map, x - 1, y))
+        {
+            count++;
+        }
+        if (IsWalkable(map, x, y + 1))
+        {
+            count++;
+        }
+        if (IsWalkable(map, x, y - 1))
+        {
+            count++;
+        }
+        return count;
+    }
+
+    static List<Cell> FindDeadEnds(char[,] map)
+    {
+        List<Cell> deadEnds = new List<Cell>();
         for (int y = 0; y < map.GetLength(0); y++)
         {
             for (int x = 0; x < map.GetLength(1); x++)
             {
-                if (map[y, x] == '$')
+                if (IsWalkable(map, x, y) && CountExits(map, x, y) == 1)
                 {
-                    gold.Add(new Cell(x, y));
-                    map[y, x] = '.';
+                    deadEnds.Add(new Cell(x, y));
                 }
             }
         }
-        return gold;
+        return deadEnds;
     }
 
     static void Main()
     {
         string[] lines =
         {
-            "############",
-            "#@.....#..E#",
-            "#.###..#.$.#",
-            "#...#E.E...#",
-            "#.$.#....#>#",
-            "############"
+            "#########",
+            "#@  #   #",
+            "# # # # #",
+            "# #   # #",
+            "# ##### #",
+            "#   #  G#",
+            "#########"
         };
 
         char[,] map = LoadMap(lines);
-        List<Cell> gold = FindGold(map);
+        List<Cell> deadEnds = FindDeadEnds(map);
 
-        Console.WriteLine($"금화 {gold.Count}개");
-        foreach (Cell c in gold)
+        Console.WriteLine($"막다른 칸 {deadEnds.Count}개");
+        foreach (Cell c in deadEnds)
         {
             Console.WriteLine(c);
         }
@@ -565,13 +636,13 @@ class Program
 
 </details>
 
-### 2. 쓰러진 적 빼기
+### 2. 0 빼기
 
-적 HP 목록 `{ 3, 0, 7, 0, 0, 2, 0 }`에서 HP가 `0`인 적을 모두 빼고, 남은 HP와 뺀 마릿수를 출력하세요. 인덱스 `for`를 뒤에서부터 돌고, 지울 때마다 세는 변수를 1 올립니다.
+숫자 목록 `{ 3, 0, 7, 0, 0, 2, 0 }`에서 `0`을 모두 빼고, 남은 숫자와 뺀 개수를 출력하세요. 인덱스 `for`를 뒤에서부터 돌고, 지울 때마다 세는 변수를 1 올립니다.
 
 ```text
-남은 적: 3, 7, 2
-쓰러진 적 4마리
+남은 숫자: 3, 7, 2
+뺀 숫자 4개
 ```
 
 <details><summary>정답</summary>
@@ -584,20 +655,20 @@ class Program
 {
     static void Main()
     {
-        List<int> hp = new List<int> { 3, 0, 7, 0, 0, 2, 0 };
+        List<int> numbers = new List<int> { 3, 0, 7, 0, 0, 2, 0 };
         int removed = 0;
 
-        for (int i = hp.Count - 1; i >= 0; i--)
+        for (int i = numbers.Count - 1; i >= 0; i--)
         {
-            if (hp[i] <= 0)
+            if (numbers[i] == 0)
             {
-                hp.RemoveAt(i);
+                numbers.RemoveAt(i);
                 removed++;
             }
         }
 
-        Console.WriteLine("남은 적: " + string.Join(", ", hp));
-        Console.WriteLine($"쓰러진 적 {removed}마리");
+        Console.WriteLine("남은 숫자: " + string.Join(", ", numbers));
+        Console.WriteLine($"뺀 숫자 {removed}개");
     }
 }
 ```

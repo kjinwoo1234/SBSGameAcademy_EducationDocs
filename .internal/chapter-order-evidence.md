@@ -22,7 +22,7 @@ C# 장도 번호 순서로 가르친다. 구조체 첫 소개는 cs 15-1이고, 
 |---|---|---|---|---|
 | 01 순서도·의사코드 | cs 08 | 01-1 | cs 07 | `al1<cs8` |  |
 | 02 시간 복잡도 | cs 08 | 02-2~02-5, 연습 3 | cs 07 | 01장 뒤라 적지 않음 |  |
-| 03 2차원 배열 콘솔 맵 | cs 08 | 03-3부터 메서드를 쓰는 절 | cs 07 | 02장 뒤라 적지 않음 |  |
+| 03 2차원 배열 미로 | cs 08 | 03-3부터 메서드를 쓰는 절 | cs 07 | 02장 뒤라 적지 않음 |  |
 | 04 수학 기초 문제 | cs 08 | 04-5~04-8, 연습 2·3 | cs 07 | 03장 뒤라 적지 않음 |  |
 | 05 재귀 | cs 11 | 05-6, 05-7, 연습 3 | cs 08 | 04장 뒤라 적지 않음 |  |
 | 06 버블·선택·삽입 정렬 | cs 09 | 06-6 | cs 08 | 05장 뒤라 적지 않음 |  |
@@ -36,13 +36,9 @@ C# 장도 번호 순서로 가르친다. 구조체 첫 소개는 cs 15-1이고, 
 | 14 가중치 랜덤, 셔플 | cs 20 | 14-7 | cs 09 | `al14<cs20` |  |
 | 15 List와 Queue | cs 20 | 15-2~15-6, 연습 | 뺄 절 없음 | 14장 뒤라 적지 않음 |  |
 | 16 BFS 최단 경로 | cs 20 | 16-2부터 모든 절 | cs 15 | 15장 뒤라 적지 않음 |  |
-| 17 따라오는 적 | cs 18 | 17-1부터 List를 쓰는 절 | cs 15 | 16장 뒤라 적지 않음 |  |
-| 18 랜덤 워크 던전 | cs 20 | 연습 | cs 18 | 17장 뒤라 적지 않음 |  |
-| 19 스택과 큐 만들기 | cs 20 | 19-1, 19-5, 연습 3 | cs 16 | 18장 뒤라 적지 않음 |  |
-| 20 연결 리스트 | cs 24 | 머리말, 20-2, 20-6 | cs 18 | `al20<cs24` |  |
-| 21 트리와 그래프 | cs 20 | 21-6, 연습 3 | cs 18 | 20장 뒤라 적지 않음 |  |
-| 22 게임 루프, 델타 타임 | cs 27 | 22-1, 22-2, 22-7, 연습 2·3 | cs 23 | `al22<cs27` |  |
-| 23 콘솔 미니 로그라이크 | cs 27 | 23-1, 23-3, 23-7 | cs 20 | `al23<cs27` |  |
+| 17 스택과 큐 만들기 | cs 20 | 17-1, 17-5, 연습 3 | cs 16 | 16장 뒤라 적지 않음 |  |
+| 18 연결 리스트 | cs 24 | 머리말, 18-2, 18-6 | cs 18 | `al18<cs24` |  |
+| 19 트리와 그래프 | cs 20 | 19-6, 연습 3 | cs 18 | 18장 뒤라 적지 않음 |  |
 
 ## 관계
 
@@ -72,24 +68,24 @@ C# 장도 번호 순서로 가르친다. 구조체 첫 소개는 cs 15-1이고, 
 | al 02-2 | 반환값 return | L72 「return count;」 | cs 08-4 | L551 「본문에서 `return 값;`으로 값을 돌려줍니다」 |
 | al 02-3 | 배열을 매개변수로 넘기기 | L125 「static int First(int[] items)」 | cs 08-10 | L1469 「배열을 인자로 넘기면 결과가 다릅니다」 |
 | al 02-3 | out 매개변수 | L174 「C# 과정 Chapter 08의 `out`으로 비교 횟수 `steps`를 함께 돌려받습니다」 | cs 08-12 | L1625 「이럴 때 **`out` 매개변수**를 씁니다」 |
-| al 03-1 | 출력 Console.WriteLine | L47 「Console.WriteLine(line);」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다」 |
-| al 03-2 | 변수, char, 문자열 보간 | L96 「Console.WriteLine($"가로 {width}칸, 세로 {height}줄");」 | cs 02-14 | L886 「이것을 **문자열 보간**이라고 합니다」 |
-| al 03-5 | 단락 평가, 논리 연산자 | L332 「C# 과정 Chapter 04의 단락 평가 덕분에」 | cs 04-10 | L692 「**오른쪽 식을 아예 계산하지 않습니다**」 |
-| al 03-4 | if, if-else | L207 「if (map[y, x] == '@')」 | cs 05-3 | L88 「**`if` 문**은 조건식이 `true`일 때만 정해진 문을 실행합니다」 |
-| al 03-3 | 중첩 for (03-6부터 while (true)와 break도) | L147 「for (int y = 0; y < height; y++)」 | cs 06-13 | L1261 「반복문 안에 반복문이 있는 것을 **중첩 반복문**이라고 합니다」 |
-| al 03-1 | 1차원 배열과 초기화 목록 | L65 「문자열 여섯 개를 담은 배열입니다」 | cs 07-3 | L167 「중괄호 안에 값을 쉼표로 나열한 것을 **초기화 목록**이라고 합니다」 |
-| al 03-1 | foreach | L45 「foreach (string line in lines)」 | cs 07-7 | L399 「값을 처음부터 끝까지 읽기만 할 때는 **`foreach`** 문이 더 간단합니다」 |
-| al 03-2 | 배열 Length | L94 「int height = lines.Length;」 | cs 07-4 | L235 「배열 이름 뒤에 `.Length`를 붙이면 배열의 길이를 얻습니다」 |
-| al 03-3 | 2차원 배열 | L123 「C# 과정 Chapter 07에서 `int[,]`로 배운 2차원 배열입니다」 | cs 07-16 | L1039 「`int[,]`는 "`int`의 2차원 배열"이라는 타입입니다」 |
-| al 03-3 | GetLength | L170 「Console.WriteLine($"세로 {map.GetLength(0)}, 가로 {map.GetLength(1)}");」 | cs 07-17 | L1101 「이때 행과 열의 수는 `GetLength`로 구합니다」 |
-| al 03-5 | IndexOutOfRangeException | L280 「C# 과정 Chapter 07에서 본 `IndexOutOfRangeException`이 나서 프로그램이 멈춥니다」 | cs 07-5 | L331 「`IndexOutOfRangeException`은 "인덱스가 범위를 벗어났다"는 뜻입니다」 |
-| al 03-3 | static 메서드 정의와 호출 | L141 「static char[,] LoadMap(string[] lines)」 | cs 08-2 | L127 「메서드를 만드는 것을 **정의**한다고 하고」 |
-| al 03-3 | 매개변수와 인자 | L169 「char[,] map = LoadMap(lines);」 | cs 08-3 | L355 「메서드 정의의 괄호 안에 선언한 변수를 **매개변수**(parameter)라고 하고」 |
-| al 03-3 | 반환값과 return | L154 「return map;」 | cs 08-4 | L550 「메서드 이름 앞에 `void` 대신 돌려줄 값의 타입을 적습니다」 |
-| al 03-3 | 배열을 메서드에 넘기고 돌려받기 | L188 「`lines[y][x]`를 `map[y, x]`에 한 글자씩 옮깁니다」 | cs 08-10 | L1469 「메서드 안에서 배열의 요소를 바꾸면 호출한 쪽의 배열도 바뀝니다」 |
-| al 03-4 | out 매개변수 | L274 「`FindPlayer`는 C# 과정 Chapter 08의 `out`으로 좌표 두 개를 돌려줍니다」 | cs 08-12 | L1625 「이럴 때 **`out` 매개변수**를 씁니다」 |
-| al 03-5 | return으로 일찍 끝내기 | L289 「return false;」 | cs 08-6 | L961 「**메서드를 그 자리에서 끝내는** 일을 합니다」 |
-| al 03 연습 | 연습 1의 GetLength 두 겹 for | L647 「for (int y = 0; y < map.GetLength(0); y++)」 | cs 07-17 | L1109 「`GetLength`의 괄호 안 숫자는 몇 번째 차원인지를 뜻합니다」 |
+| al 03-1 | 출력 Console.WriteLine | L48 「Console.WriteLine(line);」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다」 |
+| al 03-2 | 변수, char, 문자열 보간 | L103 「Console.WriteLine($"가로 {width}칸, 세로 {height}줄");」 | cs 02-14 | L886 「이것을 **문자열 보간**이라고 합니다」 |
+| al 03-5 | 단락 평가, 논리 연산자 | L456 「C# 과정 Chapter 04의 단락 평가 덕분에」 | cs 04-10 | L692 「**오른쪽 식을 아예 계산하지 않습니다**」 |
+| al 03-4 | if, if-else | L315 「if (map[y, x] == '@')」 | cs 05-3 | L88 「**`if` 문**은 조건식이 `true`일 때만 정해진 문을 실행합니다」 |
+| al 03-3 | 중첩 for (03-6부터 while (true)와 break도) | L154 「for (int y = 0; y < height; y++)」 | cs 06-13 | L1261 「반복문 안에 반복문이 있는 것을 **중첩 반복문**이라고 합니다」 |
+| al 03-1 | 1차원 배열과 초기화 목록 | L69 「문자열 아홉 개를 담은 배열입니다」 | cs 07-3 | L167 「중괄호 안에 값을 쉼표로 나열한 것을 **초기화 목록**이라고 합니다」 |
+| al 03-1 | foreach | L46 「foreach (string line in lines)」 | cs 07-7 | L399 「값을 처음부터 끝까지 읽기만 할 때는 **`foreach`** 문이 더 간단합니다」 |
+| al 03-2 | 배열 Length | L101 「int height = lines.Length;」 | cs 07-4 | L235 「배열 이름 뒤에 `.Length`를 붙이면 배열의 길이를 얻습니다」 |
+| al 03-3 | 2차원 배열 | L130 「C# 과정 Chapter 07에서 `int[,]`로 배운 2차원 배열입니다」 | cs 07-16 | L1039 「`int[,]`는 "`int`의 2차원 배열"이라는 타입입니다」 |
+| al 03-3 | GetLength | L180 「Console.WriteLine($"세로 {map.GetLength(0)}, 가로 {map.GetLength(1)}");」 | cs 07-17 | L1101 「이때 행과 열의 수는 `GetLength`로 구합니다」 |
+| al 03-5 | IndexOutOfRangeException | L401 「C# 과정 Chapter 07에서 본 `IndexOutOfRangeException`이 나서 프로그램이 멈춥니다」 | cs 07-5 | L331 「`IndexOutOfRangeException`은 "인덱스가 범위를 벗어났다"는 뜻입니다」 |
+| al 03-3 | static 메서드 정의와 호출 | L148 「static char[,] LoadMap(string[] lines)」 | cs 08-2 | L127 「메서드를 만드는 것을 **정의**한다고 하고」 |
+| al 03-3 | 매개변수와 인자 | L179 「char[,] map = LoadMap(lines);」 | cs 08-3 | L355 「메서드 정의의 괄호 안에 선언한 변수를 **매개변수**(parameter)라고 하고」 |
+| al 03-3 | 반환값과 return | L161 「return map;」 | cs 08-4 | L550 「메서드 이름 앞에 `void` 대신 돌려줄 값의 타입을 적습니다」 |
+| al 03-3 | 배열을 메서드에 넘기고 돌려받기 | L198 「`lines[y][x]`를 `map[y, x]`에 한 글자씩 옮깁니다」 | cs 08-10 | L1469 「메서드 안에서 배열의 요소를 바꾸면 호출한 쪽의 배열도 바뀝니다」 |
+| al 03-4 | out 매개변수 | L395 「`FindPlayer`는 C# 과정 Chapter 08의 `out`으로 좌표 두 개를 돌려줍니다」 | cs 08-12 | L1625 「이럴 때 **`out` 매개변수**를 씁니다」 |
+| al 03-5 | return으로 일찍 끝내기 | L410 「return false;」 | cs 08-6 | L961 「**메서드를 그 자리에서 끝내는** 일을 합니다」 |
+| al 03 연습 | 연습 1의 GetLength 두 겹 for | L241 「for (int y = 0; y < map.GetLength(0); y++)」 | cs 07-17 | L1109 「`GetLength`의 괄호 안 숫자는 몇 번째 차원인지를 뜻합니다」 |
 | al 08-1 | 출력 Console.WriteLine | L50 「Console.WriteLine($"플레이어 위치: {player}");」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다」 |
 | al 08-1 | 문자열 보간 | L50 「Console.WriteLine($"플레이어 위치: {player}");」 | cs 02-14 | L886 「문자열 앞에 `$`를 붙이면 문자열 안의 `{ }` 자리에 변수 값을 넣을 수 있습니다」 |
 | al 08-4 | 형 변환 캐스트 (float) | L200 「C# 과정 Chapter 04의 형 변환 `(float)`을 앞에 붙입니다」 | cs 04-13 | L972 「`(float)`로 바꾼 `pi`는 `float`가 담을 수 있는 자리까지만 남아」 |
@@ -208,47 +204,32 @@ C# 장도 번호 순서로 가르친다. 구조체 첫 소개는 cs 15-1이고, 
 | al 07-3 | 비교 연산자 (연습 1번의 문자열 `==` 포함) | L139 「if (distance <= DetectRange) { return MonsterState.Chase; }」 | cs 04-8 | L521 「**비교 연산자**는 두 값을 비교해 결과를 `bool` 값」 |
 | al 07-1 | 변수, bool, 문자열 보간, const | L44 「Console.WriteLine($"지금 상태: {state}");」 | cs 02-14 | L886 「문자열 앞에 `$`를 붙이면 문자열 안의 `{ }` 자리에 변수 값을 넣을 수 있습니다.」 |
 | al 07-1 | Console.WriteLine 출력 | L52 「Console.WriteLine("가만히 서 있다");」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다.」 |
-| al 22-1 | 출력 Console.WriteLine | L42 「Console.WriteLine($"{frame}프레임: x={x}");」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다」 |
-| al 22-1 | 변수·자료형, 문자열 보간 | L42 「Console.WriteLine($"{frame}프레임: x={x}");」 | cs 02-14 | L886 「문자열 앞에 `$`를 붙이면 문자열 안의 `{ }` 자리에 변수 값을 넣을 수 있습니다」 |
-| al 22-5 | 정수 나눗셈, 캐스트, 논리 연산자 | L256 「`1 / fps`라고 쓰면 C# Chapter 04의 정수 나눗셈이 되어 `0`이 됩니다」 | cs 04-3 | L134 「피연산자가 둘 다 정수이면 결과도 정수입니다」 |
-| al 22-2 | 조건문 if | L89 「if (Console.KeyAvailable)」 | cs 05-3 | L88 「**`if` 문**은 조건식이 `true`일 때만 정해진 문을 실행합니다」 |
-| al 22-1 | 반복문 for, while | L34 「for (int frame = 1; frame <= 5; frame++)」 | cs 06-1 | L51 「**반복문**은 같은 문을 조건이 참인 동안 되풀이해서 실행하는 문입니다」 |
-| al 22-4 | static 메서드 정의 | L185 「static float MoveOneSecond(int fps)」 | cs 08-2 | L127 「메서드를 만드는 것을 **정의**한다고 하고」 |
-| al 22-4 | 매개변수 | L185 「static float MoveOneSecond(int fps)」 | cs 08-3 | L355 「메서드 정의의 괄호 안에 선언한 변수를 **매개변수**(parameter)라고 하고」 |
-| al 22-4 | 반환값 | L185 「static float MoveOneSecond(int fps)」 | cs 08-4 | L550 「메서드 이름 앞에 `void` 대신 돌려줄 값의 타입을 적습니다」 |
-| al 22-1 | Thread.Sleep | L63 「`Thread.Sleep(100)`은 C# Chapter 27에서 본 대로 0.1초 쉽니다」 | cs 23-1 | L18 「는 지정한 시간 동안 프로그램을 그 자리에 세워 두는 메서드입니다」 |
-| al 22-2 | Console.KeyAvailable | L69 「C# Chapter 27에서 쓴 **`Console.KeyAvailable`**이 그 질문에 답합니다」 | cs 27-5 | L298 「은 지금 읽을 수 있는 키가 있는지를 알려 주는 `bool` 프로퍼티입니다」 |
-| al 22-2 | Console.ReadKey, ConsoleKey | L91 「ConsoleKey key = Console.ReadKey(true).Key;」 | cs 27-4 | L221 「**`Console.ReadKey(true)`**는 키보드의 키 하나를 읽습니다」 |
-| al 22-2 | Console.SetCursorPosition | L122 「그리기는 C# Chapter 27처럼 `Console.SetCursorPosition(0, 0)`으로 같은 자리에 덮어씁니다」 | cs 27-2 | L84 「**`Console.SetCursorPosition(x, y)`**는 커서를 원하는 칸으로 옮깁니다」 |
-| al 22-2 | Console.CursorVisible | L81 「Console.CursorVisible = false;」 | cs 27-2 | L145 「**`Console.CursorVisible = false;`**는 깜빡이는 커서를 숨깁니다」 |
-| al 22-2 | Console.Clear | L82 「Console.Clear();」 | cs 27-3 | L212 「첫 문장이 1초 동안 보이다가 `Console.Clear()`로 사라지고」 |
-| al 22 연습 | ConsoleKey.Spacebar | L546 「`ConsoleKey.Spacebar`는 C# Chapter 27에서 본 `Space` 키 이름입니다」 | cs 27-4 | L232 「`ConsoleKey.Spacebar`, `ConsoleKey.Enter`」 |
-| al 15-1 | 출력 Console.WriteLine | L44 「Console.WriteLine($"플레이어 {player}, 계단 {stairs}");」 | cs 01-4 | L131 「Console.WriteLine("Hello, World!");」 |
+| al 15-1 | 출력 Console.WriteLine | L44 「Console.WriteLine($"플레이어 {player}, 도착 {goal}");」 | cs 01-4 | L131 「Console.WriteLine("Hello, World!");」 |
 | al 15-1 | 문자열 보간 | L34 「return $"({X}, {Y})";」 | cs 02-14 | L886 「문자열 앞에 `$`를 붙이면 문자열 안의 `{ }` 자리에 변수 값을 넣을 수 있습니다」 |
-| al 15-1 | 논리 연산자 && | L50 「bool same = player.X == stairs.X && player.Y == stairs.Y;」 | cs 04-9 | L617 「**논리 연산자**는 `bool` 값을 묶거나 뒤집어 새 `bool` 값을 만듭니다」 |
-| al 15-2 | if | L138 「if (map[y, x] == 'E')」 | cs 05-3 | L88 「**`if` 문**은 조건식이 `true`일 때만 정해진 문을 실행합니다」 |
-| al 15-2 | for | L164 「for (int i = 0; i < enemies.Count; i++)」 | cs 06-6 | L390 「**`for`**는 준비, 검사, 변화를 괄호 안 세 칸에 모아 적는 반복문입니다」 |
-| al 15-2 | 1차원 배열 초기화 목록 | L150 「string[] lines =」 | cs 07-3 | L167 「중괄호 안에 값을 쉼표로 나열한 것을 **초기화 목록**이라고 합니다」 |
-| al 15-2 | foreach | L180 「foreach (Cell e in enemies)」 | cs 07-7 | L399 「값을 처음부터 끝까지 읽기만 할 때는 **`foreach`** 문이 더 간단합니다」 |
-| al 15-2 | static 메서드 정의와 반환 | L131 「static List<Cell> FindEnemies(char[,] map)」 | cs 08-4 | L550 「메서드 이름 앞에 `void` 대신 돌려줄 값의 타입을 적습니다」 |
+| al 15-1 | 논리 연산자 && | L50 「bool same = player.X == goal.X && player.Y == goal.Y;」 | cs 04-9 | L617 「**논리 연산자**는 `bool` 값을 묶거나 뒤집어 새 `bool` 값을 만듭니다」 |
+| al 15-2 | if | L122 「if (map[y, x] == '#')」 | cs 05-3 | L88 「**`if` 문**은 조건식이 `true`일 때만 정해진 문을 실행합니다」 |
+| al 15-2 | for | L186 「for (int i = 0; i < junctions.Count; i++)」 | cs 06-6 | L390 「**`for`**는 준비, 검사, 변화를 괄호 안 세 칸에 모아 적는 반복문입니다」 |
+| al 15-2 | 1차원 배열 초기화 목록 | L169 「string[] lines =」 | cs 07-3 | L167 「중괄호 안에 값을 쉼표로 나열한 것을 **초기화 목록**이라고 합니다」 |
+| al 15-2 | foreach | L202 「foreach (Cell c in junctions)」 | cs 07-7 | L399 「값을 처음부터 끝까지 읽기만 할 때는 **`foreach`** 문이 더 간단합니다」 |
+| al 15-2 | static 메서드 정의와 반환 | L151 「static List<Cell> FindJunctions(char[,] map)」 | cs 08-4 | L550 「메서드 이름 앞에 `void` 대신 돌려줄 값의 타입을 적습니다」 |
 | al 15-1 | override ToString | L32 「public override string ToString()」 | cs 13-7 | L631 「그래서 `ToString()`을 재정의하면 객체를 바로 출력할 수 있습니다」 |
 | al 15-1 | struct | L21 「struct Cell」 | cs 15-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
 | al 15-1 | struct 생성자 | L26 「public Cell(int x, int y)」 | cs 15-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
 | al 15-1 | struct 대입은 값 복사, 본문이 C# 30장을 지목 | L66 「C# Chapter 15에서 본 대로 `next.X`를 바꿔도 `player`는 그대로입니다」 | cs 15-3 | L159 「`struct` 변수를 다른 변수에 대입하면 필드 전체가 복사됩니다」 |
-| al 15-2 | List<T>와 Add | L133 「List<Cell> enemies = new List<Cell>();」 | cs 18-11 | L854 「리스트는 요소를 넣을 때마다 저절로 늘어나는 배열입니다」 |
-| al 15-2 | List 안 struct 요소 수정 CS1612, 본문이 C# 25장을 지목 | L75 「C# Chapter 20에서 본 대로 `List`의 `enemies[i]`는 **복사본**을 돌려주므로」 | cs 20-16 | L1329 「`get`이 복사본을 돌려주므로 `list[0].X = 7;`은 CS1612 오류가 납니다」 |
-| al 15-3 | List<T>.RemoveAt | L227 「wrong.RemoveAt(i);」 | cs 18-12 | L944 「그 인덱스의 요소를 뺌, 뒤 요소는 한 칸씩 당겨짐」 |
-| al 15-3 | 컬렉션 이니셜라이저, 본문이 C# 25장을 지목 | L253 「C# Chapter 20에서 본 것처럼 만들면서 값을 채우는 모양입니다」 | cs 20-2 | L72 「이렇게 만들면서 요소를 넣는 문법을 **컬렉션 이니셜라이저**라고 합니다」 |
-| al 15-4 | Queue<T>, Enqueue, Dequeue, 본문이 C# 25장을 지목 | L268 「C# Chapter 20의 **`Queue`**가 바로 이 일을 합니다」 | cs 20-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
-| al 15-4 | while | L289 「while (plan.Count > 0)」 | cs 06-3 | L76 「**`while`**은 조건식이 참인 동안 블록을 되풀이하는 반복문입니다」 |
-| al 15-5 | Queue<T> | L334 「Queue<char> buffer = new Queue<char>();」 | cs 20-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
-| al 15-6 | Queue<T>에 struct 담기 | L420 「Queue<Cell> cells = new Queue<Cell>();」 | cs 20-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
-| al 15-6 | struct 생성자 | L423 「cells.Enqueue(new Cell(0, 0));」 | cs 15-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
-| al 15-6 | Stack<T>, 본문이 C# 25장을 지목 | L461 「같은 코드에서 `Queue`를 C# Chapter 20의 `Stack`으로 바꾸면 결과가 완전히 달라집니다」 | cs 20-8 | L598 「이 모양을 프로그램으로 옮긴 컬렉션이 **스택**, `Stack<T>`입니다」 |
-| al 15 연습 | struct 생성자 | L495 「public Cell(int x, int y)」 | cs 15-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
-| al 15 연습 | List<T>와 Add | L527 「List<Cell> gold = new List<Cell>();」 | cs 18-11 | L854 「리스트는 요소를 넣을 때마다 저절로 늘어나는 배열입니다」 |
-| al 15 연습 | 컬렉션 이니셜라이저 | L587 「List<int> hp = new List<int> { 3, 0, 7, 0, 0, 2, 0 };」 | cs 20-2 | L72 「이렇게 만들면서 요소를 넣는 문법을 **컬렉션 이니셜라이저**라고 합니다」 |
-| al 15 연습 | Queue<T> | L631 「Queue<char> buffer = new Queue<char>();」 | cs 20-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
+| al 15-2 | List<T>와 Add | L153 「List<Cell> junctions = new List<Cell>();」 | cs 18-11 | L854 「리스트는 요소를 넣을 때마다 저절로 늘어나는 배열입니다」 |
+| al 15-2 | List 안 struct 요소 수정 CS1612, 본문이 C# 25장을 지목 | L73 「C# Chapter 20에서 본 대로 `List`의 `junctions[i]`는 **복사본**을 돌려주므로」 | cs 20-16 | L1329 「`get`이 복사본을 돌려주므로 `list[0].X = 7;`은 CS1612 오류가 납니다」 |
+| al 15-3 | List<T>.RemoveAt | L250 「wrong.RemoveAt(i);」 | cs 18-12 | L944 「그 인덱스의 요소를 뺌, 뒤 요소는 한 칸씩 당겨짐」 |
+| al 15-3 | 컬렉션 이니셜라이저, 본문이 C# 25장을 지목 | L276 「C# Chapter 20에서 본 것처럼 만들면서 값을 채우는 모양입니다」 | cs 20-2 | L72 「이렇게 만들면서 요소를 넣는 문법을 **컬렉션 이니셜라이저**라고 합니다」 |
+| al 15-4 | Queue<T>, Enqueue, Dequeue, 본문이 C# 25장을 지목 | L291 「C# Chapter 20의 **`Queue`**가 바로 이 일을 합니다」 | cs 20-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
+| al 15-4 | while | L312 「while (plan.Count > 0)」 | cs 06-3 | L76 「**`while`**은 조건식이 참인 동안 블록을 되풀이하는 반복문입니다」 |
+| al 15-5 | Queue<T> | L357 「Queue<char> buffer = new Queue<char>();」 | cs 20-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
+| al 15-6 | Queue<T>에 struct 담기 | L443 「Queue<Cell> cells = new Queue<Cell>();」 | cs 20-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
+| al 15-6 | struct 생성자 | L446 「cells.Enqueue(new Cell(0, 0));」 | cs 15-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 15-6 | Stack<T>, 본문이 C# 25장을 지목 | L484 「같은 코드에서 `Queue`를 C# Chapter 20의 `Stack`으로 바꾸면 결과가 완전히 달라집니다」 | cs 20-8 | L598 「이 모양을 프로그램으로 옮긴 컬렉션이 **스택**, `Stack<T>`입니다」 |
+| al 15 연습 | struct 생성자 | L26 「public Cell(int x, int y)」 | cs 15-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 15 연습 | List<T>와 Add | L598 「List<Cell> deadEnds = new List<Cell>();」 | cs 18-11 | L854 「리스트는 요소를 넣을 때마다 저절로 늘어나는 배열입니다」 |
+| al 15 연습 | 컬렉션 이니셜라이저 | L658 「List<int> numbers = new List<int> { 3, 0, 7, 0, 0, 2, 0 };」 | cs 20-2 | L72 「이렇게 만들면서 요소를 넣는 문법을 **컬렉션 이니셜라이저**라고 합니다」 |
+| al 15 연습 | Queue<T> | L357 「Queue<char> buffer = new Queue<char>();」 | cs 20-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
 | al 16-1 | Console.WriteLine 출력 | L92 「Console.WriteLine($"{c}의 이웃");」 | cs 01-6 | L253 「### 01-6 `Console.WriteLine`」 |
 | al 16-1 | 문자열 보간 | L97 「갈 수 있나? {IsWalkable(map, nx, ny)}");」 | cs 02-14 | L886 「문자열 앞에 `$`를 붙이면 문자열 안의 `{ }` 자리에 변수 값을 넣을 수 있습니다.」 |
 | al 16-3 | 단락 평가 | L276 「C# Chapter 04의 단락 평가 덕분에, 맵 밖이면 `IsWalkable`이 `false`로 끝나」 | cs 04-10 | L692 「왼쪽만 보고 결과가 정해지면 계산을 거기서 끊는다는 뜻으로 이것을 **단락 평가**라고 합니다.」 |
@@ -258,91 +239,19 @@ C# 장도 번호 순서로 가르친다. 구조체 첫 소개는 cs 15-1이고, 
 | al 16-1 | 문자열에서 인덱스로 글자 꺼내기 | L60 「map[y, x] = lines[y][x];」 | cs 07-13 | L834 「그래서 배열처럼 `[인덱스]`로 문자 하나를 꺼낼 수 있고」 |
 | al 16-1 | 2차원 배열 | L54 「char[,] map = new char[height, width];」 | cs 07-16 | L1039 「`int[,]`는 "`int`의 2차원 배열"이라는 타입입니다.」 |
 | al 16-1 | GetLength | L68 「y >= map.GetLength(0)」 | cs 07-17 | L1101 「이때 행과 열의 수는 `GetLength`로 구합니다.」 |
-| al 16-5 | foreach | L467 「foreach (Cell c in path)」 | cs 07-7 | L399 「값을 처음부터 끝까지 읽기만 할 때는 **`foreach`** 문이 더 간단합니다.」 |
+| al 16-5 | foreach | L474 「foreach (Cell c in path)」 | cs 07-7 | L399 「값을 처음부터 끝까지 읽기만 할 때는 **`foreach`** 문이 더 간단합니다.」 |
 | al 16-1 | 메서드 매개변수 | L66 「static bool IsWalkable(char[,] map, int x, int y)」 | cs 08-3 | L355 「메서드 정의의 괄호 안에 선언한 변수를 **매개변수**(parameter)라고 하고」 |
 | al 16-1 | 반환형과 return | L63 「        return map;」 | cs 08-4 | L551 「본문에서 `return 값;`으로 값을 돌려줍니다.」 |
-| al 16-5 | 배열을 메서드에 넘기면 호출한 쪽도 바뀜 | L485 「배열은 참조로 넘어가므로 `Bfs`가 채운 내용이 `Main`의 `parent`에 남습니다.」 | cs 08-10 | L1469 「메서드 안에서 배열의 요소를 바꾸면 호출한 쪽의 배열도 바뀝니다.」 |
+| al 16-5 | 배열을 메서드에 넘기면 호출한 쪽도 바뀜 | L492 「배열은 참조로 넘어가므로 `Bfs`가 채운 내용이 `Main`의 `parent`에 남습니다.」 | cs 08-10 | L1469 「메서드 안에서 배열의 요소를 바꾸면 호출한 쪽의 배열도 바뀝니다.」 |
 | al 16-1 | static 필드 | L23 「`Program` 안, 메서드 밖에 C# Chapter 11의 `static` 필드로 둡니다.」 | cs 11-2 | L101 「필드 선언 앞에 `static`을 붙이면 그 필드는 객체가 아니라 클래스에 하나만 생깁니다.」 |
 | al 16-1 | ToString 재정의 | L39 「public override string ToString()」 | cs 13-7 | L631 「`ToString()`은 `object`에 `virtual`로 정의되어 있고」 |
-| al 16-5 | List<T>, Count | L429 「List<Cell> path = new List<Cell>();」 | cs 18-11 | L854 「가장 많이 쓰는 것이 **리스트** `List<T>`입니다.」 |
-| al 16-5 | List의 Insert(0, 값) | L438 「path.Insert(0, c);」 | cs 18-12 | L943 「그 인덱스에 값을 끼워 넣음, 뒤 요소는 한 칸씩 밀림」 |
+| al 16-5 | List<T>, Count | L436 「List<Cell> path = new List<Cell>();」 | cs 18-11 | L854 「가장 많이 쓰는 것이 **리스트** `List<T>`입니다.」 |
+| al 16-5 | List의 Insert(0, 값) | L445 「path.Insert(0, c);」 | cs 18-12 | L943 「그 인덱스에 값을 끼워 넣음, 뒤 요소는 한 칸씩 밀림」 |
 | al 16-1 | struct | L28 「struct Cell」 | cs 15-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
 | al 16-2 | Queue<T>, Enqueue, Dequeue, Count | L153 「Queue<Cell> cells = new Queue<Cell>();」 | cs 20-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다.」 |
 | al 16-1 | struct의 생성자 | L33 「public Cell(int x, int y)」 | cs 15-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다.」 |
 | al 16-1 | struct의 ToString 재정의 | L41 「return $"({X}, {Y})";」 | cs 15-2 | L107 「Chapter 13에서 `class`에 하던 대로 `public override string ToString()`을 만들어」 |
-| al 16-5 | struct 배열 | L459 「Cell[,] parent = new Cell[map.GetLength(0), map.GetLength(1)];」 | cs 15-9 | L638 「배열의 요소 `arr[0]`은 배열 안의 칸, 곧 변수 그 자체입니다.」 |
-| al 17-1 | 콘솔 출력 Console.WriteLine | L89 「Console.WriteLine();」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다」 |
-| al 17-1 | 변수, 문자열 보간 | L117 「Console.WriteLine($"턴 {turn}  적 {enemies.Count}마리  Esc로 끝내기");」 | cs 02-14 | L886 「문자열 앞에 `$`를 붙이면 문자열 안의 `{ }` 자리에 변수 값을 넣을 수 있습니다」 |
-| al 17 연습 | 나머지 연산 % | L569 「나머지 연산 `%`는 C# Chapter 04에서 배웠습니다」 | cs 04-4 | L232 「`%`는 나눗셈의 **나머지**를 구하는 연산자입니다」 |
-| al 17-1 | 조건문 if, else if | L25 「if (map[y, x] == target)」 | cs 05-3 | L88 「**`if` 문**은 조건식이 `true`일 때만 정해진 문을 실행합니다」 |
-| al 17-4 | 반복문 for, while (true), break, continue | L385 「반복 안의 `continue`는 C# Chapter 06에서 본 대로 그 이웃을 건너뛰고 다음 방향으로 넘어갑니다」 | cs 06-11 | L1023 「**`continue`**는 이번 회차의 남은 본문을 건너뛰고 다음 회차로 넘어가는 문입니다」 |
-| al 17-1 | 1차원 배열 초기화 목록 | L95 「string[] lines =」 | cs 07-3 | L167 「넣을 값을 미리 알고 있다면 배열을 만들면서 값을 한꺼번에 넣을 수 있습니다」 |
-| al 17-3 | foreach | L280 「foreach (Cell e in enemies)」 | cs 07-7 | L399 「값을 처음부터 끝까지 읽기만 할 때는 **`foreach`** 문이 더 간단합니다」 |
-| al 17-1 | 2차원 배열 | L108 「char[,] map = LoadMap(lines);」 | cs 07-16 | L1039 「`int[,]`는 "`int`의 2차원 배열"이라는 타입입니다」 |
-| al 17-1 | 2차원 배열 GetLength | L21 「for (int y = 0; y < map.GetLength(0); y++)」 | cs 07-17 | L1101 「이때 행과 열의 수는 `GetLength`로 구합니다」 |
-| al 17-1 | static 메서드 정의와 호출 | L51 「static bool SameCell(Cell a, Cell b)」 | cs 08-2 | L127 「메서드를 만드는 것을 **정의**한다고 하고」 |
-| al 17-1 | 매개변수 | L56 「static int EnemyIndexAt(List<Cell> enemies, Cell c)」 | cs 08-3 | L355 「메서드 정의의 괄호 안에 선언한 변수를 **매개변수**(parameter)라고 하고」 |
-| al 17-1 | 반환값 return | L53 「return a.X == b.X && a.Y == b.Y;」 | cs 08-4 | L551 「본문에서 `return 값;`으로 값을 돌려줍니다」 |
-| al 17-4 | static 필드 | L322 「Cell n = new Cell(e.X + DirX[d], e.Y + DirY[d]);」 | cs 11-2 | L101 「필드 선언 앞에 `static`을 붙이면 그 필드는 객체가 아니라 클래스에 하나만 생깁니다」 |
-| al 17-2 | ToString 재정의한 값의 보간 출력 | L210 「Console.WriteLine($"{turn}턴: 적 {enemy}");」 | cs 13-7 | L701 「`ToString()`을 재정의할 때는 반드시 `public override string ToString()`으로 적습니다」 |
-| al 17-1 | List<T> 생성, Add, Count, 인덱스 | L36 「List<Cell> enemies = new List<Cell>();」 | cs 18-11 | L854 「리스트는 요소를 넣을 때마다 저절로 늘어나는 배열입니다」 |
-| al 17-2 | struct 값 복사 | L244 「`Cell`은 값 복사이기 때문입니다」 | cs 15-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
-| al 17-1 | 생성자가 있는 struct | L27 「return new Cell(x, y);」 | cs 15-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
-| al 17-2 | struct를 메서드에 넘기면 복사본 | L244 「로 받아야 적이 움직입니다」 | cs 15-5 | L320 「`struct`를 메서드의 인자로 넘기면 매개변수에 복사본이 들어갑니다」 |
-| al 18-1 | 출력 Console.Write, Console.WriteLine | L42 「Console.Write(map[y, x]);」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다.」 |
-| al 18-3 | float와 f 리터럴, 문자열 보간 | L149 「float floorRatio = 0.4f;」 | cs 02-6 | L378 「`float` 리터럴은 숫자 뒤에 `f`를 붙입니다.」 |
-| al 18-3 | 캐스트 (int) | L201 「`(int)`는 C# Chapter 04의 캐스트로, `89.6`에서 소수 부분을 버립니다.」 | cs 04-3 | L139 「값 앞에 괄호로 타입 이름을 적으면 그 값을 그 타입으로 바꿉니다. 이것을 **캐스트**라고 합니다.」 |
-| al 18-2 | if와 논리 연산자로 합친 조건 | L103 「if (nx >= 1 && nx <= width - 2 && ny >= 1 && ny <= height - 2)」 | cs 05-3 | L88 「**`if` 문**은 조건식이 `true`일 때만 정해진 문을 실행합니다.」 |
-| al 18-1 | 중첩 for, 15-3부터 while | L28 「for (int x = 0; x < width; x++)」 | cs 06-13 | L1261 「반복문 안에 반복문이 있는 것을 **중첩 반복문**이라고 합니다.」 |
-| al 18-1 | 2차원 배열 | L25 「char[,] map = new char[height, width];」 | cs 07-16 | L1039 「`int[,]`는 "`int`의 2차원 배열"이라는 타입입니다.」 |
-| al 18-1 | GetLength | L38 「for (int y = 0; y < map.GetLength(0); y++)」 | cs 07-17 | L1101 「이때 행과 열의 수는 `GetLength`로 구합니다.」 |
-| al 18-2 | 1차원 배열 인덱스 | L101 「int nx = walker.X + DirX[d];」 | cs 07-4 | L233 「**인덱스**는 0부터 시작합니다.」 |
-| al 18 연습 | 배열 초기화 목록 | L522 「static int[] DirX = { 0, 0, -1, 1 };」 | cs 07-3 | L167 「중괄호 안에 값을 쉼표로 나열한 것을 **초기화 목록**이라고 합니다.」 |
-| al 18-1 | static 메서드 정의와 호출 | L36 「static void PrintMap(char[,] map)」 | cs 08-2 | L127 「메서드를 만드는 것을 **정의**한다고 하고, 만든 메서드를 이름으로 불러 실행하는 것을 **호출**한다고 합니다.」 |
-| al 18-1 | 매개변수 | L23 「static char[,] FillWalls(int width, int height)」 | cs 08-3 | L355 「메서드 정의의 괄호 안에 선언한 변수를 **매개변수**(parameter)라고 하고」 |
-| al 18-1 | 반환값과 return | L33 「return map;」 | cs 08-4 | L550 「메서드 이름 앞에 `void` 대신 돌려줄 값의 타입을 적습니다.」 |
-| al 18-1 | 배열을 메서드에 넘기고 돌려받기 | L50 「char[,] map = FillWalls(12, 5);」 | cs 08-10 | L1469 「메서드 안에서 배열의 요소를 바꾸면 호출한 쪽의 배열도 바뀝니다.」 |
-| al 18-2 | new로 객체 만들기, 객체의 메서드 호출 | L93 「Random random = new Random(1);」 | cs 09-2 | L143 「`new 클래스이름()`으로 만든 실물을 **객체**라고 합니다.」 |
-| al 18-2 | static 필드 | L85 「`Program` 맨 위에 `DirX`, `DirY`를 넣은 뒤」 | cs 11-2 | L101 「필드 선언 앞에 `static`을 붙이면 그 필드는 객체가 아니라 클래스에 하나만 생깁니다.」 |
-| al 18 연습 | ToString 재정의 | L514 「public override string ToString()」 | cs 13-7 | L631 「그래서 `ToString()`을 재정의하면 객체를 바로 출력할 수 있습니다.」 |
-| al 18-5 | List<T>, Add, Count, 인덱스 | L318 「List<Cell> cells = new List<Cell>();」 | cs 18-11 | L854 「리스트는 요소를 넣을 때마다 저절로 늘어나는 배열입니다.」 |
-| al 18-5 | using System.Collections.Generic | L313 「18-4 코드의 맨 위에 `using System.Collections.Generic;`을 더하고」 | cs 18-11 | L856 「맨 위에 `using System.Collections.Generic;`을 적습니다.」 |
-| al 18-5 | RemoveAt | L336 「freeCells.RemoveAt(index);」 | cs 18-12 | L1003 「`RemoveAt(2)`는 그때 2번에 있던 `방패`를 뺐습니다.」 |
-| al 18-2 | Random, Next, 시드를 넣은 Random | L100 「int d = random.Next(4);」 | cs 27-7 | L472 「C#에서는 **`Random`** 클래스의 객체를 만들고 **`Next`** 메서드로 난수를 받습니다.」 |
-| al 18 연습 | Queue<T>, Enqueue, Dequeue | L879 「Queue<Cell> queue = new Queue<Cell>();」 | cs 20-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다.」 |
-| al 18-2 | 생성자가 있는 struct | L95 「Cell walker = new Cell(width / 2, height / 2);」 | cs 15-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다.」 |
-| al 18 연습 | struct 정의 | L508 「public Cell(int x, int y)」 | cs 15-1 | L19 「만드는 모양도 거의 같고, 맨 앞의 예약어만 `struct`입니다.」 |
-| al 23-3 | 출력 Console.WriteLine, Console.Write | L229 「Console.WriteLine();」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다」 |
-| al 23-1 | const, 자료형 int·float·bool·char·string, 문자열 보간 | L74 「const int Width = 40;」 | cs 02-11 | L680 「자료형 앞에 `const`를 붙이면 값을 바꿀 수 없는 **상수**가 됩니다」 |
-| al 23-3 | 비교·논리 연산자, 복합 대입, 증감 | L193 「return a.X == b.X && a.Y == b.Y;」 | cs 04-9 | L617 「**논리 연산자**는 `bool` 값을 묶거나 뒤집어 새 `bool` 값을 만듭니다」 |
-| al 23-2 | if, else if, else, switch | L164 「if (dist[c.Y, c.X] < SafeDistance)」 | cs 05-3 | L88 「**`if` 문**은 조건식이 `true`일 때만 정해진 문을 실행합니다」 |
-| al 23-2 | for, while, break | L155 「for (int i = 0; i < 4; i++)」 | cs 06-6 | L390 「**`for`**는 준비, 검사, 변화를 괄호 안 세 칸에 모아 적는 반복문입니다」 |
-| al 23-1 | 1차원 배열과 초기화 목록 | L86 「static int[] DirX = { 0, 0, -1, 1 };」 | cs 07-3 | L167 「중괄호 안에 값을 쉼표로 나열한 것을 **초기화 목록**이라고 합니다」 |
-| al 23-1 | 2차원 배열 | L94 「static char[,] dungeon;」 | cs 07-16 | L1033 「게임의 맵이나 바둑판처럼 가로세로로 칸이 늘어선 자료에는 **2차원 배열**을 씁니다」 |
-| al 23-2 | GetLength | L140 「Cell[,] parent = new Cell[dungeon.GetLength(0), dungeon.GetLength(1)];」 | cs 07-17 | L1101 「이때 행과 열의 수는 `GetLength`로 구합니다」 |
-| al 23-4 | foreach | L443 「foreach (Enemy e in enemies)」 | cs 07-7 | L399 「값을 처음부터 끝까지 읽기만 할 때는 **`foreach`** 문이 더 간단합니다」 |
-| al 23-1 | static 메서드 정의 | L27 「코드는 **메서드를 역할별로 나눠** 씁니다」 | cs 08-1 | L97 「C#에서 이런 묶음을 **메서드**(method)라고 합니다」 |
-| al 23-2 | 매개변수 | L119 「static Cell TakeRandom(List<Cell> freeCells, Random random)」 | cs 08-3 | L355 「메서드 정의의 괄호 안에 선언한 변수를 **매개변수**(parameter)라고 하고」 |
-| al 23-2 | 반환값과 return | L124 「return picked;」 | cs 08-4 | L551 「돌려주는 값을 **반환값**이라고 합니다」 |
-| al 23-1 | 클래스 정의와 필드 | L53 「class Enemy」 | cs 09-2 | L141 「클래스 안에 선언한 변수를 **필드**라고 합니다」 |
-| al 23-1 | 생성자 | L107 「`Enemy`의 생성자는 위치와 HP를 받고, 상태는 늘 `Patrol`에서 시작합니다」 | cs 09-7 | L513 「생성자는 `new`로 객체를 만들 때 자동으로 불리는 특별한 메서드입니다」 |
-| al 23-1 | public 필드 | L55 「public Cell Pos;」 | cs 09-9 | L728 「지금까지는 필드에 `public`을 붙였기 때문에 `Main`에서 필드를 마음대로 바꿀 수 있었습니다」 |
-| al 23-1 | 객체 변수는 참조 | L106 「적은 위치, HP, 상태를 매 턴 고치므로 참조로 다루는 `class`가 편합니다」 | cs 09-5 | L360 「이렇게 객체를 가리키는 값을 **참조**라고 합니다」 |
-| al 23-1 | static 필드 | L41 「C# Chapter 11의 **`static` 필드**로 `Program` 안에 한 번만 둡니다」 | cs 11-2 | L101 「필드 선언 앞에 `static`을 붙이면 그 필드는 객체가 아니라 클래스에 하나만 생깁니다」 |
-| al 23-1 | List<T> | L96 「static List<Enemy> enemies;」 | cs 18-11 | L854 「C#이 준비한 컬렉션 가운데 가장 많이 쓰는 것이 **리스트** `List<T>`입니다」 |
-| al 23-2 | List<T>의 Count, RemoveAt, for 순회 | L123 「freeCells.RemoveAt(index);」 | cs 18-12 | L1003 「`RemoveAt(2)`는 그때 2번에 있던 `방패`를 뺐습니다」 |
-| al 23-1 | struct 선언 | L43 「Chapter 15의 `struct Cell`을 그대로 붙여 넣습니다」 | cs 15-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
-| al 23-1 | Random, Next | L93 「static Random random;」 | cs 27-7 | L472 「C#에서는 **`Random`** 클래스의 객체를 만들고」 |
-| al 23-3 | Console.SetCursorPosition | L210 「Console.SetCursorPosition(0, 0);」 | cs 27-2 | L84 「**`Console.SetCursorPosition(x, y)`**는 커서를 원하는 칸으로 옮깁니다」 |
-| al 23-3 | Console.CursorVisible | L296 「Console.CursorVisible = false;」 | cs 27-2 | L145 「**`Console.CursorVisible = false;`**는 깜빡이는 커서를 숨깁니다」 |
-| al 23-3 | Console.Clear | L297 「Console.Clear();」 | cs 27-3 | L154 「**`Console.Clear()`**는 화면을 모두 지우고」 |
-| al 23-3 | Console.ReadKey(true) | L304 「ConsoleKey key = Console.ReadKey(true).Key;」 | cs 27-4 | L221 「**`Console.ReadKey(true)`**는 키보드의 키 하나를 읽습니다」 |
-| al 23-3 | ConsoleKey | L244 「if (key == ConsoleKey.UpArrow」 | cs 27-4 | L232 「`ConsoleKey`도 `ConsoleColor`처럼 이름이 정해진 값입니다」 |
-| al 23-7 | Queue<T> | L646 「Queue<Cell> queue = new Queue<Cell>();」 | cs 20-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
-| al 23-1 | enum | L46 「enum MonsterState」 | cs 14-2 | L103 「**열거형**은 정해진 선택지 몇 개에 이름을 붙여 만든 새 타입입니다」 |
-| al 23-4 | enum과 switch | L391 「case MonsterState.Patrol:」 | cs 14-4 | L279 「`case` 뒤에 `enum` 멤버를 적고, 멤버마다 할 일을 씁니다」 |
-| al 23-7 | struct의 생성자 | L554 「public Cell(int x, int y)」 | cs 15-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
-| al 23-1 | List<T>에 든 struct는 복사본 | L106 「C# Chapter 20에서 본 대로 `List`에 든 `struct`는 꺼낼 때마다 복사본이라」 | cs 20-16 | L1329 「`List<T>`의 `list[0]`은 **인덱서**라는 특별한 프로퍼티를 부르는 것입니다」 |
+| al 16-5 | struct 배열 | L466 「Cell[,] parent = new Cell[map.GetLength(0), map.GetLength(1)];」 | cs 15-9 | L638 「배열의 요소 `arr[0]`은 배열 안의 칸, 곧 변수 그 자체입니다.」 |
 | al 04-1 | 콘솔 출력 Console.WriteLine | L40 「Console.WriteLine(line);」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다」 |
 | al 04-1 | 변수, 문자열 보간 | L28 「string line = $"{turn}턴";」 | cs 02-14 | L886 「문자열 앞에 `$`를 붙이면 문자열 안의 `{ }` 자리에 변수 값을 넣을 수 있습니다」 |
 | al 04 연습 | 입력 ReadLine, int.Parse | L651 「int a = int.Parse(Console.ReadLine());」 | cs 03-6 | L386 「은 숫자 모양의 문자열을 `int` 값으로 바꿔 돌려줍니다」 |
@@ -418,76 +327,76 @@ C# 장도 번호 순서로 가르친다. 구조체 첫 소개는 cs 15-1이고, 
 | al 13-6 | List.Sort에 람다 넘기기 | L312 「players.Sort((a, b) => b.Score.CompareTo(a.Score));」 | cs 19-10 | L692 「리스트의 메서드는 `list.Sort(...)`처럼 리스트 변수 뒤에 점을 찍고 부릅니다」 |
 | al 13-7 | 문 람다 | L340 「C# Chapter 19에서 배운 **문 람다**입니다」 | cs 19-4 | L264 「`{ }` 블록인 람다를 **문 람다**라고 합니다」 |
 | al 13 연습 | 문 람다 | L464 「`List<string>`과 `Sort`에 문 람다를 쓰고, 글자 수는 `.Length`로 구합니다」 | cs 19-4 | L264 「`{ }` 블록인 람다를 **문 람다**라고 합니다」 |
-| al 19-1 | 출력 Console.WriteLine | L64 「Console.WriteLine($"맨 위: {stack.Peek()}");」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다」 |
-| al 19-1 | 변수·자료형, 문자열 보간 | L64 「Console.WriteLine($"맨 위: {stack.Peek()}");」 | cs 02-14 | L886 「문자열 앞에 `$`를 붙이면 문자열 안의 `{ }` 자리에 변수 값을 넣을 수 있습니다」 |
-| al 19-3 | 나머지 연산자 % | L200 「칸 수가 5이면 `(4 + 1) % 5`가 0입니다」 | cs 04-4 | L232 「`%`는 나눗셈의 **나머지**를 구하는 연산자입니다」 |
-| al 19-2 | 조건문 if | L119 「if (IsFull())」 | cs 05-3 | L88 「**`if` 문**은 조건식이 `true`일 때만 정해진 문을 실행합니다」 |
-| al 19-2 | 반복문 while, for, continue | L155 「while (!stack.IsEmpty())」 | cs 06-3 | L76 「**`while`**은 조건식이 참인 동안 블록을 되풀이하는 반복문입니다」 |
-| al 19-1 | 1차원 배열 new int[n] | L28 「items = new int[capacity];」 | cs 07-2 | L92 「배열을 만드는 첫 번째 방법은 칸의 개수만 정해서 만드는 것입니다」 |
-| al 19-2 | 배열 Length | L114 「return count == items.Length;」 | cs 07-4 | L235 「배열 이름 뒤에 `.Length`를 붙이면 배열의 길이를 얻습니다」 |
-| al 19-5 | 문자열을 foreach로 한 글자씩 순회 | L324 「foreach (char c in text)」 | cs 07-13 | L885 「`foreach (char c in name)`은 글자를 하나씩 `char` 변수 `c`에 꺼냅니다」 |
-| al 19-6 | 2차원 배열 | L418 「char[,] map = new char[lines.Length, lines[0].Length];」 | cs 07-16 | L1033 「게임의 맵이나 바둑판처럼 가로세로로 칸이 늘어선 자료에는 **2차원 배열**을 씁니다」 |
-| al 19-6 | 2차원 배열 GetLength | L405 「y >= map.GetLength(0)」 | cs 07-17 | L1101 「이때 행과 열의 수는 `GetLength`로 구합니다」 |
-| al 19-1 | 메서드 정의, 반환값 | L43 「public int Pop()」 | cs 08-4 | L548 「계산한 결과를 호출한 쪽에 **돌려주는** 메서드를 만들려면 두 가지가 필요합니다」 |
-| al 19-5 | static 메서드 정의와 호출 | L320 「static bool IsBalanced(string text)」 | cs 08-2 | L127 「메서드를 만드는 것을 **정의**한다고 하고」 |
-| al 19-1 | 클래스·객체·필드 | L21 「class IntStack」 | cs 09-2 | L100 「클래스는 `class` 예약어 뒤에 이름을 적고」 |
-| al 19-1 | 생성자 | L82 「생성자에서 `capacity`칸짜리 배열을 만듭니다」 | cs 09-7 | L513 「생성자는 `new`로 객체를 만들 때 자동으로 불리는 특별한 메서드입니다」 |
-| al 19-1 | 접근 제한자 public | L37 「public void Push(int value)」 | cs 09-9 | L728 「지금까지는 필드에 `public`을 붙였기 때문에 `Main`에서 필드를 마음대로 바꿀 수 있었습니다」 |
-| al 19-6 | override ToString | L395 「public override string ToString()」 | cs 13-7 | L631 「`ToString()`은 `object`에 `virtual`로 정의되어 있고」 |
-| al 19-2 | throw | L91 「문제가 있으면 C# Chapter 16의 `throw`로 뜻이 분명한 메시지를 던집니다」 | cs 16-9 | L639 「**`throw`** 문으로 예외 객체를 던집니다」 |
-| al 19-2 | try-catch | L150 「catch (Exception ex)」 | cs 16-3 | L137 「예외가 날 수 있는 코드를 `try` 블록에 넣고, 예외가 났을 때 할 일을 `catch` 블록에 적습니다」 |
-| al 19-2 | catch의 예외 변수 ex.Message | L152 「Console.WriteLine(ex.Message);」 | cs 16-4 | L222 「잡은 예외 객체를 그 변수로 받습니다」 |
-| al 19-6 | struct 값 형식, 넣을 때 복사 | L498 「`Cell`은 `struct`라서 넣는 순간의 값이 복사되어 저장됩니다」 | cs 15-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
-| al 19-1 | Stack<T>, Queue<T>의 꺼내는 순서 | L12 「C# Chapter 20에서 `Stack<T>`는 나중에 넣은 값이 먼저 나오고」 | cs 20-8 | L598 「이 모양을 프로그램으로 옮긴 컬렉션이 **스택**, `Stack<T>`입니다」 |
-| al 19-5 | Stack<T> 선언, Push, Pop | L322 「Stack<char> open = new Stack<char>();」 | cs 20-8 | L598 「이 모양을 프로그램으로 옮긴 컬렉션이 **스택**, `Stack<T>`입니다」 |
-| al 19-5 | Stack<T>의 Count로 빈 스택 검사 | L332 「if (open.Count == 0)」 | cs 20-9 | L674 「빈 스택의 예외는 큐와 마찬가지로 꺼내기 전에 `Count`를 확인하거나」 |
-| al 19-6 | struct에 생성자 넣기 | L389 「public Cell(int x, int y)」 | cs 15-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
-| al 19-6 | struct의 ToString 재정의 | L497 「`{player}`처럼 문자열에 넣으면 `ToString`이 `(x, y)` 모양으로 찍어 줍니다」 | cs 15-2 | L107 「`struct`도 마찬가지입니다」 |
-| al 19 연습 | struct Cell, Stack<Cell> | L716 「Stack<Cell> redo = new Stack<Cell>();」 | cs 15-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
-| al 20 | 참조 형식(class 변수는 객체를 가리킨다), 본문이 직접 지정 | L10 「C# 과정 Chapter 24 **메모리 관리**의 06-1」 | cs 24-1 | L44 「변수 칸에 참조가 들어가고 실제 객체는 힙에 있는 타입을 **참조 형식**이라고 합니다」 |
-| al 20-1 | 출력 Console.WriteLine | L43 「Console.WriteLine();」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다」 |
-| al 20-1 | 변수, 문자열 보간 | L44 「Console.WriteLine($"옮긴 횟수: {moves}");」 | cs 02-14 | L882 「이럴 때 쓰는 것이 문자열 보간입니다」 |
-| al 20-1 | 증감 연산자 | L31 「for (int i = count; i > 0; i--)」 | cs 04-7 | L39 「변수를 1 늘리거나 줄임」 |
-| al 20-1 | for 반복문 | L25 「for (int i = 0; i < count; i++)」 | cs 06-6 | L390 「**`for`**는 준비, 검사, 변화를 괄호 안 세 칸에 모아 적는 반복문입니다」 |
-| al 20-1 | 1차원 배열 | L23 「int[] items = new int[8];」 | cs 07-2 | L92 「배열을 만드는 첫 번째 방법은 칸의 개수만 정해서 만드는 것입니다」 |
-| al 20-1 | List의 Insert(0, 값) | L14 「`List`의 `Insert(0, 값)`으로 새 머리를 맨 앞에 넣었습니다」 | cs 18-12 | L943 「그 인덱스에 값을 끼워 넣음, 뒤 요소는 한 칸씩 밀림」 |
-| al 20-2 | 클래스 정의, 필드, 본문이 직접 지정 | L66 「노드는 C# Chapter 09의 클래스로 만듭니다」 | cs 09-2 | L100 「클래스는 `class` 예약어 뒤에 이름을 적고, 중괄호 안에 담을 값을 변수처럼 선언해서 만듭니다」 |
-| al 20-2 | 생성자 | L87 「public Node(int value)」 | cs 09-7 | L513 「생성자는 `new`로 객체를 만들 때 자동으로 불리는 특별한 메서드입니다」 |
-| al 20-2 | 객체 변수 대입은 복사가 아니라 참조 | L122 「노드를 복사하는 것이 아닙니다」 | cs 09-5 | L376 「`Monster b = a;`는 객체를 복사하지 않고 화살표만 복사합니다」 |
-| al 20-2 | class 타입 변수에는 참조가 들어간다, 본문이 직접 지정 | L66 「C# Chapter 24에서 본 것처럼 `class` 타입 변수에는 객체를 가리키는 화살표가 들어가므로」 | cs 24-1 | L42 「힙에 있는 `Player` 객체가 어디 있는지 알려 주는 **참조**만 들어 있습니다」 |
-| al 20-2 | while 반복문 | L105 「while (current != null)」 | cs 06-3 | L76 「**`while`**은 조건식이 참인 동안 블록을 되풀이하는 반복문입니다」 |
-| al 20-3 | 클래스 안의 메서드 | L167 「public void AddFirst(int value)」 | cs 09-4 | L238 「클래스에는 필드뿐 아니라 메서드도 넣을 수 있습니다」 |
-| al 20-3 | 접근 제한자를 적지 않은 필드 | L159 「Node head;」 | cs 09-9 | L814 「접근 제한자를 아무것도 적지 않으면 `private`으로 정해집니다」 |
-| al 20-3 | 반환값과 return | L164 「return count;」 | cs 08-4 | L550 「메서드 이름 앞에 `void` 대신 돌려줄 값의 타입을 적습니다」 |
-| al 20-4 | if 조건문 | L223 「if (head == null)」 | cs 05-3 | L88 「**`if` 문**은 조건식이 `true`일 때만 정해진 문을 실행합니다」 |
-| al 20-4 | return으로 일찍 끝내기 | L260 「첫 `AddLast(10)`은 리스트가 비어 있어 `head = newNode;`로 끝납니다」 | cs 08-6 | L961 「`return`은 값을 돌려주는 일과 함께 **메서드를 그 자리에서 끝내는** 일을 합니다」 |
-| al 20-5 | 객체를 반환하는 메서드 | L270 「public Node Find(int value)」 | cs 09-11 | L1058 「`CreateSlime`은 반환형이 `Monster`인 메서드입니다」 |
-| al 20-6 | 가비지 컬렉터, 본문이 직접 지정 | L319 「아무도 가리키지 않게 된 20 노드는 C# Chapter 24의 GC가 알아서 치웁니다」 | cs 24-8 | L678 「대신 **가비지 컬렉터**(GC)가 알아서 정리합니다」 |
-| al 20-7 | List<T> | L472 「배열과 그것을 바탕으로 한 `List<T>`는 칸이 나란히 붙어 있어 번호로 바로 찾아가지만」 | cs 18-11 | L854 「C#이 준비한 컬렉션 가운데 가장 많이 쓰는 것이 **리스트** `List<T>`입니다」 |
-| al 20-8 | 제네릭 타입 인자 <string> | L508 「LinkedList<string> log = new LinkedList<string>();」 | cs 18-5 | L329 「클래스에도 타입 매개변수를 붙일 수 있습니다」 |
-| al 20-8 | static 메서드 정의와 매개변수 | L497 「static void AddLog(LinkedList<string> log, string message)」 | cs 08-3 | L355 「메서드 정의의 괄호 안에 선언한 변수를 **매개변수**(parameter)라고 하고」 |
-| al 20-8 | 배열 초기화 목록 | L509 「string[] messages = { "슬라임 등장", "공격 12", "슬라임 처치", "금화 5", "박쥐 등장" };」 | cs 07-3 | L167 「중괄호 안에 값을 쉼표로 나열한 것을 **초기화 목록**이라고 합니다」 |
-| al 20-8 | foreach (배열) | L511 「foreach (string m in messages)」 | cs 07-7 | L399 「`foreach`는 배열의 요소를 하나씩 꺼내 변수에 담고 본문을 실행하기를 끝까지 반복합니다」 |
-| al 20-8 | foreach (컬렉션) | L516 「foreach (string line in log)」 | cs 18-12 | L939 「리스트도 배열처럼 `for`와 `foreach`로 돕니다」 |
-| al 21-2 | Console.Write | L124 「Console.Write(node.Value + " ");」 | cs 01-7 | L351 「글자를 출력하지만 **줄을 바꾸지 않습니다**」 |
-| al 21-4 | 문자열 보간 | L290 「Console.Write($"{i} {names[i]}: ");」 | cs 02-14 | L886 「문자열 안의 `{ }` 자리에 변수 값을 넣을 수 있습니다」 |
-| al 21-5 | 논리 연산자 `!` | L344 「if (!visited[next])」 | cs 04-9 | L617 「**논리 연산자**는 `bool` 값을 묶거나 뒤집어 새 `bool` 값을 만듭니다」 |
-| al 21-2 | if | L120 「if (node == null)」 | cs 05-3 | L88 「**`if` 문**은 조건식이 `true`일 때만 정해진 문을 실행합니다」 |
-| al 21-4 | for, while | L276 「for (int i = 0; i < graph.Length; i++)」 | cs 06-6 | L390 「**`for`**는 준비, 검사, 변화를 괄호 안 세 칸에 모아 적는 반복문입니다」 |
-| al 21-4 | 1차원 배열, 초기화 목록 | L273 「string[] names = { "입구", "복도", "창고", "연못", "보물방", "보스방" };」 | cs 07-3 | L167 「중괄호 안에 값을 쉼표로 나열한 것을 **초기화 목록**이라고 합니다」 |
-| al 21-1 | foreach | L46 「foreach (SkillNode child in node.Children)」 | cs 07-7 | L399 「`foreach`는 배열의 요소를 하나씩 꺼내 변수에 담고」 |
-| al 21-1 | static 메서드 정의, 매개변수 | L43 「static void PrintTree(SkillNode node, string indent)」 | cs 08-3 | L355 「메서드 정의의 괄호 안에 선언한 변수를 **매개변수**(parameter)라고 하고」 |
-| al 21-6 | 반환값 | L404 「static int[] Bfs(List<int>[] graph, int start)」 | cs 08-4 | L551 「본문에서 `return 값;`으로 값을 돌려줍니다」 |
-| al 21-4 | 배열을 메서드에 넘겨 요소 바꾸기 | L265 「static void AddEdge(List<int>[] graph, int a, int b)」 | cs 08-10 | L1469 「메서드 안에서 배열의 요소를 바꾸면 호출한 쪽의 배열도 바뀝니다」 |
-| al 21-1 | 클래스, 필드, 객체 만들기 | L30 「class SkillNode」 | cs 09-2 | L100 「클래스는 `class` 예약어 뒤에 이름을 적고」 |
-| al 21-2 | null | L87 「자식이 없는 쪽은 Chapter 20처럼 `null`입니다」 | cs 09-6 | L384 「이 상태를 **`null`**이라고 합니다」 |
-| al 21-1 | 생성자 | L35 「public SkillNode(string name)」 | cs 09-7 | L513 「생성자는 `new`로 객체를 만들 때 자동으로 불리는 특별한 메서드입니다」 |
-| al 21-5 | static 필드 | L379 「C# Chapter 11의 `static` 필드로 두었습니다」 | cs 11-2 | L101 「이런 필드를 **정적 필드**라고 합니다」 |
-| al 21-1 | List<T>, Add | L24 「노드마다 자식 목록을 `List`로 들고 있게 합니다」 | cs 18-11 | L854 「리스트는 요소를 넣을 때마다 저절로 늘어나는 배열입니다」 |
-| al 21-1 | List<T>를 foreach로 순회 | L46 「foreach (SkillNode child in node.Children)」 | cs 18-12 | L939 「리스트도 배열처럼 `for`와 `foreach`로 돕니다」 |
-| al 21 연습 | List<T>.Count | L527 「if (node.Children.Count == 0)」 | cs 18-11 | L899 「요소 개수는 `Count`로 읽고, 처음에는 0입니다」 |
-| al 21-6 | Queue<T>, Enqueue, Dequeue | L412 「Queue<int> queue = new Queue<int>();」 | cs 20-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
-| al 21 연습 | Queue<T> (연습 3) | L655 「Queue<int> queue = new Queue<int>();」 | cs 20-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
+| al 17-1 | 출력 Console.WriteLine | L64 「Console.WriteLine($"맨 위: {stack.Peek()}");」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다」 |
+| al 17-1 | 변수·자료형, 문자열 보간 | L64 「Console.WriteLine($"맨 위: {stack.Peek()}");」 | cs 02-14 | L886 「문자열 앞에 `$`를 붙이면 문자열 안의 `{ }` 자리에 변수 값을 넣을 수 있습니다」 |
+| al 17-3 | 나머지 연산자 % | L200 「칸 수가 5이면 `(4 + 1) % 5`가 0입니다」 | cs 04-4 | L232 「`%`는 나눗셈의 **나머지**를 구하는 연산자입니다」 |
+| al 17-2 | 조건문 if | L119 「if (IsFull())」 | cs 05-3 | L88 「**`if` 문**은 조건식이 `true`일 때만 정해진 문을 실행합니다」 |
+| al 17-2 | 반복문 while, for, continue | L155 「while (!stack.IsEmpty())」 | cs 06-3 | L76 「**`while`**은 조건식이 참인 동안 블록을 되풀이하는 반복문입니다」 |
+| al 17-1 | 1차원 배열 new int[n] | L28 「items = new int[capacity];」 | cs 07-2 | L92 「배열을 만드는 첫 번째 방법은 칸의 개수만 정해서 만드는 것입니다」 |
+| al 17-2 | 배열 Length | L114 「return count == items.Length;」 | cs 07-4 | L235 「배열 이름 뒤에 `.Length`를 붙이면 배열의 길이를 얻습니다」 |
+| al 17-5 | 문자열을 foreach로 한 글자씩 순회 | L324 「foreach (char c in text)」 | cs 07-13 | L885 「`foreach (char c in name)`은 글자를 하나씩 `char` 변수 `c`에 꺼냅니다」 |
+| al 17-6 | 2차원 배열 | L418 「char[,] map = new char[lines.Length, lines[0].Length];」 | cs 07-16 | L1033 「게임의 맵이나 바둑판처럼 가로세로로 칸이 늘어선 자료에는 **2차원 배열**을 씁니다」 |
+| al 17-6 | 2차원 배열 GetLength | L405 「y >= map.GetLength(0)」 | cs 07-17 | L1101 「이때 행과 열의 수는 `GetLength`로 구합니다」 |
+| al 17-1 | 메서드 정의, 반환값 | L43 「public int Pop()」 | cs 08-4 | L548 「계산한 결과를 호출한 쪽에 **돌려주는** 메서드를 만들려면 두 가지가 필요합니다」 |
+| al 17-5 | static 메서드 정의와 호출 | L320 「static bool IsBalanced(string text)」 | cs 08-2 | L127 「메서드를 만드는 것을 **정의**한다고 하고」 |
+| al 17-1 | 클래스·객체·필드 | L21 「class IntStack」 | cs 09-2 | L100 「클래스는 `class` 예약어 뒤에 이름을 적고」 |
+| al 17-1 | 생성자 | L82 「생성자에서 `capacity`칸짜리 배열을 만듭니다」 | cs 09-7 | L513 「생성자는 `new`로 객체를 만들 때 자동으로 불리는 특별한 메서드입니다」 |
+| al 17-1 | 접근 제한자 public | L37 「public void Push(int value)」 | cs 09-9 | L728 「지금까지는 필드에 `public`을 붙였기 때문에 `Main`에서 필드를 마음대로 바꿀 수 있었습니다」 |
+| al 17-6 | override ToString | L395 「public override string ToString()」 | cs 13-7 | L631 「`ToString()`은 `object`에 `virtual`로 정의되어 있고」 |
+| al 17-2 | throw | L91 「문제가 있으면 C# Chapter 16의 `throw`로 뜻이 분명한 메시지를 던집니다」 | cs 16-9 | L639 「**`throw`** 문으로 예외 객체를 던집니다」 |
+| al 17-2 | try-catch | L150 「catch (Exception ex)」 | cs 16-3 | L137 「예외가 날 수 있는 코드를 `try` 블록에 넣고, 예외가 났을 때 할 일을 `catch` 블록에 적습니다」 |
+| al 17-2 | catch의 예외 변수 ex.Message | L152 「Console.WriteLine(ex.Message);」 | cs 16-4 | L222 「잡은 예외 객체를 그 변수로 받습니다」 |
+| al 17-6 | struct 값 형식, 넣을 때 복사 | L498 「`Cell`은 `struct`라서 넣는 순간의 값이 복사되어 저장됩니다」 | cs 15-1 | L17 「`struct`로 만든 타입을 **구조체**라고 부릅니다」 |
+| al 17-1 | Stack<T>, Queue<T>의 꺼내는 순서 | L12 「C# Chapter 20에서 `Stack<T>`는 나중에 넣은 값이 먼저 나오고」 | cs 20-8 | L598 「이 모양을 프로그램으로 옮긴 컬렉션이 **스택**, `Stack<T>`입니다」 |
+| al 17-5 | Stack<T> 선언, Push, Pop | L322 「Stack<char> open = new Stack<char>();」 | cs 20-8 | L598 「이 모양을 프로그램으로 옮긴 컬렉션이 **스택**, `Stack<T>`입니다」 |
+| al 17-5 | Stack<T>의 Count로 빈 스택 검사 | L332 「if (open.Count == 0)」 | cs 20-9 | L674 「빈 스택의 예외는 큐와 마찬가지로 꺼내기 전에 `Count`를 확인하거나」 |
+| al 17-6 | struct에 생성자 넣기 | L389 「public Cell(int x, int y)」 | cs 15-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 17-6 | struct의 ToString 재정의 | L497 「`{player}`처럼 문자열에 넣으면 `ToString`이 `(x, y)` 모양으로 찍어 줍니다」 | cs 15-2 | L107 「`struct`도 마찬가지입니다」 |
+| al 17 연습 | struct Cell, Stack<Cell> | L716 「Stack<Cell> redo = new Stack<Cell>();」 | cs 15-1 | L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」 |
+| al 18 | 참조 형식(class 변수는 객체를 가리킨다), 본문이 직접 지정 | L10 「C# 과정 Chapter 24 **메모리 관리**의 06-1」 | cs 24-1 | L44 「변수 칸에 참조가 들어가고 실제 객체는 힙에 있는 타입을 **참조 형식**이라고 합니다」 |
+| al 18-1 | 출력 Console.WriteLine | L43 「Console.WriteLine();」 | cs 01-6 | L255 「`Console.WriteLine`은 콘솔에 글자를 한 줄 출력하는 명령입니다」 |
+| al 18-1 | 변수, 문자열 보간 | L44 「Console.WriteLine($"옮긴 횟수: {moves}");」 | cs 02-14 | L882 「이럴 때 쓰는 것이 문자열 보간입니다」 |
+| al 18-1 | 증감 연산자 | L31 「for (int i = count; i > 0; i--)」 | cs 04-7 | L39 「변수를 1 늘리거나 줄임」 |
+| al 18-1 | for 반복문 | L25 「for (int i = 0; i < count; i++)」 | cs 06-6 | L390 「**`for`**는 준비, 검사, 변화를 괄호 안 세 칸에 모아 적는 반복문입니다」 |
+| al 18-1 | 1차원 배열 | L23 「int[] items = new int[8];」 | cs 07-2 | L92 「배열을 만드는 첫 번째 방법은 칸의 개수만 정해서 만드는 것입니다」 |
+| al 18-1 | List의 Insert(0, 값) | L14 「`List`의 `Insert(0, 값)`으로 새 머리를 맨 앞에 넣었습니다」 | cs 18-12 | L943 「그 인덱스에 값을 끼워 넣음, 뒤 요소는 한 칸씩 밀림」 |
+| al 18-2 | 클래스 정의, 필드, 본문이 직접 지정 | L66 「노드는 C# Chapter 09의 클래스로 만듭니다」 | cs 09-2 | L100 「클래스는 `class` 예약어 뒤에 이름을 적고, 중괄호 안에 담을 값을 변수처럼 선언해서 만듭니다」 |
+| al 18-2 | 생성자 | L87 「public Node(int value)」 | cs 09-7 | L513 「생성자는 `new`로 객체를 만들 때 자동으로 불리는 특별한 메서드입니다」 |
+| al 18-2 | 객체 변수 대입은 복사가 아니라 참조 | L122 「노드를 복사하는 것이 아닙니다」 | cs 09-5 | L376 「`Monster b = a;`는 객체를 복사하지 않고 화살표만 복사합니다」 |
+| al 18-2 | class 타입 변수에는 참조가 들어간다, 본문이 직접 지정 | L66 「C# Chapter 24에서 본 것처럼 `class` 타입 변수에는 객체를 가리키는 화살표가 들어가므로」 | cs 24-1 | L42 「힙에 있는 `Player` 객체가 어디 있는지 알려 주는 **참조**만 들어 있습니다」 |
+| al 18-2 | while 반복문 | L105 「while (current != null)」 | cs 06-3 | L76 「**`while`**은 조건식이 참인 동안 블록을 되풀이하는 반복문입니다」 |
+| al 18-3 | 클래스 안의 메서드 | L167 「public void AddFirst(int value)」 | cs 09-4 | L238 「클래스에는 필드뿐 아니라 메서드도 넣을 수 있습니다」 |
+| al 18-3 | 접근 제한자를 적지 않은 필드 | L159 「Node head;」 | cs 09-9 | L814 「접근 제한자를 아무것도 적지 않으면 `private`으로 정해집니다」 |
+| al 18-3 | 반환값과 return | L164 「return count;」 | cs 08-4 | L550 「메서드 이름 앞에 `void` 대신 돌려줄 값의 타입을 적습니다」 |
+| al 18-4 | if 조건문 | L223 「if (head == null)」 | cs 05-3 | L88 「**`if` 문**은 조건식이 `true`일 때만 정해진 문을 실행합니다」 |
+| al 18-4 | return으로 일찍 끝내기 | L260 「첫 `AddLast(10)`은 리스트가 비어 있어 `head = newNode;`로 끝납니다」 | cs 08-6 | L961 「`return`은 값을 돌려주는 일과 함께 **메서드를 그 자리에서 끝내는** 일을 합니다」 |
+| al 18-5 | 객체를 반환하는 메서드 | L270 「public Node Find(int value)」 | cs 09-11 | L1058 「`CreateSlime`은 반환형이 `Monster`인 메서드입니다」 |
+| al 18-6 | 가비지 컬렉터, 본문이 직접 지정 | L319 「아무도 가리키지 않게 된 20 노드는 C# Chapter 24의 GC가 알아서 치웁니다」 | cs 24-8 | L678 「대신 **가비지 컬렉터**(GC)가 알아서 정리합니다」 |
+| al 18-7 | List<T> | L472 「배열과 그것을 바탕으로 한 `List<T>`는 칸이 나란히 붙어 있어 번호로 바로 찾아가지만」 | cs 18-11 | L854 「C#이 준비한 컬렉션 가운데 가장 많이 쓰는 것이 **리스트** `List<T>`입니다」 |
+| al 18-8 | 제네릭 타입 인자 <string> | L508 「LinkedList<string> log = new LinkedList<string>();」 | cs 18-5 | L329 「클래스에도 타입 매개변수를 붙일 수 있습니다」 |
+| al 18-8 | static 메서드 정의와 매개변수 | L497 「static void AddLog(LinkedList<string> log, string message)」 | cs 08-3 | L355 「메서드 정의의 괄호 안에 선언한 변수를 **매개변수**(parameter)라고 하고」 |
+| al 18-8 | 배열 초기화 목록 | L509 「string[] messages = { "슬라임 등장", "공격 12", "슬라임 처치", "금화 5", "박쥐 등장" };」 | cs 07-3 | L167 「중괄호 안에 값을 쉼표로 나열한 것을 **초기화 목록**이라고 합니다」 |
+| al 18-8 | foreach (배열) | L511 「foreach (string m in messages)」 | cs 07-7 | L399 「`foreach`는 배열의 요소를 하나씩 꺼내 변수에 담고 본문을 실행하기를 끝까지 반복합니다」 |
+| al 18-8 | foreach (컬렉션) | L516 「foreach (string line in log)」 | cs 18-12 | L939 「리스트도 배열처럼 `for`와 `foreach`로 돕니다」 |
+| al 19-2 | Console.Write | L124 「Console.Write(node.Value + " ");」 | cs 01-7 | L351 「글자를 출력하지만 **줄을 바꾸지 않습니다**」 |
+| al 19-4 | 문자열 보간 | L290 「Console.Write($"{i} {names[i]}: ");」 | cs 02-14 | L886 「문자열 안의 `{ }` 자리에 변수 값을 넣을 수 있습니다」 |
+| al 19-5 | 논리 연산자 `!` | L344 「if (!visited[next])」 | cs 04-9 | L617 「**논리 연산자**는 `bool` 값을 묶거나 뒤집어 새 `bool` 값을 만듭니다」 |
+| al 19-2 | if | L120 「if (node == null)」 | cs 05-3 | L88 「**`if` 문**은 조건식이 `true`일 때만 정해진 문을 실행합니다」 |
+| al 19-4 | for, while | L276 「for (int i = 0; i < graph.Length; i++)」 | cs 06-6 | L390 「**`for`**는 준비, 검사, 변화를 괄호 안 세 칸에 모아 적는 반복문입니다」 |
+| al 19-4 | 1차원 배열, 초기화 목록 | L273 「string[] names = { "입구", "복도", "창고", "연못", "보물방", "보스방" };」 | cs 07-3 | L167 「중괄호 안에 값을 쉼표로 나열한 것을 **초기화 목록**이라고 합니다」 |
+| al 19-1 | foreach | L46 「foreach (SkillNode child in node.Children)」 | cs 07-7 | L399 「`foreach`는 배열의 요소를 하나씩 꺼내 변수에 담고」 |
+| al 19-1 | static 메서드 정의, 매개변수 | L43 「static void PrintTree(SkillNode node, string indent)」 | cs 08-3 | L355 「메서드 정의의 괄호 안에 선언한 변수를 **매개변수**(parameter)라고 하고」 |
+| al 19-6 | 반환값 | L404 「static int[] Bfs(List<int>[] graph, int start)」 | cs 08-4 | L551 「본문에서 `return 값;`으로 값을 돌려줍니다」 |
+| al 19-4 | 배열을 메서드에 넘겨 요소 바꾸기 | L265 「static void AddEdge(List<int>[] graph, int a, int b)」 | cs 08-10 | L1469 「메서드 안에서 배열의 요소를 바꾸면 호출한 쪽의 배열도 바뀝니다」 |
+| al 19-1 | 클래스, 필드, 객체 만들기 | L30 「class SkillNode」 | cs 09-2 | L100 「클래스는 `class` 예약어 뒤에 이름을 적고」 |
+| al 19-2 | null | L87 「자식이 없는 쪽은 Chapter 18처럼 `null`입니다」 | cs 09-6 | L384 「이 상태를 **`null`**이라고 합니다」 |
+| al 19-1 | 생성자 | L35 「public SkillNode(string name)」 | cs 09-7 | L513 「생성자는 `new`로 객체를 만들 때 자동으로 불리는 특별한 메서드입니다」 |
+| al 19-5 | static 필드 | L379 「C# Chapter 11의 `static` 필드로 두었습니다」 | cs 11-2 | L101 「이런 필드를 **정적 필드**라고 합니다」 |
+| al 19-1 | List<T>, Add | L24 「노드마다 자식 목록을 `List`로 들고 있게 합니다」 | cs 18-11 | L854 「리스트는 요소를 넣을 때마다 저절로 늘어나는 배열입니다」 |
+| al 19-1 | List<T>를 foreach로 순회 | L46 「foreach (SkillNode child in node.Children)」 | cs 18-12 | L939 「리스트도 배열처럼 `for`와 `foreach`로 돕니다」 |
+| al 19 연습 | List<T>.Count | L527 「if (node.Children.Count == 0)」 | cs 18-11 | L899 「요소 개수는 `Count`로 읽고, 처음에는 0입니다」 |
+| al 19-6 | Queue<T>, Enqueue, Dequeue | L412 「Queue<int> queue = new Queue<int>();」 | cs 20-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
+| al 19 연습 | Queue<T> (연습 3) | L655 「Queue<int> queue = new Queue<int>();」 | cs 20-6 | L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」 |
 
 ## 판정 필요
 
@@ -508,8 +417,6 @@ C# 장도 번호 순서로 가르친다. 구조체 첫 소개는 cs 15-1이고, 
 - al 11-3: `Vec2` 안의 `static` 메서드를 타입 이름으로 부른다. 이 장은 설명하지 않고, 알고리즘 08장이 한 문장으로만 설명한다. 정적 메서드를 처음 가르치는 곳은 cs 11-4다. 알고리즘 08장의 한 문장을 스스로 가르친 것으로 볼지 정해야 한다. L133 「`Vec2` 안에 `static` 메서드 `Lerp`를 덧붙입니다」 / algorithm/08-vector2-struct.md L246 「`static`이라 `Vec2.Distance(a, b)`처럼 타입 이름으로 부릅니다」 / cs 11 L218 「객체 없이 `클래스이름.메서드()`로 호출합니다」
 - al 12-1: struct, 생성자, ToString 재정의, 연산자 오버로딩은 이 장이 설명하지 않고 알고리즘 08장의 `Vec2`를 가리키는데, 알고리즘 08장도 스스로 가르치지 않고 cs 15을 먼저 읽으라고 한다. al 12에서 cs 15으로 직접 관계를 그릴지, al 08를 거친 간접 관계로 둘지는 본문만으로 정해지지 않는다. L15 「Chapter 08의 `Vec2`처럼 `struct Rect`로 묶습니다」 / al 08 L10 「연산자 오버로딩을 그대로 씁니다」 / cs 15 L19 「`struct`도 `class`처럼 필드, 생성자, 메서드를 가질 수 있습니다」
 - al 07-3, al 07-6, al 07 연습: `const`를 `Main` 안이 아니라 `class Program` 바로 아래에 둔다. 이 장은 놓는 자리를 설명하지 않는다. L129 「const int DetectRange = 4;」, L108 「코드에서 `const` 상수로 이름을 붙여 둡니다.」 / C#에서 `const` 자체는 cs 02-11 L680 「자료형 앞에 `const`를 붙이면 값을 바꿀 수 없는 **상수**가 됩니다.」(예제는 `Main` 안), 클래스 안 상수는 cs 11-7 L478 「클래스 안에 `public const int StartLevel = 1;`처럼 적은 **상수**는」에서 처음 나온다. 알고리즘 01~09장에는 클래스 바로 아래 `const`가 없다. cs 11을 선수로 볼지 cs 02로 충분한지 정해야 한다. 어느 쪽이든 가장 뒤 장은 cs 14로 같다.
-- al 22-1: 본문은 Thread.Sleep을 C# 27장에서 봤다고 적지만 C#에서 처음 가르치는 곳은 23-1이고 27장도 23장을 가리킨다. 위 표에는 가장 앞 장인 cs 23-1로 넣었다. L63 「`Thread.Sleep(100)`은 C# Chapter 27에서 본 대로 0.1초 쉽니다」 / cs 27 L43 「대기에는 Chapter 23의 `Thread.Sleep(밀리초)`를 씁니다」
-- al 22-1: 게임 루프 개념을 C# 27장에서 배운 것으로 가리키면서 이 절이 다시 정의도 한다. 22-1이 cs 27-1을 필요로 하는지 애매하다. 22-1의 코드만 보면 cs 23까지면 된다. L14 「C# Chapter 27의 뱀 게임이 바로 이 구조였습니다」 / cs 27 L18 「이 되풀이 구조를 **게임 루프**라고 합니다」
 - al 15-2: 본문은 `List`를 C# 20장 것으로 지목하지만 `List<T>`를 처음 가르치는 곳은 cs 18-11이다. 위 표에는 cs 18-11로 적었다. L71 「C# Chapter 20의 **`List`**는 `Add`로 얼마든지 늘릴 수 있습니다」 / cs 20 L18 「가장 많이 쓰는 컬렉션으로 `List<T>`를 만났습니다」
 - al 15-3: 본문은 `RemoveAt`을 C# 20장에서 본 것으로 지목하지만 처음 가르치는 곳은 cs 18-12이고, C# 27장도 18장 것이라고 적는다. 위 표에는 cs 18-12로 적었다. L210 「C# Chapter 20에서 본 `RemoveAt(인덱스)`가 그 자리의 원소를 빼고」 / cs 27 L873 「Chapter 18의 `List<T>` 메서드 두 개로 이것을 합니다」
 - al 15-5: `const`를 메서드 밖 클래스 안에 적는다. cs 02-11은 `Main` 안의 `const`만 가르치고, 클래스 안 상수는 cs 11-7에서 처음 설명한다. 알고리즘 07장이 같은 모양을 먼저 쓰지만 자리를 설명하지는 않는다. cs 02로 볼지 cs 11로 볼지 정해야 한다. L328 「const int MaxBuffer = 2;」 / cs 02 L680 「자료형 앞에 `const`를 붙이면 값을 바꿀 수 없는 **상수**가 됩니다」 / cs 11 L478 「클래스 안에 `public const int StartLevel = 1;`처럼 적은 **상수**는」 / al 07 L108 「코드에서 `const` 상수로 이름을 붙여 둡니다」
@@ -517,15 +424,11 @@ C# 장도 번호 순서로 가르친다. 구조체 첫 소개는 cs 15-1이고, 
 - al 16-5: 본문은 `Insert(0, 값)`의 출처로 C# 18장을 가리키고, C# 본문에서는 18-12가 먼저 가르친다. 관계 표에도 cs 18-12로 적었다. L386 「C# Chapter 18의 `Insert(0, 값)`으로 목록 **맨 앞**에 넣으면」 / cs 27 L877 「인덱스 `0`, 곧 맨 앞에 새 머리를 넣는다.」
 - al 16-2: `Queue`를 이 장은 설명 없이 쓰고, 알고리즘 15장도 스스로 가르치지 않고 C# 20장을 가리킨다. 그래서 cs 20-6 관계로 적었지만, 알고리즘 15장을 거쳐 오는 관계로만 볼지는 정해야 한다. L121 「Chapter 15-6에서 칸을 꺼낼 때마다 이웃을 큐에 넣었더니」 / al 15 L268 「C# Chapter 20의 **`Queue`**가 바로 이 일을 합니다.」
 - al 16-1: `struct Cell`도 같은 경우다. 이 장은 알고리즘 15장과 같다고만 하고, 알고리즘 15장과 08장은 C# 15장을 선수로 둔다. L23 「`Cell`은 Chapter 15와 같습니다.」 / al 15 L66 「C# Chapter 15에서 본 대로 `next.X`를 바꿔도 `player`는 그대로입니다.」 / al 08 L10 「이 장은 C# 과정 Chapter 15 **struct와 값 형식**의 `struct`, 생성자, `ToString` 재정의」
-- al 18-6: 본문은 `Bfs`를 호출만 하고, `Queue<T>`를 쓰는 `Bfs` 몸통은 알고리즘 16장에서 붙여 넣게 한다. 이 장 본문 코드에는 `Queue`가 없고 연습문제 3 정답에만 나온다. 18-6이 cs 20을 필요로 한다고 볼지 정해야 한다. L391 「18-5 코드의 `Program` 안에 Chapter 16의 `IsWalkable`과 `Bfs`를 붙여 넣고」 / al 16 L230 「Queue<Cell> queue = new Queue<Cell>();」 / cs 20 L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다.」
-- al 18-2: `Cell` 정의는 본문에 없고 알고리즘 15장 것을 붙이게 한다. 표에는 생성자가 있는 struct를 처음 가르치는 cs 15-1로 적었다. 본문 18-2~18-6을 cs 15 선수로 볼지, 알고리즘 15장을 거친 간접 관계로만 볼지 정해야 한다. L85 「18-1 코드의 `class Program` 위에 Chapter 15의 `Cell`을 붙이고」 / al 15 L14 「Chapter 08에서 실수 두 개를 `struct Vec2`로 묶었던 것처럼, 칸 좌표 두 개도 하나로 묶으면 됩니다.」 / cs 24 L51 「Chapter 15에서 `struct`로 만든 `Vec2`도 값 형식입니다.」
-- al 23-8: 확장 아이디어 표의 한 칸이 C# 17장을 직접 가리키지만, 발표용 선택 과제이고 이 장에 파일 입출력 코드는 없다. 필수 선수 관계로 볼지 정해야 한다. L1091 「게임 끝에 금화 수를 파일에 쓰고 다음 실행에 읽기」 / cs 17 L75 「**`File.WriteAllText(경로, 내용)`**는 문자열 하나를 통째로 파일에 씁니다」
-- al 23-7: `Queue<T>`는 이 장 본문이 새로 쓰는 문법이 아니라 알고리즘 16장의 `Bfs`를 그대로 붙여 넣은 코드에만 나온다. 이 장의 관계로 둘지 알고리즘 15·16장의 관계로만 둘지 정해야 한다. L116 「내용은 한 글자도 바꾸지 않습니다」 / cs 20 L429 「이런 줄을 프로그램으로 옮긴 컬렉션이 **큐**(queue) `Queue<T>`입니다」
-- al 19-1: 첫 문장이 C# 20장을 직접 가리키지만, 19-1~19-4의 코드는 `Stack<T>`·`Queue<T>`를 쓰지 않고 스택 개념도 이 절이 다시 설명한다. 19-1~19-4에 cs 20이 꼭 필요한지는 본문만으로 정하기 어렵다. 위 표에는 직접 가리키는 문장을 근거로 관계에 넣었다. L12 「C# Chapter 20에서 `Stack<T>`는 나중에 넣은 값이 먼저 나오고」 / L14 「스택은 접시 더미입니다. 접시는 맨 위에만 올리고 맨 위에서만 꺼냅니다」 / cs 20 L598 「이 모양을 프로그램으로 옮긴 컬렉션이 **스택**, `Stack<T>`입니다」
-- al 20-1: 도입 문장이 C# 27장 뱀 게임을 이미 본 것으로 말하지만, 20-1의 예제 코드는 배열과 for만 쓰고 뱀 게임 코드를 쓰지 않는다. `List`의 `Insert(0, 값)` 자체는 cs 18-12가 먼저 가르친다. cs 27을 선수 장으로 볼지 판정이 필요하다. L14 「C# Chapter 27의 뱀 게임은 `List`의 `Insert(0, 값)`으로 새 머리를 맨 앞에 넣었습니다」 / cs 27 L877 「인덱스 `0`, 곧 맨 앞에 새 머리를 넣는다」
-- al 20-8: `First`, `Last`를 "속성"이라고만 부르고 속성이 무엇인지는 설명하지 않는다. 읽기만 하므로 필드처럼 써도 따라올 수 있어, C# 10장 프로퍼티가 선수인지 애매하다. L487 「맨 앞과 맨 뒤 노드는 `First`, `Last` 속성으로 얻고, 노드의 값은 `.Value`로 읽습니다」 / cs 10 L85 「**프로퍼티**는 밖에서 보면 필드처럼 `p.Level`로 읽고 쓰지만」, cs 10 L487 「메시지의 **속성**은 프로퍼티를 가리키는 다른 번역어입니다」
-- al 20-2: `null`과 `NullReferenceException`은 이 장이 직접 설명하지만 cs 09-6도 같은 내용을 가르친다. 이 장의 설명이 처음 보는 사람용인지 복습인지 본문만으로는 정할 수 없다. 어느 쪽이든 cs 09는 클래스 때문에 이미 선수 장이다. L68 「`null`은 참조 타입 변수가 **아무 객체도 가리키지 않는다**는 뜻의 값이고」 / cs 09 L384 「화살표가 아무 객체도 가리키지 않는 상태도 있는데, 이 상태를 **`null`**이라고 합니다」
-- al 21-1 List<T>: 이 장은 `List`를 설명 없이 쓰고, 알고리즘 과목에서 `List`를 처음 쓰는 15장은 C# 20장을 가리킨다. algorithm/15-list-queue.md L71 「C# Chapter 20의 **`List`**는 `Add`로 얼마든지 늘릴 수 있습니다」. 그런데 C# 본문에서 `List<T>`를 처음 가르치는 곳은 18-11이다. cs 18 L854 「리스트는 요소를 넣을 때마다 저절로 늘어나는 배열입니다」. 위 표에는 가장 앞 장인 cs 18로 적었다. al 15의 문장대로 보면 al 21-1, 21-4, 21-5, 연습 1도 cs 20이 된다.
+- al 17-1: 첫 문장이 C# 20장을 직접 가리키지만, 19-1~19-4의 코드는 `Stack<T>`·`Queue<T>`를 쓰지 않고 스택 개념도 이 절이 다시 설명한다. 19-1~19-4에 cs 20이 꼭 필요한지는 본문만으로 정하기 어렵다. 위 표에는 직접 가리키는 문장을 근거로 관계에 넣었다. L12 「C# Chapter 20에서 `Stack<T>`는 나중에 넣은 값이 먼저 나오고」 / L14 「스택은 접시 더미입니다. 접시는 맨 위에만 올리고 맨 위에서만 꺼냅니다」 / cs 20 L598 「이 모양을 프로그램으로 옮긴 컬렉션이 **스택**, `Stack<T>`입니다」
+- al 18-1: 도입 문장이 C# 27장 뱀 게임을 이미 본 것으로 말하지만, 20-1의 예제 코드는 배열과 for만 쓰고 뱀 게임 코드를 쓰지 않는다. `List`의 `Insert(0, 값)` 자체는 cs 18-12가 먼저 가르친다. cs 27을 선수 장으로 볼지 판정이 필요하다. L14 「C# Chapter 27의 뱀 게임은 `List`의 `Insert(0, 값)`으로 새 머리를 맨 앞에 넣었습니다」 / cs 27 L877 「인덱스 `0`, 곧 맨 앞에 새 머리를 넣는다」
+- al 18-8: `First`, `Last`를 "속성"이라고만 부르고 속성이 무엇인지는 설명하지 않는다. 읽기만 하므로 필드처럼 써도 따라올 수 있어, C# 10장 프로퍼티가 선수인지 애매하다. L487 「맨 앞과 맨 뒤 노드는 `First`, `Last` 속성으로 얻고, 노드의 값은 `.Value`로 읽습니다」 / cs 10 L85 「**프로퍼티**는 밖에서 보면 필드처럼 `p.Level`로 읽고 쓰지만」, cs 10 L487 「메시지의 **속성**은 프로퍼티를 가리키는 다른 번역어입니다」
+- al 18-2: `null`과 `NullReferenceException`은 이 장이 직접 설명하지만 cs 09-6도 같은 내용을 가르친다. 이 장의 설명이 처음 보는 사람용인지 복습인지 본문만으로는 정할 수 없다. 어느 쪽이든 cs 09는 클래스 때문에 이미 선수 장이다. L68 「`null`은 참조 타입 변수가 **아무 객체도 가리키지 않는다**는 뜻의 값이고」 / cs 09 L384 「화살표가 아무 객체도 가리키지 않는 상태도 있는데, 이 상태를 **`null`**이라고 합니다」
+- al 19-1 List<T>: 이 장은 `List`를 설명 없이 쓰고, 알고리즘 과목에서 `List`를 처음 쓰는 15장은 C# 20장을 가리킨다. algorithm/15-list-queue.md L71 「C# Chapter 20의 **`List`**는 `Add`로 얼마든지 늘릴 수 있습니다」. 그런데 C# 본문에서 `List<T>`를 처음 가르치는 곳은 18-11이다. cs 18 L854 「리스트는 요소를 넣을 때마다 저절로 늘어나는 배열입니다」. 위 표에는 가장 앞 장인 cs 18로 적었다. al 15의 문장대로 보면 al 19-1, 21-4, 21-5, 연습 1도 cs 20이 된다.
 
 ## 관계 아님으로 판단한 것
 
@@ -534,10 +437,10 @@ C# 장도 번호 순서로 가르친다. 구조체 첫 소개는 cs 15-1이고, 
 - al 02-5 Stopwatch: 이 장이 직접 설명한다. L237 「C#에는 초시계처럼 시간을 재는 **`Stopwatch`** 클래스가 있습니다」 C# 과목에서는 cs 23-9가 처음 가르치지만(cs 23 L477 「**`Stopwatch`**는 경과 시간을 재는 클래스로」) 이 장은 그 장을 가리키지 않는다.
 - al 02-5 using System.Diagnostics: 이 장이 직접 설명한다. L237 「파일 맨 위에 `using System.Diagnostics;`를 적어야 쓸 수 있습니다」
 - al 02-5 소수 자릿수 서식 `:F3`: 이 장이 직접 설명한다. L245 「`:F3`을 붙이면 소수 셋째 자리까지만 반올림해 보여 줍니다」
-- al 03-2 문자열에서 글자 꺼내기와 문자열 Length: 이 장이 직접 설명한다. L73 「문자열은 글자가 한 줄로 늘어선 것이라 배열처럼 `[번호]`로 글자 하나를 꺼낼 수 있습니다」 같은 내용은 cs 07-13에도 있다. cs 07 L834 「그래서 배열처럼 `[인덱스]`로 문자 하나를 꺼낼 수 있고」
-- al 03-3 문자열은 고칠 수 없다는 것: 이 장이 직접 설명한다. L121 「C#의 문자열은 한번 만들면 안의 글자를 고칠 수 없게 정해져 있기 때문입니다」
-- al 03-6 Console.ReadKey, ConsoleKey: 이 장이 직접 설명한다. L347 「뒤에 `.Key`를 붙이면 **어떤 키를 눌렀는지**만 꺼냅니다.」 / L348 「**`ConsoleKey`**는 키보드의 키마다 이름을 붙여 둔 목록입니다.」
-- al 03-6 Console.Clear: 이 장이 직접 설명한다. L392 「`Console.Clear()`는 콘솔 창에 출력된 글자를 모두 지우고」
+- al 03-2 문자열에서 글자 꺼내기와 문자열 Length: 이 장이 직접 설명한다. L77 「문자열은 글자가 한 줄로 늘어선 것이라 배열처럼 `[번호]`로 글자 하나를 꺼낼 수 있습니다」 같은 내용은 cs 07-13에도 있다. cs 07 L834 「그래서 배열처럼 `[인덱스]`로 문자 하나를 꺼낼 수 있고」
+- al 03-3 문자열은 고칠 수 없다는 것: 이 장이 직접 설명한다. L128 「C#의 문자열은 한번 만들면 안의 글자를 고칠 수 없게 정해져 있기 때문입니다」
+- al 03-6 Console.ReadKey, ConsoleKey: 이 장이 직접 설명한다. L471 「뒤에 `.Key`를 붙이면 **어떤 키를 눌렀는지**만 꺼냅니다.」 / L472 「**`ConsoleKey`**는 키보드의 키마다 이름을 붙여 둔 목록입니다.」
+- al 03-6 Console.Clear: 이 장이 직접 설명한다. L516 「`Console.Clear()`는 콘솔 창에 출력된 글자를 모두 지우고」
 - al 08-1 float와 f 접미사: 이 장이 직접 설명한다. L16 「`float`는 `double`보다 자릿수가 적은 실수 자료형이고, 값 뒤에 `0.5f`처럼 `f`를 붙여 씁니다」
 - al 08-4 Math.Sqrt: 이 장이 직접 설명한다. L200 「괄호 안에 수를 넣으면 제곱근을 `double`로 돌려줍니다」
 - al 08-4 서식 지정 :F2: 이 장이 직접 설명하고, 알고리즘 02장이 먼저 가르쳤다. L202 「`{값:F2}`라고 쓰면 소수 둘째 자리까지만 보여 줍니다」 / al 02 L245 「`:F3`을 붙이면 소수 셋째 자리까지만 반올림해 보여 줍니다」
@@ -576,32 +479,17 @@ C# 장도 번호 순서로 가르친다. 구조체 첫 소개는 cs 15-1이고, 
 - al 07-6 Math.Abs: 쓰지 않고 부호를 직접 바꾼다. L354 「음수가 나오면 `-`를 붙여 양수로 바꿉니다.」
 - al 07 연습 3번: 코드 없이 표만 적는다. L753 「코드는 쓰지 않습니다.」
 - 클래스·객체·프로퍼티·제네릭·람다·Random·Thread.Sleep 등: 이 장 코드에 없다. 모든 예제가 `class Program`의 static 메서드와 `Main`뿐이다. L41 「static void Main()」
-- al 22-3 Stopwatch, Elapsed.TotalMilliseconds: 알고리즘 02-5가 직접 설명한다. al 02 L237 「C#에는 초시계처럼 시간을 재는 **`Stopwatch`** 클래스가 있습니다」, 이 장 L128 「Chapter 02에서 코드 실행 시간을 잴 때 쓴 **`Stopwatch`**로 잽니다」. C#에서는 23-9가 처음이지만 필요하지 않다.
-- al 22-3 Elapsed.TotalSeconds: 이 장이 직접 설명한다. L128 「시작한 뒤 지난 시간을 초 단위 `double`로 줍니다」
-- al 22-3 서식 `:F3`: 알고리즘 02-5가 직접 설명한다. al 02 L245 「붙이면 소수 셋째 자리까지만 반올림해 보여 줍니다」, 이 장 L172 「`{deltaTime:F3}`은 Chapter 02에서 본 대로 소수 셋째 자리까지 보여 줍니다」
-- al 22-5 Vec2, al 22-1 프레임: C#이 아니라 알고리즘 앞 장을 가리킨다. L260 「Chapter 08의 `Vec2`로 위치를 두어도 똑같습니다」
-- al 15-2 2차원 배열 `char[,]`과 `GetLength`: 알고리즘 03장에서 이미 가르쳤고 이 장은 그 코드를 그대로 쓴다. L77 「`LoadMap`과 `IsWalkable`은 Chapter 03과 같습니다」 / al 03 L132 「가로·세로를 따로 알아야 하므로 `GetLength`를 씁니다」
-- al 15-2 문자열 인덱스 `lines[y][x]`: 알고리즘 03장에서 이미 가르쳤다. L112 「map[y, x] = lines[y][x];」 / al 03 L73 「배열처럼 `[번호]`로 글자 하나를 꺼낼 수 있습니다」
-- al 15-2 `out`: 코드에 쓰지 않고 03장과 견주는 문장에만 나온다. L202 「찾은 좌표를 `out`이 아니라 `List<Cell>`에 모아 돌려준다는 것」
-- al 15-2 `foreach` 변수의 struct 수정 오류: 이 장이 직접 설명한다. L206 「`foreach`의 `e`도 복사본이라 `e.X += 1;`이 컴파일 오류가 나므로」
-- al 15-3 `string.Join`: 알고리즘 14장에서 이미 가르쳤다. L212 「한 줄로 보려고 Chapter 14의 `string.Join`을 씁니다」 / al 14 L368 「배열의 칸들을 사이에 `" "`를 끼워 한 문자열로 이어 붙입니다」
-- al 15-3 `foreach` 안에서 지울 때의 `InvalidOperationException`: 이 장이 직접 설명한다. L262 「목록을 도는 중에 목록이 바뀌었다는 뜻입니다」
-- al 15-4 `Peek`: 이 장이 직접 설명한다. L268 「맨 앞의 값을 **꺼내지 않고 보기만** 합니다」
-- al 15-5 키 입력: `Console.KeyAvailable`을 쓰지 않고 누른 키를 문자열에 미리 적는다. L320 「여기서는 키 입력 없이」
+- al 15-2 2차원 배열 `char[,]`과 `GetLength`: 알고리즘 03장에서 이미 가르쳤고 이 장은 그 코드를 그대로 쓴다. L75 「`LoadMap`, `IsWalkable`은 Chapter 03과 같습니다」 / al 03 L139 「가로와 세로를 따로 알아야 하므로 `GetLength`를 씁니다」
+- al 15-2 문자열 인덱스 `lines[y][x]`: 알고리즘 03장에서 이미 가르쳤다. L110 「map[y, x] = lines[y][x];」 / al 03 L73 「배열처럼 `[번호]`로 글자 하나를 꺼낼 수 있습니다」
+- al 15-2 `out`: 코드에 쓰지 않고 03장과 견주는 문장에만 나온다. L224 「찾은 좌표를 `out`이 아니라 `List<Cell>`에 모아 돌려준다는 것」
+- al 15-2 `foreach` 변수의 struct 수정 오류: 이 장이 직접 설명한다. L229 「`foreach`의 `c`도 복사본이라 `c.X += 1;`이 컴파일 오류가 나므로」
+- al 15-3 `string.Join`: 알고리즘 14장에서 이미 가르쳤다. L235 「한 줄로 보려고 Chapter 14의 `string.Join`을 씁니다」 / al 14 L368 「배열의 칸들을 사이에 `" "`를 끼워 한 문자열로 이어 붙입니다」
+- al 15-3 `foreach` 안에서 지울 때의 `InvalidOperationException`: 이 장이 직접 설명한다. L285 「목록을 도는 중에 목록이 바뀌었다는 뜻입니다」
+- al 15-4 `Peek`: 이 장이 직접 설명한다. L291 「맨 앞의 값을 **꺼내지 않고 보기만** 합니다」
+- al 15-5 키 입력: `Console.KeyAvailable`을 쓰지 않고 누른 키를 문자열에 미리 적는다. L343 「여기서는 키 입력 없이」
 - al 16-1 방향 배열: 이 장이 직접 설명한다. L14 「`dx` 값 넷과 `dy` 값 넷을 **같은 순서로** 배열 두 개에 담아 두면」
 - al 16-2 방문 표시 bool 2차원 배열의 기본값: 이 장이 직접 설명한다. L123 「`new bool[height, width]`로 만들면 모든 칸이 `false`에서 시작합니다.」
 - al 16-1 LoadMap, IsWalkable: C# 문법이 아니라 알고리즘 03장에서 만든 메서드다. L23 「`LoadMap`과 `IsWalkable`은 Chapter 03과 같고」
-- al 17-1 Queue<T>: 이 장은 큐를 직접 쓰지 않고 앞 장의 `Bfs`를 그대로 부른다. L16 「`Bfs`, `BuildPath`는 그대로 두고」
-- al 17-1 struct Cell 정의: 이 장에서 새로 정의하지 않고 알고리즘 15장 것을 쓴다. L14 「플레이어 위치는 Chapter 15의 `Cell` 하나로 두고」. 다만 알고리즘 15장도 struct를 처음부터 가르치지 않고 C# 15장을 가리키므로(al 15 L66 「C# Chapter 15에서 본 대로 `next.X`를 바꿔도 `player`는 그대로입니다」) 위 표의 cs 15 관계는 남긴다.
-- al 17-1 Console.ReadKey, ConsoleKey, Console.Clear: 알고리즘 03-6이 이미 가르쳤고 이 장은 그 코드를 그대로 쓴다. L119 「ConsoleKey key = Console.ReadKey(true).Key;」 / L162 「`Draw`는 Chapter 03의 `DrawMap`처럼 `Console.Clear()`로 화면을 지운 뒤」 / al 03 L362 「ConsoleKey key = Console.ReadKey(true).Key;」 / al 03 L392 「`Console.Clear()`는 콘솔 창에 출력된 글자를 모두 지우고」
-- al 17-2 `NextStepToward`, al 17-4 `StepTowardPlayer`, 거리 지도: 문법이 아니라 이 장이 직접 설명하는 알고리즘이다. L252 「이렇게 한 목표까지의 거리를 맵 전체에 적어 둔 배열을 **거리 지도**라고 부릅니다」
-- al 18-4 시드가 같으면 같은 난수 순서: 알고리즘 14-2가 설명한다. L208 「Chapter 14-2에서 시드가 같으면 난수 순서가 같다는 것을 보았습니다.」 / al 14 L64 「이 출발점 숫자를 **시드(seed)**라고 합니다.」
-- al 18-2 방향 배열 `DirX`, `DirY`로 네 방향 고르기: 알고리즘 16장의 기법이다. L83 「방향은 Chapter 16의 방향 배열 `DirX`, `DirY`에서」
-- al 18-1 `[height, width]`로 세로를 먼저 쓰는 약속: 알고리즘 03장이 정했다. L75 「Chapter 03의 약속대로 `new char[height, width]`처럼 세로가 먼저입니다.」
-- al 18-6 BFS 거리 배열로 연결 확인: 알고리즘 16장의 `Bfs`를 쓰고 검사 방법은 이 장이 설명한다. L389 「시작 칸에서 BFS를 한 번 돌리면, 이어진 칸은 모두 거리가 `-1`이 아닌 값이 됩니다.」
-- al 23-8 KeyAvailable과 델타 타임: 발표용 확장 과제이고 C# 27을 가리킨다. 이 장은 22장과 C# 27 뒤에 배운다. L1092 「`ReadKey` 대신 `KeyAvailable`과 델타 타임으로」
-- al 23-2 IsWalkable, Bfs, FillWalls, GenerateDungeon, FloorCells, PickIndex: 알고리즘 과목의 앞 장에서 만든 메서드를 가져온다. L116 「먼저 앞 장의 메서드를 `Program` 안에 붙여 넣습니다」
-- al 23-4 foreach 안에서 struct를 고치면 나는 컴파일 오류: 알고리즘 15장을 가리킨다. L475 「Chapter 15-2의 `struct Cell` 목록이라면 컴파일 오류가 났을 자리입니다」
 - al 04-7 `Convert.ToString(값, 2)`: 둘째 인자의 뜻을 이 장이 직접 설명한다. L440 「두 번째 인자 `2`는 "2진수로 써 달라"는 뜻입니다」 `Convert` 자체는 cs 04-14(L989 「`Convert`는 여러 타입 사이의 변환 메서드를 모아 둔 것입니다」)에 있어 cs 04 행에 포함된다.
 - al 04-8 `Convert.ToInt32(문자열, 2)`: 이 장이 직접 설명한다. L498 「`Convert.ToInt32(t, 2)`의 `2`도 "이 문자열은 2진수"라는 뜻입니다」
 - al 04-4 `Math.Sqrt`: 이름만 나오고 코드에서는 쓰지 않는다. L193 「반복 조건은 `i <= Math.Sqrt(n)` 대신 `i * i <= n`으로 씁니다」
@@ -623,23 +511,23 @@ C# 장도 번호 순서로 가르친다. 구조체 첫 소개는 cs 15-1이고, 
 - al 13-6 비교 람다가 돌려주는 값의 규칙: 이 장이 직접 설명한다. L278 「음수이면 `a`가 앞, 양수이면 `b`가 앞, `0`이면 둘이 같다는 뜻입니다」
 - al 13-6 List의 Count: 이 장이 직접 설명한다. L334 「리스트 길이는 배열의 `Length`가 아니라 `Count`입니다」
 - al 13-7 문자열 CompareTo: 이 장이 직접 설명한다. L401 「`a.Name.CompareTo(b.Name)`은 문자열의 사전 순서를 비교합니다」
-- al 19-1 Peek: 이 장이 직접 설명한다. L14 「꺼내지 않고 맨 위 값만 보는 것은 **Peek**입니다」
-- al 19-4 Enqueue·Dequeue: 직접 만드는 `IntQueue`의 메서드이고 이 장이 설명한다. L204 「**Enqueue**는 그 칸에 넣고 `count`를 늘리고」
-- al 19-5 중괄호 없는 한 줄 if: 이 장이 직접 설명한다. L372 「`if` 뒤에 문장이 하나뿐이면 중괄호 없이 한 줄로 쓸 수 있습니다」
-- al 19-6 Console.ReadKey: 코드에서 쓰지 않고 알고리즘 03장을 가리키기만 한다. L496 「이 자리에 Chapter 03의 `Console.ReadKey(true).Key` 루프를 넣으면 됩니다」
-- al 19-6 IsWalkable·LoadMap: 알고리즘 03장에서 만든 메서드다. L378 「맵과 `IsWalkable`은 Chapter 03의 약속 그대로입니다」
-- al 19-6 Cell: 알고리즘 15장에서 만든 struct를 그대로 쓴다. 알고리즘 15장과 08장은 struct를 스스로 가르치지 않고 C# 15장을 가리키므로 C# 선수 관계는 위 표에 남겼다. L497 「`Cell`은 Chapter 15에서 만든 그대로라」
-- al 19 연습 3 Clear: 문제 글이 직접 설명한다. L641 「새 이동 때 스택을 모두 비우는 `redo.Clear();`를 부릅니다」
-- al 20-8 `LinkedList<T>`와 그 메서드: 이 장이 직접 설명한다. C# 과목에는 `LinkedList`가 나오지 않는다. L487 「앞뒤 넣기는 `AddFirst(값)`, `AddLast(값)`, 앞뒤 빼기는 `RemoveFirst()`, `RemoveLast()`입니다」
-- al 20-8 `using System.Collections.Generic;`: 이 장이 직접 알려 준다. L487 「`using System.Collections.Generic;`이 필요하고」
-- al 20-2 nullable 경고(cs 28): 뒤에서 배운다고 미루는 문장이라 선수 관계가 아니다. L127 「이 경고를 다루는 방법은 C# 과정 Chapter 28에서 배웁니다」
-- al 20-2 자기 타입을 가리키는 필드 `Next`: 이 장이 직접 설명한다. L66 「`Next`의 타입이 `Node` 자신이라는 점이 핵심입니다」
-- al 20-1, 20-5 O(n)·O(1)과 밀기·순차 탐색: C#이 아니라 알고리즘 과목 앞 장의 내용이다. L57 「Chapter 06 삽입 정렬의 밀기와 같습니다」, L265 「Chapter 13의 순차 탐색과 같습니다」
-- al 21-1 재귀: 알고리즘 05장에서 배운 것을 쓴다. L24 「Chapter 05의 재귀가 잘 맞습니다」
-- al 21-1 필드 선언과 함께 초기화: 이 장이 직접 설명한다. L81 「`Children` 필드는 선언하면서 `new List<SkillNode>()`로 빈 목록을 만들어 둡니다」
-- al 21-2 자기 타입을 가리키는 필드 `Left`, `Right`: 알고리즘 20장의 노드와 같은 모양이고 이 장이 직접 설명한다. L151 「점을 따라 화살표를 차례로 타고 내려갑니다」
-- al 21-4 `List<int>[]` 리스트의 배열: 이 장이 직접 설명한다. L313 「`new List<int>[6]`은 리스트 6개를 담을 **칸**만 만듭니다」
-- al 21-5 방문 표시 `bool[] visited`: 알고리즘 16장의 방문 표시를 방 번호 배열로 쓴다. L321 「Chapter 16처럼 방문 표시를 남기는데」
-- al 21-6 거리 배열 `dist`와 BFS 뼈대: 알고리즘 16장에서 배운 것을 쓴다. L470 「Chapter 16의 거리 배열과 같은 약속입니다」
-- al 21 연습 3 `List<T>.Reverse()`: 알고리즘 13장이 먼저 설명했고 이 장도 쓰임을 적는다. algorithm/13-binary-search-sort.md L236 「내림차순이 필요하면 정렬한 뒤 순서를 뒤집는 **`Reverse()`**를 부릅니다」 / L630 「보스방부터 거꾸로 쌓였으므로 `Reverse()`로 뒤집습니다」
-- al 21 연습 3 부모 배열 `parent`: 알고리즘 16장에서 배운 것을 쓴다. L622 「21-6의 BFS에 Chapter 16처럼 **부모 배열**을 더해」
+- al 17-1 Peek: 이 장이 직접 설명한다. L14 「꺼내지 않고 맨 위 값만 보는 것은 **Peek**입니다」
+- al 17-4 Enqueue·Dequeue: 직접 만드는 `IntQueue`의 메서드이고 이 장이 설명한다. L204 「**Enqueue**는 그 칸에 넣고 `count`를 늘리고」
+- al 17-5 중괄호 없는 한 줄 if: 이 장이 직접 설명한다. L372 「`if` 뒤에 문장이 하나뿐이면 중괄호 없이 한 줄로 쓸 수 있습니다」
+- al 17-6 Console.ReadKey: 코드에서 쓰지 않고 알고리즘 03장을 가리키기만 한다. L496 「이 자리에 Chapter 03의 `Console.ReadKey(true).Key` 루프를 넣으면 됩니다」
+- al 17-6 IsWalkable·LoadMap: 알고리즘 03장에서 만든 메서드다. L378 「맵과 `IsWalkable`은 Chapter 03의 약속 그대로이고」
+- al 17-6 Cell: 알고리즘 15장에서 만든 struct를 그대로 쓴다. 알고리즘 15장과 08장은 struct를 스스로 가르치지 않고 C# 15장을 가리키므로 C# 선수 관계는 위 표에 남겼다. L497 「`Cell`은 Chapter 15에서 만든 그대로라」
+- al 17 연습 3 Clear: 문제 글이 직접 설명한다. L641 「새 이동 때 스택을 모두 비우는 `redo.Clear();`를 부릅니다」
+- al 18-8 `LinkedList<T>`와 그 메서드: 이 장이 직접 설명한다. C# 과목에는 `LinkedList`가 나오지 않는다. L487 「앞뒤 넣기는 `AddFirst(값)`, `AddLast(값)`, 앞뒤 빼기는 `RemoveFirst()`, `RemoveLast()`입니다」
+- al 18-8 `using System.Collections.Generic;`: 이 장이 직접 알려 준다. L487 「`using System.Collections.Generic;`이 필요하고」
+- al 18-2 nullable 경고(cs 28): 뒤에서 배운다고 미루는 문장이라 선수 관계가 아니다. L127 「이 경고를 다루는 방법은 C# 과정 Chapter 28에서 배웁니다」
+- al 18-2 자기 타입을 가리키는 필드 `Next`: 이 장이 직접 설명한다. L66 「`Next`의 타입이 `Node` 자신이라는 점이 핵심입니다」
+- al 18-1, 20-5 O(n)·O(1)과 밀기·순차 탐색: C#이 아니라 알고리즘 과목 앞 장의 내용이다. L57 「Chapter 06 삽입 정렬의 밀기와 같습니다」, L265 「Chapter 13의 순차 탐색과 같습니다」
+- al 19-1 재귀: 알고리즘 05장에서 배운 것을 쓴다. L24 「Chapter 05의 재귀가 잘 맞습니다」
+- al 19-1 필드 선언과 함께 초기화: 이 장이 직접 설명한다. L81 「`Children` 필드는 선언하면서 `new List<SkillNode>()`로 빈 목록을 만들어 둡니다」
+- al 19-2 자기 타입을 가리키는 필드 `Left`, `Right`: 알고리즘 18장의 노드와 같은 모양이고 이 장이 직접 설명한다. L151 「점을 따라 화살표를 차례로 타고 내려갑니다」
+- al 19-4 `List<int>[]` 리스트의 배열: 이 장이 직접 설명한다. L313 「`new List<int>[6]`은 리스트 6개를 담을 **칸**만 만듭니다」
+- al 19-5 방문 표시 `bool[] visited`: 알고리즘 16장의 방문 표시를 방 번호 배열로 쓴다. L321 「Chapter 16처럼 방문 표시를 남기는데」
+- al 19-6 거리 배열 `dist`와 BFS 뼈대: 알고리즘 16장에서 배운 것을 쓴다. L470 「Chapter 16의 거리 배열과 같은 약속입니다」
+- al 19 연습 3 `List<T>.Reverse()`: 알고리즘 13장이 먼저 설명했고 이 장도 쓰임을 적는다. algorithm/13-binary-search-sort.md L236 「내림차순이 필요하면 정렬한 뒤 순서를 뒤집는 **`Reverse()`**를 부릅니다」 / L630 「보스방부터 거꾸로 쌓였으므로 `Reverse()`로 뒤집습니다」
+- al 19 연습 3 부모 배열 `parent`: 알고리즘 16장에서 배운 것을 쓴다. L622 「19-6의 BFS에 Chapter 16처럼 **부모 배열**을 더해」

@@ -403,7 +403,7 @@ t     Linear       EaseIn       EaseOut      SmoothStep
 | EaseOut | `1 - (1 - t)²` | 빠름 | 느림 | 멈추는 차, 튀어나왔다 멈추는 UI |
 | SmoothStep | `t * t * (3 - 2t)` | 느림 | 느림 | 창 열기, 카메라 전환 |
 
-> **Unity에서는** `Mathf.Lerp(a, b, t)`와 `Vector2.Lerp`, `Vector3.Lerp`가 이 장의 `Lerp`입니다. Unity의 `Lerp`는 안에서 `t`를 `0`~`1`로 **이미 잘라** 주고, 자르지 않는 버전은 `Mathf.LerpUnclamped`입니다. `Clamp01`도 `Mathf.Clamp01`로 있습니다. `Mathf.SmoothStep(a, b, t)`는 이 장의 SmoothStep을 거친 `Lerp`를 한 번에 해 줍니다. 11-4처럼 매 프레임 `Lerp(현재, 목표, 0.3f)`를 하면 1초에 그리는 횟수가 많은 PC일수록 더 빨리 따라가는 문제가 생깁니다. 이 문제는 이 과정 Chapter 22의 델타 타임에서 다룹니다.
+> **Unity에서는** `Mathf.Lerp(a, b, t)`와 `Vector2.Lerp`, `Vector3.Lerp`가 이 장의 `Lerp`입니다. Unity의 `Lerp`는 안에서 `t`를 `0`~`1`로 **이미 잘라** 주고, 자르지 않는 버전은 `Mathf.LerpUnclamped`입니다. `Clamp01`도 `Mathf.Clamp01`로 있습니다. `Mathf.SmoothStep(a, b, t)`는 이 장의 SmoothStep을 거친 `Lerp`를 한 번에 해 줍니다. 11-4처럼 매 프레임 `Lerp(현재, 목표, 0.3f)`를 하면 1초에 그리는 횟수가 많은 PC일수록 더 빨리 따라가는 문제가 생깁니다. 이 문제는 프레임 사이 시간인 델타 타임을 `t`에 반영해 풉니다.
 
 ## 연습문제
 
