@@ -223,7 +223,7 @@ counts[2] = 3
 
 스테이지가 5개라면 스테이지마다 변수를 하나씩 만들 수도 있지만, 스테이지 수가 바뀔 때마다 코드를 고쳐야 합니다. 작업의 수가 정해지지 않았을 때는 반복문으로 작업을 시작하면서 `List<Task<int>>`에 모아 두고, 그 리스트를 `Task.WhenAll`에 통째로 넘깁니다.
 
-`List<T>`의 `T` 자리에 `Task<int>`를 넣었을 뿐이므로, Chapter 18과 25의 `Add`, `Count`, `[i]`를 그대로 씁니다.
+`List<T>`의 `T` 자리에 `Task<int>`를 넣었을 뿐이므로, Chapter 18과 20의 `Add`, `Count`, `[i]`를 그대로 씁니다.
 
 ```csharp
 using System;

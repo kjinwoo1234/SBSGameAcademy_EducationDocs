@@ -1882,7 +1882,7 @@ class Program
 | 메뉴 늘리기 | `Battle`의 안내 글자, `ReadMenu`의 최댓값, `if`/`else if` 한 갈래 | 입력 검사는 `InputHelper` 한 곳에 있습니다. 정적 클래스 Chapter 11, `TryParse` Chapter 08 |
 | 능력치 규칙 바꾸기 | `Character`의 `TakeDamage`나 `Heal` | HP는 `private set`이라 이 두 메서드로만 바뀝니다. 캡슐화 Chapter 09, 10 |
 | 저장 항목 늘리기 | `SavePlayer`에 한 줄, `LoadPlayer`에 `ReadNumber` 하나, `Player` 생성자 | `키=값` 형식이라 줄 순서를 맞출 필요가 없습니다. 파일 Chapter 17 |
-| 정리 내용 늘리기 | `PrintSummary`에 LINQ 한 줄 | 몬스터와 기록이 리스트에 모여 있습니다. 람다와 LINQ Chapter 19, 18 |
+| 정리 내용 늘리기 | `PrintSummary`에 LINQ 한 줄 | 몬스터와 기록이 리스트에 모여 있습니다. 람다와 LINQ Chapter 19, 21 |
 
 이 게임은 메뉴 번호를 읽고 결과를 글자로 이어서 찍는 방식입니다. 화면의 원하는 자리에 그리고 키를 실시간으로 읽는 콘솔 게임은 Chapter 27에서 만듭니다.
 

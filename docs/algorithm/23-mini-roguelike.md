@@ -1,7 +1,7 @@
 # Chapter 23 콘솔 미니 로그라이크
 
 ## 학습 목표
-- Chapter 03부터 15까지 만든 메서드를 한 프로그램에 모아, 역할별 메서드와 게임 상태 필드로 코드를 나눌 수 있다.
+- Chapter 03부터 18까지 만든 메서드를 한 프로그램에 모아, 역할별 메서드와 게임 상태 필드로 코드를 나눌 수 있다.
 - 랜덤 워크 던전, 상태 머신 적, 거리 지도 추적, 가중치 드롭, 계단으로 다음 층을 잇는 턴제 로그라이크를 완성할 수 있다.
 - 완성한 게임에 규칙을 하나 더해 보고, 어떤 메서드를 고치면 되는지 설명할 수 있다.
 
@@ -16,9 +16,9 @@
 | 규칙 | 내용 | 쓰는 장 |
 |---|---|---|
 | 던전 | 가로 40, 세로 14, 바닥 40%를 랜덤 워크로 판다 | Chapter 18 |
-| 배치 | 시작 칸, 계단 `>`, 금화 `$` 4개. 적은 시작 칸에서 6걸음 이상 떨어진 곳에 `2 + 층`마리 | Chapter 18, 13 |
+| 배치 | 시작 칸, 계단 `>`, 금화 `$` 4개. 적은 시작 칸에서 6걸음 이상 떨어진 곳에 `2 + 층`마리 | Chapter 18, 16 |
 | 이동 | 방향키 또는 `WASD`로 한 칸. 다른 키는 제자리에서 한 턴 쉰다 | Chapter 03 |
-| 적 | `Patrol`은 아무 데나 한 칸, `Chase`는 거리 지도를 따라 한 칸, `Attack`은 플레이어 HP를 2 깎는다 | Chapter 07, 14 |
+| 적 | `Patrol`은 아무 데나 한 칸, `Chase`는 거리 지도를 따라 한 칸, `Attack`은 플레이어 HP를 2 깎는다 | Chapter 07, 17 |
 | 전투 | 적 칸으로 움직이면 공격. 적 HP 5, 한 번에 3 | 이 장 |
 | 드롭 | 적이 쓰러지면 `없음 5, 금화 3, 물약 2` 가중치로 뽑아 그 칸에 `$`나 `!`를 놓는다 | Chapter 14 |
 | 줍기 | `$`는 금화 10, `!`는 HP 5 회복. 최대 HP는 20 | 이 장 |
@@ -28,13 +28,13 @@
 
 | 역할 | 메서드 | 어디서 왔나 |
 |---|---|---|
-| 길 찾기 | `IsWalkable`, `Bfs` | Chapter 03, 13 그대로 |
+| 길 찾기 | `IsWalkable`, `Bfs` | Chapter 03, 16 그대로 |
 | 던전 | `FillWalls`, `GenerateDungeon`, `FloorCells`, `PlaceRandom` | Chapter 18 그대로 |
 | 뽑기 | `PickIndex`, `TakeRandom` | Chapter 14 그대로, Chapter 18에서 나눔 |
 | 층 만들기 | `NewFloor`, `DistanceFromPlayer` | 23-2 |
 | 그리기 | `SameCell`, `EnemyIndexAt`, `Draw` | Chapter 17을 고침, 23-3 |
 | 플레이어 차례 | `PlayerTurn` | 23-3, 23-6 |
-| 적 차례 | `NextState`, `IsFreeForEnemy`, `Wander`, `StepTowardPlayer`, `EnemyTurn` | Chapter 07, 14를 고침, 23-4 |
+| 적 차례 | `NextState`, `IsFreeForEnemy`, `Wander`, `StepTowardPlayer`, `EnemyTurn` | Chapter 07, 17을 고침, 23-4 |
 | 전투 | `AttackEnemy` | 23-5 |
 | 게임 루프 | `Main` | 23-3 |
 
