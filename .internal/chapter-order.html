@@ -8,7 +8,7 @@
 데이터는 아래 script의 두 값이다.
   S: 과목 목록. k 과목 키, n 과목 이름, t 장 제목을 | 로 이은 것(Git만 00장부터, 나머지는 01장부터).
   X: 과목 사이 선수 관계. "A<B" 는 A 장을 배우기 전에 B 장을 끝낸다는 뜻. 끝의 ~ 는 장 본문에 그 장 번호가 적혀 있지 않고, 과목 README의 선수지식과 장에서 쓰는 문법으로 판단한 관계다. 알고리즘 장과 C# 장 사이 관계는 chapter-order-evidence.md의 본문 인용을 근거로 적었고 ~ 가 없다. 알고리즘 장마다 장 전체에 필요한 가장 뒤 C# 장 하나만 적고, 알고리즘 과목의 장 순서로 이미 따라오는 관계는 적지 않는다.
-편집: 노드 오른쪽 ▶를 끌어 나중에 배울 장에 놓으면 두 장이 이어지고, 선을 누르면 끊어진다. 노드를 끌어 옮긴 자리는 보기용이라 데이터에 들어가지 않고, 페이지를 다시 열면 계산된 자리로 돌아간다. 파일에는 저장되지 않고, 바뀐 만큼이 「X 추가/삭제」, 「B 추가/삭제」 줄로 나온다. 그 줄을 Claude에게 붙여 주면 X와 B에 반영한다.
+편집: 노드 아래 ▼를 끌어 나중에 배울 장에 놓으면 두 장이 이어지고, 선을 누르면 끊어진다. 노드를 끌어 옮긴 자리는 보기용이라 데이터에 들어가지 않고, 페이지를 다시 열면 계산된 자리로 돌아간다. 파일에는 저장되지 않고, 바뀐 만큼이 「X 추가/삭제」, 「B 추가/삭제」 줄로 나온다. 그 줄을 Claude에게 붙여 주면 X와 B에 반영한다.
 과목 안에서는 장 번호 순서대로 배운다.
   B: 앞 번호 장을 선수로 잇지 않는 장. 알고리즘 18장 수학 기초는 C# 08 메서드까지만 쓰고, 21장 정렬은 20장 재귀 플러드 필을 쓰지 않아 여기에 넣었다.
 C# 30장 struct는 장 번호와 달리 13장 다형성 바로 다음, 14장 예외 처리 앞에 가르친다. 그래서 C# 14, 30, 31장을 B에 넣고 X에 cs30<cs13, cs14<cs30, cs31<cs29로 이었다. C# 30이 앞으로 오면서 알고리즘 04장 뒤 장이 쓰는 C# 25, 29가 al4<cs30으로 따라오지 않게 되어 al9<cs25, al10<cs29를 따로 적었다.
@@ -22,18 +22,18 @@ html,body{margin:0;height:100%;background:#1b1b1b;color:#ddd;font-family:'Segoe 
 #g.pan{cursor:grabbing}
 #w{position:absolute;left:0;top:0;transform-origin:0 0}
 #w svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-#w .lane{position:absolute;left:16px;font-size:26px;font-weight:700;color:#ffffff22;white-space:nowrap;pointer-events:none}
+#w .lane{position:absolute;width:150px;text-align:center;font-size:20px;font-weight:700;color:#ffffff22;white-space:nowrap;pointer-events:none}
 #w .n{position:absolute;width:150px;height:46px;border-radius:6px;background:#141414eb;border:1px solid #000;box-shadow:0 3px 8px #000b;cursor:grab;user-select:none;touch-action:none;font-size:12px;z-index:1}
 #w .n .h{height:18px;line-height:18px;padding:0 8px;border-radius:5px 5px 0 0;color:#fff;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden}
-#w .n .b{padding:5px 8px 0 18px;color:#e6e6e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#w .n .in{position:absolute;left:5px;top:28px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #eee}
+#w .n .b{padding:5px 8px 0 8px;color:#e6e6e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#w .n .in{position:absolute;left:70px;top:-9px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid #eee}
 #w .n.me{outline:2px solid #f5a623}
 #g.sel .n{opacity:.25}
 #g.sel .n.on{opacity:1}
 #g.drag .n:hover{outline:2px solid #4aa3ff}
 #w .pin{position:absolute;width:18px;height:18px;cursor:crosshair;z-index:2}
-#w .pin::after{content:'';position:absolute;left:5px;top:4px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #eee}
-#w .pin:hover::after{border-left-color:#4aa3ff}
+#w .pin::after{content:'';position:absolute;left:4px;top:5px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid #eee}
+#w .pin:hover::after{border-top-color:#4aa3ff}
 #w .hit{fill:none;stroke:transparent;stroke-width:12;pointer-events:stroke;cursor:pointer}
 #info{position:absolute;left:12px;top:10px;right:12px;z-index:5;font-size:13px;line-height:1.5;color:#ccc;background:#000b;padding:6px 10px;border-radius:6px;pointer-events:none}
 #ob{position:absolute;left:12px;bottom:12px;z-index:5;background:#000d;padding:8px;border-radius:6px}
@@ -42,7 +42,7 @@ html,body{margin:0;height:100%;background:#1b1b1b;color:#ddd;font-family:'Segoe 
 </style>
 </head>
 <body>
-<h2 class="sr-only">마크다운을 포함한 9개 과목 169개 장을 노드로 놓고, 문서에 적힌 선수 관계에 따라 왼쪽에서 오른쪽으로 가르치는 순서를 보여 주는 그래프</h2>
+<h2 class="sr-only">마크다운을 포함한 9개 과목 169개 장을 노드로 놓고, 문서에 적힌 선수 관계에 따라 위에서 아래로 가르치는 순서를 보여 주는 그래프</h2>
 <div id="g"><div id="w"></div></div>
 <div id="info"></div>
 <div id="ob" style="display:none"><textarea id="out" readonly rows="4"></textarea><br><button id="cp">바뀐 관계 복사</button></div>
@@ -59,7 +59,7 @@ const S=[
 {k:'db',n:'DB',h:'orange',t:'파일 저장|JsonUtility 세이브|CSV, 데이터 테이블|관계형 DB, SELECT|INSERT·UPDATE·DELETE|키와 JOIN|게임 DB 설계|유니티에서 SQLite|웹 API, 랭킹 서버|UnityWebRequest|Lantern 세이브·로드'}];
 const X='cs30<cs13,cs14<cs30,cs31<cs29,md2<gi0,al1<cs8,al4<cs30,al9<cs25,al10<cs29,al18<cs8,al20<cs30,al19<al3,al20<al13,al21<al19,al22<cs17,al23<cs30,al23<al20,al25<al20,u23<cs12,u26<cs23,u217<cs26,u218<cs30,u235<gi2,u31<u22~,u33<u25,u35<u29,u36<u214,u39<u216,u310<u219,u316<u223,u318<u228,u320<u231,u323<u233,u324<u235,db1<cs15,db10<cs33,db1<u329,so1<cs29,so3<cs33,so6<u231,mp1<so6,mp2<u31,mp3<u35,mp4<u322,mp6<u325';
 const B=['al18','al21','cs14','cs30','cs31'];
-const DEF='왼쪽에서 오른쪽으로 배우는 순서입니다. 세로로 같은 줄에 놓인 장은 같은 시기에 가르칠 수 있습니다. 실선은 장 본문이 가리키는 선수 장, 점선은 본문에 장 번호가 없어 README 선수지식과 코드 문법으로 판단한 관계입니다. 노드를 누르면 선수 장과 다음 장만 남고, 노드를 끌면 자리를 옮깁니다. 오른쪽 ▶를 끌어 다른 노드에 놓으면 이어지고, 선을 누르면 끊어집니다. 빈 곳을 끌면 화면이 움직이고, 휠로 확대·축소합니다.';
+const DEF='위에서 아래로 배우는 순서입니다. 가로로 같은 줄에 놓인 장은 같은 시기에 가르칠 수 있습니다. 실선은 장 본문이 가리키는 선수 장, 점선은 본문에 장 번호가 없어 README 선수지식과 코드 문법으로 판단한 관계입니다. 노드를 누르면 선수 장과 다음 장만 남고, 노드를 끌면 자리를 옮깁니다. 아래쪽 ▼를 끌어 다른 노드에 놓으면 이어지고, 선을 누르면 끊어집니다. 빈 곳을 끌면 화면이 움직이고, 휠로 확대·축소합니다.';
 const HC={blue:'#2f5fa8',violet:'#6a3fb0',yellow:'#9a7a12','':'#6b6b3a',magenta:'#9c2f63',green:'#3d7a2a',aqua:'#2a6f7a',red:'#a83232',orange:'#b5651d'};
 const X0=X.split(','),XE=X0.slice(),BE=B.slice(),MV={};
 let N,pre,nxt,dash,EL,ED,P,PIN,cur=null,drag=null,mv=null,pan=null;
@@ -68,17 +68,17 @@ function build(){N={};pre={};nxt={};dash={};
 S.forEach((s,li)=>s.t.split('|').forEach((t,i)=>{const no=(s.s===0?i:i+1),id=s.k+no;N[id]={id,s,li,no,t,d:0};pre[id]=[];nxt[id]=[];if(i>0&&!BE.includes(id)){const p=s.k+(no-1);pre[id].push(p);nxt[p].push(id);}}));
 XE.forEach(e=>{const d=e.endsWith('~');if(d)e=e.slice(0,-1);const [a,b]=e.split('<').map(pid);if(a&&b){pre[a].push(b);nxt[b].push(a);if(d)dash[b+'>'+a]=1;}});
 const F={};for(let again=true;again;){let ch=true;while(ch){ch=false;for(const id in N){let d=F[id]||0;pre[id].forEach(p=>d=Math.max(d,N[p].d+1));if(d!==N[id].d){N[id].d=d;ch=true;}}}again=false;const seen={};for(const id of Object.keys(N).sort((a,b)=>N[a].li-N[b].li||N[a].no-N[b].no)){const k=N[id].li+":"+N[id].d;if(seen[k]){F[id]=N[id].d+1;again=true;break;}seen[k]=1;}}}
-const g=document.getElementById('g'),w=document.getElementById('w'),info=document.getElementById('info'),NW=150,NH=46,DX=190,LH=90,LEFT=200,TOP=40,PY=33,ns='http://www.w3.org/2000/svg';
-const V={tx:0,ty:80,z:Math.min(1,(innerHeight-100)/(TOP+S.length*LH))};
+const g=document.getElementById('g'),w=document.getElementById('w'),info=document.getElementById('info'),NW=150,NH=46,CW=175,RH=72,LEFT=20,TOP=50,ns='http://www.w3.org/2000/svg';
+const V={tx:0,ty:100,z:Math.min(1,(innerWidth-10)/(LEFT+S.length*CW))};
 function view(){w.style.transform=`translate(${V.tx}px,${V.ty}px) scale(${V.z})`;const a=128*V.z,b=16*V.z;g.style.backgroundSize=`${a}px ${a}px,${a}px ${a}px,${b}px ${b}px,${b}px ${b}px`;g.style.backgroundPosition=`${V.tx}px ${V.ty}px`;}
-const curve=(x1,y1,x2,y2)=>{const k=Math.max(40,Math.abs(x2-x1)/2);return `M${x1} ${y1}C${x1+k} ${y1},${x2-k} ${y2},${x2} ${y2}`;};
-const wire=(p,c)=>curve(P[p].x+NW,P[p].y+PY,P[c].x,P[c].y+PY);
+const curve=(x1,y1,x2,y2)=>{const k=Math.max(30,Math.abs(y2-y1)/2);return `M${x1} ${y1}C${x1} ${y1+k},${x2} ${y2-k},${x2} ${y2}`;};
+const wire=(p,c)=>curve(P[p].x+NW/2,P[p].y+NH,P[c].x+NW/2,P[c].y);
 let svg,tmp;
 function draw(msg){w.innerHTML='';EL={};ED=[];P={};PIN={};cur=null;g.classList.remove('sel');info.textContent=msg?msg:DEF;
 let maxd=0;for(const id in N)maxd=Math.max(maxd,N[id].d);
-svg=document.createElementNS(ns,'svg');svg.setAttribute('width',LEFT+(maxd+1)*DX);svg.setAttribute('height',TOP+S.length*LH);w.appendChild(svg);
-S.forEach((s,li)=>{const h=document.createElement('div');h.className='lane';h.style.top=(TOP+li*LH+6)+'px';h.textContent=s.n;w.appendChild(h);});
-for(const id in N){const n=N[id];P[id]=MV[id]?{...MV[id]}:{x:LEFT+n.d*DX,y:TOP+n.li*LH};}
+svg=document.createElementNS(ns,'svg');svg.setAttribute('width',LEFT+S.length*CW);svg.setAttribute('height',TOP+(maxd+1)*RH);w.appendChild(svg);
+S.forEach((s,li)=>{const h=document.createElement('div');h.className='lane';h.style.left=(LEFT+li*CW)+'px';h.style.top=(TOP-38)+'px';h.textContent=s.n;w.appendChild(h);});
+for(const id in N){const n=N[id];P[id]=MV[id]?{...MV[id]}:{x:LEFT+n.li*CW,y:TOP+n.d*RH};}
 for(const id in N)pre[id].forEach(p=>{const d=wire(p,id),pa=document.createElementNS(ns,'path'),hit=document.createElementNS(ns,'path');
 pa.setAttribute('d',d);pa.setAttribute('fill','none');pa.setAttribute('stroke','#d8d8d8');pa.setAttribute('stroke-width',2);pa.setAttribute('opacity',0.75);if(dash[p+'>'+id])pa.setAttribute('stroke-dasharray','6 4');svg.appendChild(pa);
 hit.setAttribute('d',d);hit.setAttribute('class','hit');const tt=document.createElementNS(ns,'title');tt.textContent='눌러서 끊기: '+nm(p)+' → '+nm(id);hit.appendChild(tt);
@@ -90,14 +90,14 @@ const h=document.createElement('div');h.className='h';h.style.background=HC[n.s.
 const b=document.createElement('div');b.className='b';b.textContent=n.t;const ip=document.createElement('div');ip.className='in';e.append(h,b,ip);
 e.onpointerdown=ev=>{if(ev.button)return;ev.preventDefault();ev.stopPropagation();mv={id,sx:ev.clientX,sy:ev.clientY,ox:P[id].x,oy:P[id].y,moved:false};};w.appendChild(e);EL[id]=e;
 const pin=document.createElement('div');pin.className='pin';pin.title='끌어서 나중에 배울 장에 놓기';pin.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();drag=id;g.classList.add('drag');};w.appendChild(pin);PIN[id]=pin;place(id);}}
-function place(id){const q=P[id];EL[id].style.left=q.x+'px';EL[id].style.top=q.y+'px';PIN[id].style.left=(q.x+NW-4)+'px';PIN[id].style.top=(q.y+PY-9)+'px';
+function place(id){const q=P[id];EL[id].style.left=q.x+'px';EL[id].style.top=q.y+'px';PIN[id].style.left=(q.x+NW/2-9)+'px';PIN[id].style.top=(q.y+NH-4)+'px';
 ED.forEach(e=>{if(e.p!==id&&e.c!==id)return;const d=wire(e.p,e.c);e.pa.setAttribute('d',d);e.hit.setAttribute('d',d);});}
 function wxy(ev){const r=g.getBoundingClientRect();return [(ev.clientX-r.left-V.tx)/V.z,(ev.clientY-r.top-V.ty)/V.z];}
 g.addEventListener('pointerdown',ev=>{if(ev.button)return;pan={sx:ev.clientX,sy:ev.clientY,tx:V.tx,ty:V.ty};g.classList.add('pan');});
 g.addEventListener('wheel',ev=>{ev.preventDefault();const r=g.getBoundingClientRect(),cx=ev.clientX-r.left,cy=ev.clientY-r.top,z=Math.min(2,Math.max(0.12,V.z*Math.exp(-ev.deltaY*0.0015)));V.tx=cx-(cx-V.tx)*z/V.z;V.ty=cy-(cy-V.ty)*z/V.z;V.z=z;view();},{passive:false});
 document.addEventListener('pointermove',ev=>{
 if(mv){const dx=(ev.clientX-mv.sx)/V.z,dy=(ev.clientY-mv.sy)/V.z;if(Math.abs(dx)+Math.abs(dy)>3)mv.moved=true;if(mv.moved){P[mv.id]={x:mv.ox+dx,y:mv.oy+dy};place(mv.id);}return;}
-if(drag){const [x,y]=wxy(ev);tmp.setAttribute('d',curve(P[drag].x+NW,P[drag].y+PY,x,y));return;}
+if(drag){const [x,y]=wxy(ev);tmp.setAttribute('d',curve(P[drag].x+NW/2,P[drag].y+NH,x,y));return;}
 if(pan){V.tx=pan.tx+ev.clientX-pan.sx;V.ty=pan.ty+ev.clientY-pan.sy;view();}});
 document.addEventListener('pointerup',ev=>{
 if(mv){const m=mv;mv=null;if(m.moved)MV[m.id]={...P[m.id]};else pick(m.id);return;}
