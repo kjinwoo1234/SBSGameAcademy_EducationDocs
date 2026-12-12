@@ -67,7 +67,7 @@ Chapter 13-6까지의 코드에서 `Cell`, `DirX`, `DirY`, `LoadMap`, `IsWalkabl
 
     static void Draw(char[,] map, Cell player, List<Cell> enemies)
     {
-        Console.SetCursorPosition(0, 0);
+        Console.Clear();
         for (int y = 0; y < map.GetLength(0); y++)
         {
             for (int x = 0; x < map.GetLength(1); x++)
@@ -111,13 +111,10 @@ Chapter 13-6까지의 코드에서 `Cell`, `DirX`, `DirY`, `LoadMap`, `IsWalkabl
         List<Cell> enemies = FindEnemies(map);
         int turn = 0;
 
-        Console.CursorVisible = false;
-        Console.Clear();
-
         while (true)
         {
             Draw(map, player, enemies);
-            Console.WriteLine($"턴 {turn}  적 {enemies.Count}마리  Esc로 끝내기   ");
+            Console.WriteLine($"턴 {turn}  적 {enemies.Count}마리  Esc로 끝내기");
 
             ConsoleKey key = Console.ReadKey(true).Key;
             if (key == ConsoleKey.Escape)
@@ -140,7 +137,6 @@ Chapter 13-6까지의 코드에서 `Cell`, `DirX`, `DirY`, `LoadMap`, `IsWalkabl
             turn++;
         }
 
-        Console.CursorVisible = true;
     }
 ```
 
@@ -163,7 +159,7 @@ Chapter 13-6까지의 코드에서 `Cell`, `DirX`, `DirY`, `LoadMap`, `IsWalkabl
 - `FindChar`는 Chapter 13-6과 같고, `FindEnemies`는 Chapter 12-2와 같습니다. `@`를 찾은 뒤 `map[player.Y, player.X] = '.';`로 그 칸을 바닥으로 바꿉니다.
 - `SameCell`은 Chapter 12-1의 `X`끼리, `Y`끼리 비교를 메서드로 묶은 것입니다. 이 장에서 자주 쓰므로 이름을 붙였습니다.
 - `EnemyIndexAt`이 `-1`이 아니면 그 칸에 적이 있다는 뜻입니다. 그리기와, 뒤에서 잡혔는지 검사하는 데 함께 씁니다.
-- `Draw`는 Chapter 03의 `DrawMap`처럼 커서를 `(0, 0)`으로 돌려 맵 전체를 덮어 그립니다. 다른 점은 `@` 다음에 적 `E`도 덧그린다는 것입니다.
+- `Draw`는 Chapter 03의 `DrawMap`처럼 `Console.Clear()`로 화면을 지운 뒤 맵 전체를 다시 그립니다. 다른 점은 `@` 다음에 적 `E`도 덧그린다는 것입니다.
 - 플레이어 이동은 Chapter 03의 `dx`, `dy` 표와 `IsWalkable` 그대로입니다. 좌표 두 개 대신 `Cell next` 하나로 "가고 싶은 칸"을 계산했습니다.
 
 ### 14-2 적 한 마리가 BFS로 한 칸씩
@@ -429,13 +425,10 @@ Chapter 13-6까지의 코드에서 `Cell`, `DirX`, `DirY`, `LoadMap`, `IsWalkabl
         int turn = 0;
         string result = "";
 
-        Console.CursorVisible = false;
-        Console.Clear();
-
         while (result == "")
         {
             Draw(map, player, enemies);
-            Console.WriteLine($"턴 {turn}  방향키 또는 WASD로 이동, Esc로 끝내기   ");
+            Console.WriteLine($"턴 {turn}  방향키 또는 WASD로 이동, Esc로 끝내기");
 
             // 1. 플레이어 차례
             ConsoleKey key = Console.ReadKey(true).Key;
@@ -485,8 +478,7 @@ Chapter 13-6까지의 코드에서 `Cell`, `DirX`, `DirY`, `LoadMap`, `IsWalkabl
         }
 
         Draw(map, player, enemies);
-        Console.WriteLine($"턴 {turn}  {result}                    ");
-        Console.CursorVisible = true;
+        Console.WriteLine($"턴 {turn}  {result}");
     }
 ```
 
@@ -506,7 +498,7 @@ Chapter 13-6까지의 코드에서 `Cell`, `DirX`, `DirY`, `LoadMap`, `IsWalkabl
 ```
 
 **코드 해석**
-- 반복 한 바퀴가 한 턴입니다. 주석 `1. 플레이어 차례`와 `2. 적 차례`로 순서를 나눴습니다. Chapter 11의 입력-갱신-그리기 루프에서 갱신을 둘로 나눈 모양입니다.
+- 반복 한 바퀴가 한 턴입니다. 주석 `1. 플레이어 차례`와 `2. 적 차례`로 순서를 나눴습니다. Chapter 03에서 키 하나를 읽고 위치를 바꾼 뒤 맵을 다시 그리던 반복에서, 위치를 바꾸는 부분을 둘로 나눈 모양입니다.
 - 플레이어가 움직인 **직후**에 적과 계단을 검사합니다. 적 차례 전에 계단에 닿으면 적이 따라오기 전에 탈출합니다.
 - 적 차례에서는 매 턴 플레이어의 **새** 위치로 `Bfs`를 한 번 돌리고, 그 `dist` 하나로 모든 적을 움직입니다.
 - `Esc`, 탈출, 잡힘 모두 `result`에 문장을 넣고 `break`로 나옵니다. 반복 밖에서 마지막 화면과 `result`를 한 번 더 그립니다.
@@ -621,9 +613,6 @@ Chapter 13-6까지의 코드에서 `Cell`, `DirX`, `DirY`, `LoadMap`, `IsWalkabl
         Cell[,] parent = new Cell[height, map.GetLength(1)];
         int[,] dist = Bfs(map, player, parent);
 
-        Console.CursorVisible = false;
-        Console.Clear();
-
         while (result == "")
         {
             int nearest = -1;
@@ -687,8 +676,7 @@ Chapter 13-6까지의 코드에서 `Cell`, `DirX`, `DirY`, `LoadMap`, `IsWalkabl
         }
 
         Draw(map, player, enemies);
-        Console.WriteLine($"턴 {turn}  {result}                    ");
-        Console.CursorVisible = true;
+        Console.WriteLine($"턴 {turn}  {result}");
     }
 ```
 

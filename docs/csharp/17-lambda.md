@@ -1522,6 +1522,6 @@ class Program
 
 ---
 
-[<< 이전 문서](./16-generics.md) / [다음 문서 >>](./18-linq.md)
+[<< 이전 문서](./16-generics.md) / [다음 문서 >>](./25-collections-advanced.md)
 
 [상위 문서로 돌아가기](./README.md)

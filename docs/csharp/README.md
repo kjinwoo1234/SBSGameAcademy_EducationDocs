@@ -18,7 +18,7 @@
 
 ## 목차
 
-장은 아래 목차에 적힌 순서대로 배웁니다. Chapter 30은 장 번호와 달리 Chapter 13 바로 다음에 배웁니다.
+장은 아래 목차에 적힌 순서대로 배웁니다. Chapter 29와 30은 장 번호와 달리 Chapter 13 바로 다음에 29, 30 순서로 배우고, Chapter 25는 Chapter 17 바로 다음에 배웁니다.
 
 ### Part 01. C# 문법 기초
 - [Chapter 01 출력](./01-output.md)
@@ -36,6 +36,7 @@
 - [Chapter 11 static](./11-static.md)
 - [Chapter 12 상속](./12-inheritance.md)
 - [Chapter 13 다형성과 인터페이스](./13-polymorphism.md)
+- [Chapter 29 enum](./29-enum.md)
 - [Chapter 30 struct와 값 형식](./30-struct-value-type.md)
 
 ### Part 03. 실전 문법 확장
@@ -43,6 +44,7 @@
 - [Chapter 15 파일 입출력](./15-file-io.md)
 - [Chapter 16 제네릭](./16-generics.md)
 - [Chapter 17 람다](./17-lambda.md)
+- [Chapter 25 컬렉션 심화](./25-collections-advanced.md)
 - [Chapter 18 LINQ](./18-linq.md)
 - [Chapter 19 콘솔 텍스트 RPG 만들기](./19-console-text-rpg.md)
 
@@ -58,13 +60,11 @@
 - [Chapter 24 콘솔 제어로 뱀/테트리스 만들기](./24-console-game-snake-tetris.md)
 
 ### Part 07. 실무 확장
-- [Chapter 25 컬렉션 심화](./25-collections-advanced.md)
 - [Chapter 26 Null 안전성](./26-null-safety.md)
 - [Chapter 27 테스트/디버깅 기초](./27-test-debug-basics.md)
 - [Chapter 28 비동기 심화](./28-advanced-async.md)
 
 ### Part 08. 유니티로 넘어가기 전에
-- [Chapter 29 enum](./29-enum.md)
 - [Chapter 31 어트리뷰트](./31-attribute.md)
 - [Chapter 32 IEnumerator와 yield](./32-ienumerator-yield.md)
 - [Chapter 33 유니티의 코루틴과 async 미리 보기](./33-unity-coroutine-async.md)

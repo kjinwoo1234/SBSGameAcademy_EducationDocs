@@ -333,6 +333,6 @@ y=2   .   .   .   .   .   .
 
 ---
 
-[<< 이전 문서](./16-mini-roguelike.md) / [다음 문서 >>](./20-flood-fill.md)
+[<< 이전 문서](./15-random-walk-dungeon.md) / [다음 문서 >>](./11-game-loop-delta-time.md)
 
 [상위 문서로 돌아가기](./README.md)

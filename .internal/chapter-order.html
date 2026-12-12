@@ -9,11 +9,12 @@
   S: 과목 목록. k 과목 키, n 과목 이름, t 장 제목을 | 로 이은 것(Git만 00장부터, 나머지는 01장부터).
   X: 과목 사이 선수 관계. "A<B" 는 A 장을 배우기 전에 B 장을 끝낸다는 뜻. 끝의 ~ 는 장 본문에 그 장 번호가 적혀 있지 않고, 과목 README의 선수지식과 장에서 쓰는 문법으로 판단한 관계다. 알고리즘 장과 C# 장 사이 관계는 chapter-order-evidence.md의 본문 인용을 근거로 적었고 ~ 가 없다. 알고리즘 장마다 장 전체에 필요한 가장 뒤 C# 장 하나만 적고, 알고리즘 과목의 장 순서로 이미 따라오는 관계는 적지 않는다.
 편집: 노드 아래 ▼를 끌어 나중에 배울 장에 놓으면 두 장이 이어지고, 선을 누르면 끊어진다. 노드를 끌어 옮긴 자리는 보기용이라 데이터에 들어가지 않고, 페이지를 다시 열면 계산된 자리로 돌아간다. 파일에는 저장되지 않고, 바뀐 만큼이 「X 추가/삭제」, 「B 추가/삭제」 줄로 나온다. 그 줄을 Claude에게 붙여 주면 X와 B에 반영한다.
-과목 안에서는 장 번호 순서대로 배운다.
-  B: 앞 번호 장을 선수로 잇지 않는 장. 알고리즘 18장 수학 기초는 C# 08 메서드까지만 쓰고, 21장 정렬은 20장 재귀 플러드 필을 쓰지 않아 여기에 넣었다.
-C# 30장 struct는 장 번호와 달리 13장 다형성 바로 다음, 14장 예외 처리 앞에 가르친다. 그래서 C# 14, 30, 31장을 B에 넣고 X에 cs30<cs13, cs14<cs30, cs31<cs29로 이었다. C# 30이 앞으로 오면서 알고리즘 04장 뒤 장이 쓰는 C# 25, 29가 al4<cs30으로 따라오지 않게 되어 al9<cs25, al10<cs29를 따로 적었다.
-알고리즘 Part 01은 01, 02, 03, 18, 19, 21, 22장 순서로 가르친다. 03장 2차원 배열은 02장 바로 다음에 가르치고, 03-6, 03-7과 연습문제 2, 3만 C# 24 콘솔 제어를 쓴다. 19장 재귀는 본문이 18장의 최대공약수 예제를 쓰고, 가르치는 순서를 따라 03장 뒤에 둔다(al19<al3). 19-6, 19-7과 연습문제 3만 C# 11 static 필드를 쓴다.
-알고리즘 21장 정렬은 본문이 재귀를 쓰지 않지만 가르치는 순서를 따라 19장 재귀 뒤에 둔다(al21<al19). 21-5는 알고리즘 02, 21-6은 C# 09가 필요하다.
+과목 안에서는 장 번호 순서대로 배운다. 번호와 다른 순서로 가르치는 장은 B에 넣고, 바로 앞에 가르치는 장을 X에 잇는다.
+  B: 앞 번호 장을 바로 앞 장으로 잇지 않는 장.
+C#은 01~13, 29 enum, 30 struct, 14~17, 25 컬렉션 심화, 18~24, 26~28, 31~33 순서로 가르친다(cs29<cs13, cs30<cs29, cs14<cs30, cs25<cs17, cs18<cs25, cs26<cs24, cs31<cs28).
+알고리즘은 C# 08 메서드를 배우는 날부터 C# 장 하나에 알고리즘 장 하나씩 끊기지 않고 나란히 가르친다. 순서는 01, 02, 03, 18, 19, 21, 10, 04~08, 22, 09, 12~15, 17, 11, 16, 20, 23, 24, 25다(al18<al3, al21<al19, al10<al21, al4<al10, al22<al8, al9<al22, al12<al9, al17<al15, al11<al17, al16<al11, al20<al16, al23<al20).
+알고리즘 장의 C# 선수 관계는 이 순서로 따라오지 않는 것만 적었다: al1<cs8, al10<cs29, al4<cs30, al22<cs17, al9<cs25, al24<cs21. 19-6, 19-7과 19장 연습문제 3은 C# 11, 21-6은 C# 09가 필요하다.
+C# 24 뱀/테트리스 앞에 배우는 알고리즘 장은 SetCursorPosition, CursorVisible, KeyAvailable을 쓰지 않는다. ReadKey와 Console.Clear는 알고리즘 03장이, Random은 09장이 처음 쓰면서 설명한다. 11장 게임 루프와 델타 타임은 이 함수들로 실시간 루프를 만드므로 C# 24 뒤로 미뤘고, 11장과 16장은 이 함수들을 C# 24를 가리켜 쓴다(al11<cs24, al16<cs24).
 -->
 <style>
 html,body{margin:0;height:100%;background:#1b1b1b;color:#ddd;font-family:'Segoe UI','Malgun Gothic',sans-serif;overflow:hidden}
@@ -57,8 +58,8 @@ const S=[
 {k:'u3',n:'유니티 3D',h:'aqua',t:'3D 프로젝트, Scene 뷰|메시와 머티리얼|3D 모델 가져오기|3D 회전과 방향|Character Controller|3인칭 카메라|카메라 기준 이동|점프와 경사로|휴머노이드 리그|이동 블렌드 트리|루트 모션, 이벤트|상태 머신과 구르기|Terrain|라이팅과 그림자|포스트 프로세싱|3D 물리와 판정|근접 공격과 무기|조준과 투사체|NavMesh|적 AI|보스: 돌 골렘|월드 공간 UI|3D 사운드, 믹서|최적화와 빌드|URP 구조|Shader Graph|3D 파티클|스태미나, 쿨다운 HUD|인벤토리'},
 {k:'mp',n:'멀티플레이',h:'red',t:'서버 권한, 호스트|NetworkManager|NetworkObject|RPC|NetworkVariable|서버 판정 공격|미니게임 완성|Relay와 Lobby|클라이언트 예측'},
 {k:'db',n:'DB',h:'orange',t:'파일 저장|JsonUtility 세이브|CSV, 데이터 테이블|관계형 DB, SELECT|INSERT·UPDATE·DELETE|키와 JOIN|게임 DB 설계|유니티에서 SQLite|웹 API, 랭킹 서버|UnityWebRequest|Lantern 세이브·로드'}];
-const X='cs30<cs13,cs14<cs30,cs31<cs29,md2<gi0,al1<cs8,al4<cs30,al9<cs25,al10<cs29,al18<cs8,al20<cs30,al19<al3,al20<al13,al21<al19,al22<cs17,al23<cs30,al23<al20,al25<al20,u23<cs12,u26<cs23,u217<cs26,u218<cs30,u235<gi2,u31<u22~,u33<u25,u35<u29,u36<u214,u39<u216,u310<u219,u316<u223,u318<u228,u320<u231,u323<u233,u324<u235,db1<cs15,db10<cs33,db1<u329,so1<cs29,so3<cs33,so6<u231,mp1<so6,mp2<u31,mp3<u35,mp4<u322,mp6<u325';
-const B=['al18','al21','cs14','cs30','cs31'];
+const X='cs29<cs13,cs30<cs29,cs14<cs30,cs25<cs17,cs18<cs25,cs26<cs24,cs31<cs28,md2<gi0,al18<al3,al21<al19,al10<al21,al4<al10,al22<al8,al9<al22,al12<al9,al17<al15,al11<al17,al16<al11,al20<al16,al23<al20,al1<cs8,al10<cs29,al4<cs30,al22<cs17,al9<cs25,al24<cs21,al11<cs24,al16<cs24,u23<cs12,u26<cs23,u217<cs26,u218<cs30,u235<gi2,u31<u22~,u33<u25,u35<u29,u36<u214,u39<u216,u310<u219,u316<u223,u318<u228,u320<u231,u323<u233,u324<u235,db1<cs15,db10<cs33,db1<u329,so1<cs29,so3<cs33,so6<u231,mp1<so6,mp2<u31,mp3<u35,mp4<u322,mp6<u325';
+const B=['cs14','cs18','cs25','cs26','cs29','cs30','cs31','al4','al9','al10','al11','al12','al16','al17','al18','al20','al21','al22','al23'];
 const DEF='위에서 아래로 배우는 순서입니다. 가로로 같은 줄에 놓인 장은 같은 시기에 가르칠 수 있습니다. 실선은 장 본문이 가리키는 선수 장, 점선은 본문에 장 번호가 없어 README 선수지식과 코드 문법으로 판단한 관계입니다. 노드를 누르면 선수 장과 다음 장만 남고, 노드를 끌면 자리를 옮깁니다. 아래쪽 ▼를 끌어 다른 노드에 놓으면 이어지고, 선을 누르면 끊어집니다. 빈 곳을 끌면 화면이 움직이고, 휠로 확대·축소합니다.';
 const HC={blue:'#2f5fa8',violet:'#6a3fb0',yellow:'#9a7a12','':'#6b6b3a',magenta:'#9c2f63',green:'#3d7a2a',aqua:'#2a6f7a',red:'#a83232',orange:'#b5651d'};
 const X0=X.split(','),XE=X0.slice(),BE=B.slice(),MV={};
@@ -93,16 +94,20 @@ const pin=document.createElement('div');pin.className='pin';pin.title='끌어서
 function place(id){const q=P[id];EL[id].style.left=q.x+'px';EL[id].style.top=q.y+'px';PIN[id].style.left=(q.x+NW/2-9)+'px';PIN[id].style.top=(q.y+NH-4)+'px';
 ED.forEach(e=>{if(e.p!==id&&e.c!==id)return;const d=wire(e.p,e.c);e.pa.setAttribute('d',d);e.hit.setAttribute('d',d);});}
 function wxy(ev){const r=g.getBoundingClientRect();return [(ev.clientX-r.left-V.tx)/V.z,(ev.clientY-r.top-V.ty)/V.z];}
-g.addEventListener('pointerdown',ev=>{if(ev.button)return;pan={sx:ev.clientX,sy:ev.clientY,tx:V.tx,ty:V.ty};g.classList.add('pan');});
+g.addEventListener('pointerdown',ev=>{if(ev.button)return;ev.preventDefault();pan={sx:ev.clientX,sy:ev.clientY,tx:V.tx,ty:V.ty};g.classList.add('pan');});
 g.addEventListener('wheel',ev=>{ev.preventDefault();const r=g.getBoundingClientRect(),cx=ev.clientX-r.left,cy=ev.clientY-r.top,z=Math.min(2,Math.max(0.12,V.z*Math.exp(-ev.deltaY*0.0015)));V.tx=cx-(cx-V.tx)*z/V.z;V.ty=cy-(cy-V.ty)*z/V.z;V.z=z;view();},{passive:false});
 document.addEventListener('pointermove',ev=>{
+if(!ev.buttons&&(mv||drag||pan)){up(ev);return;}
 if(mv){const dx=(ev.clientX-mv.sx)/V.z,dy=(ev.clientY-mv.sy)/V.z;if(Math.abs(dx)+Math.abs(dy)>3)mv.moved=true;if(mv.moved){P[mv.id]={x:mv.ox+dx,y:mv.oy+dy};place(mv.id);}return;}
 if(drag){const [x,y]=wxy(ev);tmp.setAttribute('d',curve(P[drag].x+NW/2,P[drag].y+NH,x,y));return;}
 if(pan){V.tx=pan.tx+ev.clientX-pan.sx;V.ty=pan.ty+ev.clientY-pan.sy;view();}});
-document.addEventListener('pointerup',ev=>{
+function up(ev){
 if(mv){const m=mv;mv=null;if(m.moved)MV[m.id]={...P[m.id]};else pick(m.id);return;}
 if(drag){const b=drag;drag=null;g.classList.remove('drag');tmp.setAttribute('d','');const el=document.elementFromPoint(ev.clientX,ev.clientY),t=el&&el.closest('.n');if(t&&t.dataset.id!==b)join(t.dataset.id,b);return;}
-if(pan){const moved=Math.abs(ev.clientX-pan.sx)+Math.abs(ev.clientY-pan.sy)>3;pan=null;g.classList.remove('pan');if(!moved&&cur)pick(cur);}});
+if(pan){const moved=Math.abs(ev.clientX-pan.sx)+Math.abs(ev.clientY-pan.sy)>3;pan=null;g.classList.remove('pan');if(!moved&&cur)pick(cur);}}
+document.addEventListener('pointerup',up);
+function stop(){mv=null;drag=null;pan=null;g.classList.remove('drag','pan');tmp.setAttribute('d','');}
+document.addEventListener('pointercancel',stop);window.addEventListener('blur',stop);
 const nm=id=>N[id].s.n+' '+String(N[id].no).padStart(2,'0')+' '+N[id].t;
 function pick(id){for(const k in EL)EL[k].classList.remove('on','me');
 if(cur===id){cur=null;g.classList.remove('sel');ED.forEach(e=>{e.pa.setAttribute('opacity',0.75);});info.textContent=DEF;return;}

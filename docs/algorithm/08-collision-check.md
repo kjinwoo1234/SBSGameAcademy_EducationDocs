@@ -505,6 +505,6 @@ X가 `1.5`가 되면 상자 오른쪽 끝 `2.5`가 벽 왼쪽 `2.5`에 딱 닿�
 
 ---
 
-[<< 이전 문서](./07-lerp-easing.md) / [다음 문서 >>](./09-weighted-random-shuffle.md)
+[<< 이전 문서](./07-lerp-easing.md) / [다음 문서 >>](./22-binary-search-sort.md)
 
 [상위 문서로 돌아가기](./README.md)

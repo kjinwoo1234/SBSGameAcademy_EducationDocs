@@ -185,7 +185,7 @@ class Program
 
 ### 16-3 그리기와 턴 루프
 
-그리기는 Chapter 14의 `Draw`와 같습니다. 다른 점은 적이 `Cell`이 아니라 `Enemy`라서 `enemies[i].Pos`로 위치를 읽는다는 것과, 맵 아래에 상태 줄과 메시지 줄을 그린다는 것입니다. 메시지는 한 번 보여 준 뒤 빈 문자열로 지웁니다. 뒤에 붙인 공백은 Chapter 03처럼 앞 턴의 긴 글자를 덮기 위한 것입니다.
+그리기는 Chapter 14의 `Draw`와 같습니다. 다른 점은 적이 `Cell`이 아니라 `Enemy`라서 `enemies[i].Pos`로 위치를 읽는다는 것과, 맵 아래에 상태 줄과 메시지 줄을 그린다는 것입니다. 메시지는 한 번 보여 준 뒤 빈 문자열로 지웁니다. `SetCursorPosition`과 `CursorVisible`은 C# Chapter 24에서 쓴 그대로입니다. 뒤에 붙인 공백은 앞 턴의 긴 글자를 덮기 위한 것입니다.
 
 ```csharp
     static bool SameCell(Cell a, Cell b)
@@ -1089,13 +1089,13 @@ class Program
 | 상자 `?`: 열면 셔플한 보상 중 하나 | `PlayerTurn` 줍기, 피셔-예이츠로 섞은 배열 | Chapter 09 |
 | 시야: 가까운 칸만 보이기 | `Draw`에서 거리 지도 값이 일정 이하인 칸만 그림 | Chapter 13 |
 | 최고 기록 저장 | 게임 끝에 금화 수를 파일에 쓰고 다음 실행에 읽기 | C# Chapter 15 |
-| 실시간 모드 | `ReadKey` 대신 `KeyAvailable`과 델타 타임으로, 적은 0.5초마다 움직이기 | Chapter 11 |
+| 실시간 모드 | `ReadKey` 대신 `KeyAvailable`과 델타 타임으로, 적은 0.5초마다 움직이기 | C# Chapter 24 |
 
 발표할 때는 세 가지를 보여 줍니다. 무엇을 더했는지 게임 화면으로, 어느 메서드를 어떻게 고쳤는지 코드로, 그리고 시드를 고정해 버그를 어떻게 다시 확인했는지입니다.
 
 > **Unity에서는** 이 장의 구조가 거의 그대로 옮겨 갑니다. 게임 상태 필드는 `GameManager` 같은 `MonoBehaviour`의 필드가 되고, `Draw`는 Tilemap과 스프라이트가 대신합니다. 턴제라면 키 입력이 들어온 프레임에만 `PlayerTurn`과 `EnemyTurn`을 부르면 됩니다. 적의 상태 머신은 적 프리팹에 붙인 스크립트의 `enum` 필드가 되고, 거리 지도 대신 `NavMeshAgent`를 쓸 수도 있습니다.
 
-BFS는 한 걸음의 비용이 모두 같을 때만 최단 경로를 보장합니다. 늪처럼 지나가기 힘든 칸이 있는 맵의 길 찾기는 Chapter 17의 A*에서 봅니다.
+BFS는 한 걸음의 비용이 모두 같을 때만 최단 경로를 보장합니다. 늪처럼 지나가기 힘든 칸이 있는 맵에서는 Chapter 17에서 본 A*를 씁니다.
 
 ## 연습문제
 
@@ -1235,6 +1235,6 @@ Chapter 15 연습문제의 "가장 먼 칸 찾기"와 같은 방법입니다. �
 
 ---
 
-[<< 이전 문서](./15-random-walk-dungeon.md) / [다음 문서 >>](./17-astar-preview.md)
+[<< 이전 문서](./11-game-loop-delta-time.md) / [다음 문서 >>](./20-flood-fill.md)
 
 [상위 문서로 돌아가기](./README.md)

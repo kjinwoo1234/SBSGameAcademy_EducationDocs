@@ -4,7 +4,7 @@
 - 글자로 그린 맵을 `char[,]` 2차원 배열로 옮기고, `map[y, x]`로 원하는 칸을 읽고 바꿀 수 있다.
 - 맵 글자 약속에 따라 맵을 화면에 출력하고, 플레이어 `@`를 따로 그릴 수 있다.
 - `IsWalkable`로 범위 밖과 벽을 막아, 키 입력으로 `@`를 움직일 수 있다.
-- 화면 전체를 다시 그리는 방법과 바뀐 칸만 다시 그리는 방법을 구분해 쓸 수 있다.
+- `Console.ReadKey(true).Key`로 키 하나를 읽고, `Console.Clear()`로 화면을 지운 뒤 맵 전체를 다시 그릴 수 있다.
 
 ## 본문
 
@@ -68,7 +68,7 @@ class Program
 
 ### 03-2 x와 y로 한 글자 꺼내기
 
-맵의 한 칸을 가리키려면 숫자 두 개가 필요합니다. **x**는 왼쪽에서 몇 번째 **열**인지, **y**는 위에서 몇 번째 **줄**인지입니다. 둘 다 `0`부터 세고, x는 오른쪽으로 갈수록, y는 **아래로** 갈수록 커집니다. C# 과정 Chapter 24의 `Console.SetCursorPosition(x, y)`와 같은 방향입니다.
+맵의 한 칸을 가리키려면 숫자 두 개가 필요합니다. **x**는 왼쪽에서 몇 번째 **열**인지, **y**는 위에서 몇 번째 **줄**인지입니다. 둘 다 `0`부터 세고, x는 오른쪽으로 갈수록, y는 **아래로** 갈수록 커집니다. 콘솔 화면도 위 줄부터 아래로 출력되므로 y가 아래로 커지는 쪽이 자연스럽습니다.
 
 문자열은 글자가 한 줄로 늘어선 것이라 배열처럼 `[번호]`로 글자 하나를 꺼낼 수 있습니다. `"#@..."[1]`은 두 번째 글자 `'@'`이고, 꺼낸 값의 자료형은 `char`입니다. `.Length`는 글자 수입니다. 그래서 맵에서 `(x, y)` 칸의 글자는 **y번째 줄을 먼저 고르고, 그 줄에서 x번째 글자**를 꺼내 `lines[y][x]`로 씁니다.
 
@@ -335,9 +335,94 @@ class Program
 
 ### 03-6 키 입력으로 @ 움직이기
 
-이제 키를 눌러 `@`를 옮깁니다. 흐름은 Chapter 01에서 그린 순서도와 같습니다. 맵을 그리고, 키를 하나 읽고, 키에 따라 가고 싶은 칸을 계산하고, `IsWalkable`이 `true`일 때만 좌표를 바꾼 뒤 다시 그립니다. `Esc`를 누르면 반복을 끝냅니다.
+이제 키를 눌러 `@`를 옮깁니다. 흐름은 Chapter 01에서 그린 순서도와 같습니다. 화면을 지우고 맵을 그리고, 키를 하나 읽고, 키에 따라 가고 싶은 칸을 계산하고, `IsWalkable`이 `true`일 때만 좌표를 바꿉니다. 그리고 다시 처음으로 돌아가 화면을 지우고 그립니다. `Esc`를 누르면 반복을 끝냅니다.
 
-키 하나는 C# 과정 Chapter 24의 `Console.ReadKey(true).Key`로 읽고, 결과는 `ConsoleKey` 값으로 비교합니다. 화살표는 `ConsoleKey.UpArrow` 같은 이름이고, 글자 키는 `ConsoleKey.W`처럼 글자 이름 그대로입니다. 키마다 x와 y가 얼마나 바뀌는지를 `dx`, `dy`에 담습니다. 위로 가면 줄 번호가 줄어드므로 `dy = -1`입니다.
+여기에 필요한 콘솔 기능은 두 가지입니다. 키 하나를 읽는 `Console.ReadKey`와 화면을 지우는 `Console.Clear`입니다. 하나씩 따로 실행해 봅니다.
+
+**키 하나 읽기: `Console.ReadKey(true).Key`**
+
+`Console.ReadLine()`은 사용자가 글자를 치고 `Enter`를 누를 때까지 기다렸다가 친 글자 전체를 문자열로 돌려줍니다. 게임에서 한 칸 움직일 때마다 `Enter`까지 누르게 하면 불편합니다. `Console.ReadKey`는 **키 하나**를 누르는 순간 바로 돌아옵니다. `Enter`가 필요 없고, 방향키처럼 글자가 아닌 키도 읽을 수 있습니다.
+
+- `Console.ReadKey(true)`의 `true`는 누른 키의 글자를 화면에 찍지 말라는 뜻입니다. `false`를 넣거나 비워 두면 누른 글자가 화면에 그대로 찍혀 맵 옆에 남습니다.
+- 뒤에 `.Key`를 붙이면 **어떤 키를 눌렀는지**만 꺼냅니다. 그 값의 자료형이 `ConsoleKey`입니다.
+- **`ConsoleKey`**는 키보드의 키마다 이름을 붙여 둔 목록입니다. `ConsoleKey.UpArrow`, `ConsoleKey.W`, `ConsoleKey.Escape`처럼 점 뒤에 키 이름을 적어 값 하나를 가리키고, `==`로 비교합니다. 이런 이름 목록을 직접 만드는 문법은 C# 과정 Chapter 29 enum에서 다룹니다.
+
+새 프로젝트에 아래를 넣고 실행한 뒤, 콘솔 창을 클릭하고 `↑`, `W`, 소문자 `a`, `Esc`를 차례로 눌러 보세요.
+
+```csharp
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("아무 키나 누르세요. Esc를 누르면 끝납니다.");
+        while (true)
+        {
+            ConsoleKey key = Console.ReadKey(true).Key;
+            if (key == ConsoleKey.Escape)
+            {
+                break;
+            }
+            Console.WriteLine($"누른 키: {key}");
+        }
+        Console.WriteLine("끝");
+    }
+}
+```
+
+**예상 출력**
+
+```text
+아무 키나 누르세요. Esc를 누르면 끝납니다.
+누른 키: UpArrow
+누른 키: W
+누른 키: A
+끝
+```
+
+**코드 해석**
+- `Console.ReadKey(true)`는 키를 누를 때까지 기다립니다. 키를 누르지 않으면 프로그램이 그 줄에서 멈춰 있습니다. 그래서 이 장의 게임은 키 하나에 한 턴씩 진행되는 **턴제**입니다.
+- `ConsoleKey` 값을 `$"{key}"`로 출력하면 키 이름이 글자로 나옵니다.
+- 소문자 `a`를 눌러도 `A`가 나옵니다. `ConsoleKey`는 **어떤 글자**인지가 아니라 **키보드의 어느 키**인지를 알려 주므로, 대소문자를 따로 나누지 않습니다. 그래서 `ConsoleKey.W` 하나로 `w`와 `W`를 모두 잡을 수 있습니다.
+- 화면에 `↑`나 `W`가 따로 찍히지 않은 것은 `ReadKey`에 `true`를 넣었기 때문입니다.
+
+**화면 지우기: `Console.Clear()`**
+
+`Console.Clear()`는 콘솔 창에 출력된 글자를 모두 지우고, 다음 출력이 **맨 왼쪽 위**부터 시작되게 합니다. 아래를 실행하고 키 하나를 눌러 보세요.
+
+```csharp
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("첫 화면입니다.");
+        Console.WriteLine("아무 키나 누르면 지워집니다.");
+        Console.ReadKey(true);
+
+        Console.Clear();
+        Console.WriteLine("화면을 지우고 새로 썼습니다.");
+    }
+}
+```
+
+**예상 출력** (키를 누른 뒤의 화면)
+
+```text
+화면을 지우고 새로 썼습니다.
+```
+
+**코드 해석**
+- 키를 누르기 전에는 두 줄이 보이다가, 누른 뒤에는 두 줄이 사라지고 새 줄 하나만 맨 위에 남습니다.
+- `Console.ReadKey(true);`처럼 결과를 받지 않고 부르면 "아무 키나 누를 때까지 기다리기"로만 씁니다.
+
+`Console.Clear()`가 필요한 이유는 출력이 늘 **아래로 이어지기** 때문입니다. 지우지 않고 맵을 다시 출력하면 새 맵이 이전 맵 아래에 붙어서, 한 번 움직일 때마다 맵이 하나씩 쌓입니다. 그래서 키 하나를 처리할 때마다 **화면을 지우고 맵 전체를 처음부터 다시 출력**합니다.
+
+**맵에서 움직이기**
+
+키마다 x와 y가 얼마나 바뀌는지를 `dx`, `dy`에 담습니다. 위로 가면 줄 번호가 줄어드므로 `dy = -1`입니다.
 
 | 키 | dx | dy |
 |---|---|---|
@@ -346,14 +431,12 @@ class Program
 | `←` 또는 `A` | -1 | 0 |
 | `→` 또는 `D` | 1 | 0 |
 
-그릴 때마다 `Console.Clear()`로 화면을 지우면 빈 화면이 잠깐씩 보여 깜빡입니다. 대신 `Console.SetCursorPosition(0, 0)`으로 커서를 왼쪽 위로 돌려 놓고 **같은 자리에 덮어** 그립니다. 맵 크기가 늘 같으므로 이전 그림이 빈틈없이 덮입니다.
-
-03-4와 03-5에서 만든 `LoadMap`, `FindPlayer`, `DrawMap`, `IsWalkable`을 한 `Program` 안에 모읍니다. `DrawMap`에는 맨 첫 줄에 `Console.SetCursorPosition(0, 0);` 한 줄을 넣고, `Main`을 아래로 바꿔 실행하세요. 실행한 뒤 콘솔 창을 클릭하고 방향키로 움직여 봅니다.
+03-4와 03-5에서 만든 `LoadMap`, `FindPlayer`, `DrawMap`, `IsWalkable`을 한 `Program` 안에 모읍니다. `DrawMap`에는 맨 첫 줄에 `Console.Clear();` 한 줄을 넣어, 부를 때마다 화면을 지우고 맵 전체를 다시 그리게 합니다. `Main`은 아래로 바꿔 실행하세요. 실행한 뒤 콘솔 창을 클릭하고 방향키로 움직여 봅니다.
 
 ```csharp
     static void DrawMap(char[,] map, int px, int py)
     {
-        Console.SetCursorPosition(0, 0);
+        Console.Clear();
         for (int y = 0; y < map.GetLength(0); y++)
         {
             for (int x = 0; x < map.GetLength(1); x++)
@@ -388,9 +471,6 @@ class Program
         int py;
         FindPlayer(map, out px, out py);
 
-        Console.CursorVisible = false;
-        Console.Clear();
-
         while (true)
         {
             DrawMap(map, px, py);
@@ -417,8 +497,6 @@ class Program
                 py = ny;
             }
         }
-
-        Console.CursorVisible = true;
     }
 ```
 
@@ -435,37 +513,20 @@ class Program
 ```
 
 **코드 해석**
-- `Console.ReadKey(true)`는 키를 누를 때까지 기다립니다. 키를 누르지 않으면 화면이 그대로 멈춰 있는 **턴제** 방식입니다.
+- 반복 한 바퀴가 한 턴입니다. 그리기, 키 읽기, 이동 순서로 돌고, 다음 바퀴의 `DrawMap`이 첫 줄의 `Console.Clear()`로 이전 화면을 지운 뒤 맵 전체를 다시 그립니다.
 - 키 하나에 `if` 네 개 중 하나만 맞으므로 `dx`, `dy` 중 하나만 바뀝니다. 다른 키를 누르면 둘 다 `0`이라 제자리입니다.
 - `nx`, `ny`에 "가고 싶은 칸"을 먼저 계산하고, `IsWalkable`이 `true`일 때만 `px`, `py`에 넣습니다. 벽 쪽 키를 누르면 좌표가 바뀌지 않아 `@`가 그대로 있습니다.
-- `DrawMap` 첫 줄의 `SetCursorPosition(0, 0)` 덕분에 매번 같은 자리에 덮어 그립니다. `Console.CursorVisible = false`로 깜빡이는 커서를 숨기고, 끝날 때 되돌립니다.
+- `DrawMap`의 `Console.Clear();` 줄을 지우고 실행하면 키를 누를 때마다 맵이 아래로 하나씩 쌓입니다. 직접 지워 보고 차이를 확인해 보세요.
 
-### 03-7 바뀐 칸만 다시 그리기
+### 03-7 이동 횟수와 발밑 보여 주기
 
-03-6은 한 칸 움직일 때마다 72칸 전부를 다시 찍습니다. 맵이 가로 80칸, 세로 25줄이면 2000칸입니다. 그런데 실제로 바뀐 칸은 **떠난 칸**과 **도착한 칸** 두 개뿐입니다. C# 과정 Chapter 24의 뱀 게임처럼 맵은 처음에 한 번만 그리고, 이후에는 두 칸만 다시 찍으면 일이 훨씬 줄어듭니다. Chapter 02의 말로 하면, 칸 수에 비례하던 O(n) 그리기가 늘 두 칸인 O(1) 그리기가 됩니다.
+맵 아래에 지금 상태를 한 줄로 보여 주면 게임을 확인하기 쉽습니다. 몇 번 움직였는지, 지금 좌표가 어디인지, 플레이어가 서 있는 칸의 지형이 무엇인지 출력합니다.
 
-떠난 칸에는 `map[py, px]`의 지형 글자를 다시 찍습니다. 맵 배열에는 땅 모양만 들어 있으므로, 플레이어가 지나간 자리가 바닥이든 금화든 원래 글자로 돌아옵니다. 03-4에서 `@`를 맵에서 빼 둔 덕분입니다.
+발밑 지형은 `map[py, px]`로 읽습니다. 03-4에서 `@`를 맵 배열에서 빼고 바닥 `.`으로 바꿔 두었으므로, 맵 배열에는 땅 모양만 들어 있습니다. 그래서 `@`가 금화 칸 위에 있으면 `map[py, px]`는 `'$'`이고, 계단 칸 위에 있으면 `'>'`입니다.
 
-03-6 코드에서 `LoadMap`, `FindPlayer`, `IsWalkable`은 그대로 두고, `DrawMap`을 지운 뒤 아래 두 메서드와 `Main`으로 바꿔 실행해 보세요.
+03-6 코드에서 `Main`만 아래로 바꿔 실행해 보세요. `DrawMap`은 03-6에서 `Console.Clear();`를 넣은 것을 그대로 씁니다.
 
 ```csharp
-    static void Put(int x, int y, char c)
-    {
-        Console.SetCursorPosition(x, y);
-        Console.Write(c);
-    }
-
-    static void DrawAll(char[,] map)
-    {
-        for (int y = 0; y < map.GetLength(0); y++)
-        {
-            for (int x = 0; x < map.GetLength(1); x++)
-            {
-                Put(x, y, map[y, x]);
-            }
-        }
-    }
-
     static void Main()
     {
         string[] lines =
@@ -482,18 +543,12 @@ class Program
         int px;
         int py;
         FindPlayer(map, out px, out py);
-        int height = map.GetLength(0);
-
-        Console.CursorVisible = false;
-        Console.Clear();
-        DrawAll(map);
-        Put(px, py, '@');
 
         int moves = 0;
         while (true)
         {
-            Console.SetCursorPosition(0, height);
-            Console.Write($"이동 {moves}번  위치 ({px}, {py})  발밑 {map[py, px]}   ");
+            DrawMap(map, px, py);
+            Console.WriteLine($"이동 {moves}번  위치 ({px}, {py})  발밑 {map[py, px]}");
 
             ConsoleKey key = Console.ReadKey(true).Key;
             if (key == ConsoleKey.Escape)
@@ -512,16 +567,11 @@ class Program
             int ny = py + dy;
             if (IsWalkable(map, nx, ny))
             {
-                Put(px, py, map[py, px]);
                 px = nx;
                 py = ny;
-                Put(px, py, '@');
                 moves++;
             }
         }
-
-        Console.SetCursorPosition(0, height + 1);
-        Console.CursorVisible = true;
     }
 ```
 
@@ -538,19 +588,11 @@ class Program
 ```
 
 **코드 해석**
-- `Put`은 C# 과정 Chapter 24에서 쓴 것과 같은 메서드입니다. 커서를 `(x, y)`로 옮기고 글자 하나를 찍습니다.
-- `DrawAll`은 반복 **밖**에서 한 번만 부릅니다. 반복 안에서는 `Put`을 두 번만 부릅니다.
-- `Put(px, py, map[py, px]);`가 떠난 칸을 지형으로 되돌리고, 좌표를 바꾼 뒤 `Put(px, py, '@');`가 새 칸에 `@`를 찍습니다. 순서를 바꾸면 새 칸에 `@`를 찍었다가 바로 지형으로 덮어 버립니다.
-- 맵 아래 `height`번째 줄에 상태를 출력합니다. 글자 수가 줄어들 때 앞 글자가 남지 않도록 끝에 공백을 몇 칸 붙였습니다.
+- `moves`는 반복 **밖**에서 `0`으로 만들고, 실제로 좌표가 바뀐 때만 1 올립니다. 벽에 막힌 키는 세지 않습니다.
+- 상태 줄은 `DrawMap` 바로 뒤에 출력하므로 늘 맵 아래 줄에 나옵니다. `DrawMap`이 화면을 매번 지우고 다시 쓰므로 이전 상태 줄이 남지 않습니다.
+- `(2, 4)` 금화 칸으로 가면 상태 줄이 `발밑 $`로 바뀝니다. 화면에는 `@`가 덮여 금화가 보이지 않아도, 맵 배열에는 금화가 그대로 있다는 뜻입니다.
 
-두 방법을 비교하면 다음과 같습니다.
-
-| 방법 | 한 번 움직일 때 찍는 칸 | 장점 | 주의할 점 |
-|---|---|---|---|
-| 전체 다시 그리기 | 맵 전체 | 코드가 단순하고, 무엇이 바뀌든 화면이 맞다 | 맵이 크면 느리다. `Clear`를 쓰면 깜빡인다 |
-| 바뀐 칸만 그리기 | 2칸 | 맵이 커도 빠르다 | 바뀐 칸을 빠뜨리면 화면에 흔적이 남는다 |
-
-> **Unity에서는** 칸으로 된 2D 맵을 **Tilemap**으로 만듭니다. 칸 좌표는 `Vector3Int`로 다루고, `tilemap.GetTile(좌표)`로 이 장의 `map[y, x]`처럼 칸을 읽고 `SetTile`로 바꿉니다. 다만 Unity 좌표는 y가 **위로** 갈수록 커져서, 콘솔과 위아래가 반대입니다. 그리기는 Unity가 알아서 해 주므로 03-7처럼 바뀐 칸을 직접 다시 찍을 필요는 없습니다.
+> **Unity에서는** 칸으로 된 2D 맵을 **Tilemap**으로 만듭니다. 칸 좌표는 `Vector3Int`로 다루고, `tilemap.GetTile(좌표)`로 이 장의 `map[y, x]`처럼 칸을 읽고 `SetTile`로 바꿉니다. 다만 Unity 좌표는 y가 **위로** 갈수록 커져서, 콘솔과 위아래가 반대입니다. 그리기는 Unity가 알아서 해 주므로 03-6의 `DrawMap`처럼 화면을 지우고 직접 다시 출력할 필요는 없습니다.
 
 ## 연습문제
 
@@ -624,7 +666,7 @@ y를 바깥 반복에 두면 위 줄부터 찾으므로 `(9, 2)`가 먼저 나�
 
 ### 2. 금화 줍기
 
-03-7의 게임에 금화 줍기를 더하세요. `@`가 `$` 칸에 도착하면 그 칸을 `.`으로 바꾸고 금화 수를 1 올려 상태 줄에 함께 보여 줍니다. 입력은 방향키 또는 WASD이고, 콘솔 창을 클릭한 뒤 누릅니다. 좌표를 바꾼 **뒤** `map[py, px] == '$'`를 검사합니다. 맵 배열을 바꾸므로 떠날 때 다시 찍는 글자도 자연히 `.`이 됩니다.
+03-7의 게임에 금화 줍기를 더하세요. `@`가 `$` 칸에 도착하면 그 칸을 `.`으로 바꾸고 금화 수를 1 올려 상태 줄에 함께 보여 줍니다. 입력은 방향키 또는 WASD이고, 콘솔 창을 클릭한 뒤 누릅니다. 좌표를 바꾼 **뒤** `map[py, px] == '$'`를 검사합니다. 맵 배열을 바꾸므로 다음 턴에 화면을 다시 그리면 그 칸은 바닥으로 나옵니다.
 
 아래는 가장 짧은 길로 두 금화를 모두 주운 뒤의 상태 줄입니다. 이동 횟수는 지나간 길에 따라 다릅니다.
 
@@ -653,19 +695,13 @@ y를 바깥 반복에 두면 위 줄부터 찾으므로 `(9, 2)`가 먼저 나�
         int px;
         int py;
         FindPlayer(map, out px, out py);
-        int height = map.GetLength(0);
-
-        Console.CursorVisible = false;
-        Console.Clear();
-        DrawAll(map);
-        Put(px, py, '@');
 
         int moves = 0;
         int gold = 0;
         while (true)
         {
-            Console.SetCursorPosition(0, height);
-            Console.Write($"이동 {moves}번  위치 ({px}, {py})  발밑 {map[py, px]}  금화 {gold}   ");
+            DrawMap(map, px, py);
+            Console.WriteLine($"이동 {moves}번  위치 ({px}, {py})  발밑 {map[py, px]}  금화 {gold}");
 
             ConsoleKey key = Console.ReadKey(true).Key;
             if (key == ConsoleKey.Escape)
@@ -684,10 +720,8 @@ y를 바깥 반복에 두면 위 줄부터 찾으므로 `(9, 2)`가 먼저 나�
             int ny = py + dy;
             if (IsWalkable(map, nx, ny))
             {
-                Put(px, py, map[py, px]);
                 px = nx;
                 py = ny;
-                Put(px, py, '@');
                 moves++;
 
                 if (map[py, px] == '$')
@@ -697,21 +731,24 @@ y를 바깥 반복에 두면 위 줄부터 찾으므로 `(9, 2)`가 먼저 나�
                 }
             }
         }
-
-        Console.SetCursorPosition(0, height + 1);
-        Console.CursorVisible = true;
     }
 ```
 
-`gold`를 반복 밖에서 `0`으로 만들고, 이동한 뒤 발밑이 `$`면 맵 칸을 `.`으로 바꾸고 `gold`를 1 올립니다. 상태 줄 끝에 `금화 {gold}`를 덧붙였습니다.
+`gold`를 반복 밖에서 `0`으로 만들고, 이동한 뒤 발밑이 `$`면 맵 칸을 `.`으로 바꾸고 `gold`를 1 올립니다. 상태 줄 끝에 `금화 {gold}`를 덧붙였습니다. 금화를 주운 바로 그 턴의 상태 줄에도 `발밑 .`이 나오는 것은 출력보다 줍기가 먼저 일어나기 때문입니다.
 
 </details>
 
 ### 3. 계단에 도착하면 끝내기
 
-03-7의 게임에서 `@`가 계단 `>`에 도착하면 반복을 끝내고 맵 아래에 `계단에 도착했습니다`를 출력하세요. 입력은 방향키 또는 WASD입니다. `IsWalkable`은 고치지 않고, 이동한 뒤 `map[py, px] == '>'`이면 `break`합니다. `Esc`로 끝냈을 때는 이 글을 출력하지 않습니다.
+03-7의 게임에서 `@`가 계단 `>`에 도착하면 반복을 끝내고, 화면을 지운 뒤 마지막 맵과 `계단에 도착했습니다`를 출력하세요. 입력은 방향키 또는 WASD입니다. `IsWalkable`은 고치지 않고, 이동한 뒤 `map[py, px] == '>'`이면 `break`합니다. `Esc`로 끝냈을 때는 이 글을 출력하지 않습니다.
 
 ```text
+############
+#......#...#
+#.###..#.$.#
+#...#..E...#
+#.$.#....#@#
+############
 계단에 도착했습니다
 ```
 
@@ -736,19 +773,13 @@ y를 바깥 반복에 두면 위 줄부터 찾으므로 `(9, 2)`가 먼저 나�
         int px;
         int py;
         FindPlayer(map, out px, out py);
-        int height = map.GetLength(0);
-
-        Console.CursorVisible = false;
-        Console.Clear();
-        DrawAll(map);
-        Put(px, py, '@');
 
         int moves = 0;
         bool arrived = false;
         while (true)
         {
-            Console.SetCursorPosition(0, height);
-            Console.Write($"이동 {moves}번  위치 ({px}, {py})  발밑 {map[py, px]}   ");
+            DrawMap(map, px, py);
+            Console.WriteLine($"이동 {moves}번  위치 ({px}, {py})  발밑 {map[py, px]}");
 
             ConsoleKey key = Console.ReadKey(true).Key;
             if (key == ConsoleKey.Escape)
@@ -767,10 +798,8 @@ y를 바깥 반복에 두면 위 줄부터 찾으므로 `(9, 2)`가 먼저 나�
             int ny = py + dy;
             if (IsWalkable(map, nx, ny))
             {
-                Put(px, py, map[py, px]);
                 px = nx;
                 py = ny;
-                Put(px, py, '@');
                 moves++;
 
                 if (map[py, px] == '>')
@@ -781,16 +810,15 @@ y를 바깥 반복에 두면 위 줄부터 찾으므로 `(9, 2)`가 먼저 나�
             }
         }
 
-        Console.SetCursorPosition(0, height + 1);
         if (arrived)
         {
+            DrawMap(map, px, py);
             Console.WriteLine("계단에 도착했습니다");
         }
-        Console.CursorVisible = true;
     }
 ```
 
-`break`는 반복만 끝내므로, `Esc`로 끝났는지 계단에 도착해 끝났는지를 `bool` 변수 `arrived`에 적어 둡니다. 반복 밖에서 커서를 맵 아래로 옮긴 뒤 `arrived`가 `true`일 때만 출력합니다.
+`break`는 반복만 끝내므로, `Esc`로 끝났는지 계단에 도착해 끝났는지를 `bool` 변수 `arrived`에 적어 둡니다. 계단에 도착하자마자 반복을 빠져나오면 화면에는 아직 한 칸 전의 맵이 남아 있으므로, 반복 밖에서 `DrawMap`을 한 번 더 불러 화면을 지우고 `@`가 계단 위에 선 맵을 그린 뒤 글을 출력합니다.
 
 </details>
 

@@ -2824,6 +2824,6 @@ class Program
 
 ---
 
-[<< 이전 문서](./23-event.md) / [다음 문서 >>](./25-collections-advanced.md)
+[<< 이전 문서](./23-event.md) / [다음 문서 >>](./26-null-safety.md)
 
 [상위 문서로 돌아가기](./README.md)

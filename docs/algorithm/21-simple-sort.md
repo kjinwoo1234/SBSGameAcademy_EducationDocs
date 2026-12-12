@@ -628,6 +628,6 @@ class Program
 
 ---
 
-[<< 이전 문서](./19-recursion.md) / [다음 문서 >>](./22-binary-search-sort.md)
+[<< 이전 문서](./19-recursion.md) / [다음 문서 >>](./10-state-machine.md)
 
 [상위 문서로 돌아가기](./README.md)

@@ -1987,6 +1987,6 @@ class Program
 
 ---
 
-[<< 이전 문서](./13-polymorphism.md) / [다음 문서 >>](./14-exception-handling.md)
+[<< 이전 문서](./29-enum.md) / [다음 문서 >>](./14-exception-handling.md)
 
 [상위 문서로 돌아가기](./README.md)

@@ -568,6 +568,6 @@ class Program
 
 ---
 
-[<< 이전 문서](./10-state-machine.md) / [다음 문서 >>](./12-list-queue.md)
+[<< 이전 문서](./17-astar-preview.md) / [다음 문서 >>](./16-mini-roguelike.md)
 
 [상위 문서로 돌아가기](./README.md)

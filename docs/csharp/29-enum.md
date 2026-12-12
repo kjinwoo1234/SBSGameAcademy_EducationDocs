@@ -7,7 +7,7 @@
 - `enum` 값을 `==`, `!=`, `switch`로 나눌 수 있다.
 - `enum`과 정수, 문자열을 서로 바꾸고, 목록에 없는 값을 `Enum.IsDefined`로 걸러 낼 수 있다.
 - `Enum.GetValues`로 `enum`의 모든 값을 순회할 수 있다.
-- `enum`을 상태 변수와 `Dictionary`의 키로 쓸 수 있다.
+- `enum`을 상태 변수와 배열의 칸 번호로 쓸 수 있다.
 - 멤버를 중간에 끼워 넣으면 저장된 숫자의 뜻이 바뀌는 이유를 설명하고 막을 수 있다.
 
 ## 본문
@@ -704,7 +704,7 @@ ToString: Gold, 글자 수 4
 - `"5"`, `"99"`처럼 숫자로 된 문자열은 `TryParse`가 **숫자로 읽어서** 성공시킵니다. 그래서 `"99"`도 성공하고 `99`라는 목록 밖의 값이 나옵니다. 29-8의 캐스트와 같은 함정입니다.
 - 마지막 방법처럼 `TryParse`가 성공한 뒤 `Enum.IsDefined`로 한 번 더 확인하면 목록 밖의 값을 걸러 낼 수 있습니다. `&&`는 단락 평가를 하므로 `TryParse`가 실패하면 `IsDefined`는 실행되지 않습니다.
 
-사용자에게서 이름을 받을 때도 같은 방법을 씁니다. `string input = Console.ReadLine() ?? "";`로 한 줄을 읽고, `ParseRankSafe`와 같은 조건으로 바꾸면 됩니다. `TryParse`는 입력 앞뒤의 공백도 무시하므로 `" Gold "`도 `Gold`가 됩니다.
+사용자에게서 이름을 받을 때도 같은 방법을 씁니다. `string input = Console.ReadLine();`로 한 줄을 읽고, `ParseRankSafe`와 같은 조건으로 바꾸면 됩니다. `TryParse`는 입력 앞뒤의 공백도 무시하므로 `" Gold "`도 `Gold`가 됩니다.
 
 ### 29-10 모든 값 순회하기
 
@@ -754,16 +754,18 @@ class Program
 - `Enum.GetValues(...)`도 배열이므로 `Length`로 멤버 수를 알 수 있습니다.
 - 메뉴 항목을 하나씩 `Console.WriteLine`으로 적지 않았습니다. 그래서 `enum` 맨 뒤에 `Shop`을 추가하면 코드의 다른 곳은 하나도 고치지 않아도 `5: Shop`이 메뉴에 나타납니다.
 
-### 29-11 이미 써 온 `enum`
+### 29-11 .NET이 선언해 둔 `enum`
 
-Chapter 24에서 쓴 `ConsoleColor`와 `ConsoleKey`도 `enum`입니다. .NET이 미리 선언해 둔 열거형입니다.
+.NET에도 미리 선언해 둔 `enum`이 있습니다. 콘솔에서 자주 만나는 것은 글자 색을 고르는 `ConsoleColor`와 키보드의 키를 나타내는 `ConsoleKey`입니다.
 
-| 열거형 | 멤버 예 | 쓰던 곳 |
+| 열거형 | 멤버 예 | 쓰는 곳 |
 |---|---|---|
 | `ConsoleColor` | `Black`, `Red`, `Green`, `Yellow`, `White` | `Console.ForegroundColor = ConsoleColor.Green;` |
 | `ConsoleKey` | `UpArrow`, `DownArrow`, `LeftArrow`, `RightArrow`, `Spacebar`, `Escape`, `A`\~`Z` | `Console.ReadKey(true).Key`의 결과 |
 
-그래서 `ConsoleKey`도 `switch`로 나눌 수 있습니다. Chapter 24의 뱀 게임은 방향을 `dx`, `dy` 두 정수로 나타냈습니다. `dx = 0; dy = -1;`이 위쪽이라는 것은 약속일 뿐이고, `dx = 3;` 같은 값도 들어갑니다. 방향을 `enum Direction`으로 바꾸면 방향은 네 가지만 있게 됩니다.
+`Console.ForegroundColor`에 색을 넣으면 그 뒤로 출력하는 글자가 그 색으로 나옵니다. `Console.ReadKey(true)`는 Enter 없이 키 하나를 누를 때까지 기다렸다가 누른 키의 정보를 돌려주고, 뒤에 붙인 `.Key`가 그 키를 `ConsoleKey` 값으로 꺼냅니다. 괄호 안의 `true`는 누른 글자를 화면에 찍지 않게 합니다.
+
+`ConsoleKey`도 `enum`이므로 `switch`로 나눌 수 있습니다. 게임에서 방향을 `dx`, `dy` 두 정수로 나타내면 `dx = 0; dy = -1;`이 위쪽이라는 것은 약속일 뿐이고, `dx = 3;` 같은 값도 들어갑니다. 방향을 `enum Direction`으로 바꾸면 방향은 네 가지만 있게 됩니다.
 
 아래 예는 키 입력 대신 배열에 넣어 둔 키를 차례로 써서, 키에 따라 방향을 정하고 그 방향으로 머리를 한 칸 옮깁니다.
 
@@ -850,9 +852,9 @@ LeftArrow -> Left, 머리 위치 (5, 7)
 
 - `ConsoleColor.Green`의 속 정수는 `10`, `ConsoleKey.A`는 `65`입니다. 직접 만든 `enum`과 똑같이 `(int)`로 꺼낼 수 있습니다.
 - `switch (key)`는 `ConsoleKey` 값으로 나눕니다. 방향키 넷은 `dir`을 바꾸고, 그 밖의 키는 `default`에서 아무것도 하지 않습니다.
-- `Spacebar`를 눌렀을 때는 방향이 그대로 `Down`이라 머리가 계속 아래로 갔습니다. 뱀 게임에서 다른 키를 눌러도 뱀이 하던 대로 움직이는 것과 같습니다.
+- `Spacebar`를 눌렀을 때는 방향이 그대로 `Down`이라 머리가 계속 아래로 갔습니다. 방향키가 아닌 키를 누르면 하던 방향으로 계속 움직입니다.
 - `Move`는 `Direction` 하나만 보고 좌표를 바꿉니다. `dx`, `dy` 두 변수를 함께 맞춰 줄 필요가 없습니다.
-- 실제 게임에서는 배열 대신 `Console.ReadKey(true).Key`로 받은 키를 같은 `switch`에 넣습니다.
+- 키보드로 직접 움직이려면 배열 대신 `Console.ReadKey(true).Key`로 받은 키를 같은 `switch`에 넣습니다.
 
 ### 29-12 상태 변수
 
@@ -941,13 +943,14 @@ class Program
 - `Next`의 `default`는 `Active`에서 `Idle`로 돌아가는 규칙입니다. 그래서 4턴에 다시 `Idle`이 되었습니다.
 - 상태를 바꾸는 규칙이 `Next` 한곳에 모여 있으므로, `Warning`을 두 턴으로 늘리거나 새 상태를 넣을 때도 `Next`와 `switch`만 보면 됩니다.
 
-### 29-13 `Dictionary`의 키로 쓰기
+### 29-13 배열의 칸 번호로 쓰기
 
-Chapter 25의 `Dictionary`는 키의 타입을 정할 수 있습니다. 아이템 개수를 셀 때 키를 `string`으로 하면, 이름에 오타가 나도 빌드 오류 없이 새 키가 하나 더 생깁니다. 키를 `enum`으로 하면 그런 실수가 빌드 단계에서 막힙니다.
+아이템 종류마다 주운 개수를 셀 때 Chapter 07의 `int[]` 배열을 쓸 수 있습니다. 그런데 `counts[0]`이 포션이고 `counts[2]`가 열쇠라는 것은 약속일 뿐이라, `counts[1]`을 열쇠로 착각해 개수를 더해도 빌드도 실행도 그대로 지나갑니다.
+
+`enum`의 속 정수는 29-6에서 본 것처럼 0부터 1씩 늘어납니다. 그래서 `(int)ItemType.Potion`을 칸 번호로 쓰면 숫자 대신 멤버 이름으로 칸을 고를 수 있습니다. 배열 크기도 29-10의 `Enum.GetValues(...).Length`로 정하면 멤버 수와 칸 수가 늘 같습니다.
 
 ```csharp
 using System;
-using System.Collections.Generic;
 
 enum ItemType
 {
@@ -960,29 +963,17 @@ class Program
 {
     static void Main()
     {
-        Dictionary<string, int> textBag = new Dictionary<string, int>();
-        textBag["Potion"] = 2;
-        textBag["Potoin"] = 1;
-        Console.WriteLine($"문자열 키 개수: {textBag.Count}");
-
-        Dictionary<ItemType, int> bag = new Dictionary<ItemType, int>();
+        int[] counts = new int[Enum.GetValues(typeof(ItemType)).Length];
         ItemType[] pickedUp = { ItemType.Potion, ItemType.Key, ItemType.Potion, ItemType.Potion };
 
         foreach (ItemType item in pickedUp)
         {
-            if (bag.TryGetValue(item, out int count))
-            {
-                bag[item] = count + 1;
-            }
-            else
-            {
-                bag[item] = 1;
-            }
+            counts[(int)item]++;
         }
 
-        foreach (KeyValuePair<ItemType, int> pair in bag)
+        foreach (ItemType item in Enum.GetValues(typeof(ItemType)))
         {
-            Console.WriteLine($"{pair.Key} x{pair.Value}");
+            Console.WriteLine($"{item} x{counts[(int)item]}");
         }
     }
 }
@@ -991,21 +982,20 @@ class Program
 **실행 결과**
 
 ```text
-문자열 키 개수: 2
 Potion x3
+Sword x0
 Key x1
 ```
 
-- `textBag`에는 포션을 두 번 넣으려 했지만 둘째 이름이 `"Potoin"`이라서 키가 두 개가 되었습니다. 포션 1개는 다른 키로 사라진 셈인데, 빌드도 실행도 아무 문제 없이 지나갑니다.
-- `bag`은 키가 `ItemType`입니다. 주운 아이템을 하나씩 보면서 `TryGetValue`로 이미 있으면 1을 더하고, 없으면 1로 새로 넣었습니다.
-- `foreach`의 반복 변수는 `KeyValuePair<ItemType, int>`입니다. `pair.Key`는 `ItemType` 값이라 출력하면 이름이 나옵니다.
-- `Sword`는 한 번도 줍지 않았으므로 `bag`에 키가 없습니다. 개수가 0인 아이템까지 `enum` 순서대로 출력하려면 `Enum.GetValues`로 멤버를 돌면서 `TryGetValue`로 개수를 찾습니다.
+- `counts`는 멤버가 셋이라 칸이 3개인 배열입니다. Chapter 07에서 본 대로 처음에는 모두 `0`입니다.
+- 주운 아이템을 하나씩 보면서 `counts[(int)item]++`로 그 아이템의 칸에 1을 더했습니다. 코드 어디에도 `0`, `2` 같은 칸 번호를 직접 적지 않았습니다.
+- 출력은 `Enum.GetValues`로 멤버를 돌므로 `enum` 순서대로 나오고, 한 번도 줍지 않은 `Sword`도 `x0`으로 나옵니다.
+- `enum` 맨 뒤에 `Shield`를 추가하면 배열 크기와 출력이 저절로 따라옵니다.
 
-키가 `ItemType`인 `Dictionary`에 문자열을 넣으려 하면 빌드 오류가 납니다.
+칸 번호 자리에 `(int)` 없이 `enum` 값을 그대로 넣으면 빌드 오류가 납니다.
 
 ```csharp
 using System;
-using System.Collections.Generic;
 
 enum ItemType
 {
@@ -1018,9 +1008,9 @@ class Program
 {
     static void Main()
     {
-        Dictionary<ItemType, int> bag = new Dictionary<ItemType, int>();
-        bag["Potion"] = 3;
-        Console.WriteLine(bag.Count);
+        int[] counts = new int[3];
+        counts[ItemType.Potion] = 3;
+        Console.WriteLine(counts[0]);
     }
 }
 ```
@@ -1028,11 +1018,11 @@ class Program
 **빌드 오류**
 
 ```text
-Program.cs(16,13): error CS1503: 1 인수: 'string'에서 'ItemType'(으)로 변환할 수 없습니다.
+Program.cs(15,16): error CS0266: 암시적으로 'ItemType' 형식을 'int' 형식으로 변환할 수 없습니다. 명시적 변환이 있습니다. 캐스트가 있는지 확인하세요.
 ```
 
-- 키 자리에는 `ItemType` 값만 올 수 있으므로 `"Potion"`이라는 문자열은 받지 않습니다. `bag[ItemType.Potion] = 3;`으로 고칩니다.
-- `bag[ItemType.Potoin]`처럼 멤버 이름에 오타를 내면 29-2에서 본 CS0117 오류가 납니다. 어느 쪽이든 실행 전에 잡힙니다.
+- 배열의 칸 번호는 `int`여야 하므로 29-2와 같은 CS0266 오류가 납니다. `counts[(int)ItemType.Potion] = 3;`으로 고칩니다.
+- 이 방법은 멤버 값이 `0`부터 빈틈없이 이어질 때만 씁니다. 29-7처럼 `Potion = 10`으로 값을 직접 정하면 `counts[10]`을 찾다가 `IndexOutOfRangeException`이 납니다.
 
 ### 29-14 클래스 안의 `enum`과 값 추가 주의
 
@@ -1352,7 +1342,7 @@ class Program
 {
     static void Main()
     {
-        int number = int.Parse(Console.ReadLine() ?? "");
+        int number = int.Parse(Console.ReadLine());
 
         if (Enum.IsDefined(typeof(Rank), number))
         {
@@ -1403,7 +1393,7 @@ class Program
 {
     static void Main()
     {
-        string input = Console.ReadLine() ?? "";
+        string input = Console.ReadLine();
 
         if (Enum.TryParse(input, true, out Difficulty difficulty) && Enum.IsDefined(typeof(Difficulty), difficulty))
         {
@@ -1545,7 +1535,7 @@ class Program
 
 #### 7. 아이템 줍기 기록
 
-`ItemType { Potion, Sword, Shield, Key }`를 만드세요. 한 줄에 주운 아이템 이름이 공백으로 나뉘어 들어옵니다. 대소문자를 무시하고 `Dictionary<ItemType, int>`로 개수를 세세요. 목록에 없는 이름은 `모르는 아이템: gem`처럼 바로 출력하고 세지 않습니다. 마지막에 모든 아이템을 `enum` 순서대로 개수와 함께 출력하며, 줍지 않은 아이템은 `x0`으로 출력합니다.
+`ItemType { Potion, Sword, Shield, Key }`를 만드세요. 한 줄에 주운 아이템 이름이 공백으로 나뉘어 들어옵니다. 대소문자를 무시하고 29-13처럼 `int[]` 배열의 칸 번호를 `enum`으로 정해 개수를 세세요. 목록에 없는 이름은 `모르는 아이템: gem`처럼 바로 출력하고 세지 않습니다. 마지막에 모든 아이템을 `enum` 순서대로 개수와 함께 출력하며, 줍지 않은 아이템은 `x0`으로 출력합니다.
 
 **입력 예**
 
@@ -1567,7 +1557,6 @@ Key x1
 
 ```csharp
 using System;
-using System.Collections.Generic;
 
 enum ItemType
 {
@@ -1581,22 +1570,15 @@ class Program
 {
     static void Main()
     {
-        string line = Console.ReadLine() ?? "";
+        string line = Console.ReadLine();
         string[] names = line.Split(' ');
-        Dictionary<ItemType, int> bag = new Dictionary<ItemType, int>();
+        int[] counts = new int[Enum.GetValues(typeof(ItemType)).Length];
 
         foreach (string name in names)
         {
             if (Enum.TryParse(name, true, out ItemType item) && Enum.IsDefined(typeof(ItemType), item))
             {
-                if (bag.TryGetValue(item, out int count))
-                {
-                    bag[item] = count + 1;
-                }
-                else
-                {
-                    bag[item] = 1;
-                }
+                counts[(int)item]++;
             }
             else
             {
@@ -1606,18 +1588,13 @@ class Program
 
         foreach (ItemType item in Enum.GetValues(typeof(ItemType)))
         {
-            int count;
-            if (!bag.TryGetValue(item, out count))
-            {
-                count = 0;
-            }
-            Console.WriteLine($"{item} x{count}");
+            Console.WriteLine($"{item} x{counts[(int)item]}");
         }
     }
 }
 ```
 
-`Dictionary`를 그대로 `foreach`로 돌면 순서가 약속되지 않고 `Shield`처럼 없는 키는 빠집니다. 그래서 출력은 `Enum.GetValues`로 `enum` 순서대로 돌면서 `TryGetValue`로 개수를 찾고, 없으면 0으로 둡니다.
+`TryParse`와 `IsDefined`를 모두 통과한 이름만 `counts[(int)item]++`로 셉니다. 출력은 `Enum.GetValues`로 `enum` 순서대로 돌므로, 줍지 않은 `Shield`도 처음 값 `0` 그대로 `x0`으로 나옵니다.
 
 </details>
 
@@ -1698,12 +1675,12 @@ class Program
 
     static void Main()
     {
-        int n = int.Parse(Console.ReadLine() ?? "");
+        int n = int.Parse(Console.ReadLine());
         DoorState state = DoorState.Closed;
 
         for (int i = 0; i < n; i++)
         {
-            string command = Console.ReadLine() ?? "";
+            string command = Console.ReadLine();
             state = Next(state, command);
             Console.WriteLine($"{command}: {state}");
         }
@@ -1782,7 +1759,7 @@ class Program
             switch (state)
             {
                 case BattleState.PlayerTurn:
-                    string command = Console.ReadLine() ?? "";
+                    string command = Console.ReadLine();
                     if (command == "attack")
                     {
                         orcHp = Math.Max(orcHp - playerAtk, 0);
@@ -1882,7 +1859,7 @@ class Program
 
         while (running)
         {
-            string input = Console.ReadLine() ?? "";
+            string input = Console.ReadLine();
 
             if (!Enum.TryParse(input, true, out MenuItem choice) || !Enum.IsDefined(typeof(MenuItem), choice))
             {
@@ -1917,6 +1894,6 @@ class Program
 
 ---
 
-[<< 이전 문서](./28-advanced-async.md) / [다음 문서 >>](./31-attribute.md)
+[<< 이전 문서](./13-polymorphism.md) / [다음 문서 >>](./30-struct-value-type.md)
 
 [상위 문서로 돌아가기](./README.md)

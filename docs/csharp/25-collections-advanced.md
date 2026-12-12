@@ -208,7 +208,7 @@ slime 변수로 지움: True
 - 없는 값을 `Remove`해도 예외는 나지 않고 `false`만 돌아옵니다.
 - `Clear` 뒤에는 리스트가 비어 `Count`가 0입니다. 리스트 객체는 그대로 있으므로 다시 `Add`할 수 있습니다.
 
-마지막 세 줄이 중요합니다. `Monster`는 클래스이므로 참조 형식입니다. `Remove`와 `IndexOf`는 Chapter 21-5의 `==`처럼 참조를 비교합니다. `new Monster("슬라임", 30)`은 이름과 HP가 같아도 리스트에 든 객체와 다른 새 객체이므로 찾지 못해 `False`가 나왔습니다. 리스트에 넣었던 바로 그 객체를 가리키는 `slime`으로 지워야 `True`가 됩니다. 객체를 이름으로 찾아 지우고 싶다면 `RemoveAll(m => m.Name == "슬라임")`처럼 조건을 넘깁니다.
+마지막 세 줄이 중요합니다. `Monster`는 클래스이므로 참조 형식입니다. `Remove`와 `IndexOf`는 Chapter 30-12에서 본 클래스의 `==`처럼 같은 객체를 가리키는지를 비교합니다. `new Monster("슬라임", 30)`은 이름과 HP가 같아도 리스트에 든 객체와 다른 새 객체이므로 찾지 못해 `False`가 나왔습니다. 리스트에 넣었던 바로 그 객체를 가리키는 `slime`으로 지워야 `True`가 됩니다. 객체를 이름으로 찾아 지우고 싶다면 `RemoveAll(m => m.Name == "슬라임")`처럼 조건을 넘깁니다.
 
 ### 25-4 정렬과 변환
 
@@ -557,7 +557,7 @@ Peek 후 개수: 3
 - `Peek`으로 맨 앞 메시지를 미리 보았지만 `Count`는 3 그대로입니다. 다음 차례가 누구인지 확인만 할 때 씁니다.
 - `while (messages.Count > 0)`은 큐가 빌 때까지 돌면서 넣은 순서대로 메시지를 꺼냈습니다. 큐를 모두 처리하는 가장 흔한 모양입니다.
 - 빈 큐에 `TryDequeue`를 불렀더니 `false`가 돌아와 `else`로 갔습니다. 예외는 나지 않습니다.
-- 경고 CS8600은 `out string next` 자리에 나옵니다. 큐가 비어 꺼낼 것이 없으면 `next`에 `null`이 들어가기 때문이고, 실행에는 문제가 없습니다. 뜻은 Chapter 26에서 다룹니다.
+- 경고 CS8600은 `out string next` 자리에 나옵니다. Chapter 03-3에서 본 `ReadLine`의 경고와 같은 종류로, 큐가 비어 꺼낼 것이 없으면 `next`에 `null`이 들어갈 수 있다는 알림입니다. 실행에는 문제가 없습니다. 이 경고를 없애는 방법은 Chapter 26에서 다룹니다.
 
 `Count`를 확인하지 않고 빈 큐에서 `Dequeue`나 `Peek`을 부르면 예외가 납니다.
 
@@ -595,7 +595,7 @@ Unhandled exception. System.InvalidOperationException: Queue empty.
 
 ### 25-8 `Stack<T>`
 
-접시를 쌓을 때는 맨 위에 올리고, 꺼낼 때도 맨 위에서 꺼냅니다. 가장 나중에 올린 접시가 가장 먼저 나옵니다. 이 모양을 프로그램으로 옮긴 컬렉션이 `Stack<T>`입니다. Chapter 21의 스택 메모리와 구분해 **스택 컬렉션**이라고 부릅니다. 둘 다 나중에 들어간 것이 먼저 나오는 모양이라 같은 이름을 씁니다.
+접시를 쌓을 때는 맨 위에 올리고, 꺼낼 때도 맨 위에서 꺼냅니다. 가장 나중에 올린 접시가 가장 먼저 나옵니다. 이 모양을 프로그램으로 옮긴 컬렉션이 **스택**, `Stack<T>`입니다.
 
 | 메서드 | 하는 일 |
 |---|---|
@@ -813,7 +813,54 @@ class Program
 - `Count`는 키 개수입니다. 포션이 2개라도 키는 하나이므로 종류 2가지로 나옵니다.
 - `prices`는 이니셜라이저로 쌍 세 개를 넣고 만들었습니다.
 
-딕셔너리에서 키는 겹칠 수 없고, 값은 겹쳐도 됩니다. 포션과 열쇠가 모두 1개일 수는 있지만 `"포션"` 키가 두 개일 수는 없습니다. 키로 문자열을 쓰면 `"포숀"`처럼 오타를 내도 빌드 오류가 나지 않습니다. 문자열 대신 `enum`을 키로 쓰는 방법은 Chapter 29에서 다룹니다.
+딕셔너리에서 키는 겹칠 수 없고, 값은 겹쳐도 됩니다. 포션과 열쇠가 모두 1개일 수는 있지만 `"포션"` 키가 두 개일 수는 없습니다. 키로 문자열을 쓰면 `"포숀"`처럼 오타를 내도 빌드 오류가 나지 않고, 실행해서 그 줄에 닿아야 문제가 드러납니다. 키 타입 자리에 Chapter 29의 `enum`을 넣으면 키는 멤버 몇 개로 정해지고, 오타는 빌드할 때 잡힙니다.
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+enum Item
+{
+    Potion,
+    Key,
+    Sword
+}
+
+class Program
+{
+    static void Main()
+    {
+        Dictionary<Item, int> inventory = new Dictionary<Item, int>
+        {
+            { Item.Potion, 3 },
+            { Item.Key, 1 }
+        };
+
+        inventory[Item.Potion] = inventory[Item.Potion] - 1;
+        Console.WriteLine($"{Item.Potion} {inventory[Item.Potion]}개");
+        Console.WriteLine($"{Item.Key} {inventory[Item.Key]}개");
+        // Console.WriteLine(inventory[Item.Potoin]);
+    }
+}
+```
+
+**실행 결과**
+
+```text
+Potion 2개
+Key 1개
+```
+
+- `Dictionary<Item, int>`는 키가 `Item` 타입이라 `Item.Potion`, `Item.Key`, `Item.Sword` 말고는 키로 넣을 수 없습니다.
+- 인덱서와 이니셜라이저는 문자열 키일 때와 똑같이 쓰고, 키 자리에 `"포션"` 대신 `Item.Potion`을 적습니다.
+
+주석으로 막아 둔 마지막 줄을 풀면 `Potion`을 `Potoin`으로 잘못 적은 것이 빌드할 때 오류로 나옵니다.
+
+```text
+Program.cs(24,42): error CS0117: 'Item'에는 'Potoin'에 대한 정의가 포함되어 있지 않습니다.
+```
+
+문자열 키의 `"포숀"`은 빌드를 통과하지만, `enum` 키의 `Item.Potoin`은 실행하기 전에 막힙니다. 아이템 종류처럼 키가 정해져 있으면 `enum`을 키로 씁니다.
 
 ### 25-11 없는 키
 
@@ -1020,12 +1067,11 @@ class Program
 | `dict.Values` | 값만 모은 컬렉션 |
 | `dict.Count` | 쌍의 개수 |
 
-딕셔너리는 키로 빠르게 찾도록 만든 컬렉션이라 순서는 약속하지 않습니다. 넣은 순서대로 나올 때가 많지만, 쌍을 지우고 넣다 보면 순서가 바뀝니다. 정해진 순서로 보여 주려면 Chapter 18의 `OrderBy`로 정렬해서 돕니다.
+딕셔너리는 키로 빠르게 찾도록 만든 컬렉션이라 순서는 약속하지 않습니다. 넣은 순서대로 나올 때가 많지만, 쌍을 지우고 넣다 보면 순서가 바뀝니다. 정해진 순서로 보여 주려면 키를 리스트에 옮겨 25-4의 `Sort()`로 정렬한 뒤, 그 순서대로 딕셔너리에서 값을 읽습니다.
 
 ```csharp
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 class Program
 {
@@ -1061,11 +1107,16 @@ class Program
             Console.WriteLine($"{pair.Key}: {pair.Value}개");
         }
 
-        var sorted = inventory.OrderBy(pair => pair.Key);
-        Console.WriteLine("이름 순:");
-        foreach (KeyValuePair<string, int> pair in sorted)
+        List<string> names = new List<string>();
+        foreach (string name in inventory.Keys)
         {
-            Console.WriteLine($"{pair.Key}: {pair.Value}개");
+            names.Add(name);
+        }
+        names.Sort();
+        Console.WriteLine("이름 순:");
+        foreach (string name in names)
+        {
+            Console.WriteLine($"{name}: {inventory[name]}개");
         }
     }
 }
@@ -1093,7 +1144,7 @@ class Program
 - 처음 `foreach`는 쌍마다 `pair.Key`와 `pair.Value`를 출력했습니다.
 - `Keys`는 키만 모은 것이라 `string.Join`으로 이어 볼 수 있고, `Values`는 값만 모은 것이라 `foreach`로 더해 전체 개수 6을 구했습니다.
 - `방패`는 가장 나중에 넣었는데 맨 뒤가 아니라 지워진 `검`이 있던 자리에 나왔습니다. 딕셔너리는 비어 있는 자리를 다시 쓰기 때문입니다. 출력 순서를 믿고 코드를 짜면 안 되는 이유입니다.
-- `OrderBy(pair => pair.Key)`는 쌍을 키 기준 가나다순으로 정렬했습니다. 개수가 많은 순으로 보이려면 `OrderByDescending(pair => pair.Value)`를 씁니다.
+- 키를 `names` 리스트에 옮겨 `Sort()`로 가나다순 정렬한 뒤, `inventory[name]`으로 값을 읽어 이름 순으로 출력했습니다. 딕셔너리 자체의 순서는 그대로이고, 정렬된 것은 리스트입니다.
 
 ### 25-14 객체를 값으로 담기
 
@@ -1195,7 +1246,7 @@ Program.cs(65,47): warning CS8600: null 리터럴 또는 가능한 null 값을 n
 ```
 
 - `monsterTable.TryGetValue("고블린", out Monster goblin)`으로 고블린 객체를 꺼내 HP와 공격력을 출력했습니다.
-- `goblin.Hp`를 20 줄였더니 딕셔너리로 다시 읽은 고블린의 HP도 30입니다. 딕셔너리에 든 것은 객체의 참조이고, `goblin`은 그 참조를 복사해 받았으므로 둘이 같은 객체를 가리킵니다. Chapter 21에서 본 참조 형식의 성질 그대로입니다.
+- `goblin.Hp`를 20 줄였더니 딕셔너리로 다시 읽은 고블린의 HP도 30입니다. 딕셔너리에 든 것은 객체의 참조이고, `goblin`은 그 참조를 복사해 받았으므로 둘이 같은 객체를 가리킵니다. Chapter 30-1에서 본 참조 형식의 성질 그대로입니다.
 - `itemTable`은 배열의 아이템을 `Add(item.Id, item)`으로 하나씩 넣어 만들었습니다. 번호 201과 101은 찾았고, 없는 999는 `else`로 갔습니다.
 - 두 경고는 25-7과 같은 CS8600입니다. 키가 없으면 `out` 변수에 `null`이 들어가기 때문이고, `TryGetValue`가 `true`일 때만 변수를 쓰므로 실행에는 문제가 없습니다. `out int`처럼 값 형식에는 `null`이 들어갈 수 없어 경고가 나오지 않습니다.
 
@@ -1373,7 +1424,7 @@ RPG에서 흔히 만나는 일을 컬렉션에 짝지어 보면 다음과 같습
 
 배열이 여전히 맞는 곳도 있습니다. 요일 7개, 능력치 표, 맵 타일처럼 개수가 처음부터 정해져 바뀌지 않거나 Chapter 07의 `int[,]` 같은 2차원 격자라면 배열이 가장 단순합니다.
 
-컬렉션을 잘못 고르면 결과는 같아도 속도가 크게 달라질 수 있습니다. 회원 번호 20000개를 리스트와 해시셋에 똑같이 넣고, 번호 20000개가 들어 있는지 `Contains`로 확인하는 데 걸린 시간을 Chapter 20의 `Stopwatch`로 재어 봅니다.
+컬렉션을 잘못 고르면 결과는 같아도 속도가 크게 달라질 수 있습니다. 회원 번호 20000개를 리스트와 해시셋에 똑같이 넣고, 번호 20000개가 들어 있는지 `Contains`로 확인하는 데 걸린 시간을 재어 봅니다. `Stopwatch`는 `using System.Diagnostics;`를 적으면 쓸 수 있는 초시계로, `Stopwatch.StartNew()`로 재기 시작하고 `Stop()`으로 멈춘 뒤 `ElapsedMilliseconds`로 걸린 밀리초를 읽습니다.
 
 ```csharp
 using System;
@@ -1710,7 +1761,6 @@ class Program
 ```csharp
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 class Program
 {
@@ -1727,10 +1777,15 @@ class Program
             kills[name] = count + 1;
         }
 
-        var sorted = kills.OrderBy(pair => pair.Key);
-        foreach (KeyValuePair<string, int> pair in sorted)
+        List<string> kinds = new List<string>();
+        foreach (string name in kills.Keys)
         {
-            Console.WriteLine($"{pair.Key}: {pair.Value}마리");
+            kinds.Add(name);
+        }
+        kinds.Sort();
+        foreach (string name in kinds)
+        {
+            Console.WriteLine($"{name}: {kills[name]}마리");
         }
         Console.WriteLine($"종류: {kills.Count}가지");
     }
@@ -1738,7 +1793,7 @@ class Program
 ```
 
 - `Split(' ')`로 이름을 나눈 뒤 25-12의 개수 세기 패턴으로 셉니다. 처음 나온 이름은 `count`가 0이라 1이 됩니다.
-- 딕셔너리의 순서는 약속되지 않으므로 `OrderBy`로 정렬해 출력합니다.
+- 딕셔너리의 순서는 약속되지 않으므로 25-13처럼 키를 리스트에 옮겨 `Sort()`로 정렬한 뒤 출력합니다.
 
 </details>
 
@@ -1977,7 +2032,6 @@ class Program
 ```csharp
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 class Program
 {
@@ -2094,10 +2148,15 @@ class Program
         }
 
         Console.WriteLine($"남은 골드: {gold}");
-        var sorted = bag.OrderBy(pair => pair.Key);
-        foreach (KeyValuePair<string, int> pair in sorted)
+        List<string> bagNames = new List<string>();
+        foreach (string name in bag.Keys)
         {
-            Console.WriteLine($"가방: {pair.Key} {pair.Value}개");
+            bagNames.Add(name);
+        }
+        bagNames.Sort();
+        foreach (string name in bagNames)
+        {
+            Console.WriteLine($"가방: {name} {bag[name]}개");
         }
     }
 }
@@ -2256,6 +2315,6 @@ class Program
 
 ---
 
-[<< 이전 문서](./24-console-game-snake-tetris.md) / [다음 문서 >>](./26-null-safety.md)
+[<< 이전 문서](./17-lambda.md) / [다음 문서 >>](./18-linq.md)
 
 [상위 문서로 돌아가기](./README.md)
