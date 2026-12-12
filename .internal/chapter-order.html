@@ -8,34 +8,44 @@
 데이터는 아래 script의 두 값이다.
   S: 과목 목록. k 과목 키, n 과목 이름, t 장 제목을 | 로 이은 것(Git만 00장부터, 나머지는 01장부터).
   X: 과목 사이 선수 관계. "A<B" 는 A 장을 배우기 전에 B 장을 끝낸다는 뜻. 끝의 ~ 는 장 본문에 그 장 번호가 적혀 있지 않고, 과목 README의 선수지식과 장에서 쓰는 문법으로 판단한 관계다. 알고리즘 장과 C# 장 사이 관계는 chapter-order-evidence.md의 본문 인용을 근거로 적었고 ~ 가 없다. 알고리즘 장마다 장 전체에 필요한 가장 뒤 C# 장 하나만 적고, 알고리즘 과목의 장 순서로 이미 따라오는 관계는 적지 않는다.
-편집: 노드 아래 점을 끌어 나중에 배울 장에 놓으면 두 장이 이어지고, 선을 누르면 끊어진다. 노드를 끌어 옮긴 자리는 보기용이라 데이터에 들어가지 않고, 페이지를 다시 열면 계산된 자리로 돌아간다. 파일에는 저장되지 않고, 바뀐 만큼이 「X 추가/삭제」, 「B 추가/삭제」 줄로 나온다. 그 줄을 Claude에게 붙여 주면 X와 B에 반영한다.
+편집: 노드 오른쪽 ▶를 끌어 나중에 배울 장에 놓으면 두 장이 이어지고, 선을 누르면 끊어진다. 노드를 끌어 옮긴 자리는 보기용이라 데이터에 들어가지 않고, 페이지를 다시 열면 계산된 자리로 돌아간다. 파일에는 저장되지 않고, 바뀐 만큼이 「X 추가/삭제」, 「B 추가/삭제」 줄로 나온다. 그 줄을 Claude에게 붙여 주면 X와 B에 반영한다.
 과목 안에서는 장 번호 순서대로 배운다.
   B: 앞 번호 장을 선수로 잇지 않는 장. 알고리즘 18장 수학 기초는 C# 08 메서드까지만 쓰고, 21장 정렬은 20장 재귀 플러드 필을 쓰지 않아 여기에 넣었다.
 C# 30장 struct는 장 번호와 달리 13장 다형성 바로 다음, 14장 예외 처리 앞에 가르친다. 그래서 C# 14, 30, 31장을 B에 넣고 X에 cs30<cs13, cs14<cs30, cs31<cs29로 이었다. C# 30이 앞으로 오면서 알고리즘 04장 뒤 장이 쓰는 C# 25, 29가 al4<cs30으로 따라오지 않게 되어 al9<cs25, al10<cs29를 따로 적었다.
 알고리즘 Part 01은 01, 02, 03, 18, 19, 21, 22장 순서로 가르친다. 03장 2차원 배열은 02장 바로 다음에 가르치고, 03-6, 03-7과 연습문제 2, 3만 C# 24 콘솔 제어를 쓴다. 19장 재귀는 본문이 18장의 최대공약수 예제를 쓰고, 가르치는 순서를 따라 03장 뒤에 둔다(al19<al3). 19-6, 19-7과 연습문제 3만 C# 11 static 필드를 쓴다.
 알고리즘 21장 정렬은 본문이 재귀를 쓰지 않지만 가르치는 순서를 따라 19장 재귀 뒤에 둔다(al21<al19). 21-5는 알고리즘 02, 21-6은 C# 09가 필요하다.
 -->
-<style>:root{--border-strong:#999;--text-primary:#222;--text-secondary:#555;--bg-neutral:#E6E6B8;--bg-tint-blue:#CFE2F3;--text-tint-blue:#1C4587;--bg-tint-violet:#D9D2E9;--text-tint-violet:#351C75;--bg-tint-yellow:#FFF2CC;--text-tint-yellow:#7F6000;--bg-tint-magenta:#EAD1DC;--text-tint-magenta:#741B47;--bg-tint-green:#D9EAD3;--text-tint-green:#274E13;--bg-tint-aqua:#D0E0E3;--text-tint-aqua:#0C343D;--bg-tint-red:#F4CCCC;--text-tint-red:#660000;--bg-tint-orange:#FCE5CD;--text-tint-orange:#783F04;}body{font-family:sans-serif;margin:16px}.sr-only{position:absolute;left:-9999px}</style>
-</head>
-<body>
-<h2 class="sr-only">마크다운을 포함한 9개 과목 169개 장을 노드로 놓고, 문서에 적힌 선수 관계에 따라 위에서 아래로 가르치는 순서를 보여 주는 그래프</h2>
 <style>
-#g{position:relative;width:680px;max-width:100%}
-#g .n{position:absolute;width:70px;height:18px;line-height:18px;font-size:11px;padding:0 3px;box-sizing:border-box;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:grab;user-select:none;touch-action:none;border:0.5px solid var(--border-strong)}
-#g .hd{position:absolute;top:0;width:70px;font-size:12px;font-weight:500;text-align:center;color:var(--text-secondary)}
+html,body{margin:0;height:100%;background:#1b1b1b;color:#ddd;font-family:'Segoe UI','Malgun Gothic',sans-serif;overflow:hidden}
+.sr-only{position:absolute;left:-9999px}
+#g{position:absolute;inset:0;overflow:hidden;background-color:#262626;background-image:linear-gradient(#161616 1px,transparent 1px),linear-gradient(90deg,#161616 1px,transparent 1px),linear-gradient(#2d2d2d 1px,transparent 1px),linear-gradient(90deg,#2d2d2d 1px,transparent 1px)}
+#g.pan{cursor:grabbing}
+#w{position:absolute;left:0;top:0;transform-origin:0 0}
+#w svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+#w .lane{position:absolute;left:16px;font-size:26px;font-weight:700;color:#ffffff22;white-space:nowrap;pointer-events:none}
+#w .n{position:absolute;width:150px;height:46px;border-radius:6px;background:#141414eb;border:1px solid #000;box-shadow:0 3px 8px #000b;cursor:grab;user-select:none;touch-action:none;font-size:12px;z-index:1}
+#w .n .h{height:18px;line-height:18px;padding:0 8px;border-radius:5px 5px 0 0;color:#fff;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden}
+#w .n .b{padding:5px 8px 0 18px;color:#e6e6e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#w .n .in{position:absolute;left:5px;top:28px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #eee}
+#w .n.me{outline:2px solid #f5a623}
 #g.sel .n{opacity:.25}
 #g.sel .n.on{opacity:1}
-#g .n.me{border:1.5px solid var(--text-primary)}
-#g svg{position:absolute;left:0;top:0;pointer-events:none}
-#g .hit{fill:none;stroke:transparent;stroke-width:9;pointer-events:stroke;cursor:pointer}
-#g .pin{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;border:1.5px solid var(--text-secondary);box-sizing:border-box;cursor:crosshair;z-index:2}
-#g .pin:hover{background:var(--text-tint-blue)}
-#g.drag .n:hover{outline:2px solid var(--text-tint-blue)}
-#g.drag{user-select:none}
+#g.drag .n:hover{outline:2px solid #4aa3ff}
+#w .pin{position:absolute;width:18px;height:18px;cursor:crosshair;z-index:2}
+#w .pin::after{content:'';position:absolute;left:5px;top:4px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #eee}
+#w .pin:hover::after{border-left-color:#4aa3ff}
+#w .hit{fill:none;stroke:transparent;stroke-width:12;pointer-events:stroke;cursor:pointer}
+#info{position:absolute;left:12px;top:10px;right:12px;z-index:5;font-size:13px;line-height:1.5;color:#ccc;background:#000b;padding:6px 10px;border-radius:6px;pointer-events:none}
+#ob{position:absolute;left:12px;bottom:12px;z-index:5;background:#000d;padding:8px;border-radius:6px}
+#ob textarea{width:520px;max-width:80vw;background:#111;color:#eee;border:1px solid #444;font-size:12px}
+#ob button{margin-top:4px;background:#333;color:#eee;border:1px solid #555;border-radius:4px;padding:3px 10px;cursor:pointer}
 </style>
-<div id="info" style="font-size:13px;color:var(--text-secondary);min-height:60px;margin:0 0 8px"></div>
-<div id="ob" style="display:none;margin:0 0 8px"><textarea id="out" readonly rows="4" style="width:680px;max-width:100%;font-size:12px"></textarea><br><button id="cp">바뀐 관계 복사</button></div>
-<div id="g"></div>
+</head>
+<body>
+<h2 class="sr-only">마크다운을 포함한 9개 과목 169개 장을 노드로 놓고, 문서에 적힌 선수 관계에 따라 왼쪽에서 오른쪽으로 가르치는 순서를 보여 주는 그래프</h2>
+<div id="g"><div id="w"></div></div>
+<div id="info"></div>
+<div id="ob" style="display:none"><textarea id="out" readonly rows="4"></textarea><br><button id="cp">바뀐 관계 복사</button></div>
 <script>
 const S=[
 {k:'cs',n:'C#',h:'blue',t:'출력|변수와 자료형|입력|연산자|조건문|반복문|배열|메서드|클래스와 객체|프로퍼티|static|상속|다형성과 인터페이스|예외 처리|파일 입출력|제네릭|람다|LINQ|콘솔 텍스트 RPG|async/await|메모리 관리|delegate|event|뱀/테트리스|컬렉션 심화|Null 안전성|테스트/디버깅|비동기 심화|enum|struct와 값 형식|어트리뷰트|IEnumerator와 yield|코루틴과 async 미리 보기'},
@@ -49,42 +59,56 @@ const S=[
 {k:'db',n:'DB',h:'orange',t:'파일 저장|JsonUtility 세이브|CSV, 데이터 테이블|관계형 DB, SELECT|INSERT·UPDATE·DELETE|키와 JOIN|게임 DB 설계|유니티에서 SQLite|웹 API, 랭킹 서버|UnityWebRequest|Lantern 세이브·로드'}];
 const X='cs30<cs13,cs14<cs30,cs31<cs29,md2<gi0,al1<cs8,al4<cs30,al9<cs25,al10<cs29,al18<cs8,al20<cs30,al19<al3,al20<al13,al21<al19,al22<cs17,al23<cs30,al23<al20,al25<al20,u23<cs12,u26<cs23,u217<cs26,u218<cs30,u235<gi2,u31<u22~,u33<u25,u35<u29,u36<u214,u39<u216,u310<u219,u316<u223,u318<u228,u320<u231,u323<u233,u324<u235,db1<cs15,db10<cs33,db1<u329,so1<cs29,so3<cs33,so6<u231,mp1<so6,mp2<u31,mp3<u35,mp4<u322,mp6<u325';
 const B=['al18','al21','cs14','cs30','cs31'];
-const DEF='노드를 누르면 그 장의 선수 장과 다음 장만 남습니다. 같은 높이의 장은 같은 시기에 가르칠 수 있습니다. 실선은 장 본문이 가리키는 선수 장, 점선은 본문에 장 번호가 없어 README 선수지식과 코드 문법으로 판단한 관계입니다. 노드를 끌면 자리를 옮기고, 노드 아래 점을 끌어 다른 노드에 놓으면 이어지고, 선을 누르면 끊어집니다.';
-const X0=X.split(','),XE=X0.slice(),BE=B.slice();
-let N,pre,nxt,dash,EL,ED,P,PIN,cur=null,drag=null,mv=null;const MV={};
+const DEF='왼쪽에서 오른쪽으로 배우는 순서입니다. 세로로 같은 줄에 놓인 장은 같은 시기에 가르칠 수 있습니다. 실선은 장 본문이 가리키는 선수 장, 점선은 본문에 장 번호가 없어 README 선수지식과 코드 문법으로 판단한 관계입니다. 노드를 누르면 선수 장과 다음 장만 남고, 노드를 끌면 자리를 옮깁니다. 오른쪽 ▶를 끌어 다른 노드에 놓으면 이어지고, 선을 누르면 끊어집니다. 빈 곳을 끌면 화면이 움직이고, 휠로 확대·축소합니다.';
+const HC={blue:'#2f5fa8',violet:'#6a3fb0',yellow:'#9a7a12','':'#6b6b3a',magenta:'#9c2f63',green:'#3d7a2a',aqua:'#2a6f7a',red:'#a83232',orange:'#b5651d'};
+const X0=X.split(','),XE=X0.slice(),BE=B.slice(),MV={};
+let N,pre,nxt,dash,EL,ED,P,PIN,cur=null,drag=null,mv=null,pan=null;
 function pid(x){for(const s of S){if(x.startsWith(s.k)){const r=x.slice(s.k.length);if(/^\d+$/.test(r)&&N[s.k+r])return s.k+r;}}return null;}
 function build(){N={};pre={};nxt={};dash={};
 S.forEach((s,li)=>s.t.split('|').forEach((t,i)=>{const no=(s.s===0?i:i+1),id=s.k+no;N[id]={id,s,li,no,t,d:0};pre[id]=[];nxt[id]=[];if(i>0&&!BE.includes(id)){const p=s.k+(no-1);pre[id].push(p);nxt[p].push(id);}}));
 XE.forEach(e=>{const d=e.endsWith('~');if(d)e=e.slice(0,-1);const [a,b]=e.split('<').map(pid);if(a&&b){pre[a].push(b);nxt[b].push(a);if(d)dash[b+'>'+a]=1;}});
 const F={};for(let again=true;again;){let ch=true;while(ch){ch=false;for(const id in N){let d=F[id]||0;pre[id].forEach(p=>d=Math.max(d,N[p].d+1));if(d!==N[id].d){N[id].d=d;ch=true;}}}again=false;const seen={};for(const id of Object.keys(N).sort((a,b)=>N[a].li-N[b].li||N[a].no-N[b].no)){const k=N[id].li+":"+N[id].d;if(seen[k]){F[id]=N[id].d+1;again=true;break;}seen[k]=1;}}}
-const g=document.getElementById('g'),info=document.getElementById('info'),LW=75,NW=70,RH=26,TOP=24,ns='http://www.w3.org/2000/svg';
+const g=document.getElementById('g'),w=document.getElementById('w'),info=document.getElementById('info'),NW=150,NH=46,DX=190,LH=90,LEFT=200,TOP=40,PY=33,ns='http://www.w3.org/2000/svg';
+const V={tx:0,ty:80,z:Math.min(1,(innerHeight-100)/(TOP+S.length*LH))};
+function view(){w.style.transform=`translate(${V.tx}px,${V.ty}px) scale(${V.z})`;const a=128*V.z,b=16*V.z;g.style.backgroundSize=`${a}px ${a}px,${a}px ${a}px,${b}px ${b}px,${b}px ${b}px`;g.style.backgroundPosition=`${V.tx}px ${V.ty}px`;}
+const curve=(x1,y1,x2,y2)=>{const k=Math.max(40,Math.abs(x2-x1)/2);return `M${x1} ${y1}C${x1+k} ${y1},${x2-k} ${y2},${x2} ${y2}`;};
+const wire=(p,c)=>curve(P[p].x+NW,P[p].y+PY,P[c].x,P[c].y+PY);
 let svg,tmp;
-const curve=(x1,y1,x2,y2)=>x1===x2&&y2>y1?`M${x1} ${y1}L${x2} ${y2}`:`M${x1} ${y1}C${x1} ${y1+40},${x2} ${y2-40},${x2} ${y2}`;
-function draw(msg){g.innerHTML='';EL={};ED=[];P={};PIN={};cur=null;g.classList.remove('sel');info.textContent=msg?msg:DEF;
+function draw(msg){w.innerHTML='';EL={};ED=[];P={};PIN={};cur=null;g.classList.remove('sel');info.textContent=msg?msg:DEF;
 let maxd=0;for(const id in N)maxd=Math.max(maxd,N[id].d);
-const H=TOP+(maxd+1)*RH+10;g.style.height=H+'px';
-svg=document.createElementNS(ns,'svg');svg.setAttribute('width',680);svg.setAttribute('height',H);g.appendChild(svg);
-S.forEach((s,li)=>{const h=document.createElement('div');h.className='hd';h.style.left=(li*LW+3)+'px';h.textContent=s.n;g.appendChild(h);});
-for(const id in N){const n=N[id];P[id]=MV[id]?{...MV[id]}:{x:n.li*LW+3,y:TOP+n.d*RH};}
-for(const id in N)pre[id].forEach(p=>{const a=P[p],b=P[id],x1=a.x+NW/2,y1=a.y+18,x2=b.x+NW/2,y2=b.y,d=curve(x1,y1,x2,y2),cross=x1!==x2,pa=document.createElementNS(ns,'path'),hit=document.createElementNS(ns,'path');
-pa.setAttribute('d',d);pa.setAttribute('fill','none');pa.setAttribute('stroke','#888780');pa.setAttribute('stroke-width',1);pa.setAttribute('opacity',cross?0.6:0.7);if(dash[p+'>'+id])pa.setAttribute('stroke-dasharray','4 3');svg.appendChild(pa);
+svg=document.createElementNS(ns,'svg');svg.setAttribute('width',LEFT+(maxd+1)*DX);svg.setAttribute('height',TOP+S.length*LH);w.appendChild(svg);
+S.forEach((s,li)=>{const h=document.createElement('div');h.className='lane';h.style.top=(TOP+li*LH+6)+'px';h.textContent=s.n;w.appendChild(h);});
+for(const id in N){const n=N[id];P[id]=MV[id]?{...MV[id]}:{x:LEFT+n.d*DX,y:TOP+n.li*LH};}
+for(const id in N)pre[id].forEach(p=>{const d=wire(p,id),pa=document.createElementNS(ns,'path'),hit=document.createElementNS(ns,'path');
+pa.setAttribute('d',d);pa.setAttribute('fill','none');pa.setAttribute('stroke','#d8d8d8');pa.setAttribute('stroke-width',2);pa.setAttribute('opacity',0.75);if(dash[p+'>'+id])pa.setAttribute('stroke-dasharray','6 4');svg.appendChild(pa);
 hit.setAttribute('d',d);hit.setAttribute('class','hit');const tt=document.createElementNS(ns,'title');tt.textContent='눌러서 끊기: '+nm(p)+' → '+nm(id);hit.appendChild(tt);
-hit.onmouseenter=()=>{pa.setAttribute('stroke','#C00');pa.setAttribute('stroke-width',2.5);};hit.onmouseleave=()=>{pa.setAttribute('stroke','#888780');pa.setAttribute('stroke-width',1);};hit.onclick=()=>cut(id,p);svg.appendChild(hit);
-ED.push({p,c:id,pa,hit,cross});});
-tmp=document.createElementNS(ns,'path');tmp.setAttribute('fill','none');tmp.setAttribute('stroke','#1C4587');tmp.setAttribute('stroke-width',2);svg.appendChild(tmp);
-for(const id in N){const n=N[id],e=document.createElement('div');e.className='n';e.dataset.id=id;e.style.left=P[id].x+'px';e.style.top=P[id].y+'px';e.style.background=n.s.h?'var(--bg-tint-'+n.s.h+')':'var(--bg-neutral)';e.style.color=n.s.h?'var(--text-tint-'+n.s.h+')':'var(--text-primary)';e.textContent=String(n.no).padStart(2,'0')+' '+n.t;e.title=n.s.n+' '+n.no+' '+n.t;e.onpointerdown=ev=>{if(ev.button)return;ev.preventDefault();mv={id,sx:ev.clientX,sy:ev.clientY,ox:P[id].x,oy:P[id].y,moved:false};};g.appendChild(e);EL[id]=e;
-const pin=document.createElement('div');pin.className='pin';pin.title='끌어서 나중에 배울 장에 놓기';pin.style.left=(P[id].x+NW/2-5)+'px';pin.style.top=(P[id].y+14)+'px';pin.onpointerdown=ev=>{ev.preventDefault();drag=id;g.classList.add('drag');};g.appendChild(pin);PIN[id]=pin;}}
-function gxy(ev){const r=g.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top];}
-function place(id){const q=P[id];EL[id].style.left=q.x+'px';EL[id].style.top=q.y+'px';PIN[id].style.left=(q.x+NW/2-5)+'px';PIN[id].style.top=(q.y+14)+'px';
-ED.forEach(e=>{if(e.p!==id&&e.c!==id)return;const a=P[e.p],b=P[e.c],d=curve(a.x+NW/2,a.y+18,b.x+NW/2,b.y);e.pa.setAttribute('d',d);e.hit.setAttribute('d',d);});}
-document.addEventListener('pointermove',ev=>{if(mv){const dx=ev.clientX-mv.sx,dy=ev.clientY-mv.sy;if(Math.abs(dx)+Math.abs(dy)>3)mv.moved=true;if(mv.moved){P[mv.id]={x:mv.ox+dx,y:mv.oy+dy};place(mv.id);}return;}if(!drag)return;const [x,y]=gxy(ev);tmp.setAttribute('d',curve(P[drag].x+NW/2,P[drag].y+18,x,y));});
-document.addEventListener('pointerup',ev=>{if(mv){const m=mv;mv=null;if(m.moved)MV[m.id]={...P[m.id]};else pick(m.id);return;}if(!drag)return;const b=drag;drag=null;g.classList.remove('drag');tmp.setAttribute('d','');const el=document.elementFromPoint(ev.clientX,ev.clientY),t=el&&el.closest('.n');if(t&&t.dataset.id!==b)join(t.dataset.id,b);});
+hit.onmouseenter=()=>{pa.setAttribute('stroke','#ff4040');pa.setAttribute('stroke-width',3);};hit.onmouseleave=()=>{pa.setAttribute('stroke','#d8d8d8');pa.setAttribute('stroke-width',2);};hit.onclick=()=>cut(id,p);svg.appendChild(hit);
+ED.push({p,c:id,pa,hit});});
+tmp=document.createElementNS(ns,'path');tmp.setAttribute('fill','none');tmp.setAttribute('stroke','#4aa3ff');tmp.setAttribute('stroke-width',2.5);svg.appendChild(tmp);
+for(const id in N){const n=N[id],e=document.createElement('div');e.className='n';e.dataset.id=id;e.title=n.s.n+' '+n.no+' '+n.t;
+const h=document.createElement('div');h.className='h';h.style.background=HC[n.s.h];h.textContent=n.s.n+' '+String(n.no).padStart(2,'0');
+const b=document.createElement('div');b.className='b';b.textContent=n.t;const ip=document.createElement('div');ip.className='in';e.append(h,b,ip);
+e.onpointerdown=ev=>{if(ev.button)return;ev.preventDefault();ev.stopPropagation();mv={id,sx:ev.clientX,sy:ev.clientY,ox:P[id].x,oy:P[id].y,moved:false};};w.appendChild(e);EL[id]=e;
+const pin=document.createElement('div');pin.className='pin';pin.title='끌어서 나중에 배울 장에 놓기';pin.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();drag=id;g.classList.add('drag');};w.appendChild(pin);PIN[id]=pin;place(id);}}
+function place(id){const q=P[id];EL[id].style.left=q.x+'px';EL[id].style.top=q.y+'px';PIN[id].style.left=(q.x+NW-4)+'px';PIN[id].style.top=(q.y+PY-9)+'px';
+ED.forEach(e=>{if(e.p!==id&&e.c!==id)return;const d=wire(e.p,e.c);e.pa.setAttribute('d',d);e.hit.setAttribute('d',d);});}
+function wxy(ev){const r=g.getBoundingClientRect();return [(ev.clientX-r.left-V.tx)/V.z,(ev.clientY-r.top-V.ty)/V.z];}
+g.addEventListener('pointerdown',ev=>{if(ev.button)return;pan={sx:ev.clientX,sy:ev.clientY,tx:V.tx,ty:V.ty};g.classList.add('pan');});
+g.addEventListener('wheel',ev=>{ev.preventDefault();const r=g.getBoundingClientRect(),cx=ev.clientX-r.left,cy=ev.clientY-r.top,z=Math.min(2,Math.max(0.12,V.z*Math.exp(-ev.deltaY*0.0015)));V.tx=cx-(cx-V.tx)*z/V.z;V.ty=cy-(cy-V.ty)*z/V.z;V.z=z;view();},{passive:false});
+document.addEventListener('pointermove',ev=>{
+if(mv){const dx=(ev.clientX-mv.sx)/V.z,dy=(ev.clientY-mv.sy)/V.z;if(Math.abs(dx)+Math.abs(dy)>3)mv.moved=true;if(mv.moved){P[mv.id]={x:mv.ox+dx,y:mv.oy+dy};place(mv.id);}return;}
+if(drag){const [x,y]=wxy(ev);tmp.setAttribute('d',curve(P[drag].x+NW,P[drag].y+PY,x,y));return;}
+if(pan){V.tx=pan.tx+ev.clientX-pan.sx;V.ty=pan.ty+ev.clientY-pan.sy;view();}});
+document.addEventListener('pointerup',ev=>{
+if(mv){const m=mv;mv=null;if(m.moved)MV[m.id]={...P[m.id]};else pick(m.id);return;}
+if(drag){const b=drag;drag=null;g.classList.remove('drag');tmp.setAttribute('d','');const el=document.elementFromPoint(ev.clientX,ev.clientY),t=el&&el.closest('.n');if(t&&t.dataset.id!==b)join(t.dataset.id,b);return;}
+if(pan){const moved=Math.abs(ev.clientX-pan.sx)+Math.abs(ev.clientY-pan.sy)>3;pan=null;g.classList.remove('pan');if(!moved&&cur)pick(cur);}});
 const nm=id=>N[id].s.n+' '+String(N[id].no).padStart(2,'0')+' '+N[id].t;
 function pick(id){for(const k in EL)EL[k].classList.remove('on','me');
-if(cur===id){cur=null;g.classList.remove('sel');ED.forEach(e=>{e.pa.setAttribute('opacity',e.cross?0.6:0.7);e.pa.setAttribute('stroke-width',1);});info.textContent=DEF;return;}
+if(cur===id){cur=null;g.classList.remove('sel');ED.forEach(e=>{e.pa.setAttribute('opacity',0.75);});info.textContent=DEF;return;}
 cur=id;g.classList.add('sel');EL[id].classList.add('on','me');pre[id].forEach(p=>EL[p].classList.add('on'));nxt[id].forEach(p=>EL[p].classList.add('on'));
-ED.forEach(e=>{const on=e.p===id||e.c===id;e.pa.setAttribute('opacity',on?1:0.08);e.pa.setAttribute('stroke-width',on?1.5:1);});
-info.innerHTML='<span style="color:var(--text-primary);font-weight:500"></span><br>먼저: <span></span><br>다음: <span></span>';const sp=info.querySelectorAll('span');sp[0].textContent=nm(id);sp[1].textContent=pre[id].map(nm).join(', ')||'없음';sp[2].textContent=nxt[id].map(nm).join(', ')||'없음';}
+ED.forEach(e=>{e.pa.setAttribute('opacity',e.p===id||e.c===id?1:0.06);});
+info.innerHTML='<span style="color:#fff;font-weight:600"></span><br>먼저: <span></span><br>다음: <span></span>';const sp=info.querySelectorAll('span');sp[0].textContent=nm(id);sp[1].textContent=pre[id].map(nm).join(', ')||'없음';sp[2].textContent=nxt[id].map(nm).join(', ')||'없음';}
 function before(a,b){const st=[b],seen={};while(st.length){const x=st.pop();if(x===a)return true;if(seen[x])continue;seen[x]=1;st.push(...pre[x]);}return false;}
 const chain=(a,b)=>N[a].s===N[b].s&&N[a].no===N[b].no+1;
 function join(a,b){if(pre[a].includes(b)){info.textContent='이미 이어져 있습니다: '+nm(b)+' → '+nm(a);return;}
@@ -98,7 +122,7 @@ function diff(){const ad=XE.filter(e=>!X0.includes(e)),rm=X0.filter(e=>!XE.inclu
 if(ad.length)L.push('X 추가: '+ad.join(','));if(rm.length)L.push('X 삭제: '+rm.join(','));if(ba.length)L.push('B 추가: '+ba.join(','));if(br.length)L.push('B 삭제: '+br.join(','));
 document.getElementById('out').value=L.join('\n');document.getElementById('ob').style.display=L.length?'':'none';}
 document.getElementById('cp').onclick=()=>{const o=document.getElementById('out');o.select();navigator.clipboard?navigator.clipboard.writeText(o.value):document.execCommand('copy');};
-build();draw();
+build();draw();view();
 </script>
 </body>
 </html>
