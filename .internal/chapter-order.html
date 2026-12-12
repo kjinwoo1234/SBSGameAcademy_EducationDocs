@@ -54,12 +54,12 @@ const S=[
 {k:'al',n:'알고리즘',h:'violet',t:'순서도·의사코드|시간 복잡도|2차원 배열 콘솔 맵|struct로 Vector2|내적, 시야 판정|각도, sin·cos|Lerp와 이징|충돌 판정|가중치 랜덤, 셔플|상태 머신|게임 루프, 델타 타임|List와 Queue|BFS 최단 경로|따라오는 적|랜덤 워크 던전|콘솔 미니 로그라이크||수학 기초 문제|재귀||버블·선택·삽입 정렬|이진 탐색, List 정렬|스택과 큐 만들기|연결 리스트|트리와 그래프'},
 {k:'gi',n:'Git',h:'yellow',s:0,t:'빠른 실습|SourceTree, GitHub 화면|혼자 버전 관리|여럿이 협업|둘 이상의 원격|실무 사례|GitHub 활용|CLI 명령어|CLI 브랜치|내부 동작 원리|브랜치 전략|GitHub Flow|GitLab Flow|Git Flow|전략 비교, Fork|Issues|Milestones|Projects'},
 {k:'md',n:'마크다운',h:'',t:'마크다운 기초 문법|README와 학습노트'},
-{k:'so',n:'소켓',h:'magenta',t:'IP와 포트, TCP/UDP|TCP 에코|async 여러 접속|콘솔 채팅 서버|메시지 규칙|유니티 채팅 클라'},
+{k:'so',n:'소켓',h:'magenta',t:'IP와 포트, TCP/UDP|TCP 에코|async 여러 접속|콘솔 채팅 서버|메시지 규칙'},
 {k:'u2',n:'유니티 2D',h:'green',t:'설치와 첫 프로젝트|씬과 게임 오브젝트|컴포넌트와 첫 스크립트|스크립트로 움직이기|에셋, 스프라이트|입력 시스템|물리와 충돌|점프와 바닥 판정|손맛 있는 점프|ScriptableObject|타일맵, 팔레트|그리기 순서|타일맵 충돌|카메라|스프라이트 애니메이션|애니메이터 컨트롤러|상태 머신과 구르기|공격 판정과 콤보|체력과 피해|타격감|프리팹과 첫 적|적 AI 상태|원거리 적, 투사체|파티클 공격 예고|보스|함정, 체크포인트|회복 아이템|UI 기초, 체력바|한글 폰트, 게임 흐름|NPC 대화|타이틀, 씬 전환|사운드|일시정지, 설정 저장|테스트|빌드와 포트폴리오|Android 빌드'},
 {k:'u3',n:'유니티 3D',h:'aqua',t:'3D 프로젝트, Scene 뷰|메시와 머티리얼|3D 모델 가져오기|3D 회전과 방향|Character Controller|3인칭 카메라|카메라 기준 이동|점프와 경사로|휴머노이드 리그|이동 블렌드 트리|루트 모션, 이벤트|상태 머신과 구르기|Terrain|라이팅과 그림자|포스트 프로세싱|3D 물리와 판정|근접 공격과 무기|조준과 투사체|NavMesh|적 AI|보스: 돌 골렘|월드 공간 UI|3D 사운드, 믹서|최적화와 빌드|URP 구조|Shader Graph|3D 파티클|스태미나, 쿨다운 HUD|인벤토리'},
 {k:'mp',n:'멀티플레이',h:'red',t:'서버 권한, 호스트|NetworkManager|NetworkObject|RPC|NetworkVariable|서버 판정 공격|미니게임 완성|Relay와 Lobby|클라이언트 예측'},
 {k:'db',n:'DB',h:'orange',t:'파일 저장|JsonUtility 세이브|CSV, 데이터 테이블|관계형 DB, SELECT|INSERT·UPDATE·DELETE|키와 JOIN|게임 DB 설계|유니티에서 SQLite|웹 API, 랭킹 서버|UnityWebRequest|Lantern 세이브·로드'}];
-const X='cs29<cs13,cs30<cs29,cs14<cs30,cs25<cs17,cs18<cs25,cs26<cs24,cs31<cs28,md2<gi0,al18<al3,al21<al19,al10<al21,al4<al10,al22<al8,al9<al22,al12<al9,al23<al15,al11<al25,al16<al11,al1<cs8,al10<cs29,al4<cs30,al22<cs17,al9<cs25,al24<cs21,al11<cs24,al16<cs24,u235<gi2,db1<cs15,db10<cs33,db1<u329,so3<cs33,so6<u231,mp1<so6,u21<cs33,u31<u236,so1<al16,mp1<u329';
+const X='cs29<cs13,cs30<cs29,cs14<cs30,cs25<cs17,cs18<cs25,cs26<cs24,cs31<cs28,md2<gi0,al18<al3,al21<al19,al10<al21,al4<al10,al22<al8,al9<al22,al12<al9,al23<al15,al11<al25,al16<al11,al1<cs8,al10<cs29,al4<cs30,al22<cs17,al9<cs25,al24<cs21,al11<cs24,al16<cs24,u235<gi2,db1<cs15,db10<cs33,db1<u329,so3<cs33,mp1<so5,u21<cs33,u31<u236,so1<al16,mp1<u329';
 const B=['cs14','cs18','cs25','cs26','cs29','cs30','cs31','al4','al9','al10','al11','al12','al16','al18','al21','al22','al23'];
 const DEF='위에서 아래로 배우는 순서입니다. 가로로 같은 줄에 놓인 장은 같은 시기에 가르칠 수 있습니다. 실선은 장 본문이 가리키는 선수 장, 점선은 본문에 장 번호가 없어 README 선수지식과 코드 문법으로 판단한 관계입니다. 노드를 누르면 선수 장과 다음 장만 남고, 노드를 끌면 자리를 옮깁니다. 아래쪽 ▼를 끌어 다른 노드에 놓으면 이어지고, 선을 누르면 끊어집니다. 빈 곳을 끌면 화면이 움직이고, 휠로 확대·축소합니다.';
 const HC={blue:'#2f5fa8',violet:'#6a3fb0',yellow:'#9a7a12','':'#6b6b3a',magenta:'#9c2f63',green:'#3d7a2a',aqua:'#2a6f7a',red:'#a83232',orange:'#b5651d'};

@@ -72,7 +72,7 @@ namespace NetArena.Player
 - `RpcParams rpcParams = default`: 마지막 인자로 두면 NGO가 받는 쪽에서 정보를 채워 줍니다. 보낼 때는 적지 않아도 됩니다.
 - `rpcParams.Receive.SenderClientId`: 이 RPC를 보낸 사람의 클라이언트 번호입니다. 서버는 이것으로 누가 요청했는지 압니다.
 
-C# 소켓 과정 Chapter 06에서는 받은 메시지를 `ConcurrentQueue`에 넣었다가 `Update`에서 꺼내야 했습니다. 유니티 기능은 메인 스레드에서만 쓸 수 있기 때문이었습니다. NGO는 받은 RPC를 처음부터 메인 스레드에서 실행하므로, RPC 몸통에서 `transform`이나 UI를 바로 건드려도 됩니다.
+소켓으로 직접 받은 메시지는 메인 스레드가 아닌 곳에서 도착하는데, 유니티 기능은 메인 스레드에서만 쓸 수 있습니다. NGO는 받은 RPC를 처음부터 메인 스레드에서 실행하므로, RPC 몸통에서 `transform`이나 UI를 바로 건드려도 됩니다.
 
 ### 04-3 RPC 함수의 규칙
 
