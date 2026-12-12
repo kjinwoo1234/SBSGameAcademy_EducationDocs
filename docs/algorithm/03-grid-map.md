@@ -796,6 +796,6 @@ y를 바깥 반복에 두면 위 줄부터 찾으므로 `(9, 2)`가 먼저 나�
 
 ---
 
-[<< 이전 문서](./22-binary-search-sort.md) / [다음 문서 >>](./04-vector2-struct.md)
+[<< 이전 문서](./02-time-complexity.md) / [다음 문서 >>](./18-math-basics.md)
 
 [상위 문서로 돌아가기](./README.md)

@@ -542,6 +542,6 @@ class Program
 
 ---
 
-[<< 이전 문서](./03-grid-map.md) / [다음 문서 >>](./05-dot-product.md)
+[<< 이전 문서](./22-binary-search-sort.md) / [다음 문서 >>](./05-dot-product.md)
 
 [상위 문서로 돌아가기](./README.md)
