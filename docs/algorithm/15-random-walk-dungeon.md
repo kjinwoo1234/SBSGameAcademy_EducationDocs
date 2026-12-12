@@ -935,6 +935,6 @@ class Program
 
 ---
 
-[<< 이전 문서](./14-chasing-enemy.md) / [다음 문서 >>](./17-astar-preview.md)
+[<< 이전 문서](./14-chasing-enemy.md) / [다음 문서 >>](./23-stack-queue.md)
 
 [상위 문서로 돌아가기](./README.md)

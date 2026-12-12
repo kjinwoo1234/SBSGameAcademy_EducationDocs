@@ -1095,7 +1095,7 @@ class Program
 
 > **Unity에서는** 이 장의 구조가 거의 그대로 옮겨 갑니다. 게임 상태 필드는 `GameManager` 같은 `MonoBehaviour`의 필드가 되고, `Draw`는 Tilemap과 스프라이트가 대신합니다. 턴제라면 키 입력이 들어온 프레임에만 `PlayerTurn`과 `EnemyTurn`을 부르면 됩니다. 적의 상태 머신은 적 프리팹에 붙인 스크립트의 `enum` 필드가 되고, 거리 지도 대신 `NavMeshAgent`를 쓸 수도 있습니다.
 
-BFS는 한 걸음의 비용이 모두 같을 때만 최단 경로를 보장합니다. 늪처럼 지나가기 힘든 칸이 있는 맵에서는 Chapter 17에서 본 A*를 씁니다.
+BFS는 한 걸음의 비용이 모두 같을 때만 최단 경로를 보장합니다. 늪처럼 지나가기 힘든 칸이 있는 맵에서는 Chapter 13 끝에서 말한 A*를 씁니다.
 
 ## 연습문제
 
@@ -1235,6 +1235,6 @@ Chapter 15 연습문제의 "가장 먼 칸 찾기"와 같은 방법입니다. �
 
 ---
 
-[<< 이전 문서](./11-game-loop-delta-time.md) / [다음 문서 >>](./20-flood-fill.md)
+[<< 이전 문서](./11-game-loop-delta-time.md) / ...
 
 [상위 문서로 돌아가기](./README.md)
