@@ -345,7 +345,7 @@ class Program
 
 - `Console.ReadKey(true)`의 `true`는 누른 키의 글자를 화면에 찍지 말라는 뜻입니다. `false`를 넣거나 비워 두면 누른 글자가 화면에 그대로 찍혀 맵 옆에 남습니다.
 - 뒤에 `.Key`를 붙이면 **어떤 키를 눌렀는지**만 꺼냅니다. 그 값의 자료형이 `ConsoleKey`입니다.
-- **`ConsoleKey`**는 키보드의 키마다 이름을 붙여 둔 목록입니다. `ConsoleKey.UpArrow`, `ConsoleKey.W`, `ConsoleKey.Escape`처럼 점 뒤에 키 이름을 적어 값 하나를 가리키고, `==`로 비교합니다. 이런 이름 목록을 직접 만드는 문법은 C# 과정 Chapter 29 enum에서 다룹니다.
+- **`ConsoleKey`**는 키보드의 키마다 이름을 붙여 둔 목록입니다. `ConsoleKey.UpArrow`, `ConsoleKey.W`, `ConsoleKey.Escape`처럼 점 뒤에 키 이름을 적어 값 하나를 가리키고, `==`로 비교합니다. 이런 이름 목록을 직접 만드는 문법은 C# 과정 Chapter 14 enum에서 다룹니다.
 
 새 프로젝트에 아래를 넣고 실행한 뒤, 콘솔 창을 클릭하고 `↑`, `W`, 소문자 `a`, `Esc`를 차례로 눌러 보세요.
 
@@ -824,6 +824,6 @@ y를 바깥 반복에 두면 위 줄부터 찾으므로 `(9, 2)`가 먼저 나�
 
 ---
 
-[<< 이전 문서](./02-time-complexity.md) / [다음 문서 >>](./18-math-basics.md)
+[<< 이전 문서](./02-time-complexity.md) / [다음 문서 >>](./04-math-basics.md)
 
 [상위 문서로 돌아가기](./README.md)

@@ -123,7 +123,7 @@ IPv4 주소: 192.168.0.15
 
 **코드 해석**
 - `Dns.GetHostAddresses(hostName)`은 `IPAddress[]` 배열을 돌려줍니다. C# Chapter 07의 배열을 `foreach`로 하나씩 꺼냅니다.
-- `AddressFamily.InterNetwork`는 IPv4 주소라는 뜻의 `enum` 값입니다. C# Chapter 29의 `enum` 비교와 같습니다.
+- `AddressFamily.InterNetwork`는 IPv4 주소라는 뜻의 `enum` 값입니다. C# Chapter 14의 `enum` 비교와 같습니다.
 - 주소가 두 줄 이상 나올 수 있습니다. 가상 머신이나 VPN 프로그램이 만든 가짜 장치의 주소도 함께 나오기 때문입니다. 친구에게 알려 줄 주소는 `ipconfig`에서 `기본 게이트웨이`가 있는 장치의 IPv4 주소입니다.
 
 ### 01-4 포트

@@ -23,9 +23,9 @@
                  └────┘ └────┘ └────┘ └────┘
 ```
 
-지금 코드를 실행하는 스레드가 누구인지는 `Thread.CurrentThread.ManagedThreadId`로 알 수 있습니다. `Thread.CurrentThread`는 "지금 이 줄을 실행하는 스레드"이고, `ManagedThreadId`는 그 스레드의 번호입니다. `Thread`는 Chapter 20의 `Thread.Sleep`과 같은 `System.Threading`에 있습니다.
+지금 코드를 실행하는 스레드가 누구인지는 `Thread.CurrentThread.ManagedThreadId`로 알 수 있습니다. `Thread.CurrentThread`는 "지금 이 줄을 실행하는 스레드"이고, `ManagedThreadId`는 그 스레드의 번호입니다. `Thread`는 Chapter 23의 `Thread.Sleep`과 같은 `System.Threading`에 있습니다.
 
-일을 처음부터 스레드 풀의 일꾼에게 맡기는 방법은 **`Task.Run`**입니다. `Task.Run(() => { ... })`은 람다(Chapter 17)를 스레드 풀의 스레드에서 실행하고, 람다가 값을 돌려주면 그 값을 담은 `Task<T>`(Chapter 20)를 돌려줍니다. 그래서 `await Task.Run(...)`으로 결과를 받을 수 있습니다.
+일을 처음부터 스레드 풀의 일꾼에게 맡기는 방법은 **`Task.Run`**입니다. `Task.Run(() => { ... })`은 람다(Chapter 19)를 스레드 풀의 스레드에서 실행하고, 람다가 값을 돌려주면 그 값을 담은 `Task<T>`(Chapter 23)를 돌려줍니다. 그래서 `await Task.Run(...)`으로 결과를 받을 수 있습니다.
 
 아래를 실행해 `await` 뒤와 `Task.Run` 안의 스레드가 `Main`을 시작한 스레드와 같은지 확인해 보세요. 스레드 번호 자체는 실행할 때마다 달라질 수 있으므로 번호 대신 "같은가"만 출력합니다.
 
@@ -70,7 +70,7 @@ Task.Run 안은 Main을 시작한 스레드인가: False
 ```
 
 - 첫 줄이 `False`입니다. `await Task.Delay(100)`에서 `Main`이 멈추면, `Main`을 시작한 스레드는 `Main` 전체가 끝나기를 기다리며 쉬고 있습니다. 0.1초가 지나 `await` 다음 줄을 이어서 실행한 것은 스레드 풀의 다른 일꾼입니다.
-- `Task.Run` 안의 람다는 1부터 100까지 더해 5050을 돌려주었고, `await`가 그 값을 `sum`에 넣었습니다. Chapter 20의 `Task<int>`를 `await`할 때와 같습니다.
+- `Task.Run` 안의 람다는 1부터 100까지 더해 5050을 돌려주었고, `await`가 그 값을 `sum`에 넣었습니다. Chapter 23의 `Task<int>`를 `await`할 때와 같습니다.
 - 마지막 줄도 `False`입니다. `Task.Run`은 람다를 처음부터 스레드 풀의 스레드에서 실행합니다.
 - 콘솔 프로그램에는 "`await`가 끝나면 원래 스레드로 돌아간다"는 규칙이 없습니다. 쉬고 있는 아무 일꾼이나 다음 줄을 이어서 실행합니다.
 
@@ -168,11 +168,11 @@ Chapter 32의 콘솔 실행기와 줄마다 맞대어 보면 다음과 같습니
 | `new WaitForFixedUpdate()` | 다음 물리 계산 시점 |
 | `StartCoroutine(다른코루틴())` | 그 코루틴이 끝날 때까지 |
 
-`WaitUntil`의 조건은 Chapter 17의 람다이고, 람다 안에서 바깥 변수를 읽는 것은 Chapter 17의 캡처입니다. 예를 들어 `yield return new WaitUntil(() => hp <= 0);`은 매 프레임 `hp <= 0`을 확인해 참이 되는 프레임에 다음 줄로 넘어갑니다.
+`WaitUntil`의 조건은 Chapter 19의 람다이고, 람다 안에서 바깥 변수를 읽는 것은 Chapter 19의 캡처입니다. 예를 들어 `yield return new WaitUntil(() => hp <= 0);`은 매 프레임 `hp <= 0`을 확인해 참이 되는 프레임에 다음 줄로 넘어갑니다.
 
 ### 33-3 async Awaitable
 
-Unity 6은 Chapter 20의 `async`/`await`를 Unity 방식으로 쓰게 해 주는 **`Awaitable`** 타입을 제공합니다. `async Task` 자리에 `async Awaitable`을, `async Task<T>` 자리에 `async Awaitable<T>`를 씁니다. 기다리는 동안 메인 스레드를 막지 않고, 기다림이 끝나면 메인 스레드에서 이어 갑니다.
+Unity 6은 Chapter 23의 `async`/`await`를 Unity 방식으로 쓰게 해 주는 **`Awaitable`** 타입을 제공합니다. `async Task` 자리에 `async Awaitable`을, `async Task<T>` 자리에 `async Awaitable<T>`를 씁니다. 기다리는 동안 메인 스레드를 막지 않고, 기다림이 끝나면 메인 스레드에서 이어 갑니다.
 
 33-2의 깜빡임을 `async Awaitable`로 바꾸면 이렇게 됩니다.
 
@@ -202,10 +202,10 @@ public class HitFlashAsync : MonoBehaviour
 }
 ```
 
-- `async Awaitable FlashAsync()`는 Chapter 20의 `async Task FlashAsync()`와 같은 자리입니다. 메서드 이름은 이 과정의 규칙대로 `Async`로 끝냅니다.
+- `async Awaitable FlashAsync()`는 Chapter 23의 `async Task FlashAsync()`와 같은 자리입니다. 메서드 이름은 이 과정의 규칙대로 `Async`로 끝냅니다.
 - `await Awaitable.WaitForSecondsAsync(0.12f, ...)`가 코루틴의 `yield return new WaitForSeconds(0.12f);`에 해당합니다. 기다린 뒤 다음 줄은 메인 스레드에서 실행되므로 `spriteRenderer`를 써도 됩니다.
-- **`destroyCancellationToken`**은 모든 `MonoBehaviour`가 가진 `CancellationToken`입니다(Chapter 28). 이 컴포넌트가 파괴되면 Unity가 이 토큰을 취소합니다.
-- 토큰을 넘겼으므로, 기다리는 도중 오브젝트가 파괴되면 `await` 자리에서 `OperationCanceledException`이 납니다. 남은 줄(`Color.white`)은 실행되지 않고 `catch`로 가서 조용히 끝납니다. Chapter 28에서 `Task.Delay(ms, token)`이 취소될 때와 같은 흐름입니다.
+- **`destroyCancellationToken`**은 모든 `MonoBehaviour`가 가진 `CancellationToken`입니다(Chapter 30). 이 컴포넌트가 파괴되면 Unity가 이 토큰을 취소합니다.
+- 토큰을 넘겼으므로, 기다리는 도중 오브젝트가 파괴되면 `await` 자리에서 `OperationCanceledException`이 납니다. 남은 줄(`Color.white`)은 실행되지 않고 `catch`로 가서 조용히 끝납니다. Chapter 30에서 `Task.Delay(ms, token)`이 취소될 때와 같은 흐름입니다.
 - 코루틴과 달리 `async` 메서드는 오브젝트가 사라져도 **알아서 멈추지 않습니다.** 토큰이 그 일을 대신합니다. 토큰을 빼먹으면 어떻게 되는지는 33-8에서 확인합니다.
 
 코루틴의 대기 객체와 `Awaitable`의 기다리기 메서드는 다음처럼 짝이 맞습니다. `token` 자리에는 보통 `destroyCancellationToken`을 넘깁니다.
@@ -270,7 +270,7 @@ public class PathCounter : MonoBehaviour
 | 도구 | 어울리는 일 | 장점 | 주의점 |
 |---|---|---|---|
 | 코루틴 | 연출, 순서가 있는 짧은 동작: 깜빡임, 예고 후 공격, 페이드 | 오브젝트가 꺼지거나 파괴되면 자동으로 멈춤. Unity 2D 과정 전체가 이 방식 | 결과값을 돌려줄 수 없음. `try`/`catch`로 `yield return`을 감쌀 수 없음 |
-| `async Awaitable` | 결과가 필요한 기다림, 여러 단계의 로딩, 스레드 풀에서 하는 계산 | 반환값, `try`/`catch`, Chapter 28의 취소를 그대로 씀. 메인 스레드로 돌아옴 | `destroyCancellationToken`을 직접 넘겨야 함. 같은 `Awaitable`을 두 번 `await`하면 안 됨 |
+| `async Awaitable` | 결과가 필요한 기다림, 여러 단계의 로딩, 스레드 풀에서 하는 계산 | 반환값, `try`/`catch`, Chapter 30의 취소를 그대로 씀. 메인 스레드로 돌아옴 | `destroyCancellationToken`을 직접 넘겨야 함. 같은 `Awaitable`을 두 번 `await`하면 안 됨 |
 | `Task` | Unity와 상관없는 순수 C# 코드: 콘솔과 함께 쓰는 계산 라이브러리, 파일·네트워크 라이브러리 | 일반 .NET 코드와 그대로 호환 | `Task.Delay`는 게임 시간을 모름. Unity 편집기에서 플레이를 멈춰도 계속 돌 수 있음 |
 
 고르는 순서는 간단합니다.
@@ -279,7 +279,7 @@ public class PathCounter : MonoBehaviour
 2. Unity 안에서 결과값을 받아야 하거나, 계산을 스레드 풀로 보내야 하거나, 취소를 섬세하게 다뤄야 하면 `async Awaitable`입니다.
 3. 나머지 연출과 짧은 순서 동작은 코루틴입니다.
 
-Unity 2D 과정은 코루틴을 기본으로 씁니다. 그 과정의 Chapter 20 20-4의 피격 깜빡임, Chapter 24의 파티클 멈추기, Chapter 29의 사망 후 다시 시작이 모두 코루틴입니다. `Awaitable`은 코루틴이 익숙해진 뒤 결과값이나 취소가 필요할 때 꺼내는 도구로 생각하면 됩니다.
+Unity 2D 과정은 코루틴을 기본으로 씁니다. 그 과정의 Chapter 23 23-4의 피격 깜빡임, Chapter 27의 파티클 멈추기, Chapter 14의 사망 후 다시 시작이 모두 코루틴입니다. `Awaitable`은 코루틴이 익숙해진 뒤 결과값이나 취소가 필요할 때 꺼내는 도구로 생각하면 됩니다.
 
 ### 33-5 실수 포인트
 
@@ -308,7 +308,7 @@ async void Start()        // 피함
 async Awaitable Start()   // 이렇게 씀
 ```
 
-Chapter 20에서 본 것처럼 `async void`는 호출한 쪽이 기다릴 수도, 예외를 잡을 수도 없습니다. Unity에서도 `async` 메서드는 `Awaitable`이나 `Awaitable<T>`를 돌려주게 씁니다.
+Chapter 23에서 본 것처럼 `async void`는 호출한 쪽이 기다릴 수도, 예외를 잡을 수도 없습니다. Unity에서도 `async` 메서드는 `Awaitable`이나 `Awaitable<T>`를 돌려주게 씁니다.
 
 **4. 같은 `Awaitable`을 두 번 `await`하기**
 
@@ -330,7 +330,7 @@ await Awaitable.MainThreadAsync();
 transform.position = new Vector3(0, 1, 0); // 메인 스레드라 괜찮음
 ```
 
-`Task.Run` 안이나 `BackgroundThreadAsync()` 뒤에서는 `transform`, `GetComponent`, `SpriteRenderer` 같은 Unity 기능을 쓰지 않습니다. 결과를 쓰기 전에 메인 스레드로 돌아옵니다. `Debug.Log`만은 어느 스레드에서 불러도 되도록 만들어져 있습니다. `Vector3`는 x, y, z 세 값을 묶은 Unity의 구조체(Chapter 30)입니다.
+`Task.Run` 안이나 `BackgroundThreadAsync()` 뒤에서는 `transform`, `GetComponent`, `SpriteRenderer` 같은 Unity 기능을 쓰지 않습니다. 결과를 쓰기 전에 메인 스레드로 돌아옵니다. `Debug.Log`만은 어느 스레드에서 불러도 되도록 만들어져 있습니다. `Vector3`는 x, y, z 세 값을 묶은 Unity의 구조체(Chapter 15)입니다.
 
 | 실수 | 증상 | 고치는 법 |
 |---|---|---|
@@ -347,7 +347,7 @@ Unity의 메인 스레드 규칙은 콘솔로 흉내 낼 수 있습니다. 필�
 1. 자기를 만든 스레드를 기억했다가, 다른 스레드에서 불리면 예외를 던지는 "Unity 오브젝트 흉내" 클래스
 2. 다른 스레드가 맡긴 일을 메인 스레드에서 프레임마다 꺼내 실행하는 "메인 루프"
 
-메인 루프는 Chapter 25의 큐로 만듭니다. 다른 스레드는 "메인 스레드에서 해 줄 일"을 `Action`(Chapter 17) 람다로 큐에 넣고, 메인 스레드는 프레임마다 큐를 비우며 그 람다를 실행합니다. 여러 스레드가 한 큐를 동시에 쓰므로 `Queue<T>` 대신 **`ConcurrentQueue<T>`**를 씁니다. `System.Collections.Concurrent`에 있는, 여러 스레드가 함께 써도 안전한 큐입니다. 쓰는 법은 `Queue<T>`와 같아서 `Enqueue`로 넣고 `TryDequeue`로 꺼냅니다.
+메인 루프는 Chapter 20의 큐로 만듭니다. 다른 스레드는 "메인 스레드에서 해 줄 일"을 `Action`(Chapter 19) 람다로 큐에 넣고, 메인 스레드는 프레임마다 큐를 비우며 그 람다를 실행합니다. 여러 스레드가 한 큐를 동시에 쓰므로 `Queue<T>` 대신 **`ConcurrentQueue<T>`**를 씁니다. `System.Collections.Concurrent`에 있는, 여러 스레드가 함께 써도 안전한 큐입니다. 쓰는 법은 `Queue<T>`와 같아서 `Enqueue`로 넣고 `TryDequeue`로 꺼냅니다.
 
 ```csharp
 using System;
@@ -438,9 +438,9 @@ class Program
 
 - `GameObjectSim`은 생성자에서 자기를 만든 스레드 번호를 `ownerThreadId`에 적어 둡니다. `Main`에서 만들었으므로 메인 스레드의 번호입니다. Unity 오브젝트가 메인 스레드에 묶여 있는 것과 같은 모양입니다.
 - [1]에서는 `Task.Run`의 람다가 스레드 풀의 스레드에서 `SetPosition(5)`를 불렀습니다. 번호가 달라 예외가 났고, 람다 안의 `catch`가 그 메시지를 출력했습니다. 위치는 바뀌지 않았습니다. Unity에서 `Task.Run` 안에서 `transform.position`을 바꿀 때 나는 `UnityException`도 같은 종류의 오류입니다.
-- [2]에서는 `Task.Run`이 1부터 10까지의 합 55만 계산하고, "문을 55로 옮기기"라는 일을 람다로 큐에 넣었습니다. 람다 안의 `target`은 Chapter 17의 캡처입니다.
+- [2]에서는 `Task.Run`이 1부터 10까지의 합 55만 계산하고, "문을 55로 옮기기"라는 일을 람다로 큐에 넣었습니다. 람다 안의 `target`은 Chapter 19의 캡처입니다.
 - `RunFrames`가 메인 루프입니다. `for` 한 바퀴가 한 프레임이고, 프레임마다 큐에 들어온 일을 모두 꺼내 실행한 뒤 0.1초 쉽니다. 큐에서 꺼낸 람다를 메인 스레드가 실행했으므로 `SetPosition(55)`는 성공했습니다.
-- `TryDequeue`는 큐가 비어 있으면 `false`를 돌려주고 꺼낸 값이 없으므로, 받는 변수를 Chapter 26처럼 `Action?`으로 씁니다. `true`일 때는 값이 들어 있으므로 `action()`을 불러도 경고가 나지 않습니다.
+- `TryDequeue`는 큐가 비어 있으면 `false`를 돌려주고 꺼낸 값이 없으므로, 받는 변수를 Chapter 28처럼 `Action?`으로 씁니다. `true`일 때는 값이 들어 있으므로 `action()`을 불러도 경고가 나지 않습니다.
 
 ```text
 스레드 풀의 스레드                     메인 스레드
@@ -698,7 +698,7 @@ class Program
   기다리던 중 취소되어 조용히 끝남
 ```
 
-- 두 경우 모두 `FlashAsync`가 빨강으로 칠하고 0.3초 기다리기 시작합니다. `Task flash = FlashAsync(...)`로 시작만 해 두고 바로 기다리지 않는 것은 Chapter 20에서 본 "먼저 시작하고 나중에 `await`" 모양입니다.
+- 두 경우 모두 `FlashAsync`가 빨강으로 칠하고 0.3초 기다리기 시작합니다. `Task flash = FlashAsync(...)`로 시작만 해 두고 바로 기다리지 않는 것은 Chapter 23에서 본 "먼저 시작하고 나중에 `await`" 모양입니다.
 - 0.1초 뒤 `PlayAsync`가 오브젝트를 파괴하고 `destroyCts.Cancel()`로 취소 신호를 보냅니다.
 - 토큰 없이 기다린 첫 번째는 취소 신호를 받지 못했습니다. 0.3초가 다 지난 뒤 파괴된 `sprite`의 색을 바꾸려다 예외가 났습니다. Unity라면 `MissingReferenceException`이 나는 자리입니다.
 - 토큰을 넘긴 두 번째는 `Task.Delay(300, token)`이 0.1초에 바로 취소되어 `OperationCanceledException`이 났습니다. `SetColor("흰색")` 줄은 실행되지 않았고 `catch`에서 조용히 끝났습니다.
@@ -809,14 +809,14 @@ public class BestScoreLoader : MonoBehaviour
 
 | 코드 | 배운 곳 |
 |---|---|
-| `async Awaitable Start()`, `await` | `async`/`await` Chapter 20, 33-3 |
-| `async Awaitable<int>`, `return best;` | `Task<T>`처럼 결과를 돌려줌 Chapter 20, 33-3 |
-| `try` / `catch (OperationCanceledException)` | 예외 처리 Chapter 14, 취소 Chapter 28 |
-| `CancellationToken token = destroyCancellationToken;` | 취소 토큰 Chapter 28, 33-3 |
-| `Path.Combine`, `File.Exists`, `File.ReadAllText` | 파일 입출력 Chapter 15 |
+| `async Awaitable Start()`, `await` | `async`/`await` Chapter 23, 33-3 |
+| `async Awaitable<int>`, `return best;` | `Task<T>`처럼 결과를 돌려줌 Chapter 23, 33-3 |
+| `try` / `catch (OperationCanceledException)` | 예외 처리 Chapter 16, 취소 Chapter 30 |
+| `CancellationToken token = destroyCancellationToken;` | 취소 토큰 Chapter 30, 33-3 |
+| `Path.Combine`, `File.Exists`, `File.ReadAllText` | 파일 입출력 Chapter 17 |
 | `int.TryParse(text, out best)` | `TryParse`와 `out` Chapter 08 |
 | `BackgroundThreadAsync`, `MainThreadAsync` | 스레드 33-1, 메인 스레드 규칙 33-6 |
-| `token.ThrowIfCancellationRequested()` | 취소 확인 Chapter 28 |
+| `token.ThrowIfCancellationRequested()` | 취소 확인 Chapter 30 |
 
 - `Application.persistentDataPath`는 Unity가 정해 주는 저장 폴더 경로이고, Unity 기능이라 메인 스레드에서 읽습니다. 그래서 `BackgroundThreadAsync()`보다 먼저 경로를 만들어 둡니다.
 - `destroyCancellationToken`도 `MonoBehaviour`의 멤버이므로 메인 스레드에 있을 때 `token` 변수에 받아 둡니다. 스레드 풀에서는 이 지역 변수만 씁니다.
@@ -877,7 +877,7 @@ class Program
 
 - `Task.Run`의 람다가 `n * n`을 돌려주므로 `Task.Run`은 `Task<int>`를 돌려주고, `await`가 49를 꺼냅니다.
 - `Task.Run`의 람다는 스레드 풀의 스레드에서 실행되므로 `Main`을 시작한 스레드와 번호가 다릅니다.
-- `Console.ReadLine()`은 `string?`을 돌려주므로 Chapter 26처럼 `?? ""`로 `null`을 막습니다.
+- `Console.ReadLine()`은 `string?`을 돌려주므로 Chapter 28처럼 `?? ""`로 `null`을 막습니다.
 
 </details>
 

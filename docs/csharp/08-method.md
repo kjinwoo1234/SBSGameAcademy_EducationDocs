@@ -1770,7 +1770,7 @@ class Program
 - `while (true)` 뒤에 `return`이 없어도 CS0161이 나지 않습니다. 반복이 끝나는 길은 `return`뿐이라 메서드 끝 `}`에 닿을 수 없기 때문입니다.
 - 입력 검사를 `ReadInt` 한곳에 두었으므로, 입력을 몇 번 받든 `ReadInt("...")` 한 줄이면 됩니다.
 
-실수는 같은 모양의 `double.TryParse(input, out double speed)`로 변환합니다. 예외를 잡아서 처리하는 `try-catch`는 Chapter 14에서 다룹니다. 입력처럼 틀린 값이 자주 들어오는 곳에는 `TryParse`가 잘 맞습니다.
+실수는 같은 모양의 `double.TryParse(input, out double speed)`로 변환합니다. 예외를 잡아서 처리하는 `try-catch`는 Chapter 16에서 다룹니다. 입력처럼 틀린 값이 자주 들어오는 곳에는 `TryParse`가 잘 맞습니다.
 
 ### 08-14 오버로딩
 

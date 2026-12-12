@@ -158,8 +158,8 @@ namespace NetArena.Player
 #### 코드 해석
 
 - `performed += OnJump`: 2D 과정 Chapter 06처럼 버튼을 누른 순간 `OnJump`가 불립니다.
-- `public event Action JumpPressed`: C# 과정 Chapter 23의 이벤트입니다. 입력을 읽는 스크립트는 "점프가 눌렸다"고 알리기만 하고, 무엇을 할지는 구독한 스크립트가 정합니다.
-- `JumpPressed?.Invoke()`: C# 과정 Chapter 26의 `?.`입니다. 구독한 함수가 하나도 없으면 아무것도 하지 않습니다.
+- `public event Action JumpPressed`: C# 과정 Chapter 26의 이벤트입니다. 입력을 읽는 스크립트는 "점프가 눌렸다"고 알리기만 하고, 무엇을 할지는 구독한 스크립트가 정합니다.
+- `JumpPressed?.Invoke()`: C# 과정 Chapter 28의 `?.`입니다. 구독한 함수가 하나도 없으면 아무것도 하지 않습니다.
 
 `Player` 프리팹의 **Jump Action**에 `Gameplay/Jump`를, **Emote Action**에 `Gameplay/Emote`를 넣습니다.
 

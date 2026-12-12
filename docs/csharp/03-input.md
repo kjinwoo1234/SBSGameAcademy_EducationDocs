@@ -181,7 +181,7 @@ Program.cs(8,23): warning CS8600: null 리터럴 또는 가능한 null 값을 nu
 - `(8,23)`은 8번째 줄 23번째 칸, 곧 `Console.ReadLine()`이 시작하는 자리입니다.
 - `error`가 아니라 **`warning`**입니다. 이런 알림을 **빌드 경고**라고 합니다.
 
-뜻은 "입력이 없을 수도 있다"는 알림입니다. 키보드로 입력을 받는 지금의 프로그램에서는 실행에 문제가 없습니다. 이 경고의 정확한 뜻과 없애는 방법은 Chapter 26에서 다룹니다. 그때까지 이 과정의 예제는 `string name = Console.ReadLine();`을 이 모양 그대로 쓰고, 경고는 그대로 둡니다.
+뜻은 "입력이 없을 수도 있다"는 알림입니다. 키보드로 입력을 받는 지금의 프로그램에서는 실행에 문제가 없습니다. 이 경고의 정확한 뜻과 없애는 방법은 Chapter 28에서 다룹니다. 그때까지 이 과정의 예제는 `string name = Console.ReadLine();`을 이 모양 그대로 쓰고, 경고는 그대로 둡니다.
 
 Visual Studio에서 확인하는 순서는 다음과 같습니다.
 
@@ -470,7 +470,7 @@ Program.cs(8,26): warning CS8600: null 리터럴 또는 가능한 null 값을 nu
 Program.cs(9,29): warning CS8604: 'int int.Parse(string s)'의 매개 변수 's'에 대한 가능한 null 참조 인수입니다.
 ```
 
-CS8604도 CS8600과 같은 뜻으로, "입력이 없을 수도 있는 값을 `int.Parse`에 넘긴다"는 알림입니다. 실행에는 문제가 없으며 Chapter 26에서 함께 다룹니다.
+CS8604도 CS8600과 같은 뜻으로, "입력이 없을 수도 있는 값을 `int.Parse`에 넘긴다"는 알림입니다. 실행에는 문제가 없으며 Chapter 28에서 함께 다룹니다.
 
 **줄여 쓰기**
 
@@ -702,7 +702,7 @@ Unhandled exception. System.OverflowException: Value was either too large or too
 | `3.5` | `FormatException` |
 | `3000000000` | `OverflowException` |
 
-잘못된 입력에도 멈추지 않는 프로그램을 만드는 방법은 두 가지가 있습니다. 잘못된 입력을 걸러 내는 `int.TryParse`는 Chapter 08에서, 예외를 잡는 `try-catch`는 Chapter 14에서 다룹니다. 그때까지 숫자를 입력받는 예제에서는 **숫자만 입력합니다**.
+잘못된 입력에도 멈추지 않는 프로그램을 만드는 방법은 두 가지가 있습니다. 잘못된 입력을 걸러 내는 `int.TryParse`는 Chapter 08에서, 예외를 잡는 `try-catch`는 Chapter 16에서 다룹니다. 그때까지 숫자를 입력받는 예제에서는 **숫자만 입력합니다**.
 
 ### 03-9 두 수 입력받아 계산하기
 
@@ -910,7 +910,7 @@ Program.cs(11,36): warning CS8602: null 가능 참조에 대한 역참조입니�
 ```
 
 - 11번째 줄은 `{nickname.Length}`가 있는 줄입니다. CS8602도 "입력이 없을 수도 있는 값의 기능을 쓴다"는 같은 종류의 알림입니다.
-- 실행에는 문제가 없으며, 뜻은 CS8600, CS8604와 함께 Chapter 26에서 다룹니다.
+- 실행에는 문제가 없으며, 뜻은 CS8600, CS8604와 함께 Chapter 28에서 다룹니다.
 
 | 경고 | 나오는 곳 | 예 |
 |---|---|---|

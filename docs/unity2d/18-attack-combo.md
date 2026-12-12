@@ -114,7 +114,7 @@ namespace Bastion.Combat
 #### 코드 해석
 
 - `IDamageable`: 맞을 수 있는 대상의 약속입니다. 죽었는지 알려 주고, 피해를 받는 함수가 있어야 합니다.
-- `DamageInfo`: 피해 한 번에 필요한 정보(양, 방향, 넉백, 때린 오브젝트)를 묶은 값입니다. `struct`(C# Chapter 30)는 클래스와 비슷하지만 넘길 때 통째로 복사되는 값 형식입니다. `readonly struct`는 만든 뒤 바꿀 수 없는 작은 값 묶음입니다. 피해 정보가 전달되는 도중에 바뀌지 않게 막습니다.
+- `DamageInfo`: 피해 한 번에 필요한 정보(양, 방향, 넉백, 때린 오브젝트)를 묶은 값입니다. `struct`(C# Chapter 15)는 클래스와 비슷하지만 넘길 때 통째로 복사되는 값 형식입니다. `readonly struct`는 만든 뒤 바꿀 수 없는 작은 값 묶음입니다. 피해 정보가 전달되는 도중에 바뀌지 않게 막습니다.
 - `in DamageInfo info`: 구조체를 복사하지 않고 읽기 전용으로 넘깁니다.
 
 ### 18-4 판정 질의
@@ -175,7 +175,7 @@ namespace Bastion.Combat
 - `WorldCenter`: 오른쪽 기준으로 적은 Offset을, 왼쪽을 볼 때(`facing` = -1)는 x를 뒤집어 실제 위치를 계산합니다.
 - `Physics2D.OverlapBox(중심, 크기, 각도, 조건, 결과배열)`: 상자와 겹치는 콜라이더를 찾아 배열에 채우고 개수를 돌려줍니다. Chapter 08의 Cast처럼 결과 배열을 재사용합니다.
 - `GetComponentInParent<IDamageable>()`: 맞은 콜라이더나 그 부모에서 약속을 지키는 컴포넌트를 찾습니다. 인터페이스로도 찾을 수 있습니다.
-- `alreadyHit.Add(target)`: `HashSet`(C# Chapter 25)은 같은 값을 두 번 넣으면 `false`를 돌려줍니다. 판정 구간 동안 매 물리 단계마다 검사하지만, 한 번 휘두를 때 같은 대상은 한 번만 맞습니다.
+- `alreadyHit.Add(target)`: `HashSet`(C# Chapter 20)은 같은 값을 두 번 넣으면 `false`를 돌려줍니다. 판정 구간 동안 매 물리 단계마다 검사하지만, 한 번 휘두를 때 같은 대상은 한 번만 맞습니다.
 - `DrawGizmo`: Scene 뷰에 판정 상자를 선으로 그립니다. **Gizmos**는 Scene 뷰에서만 보이는 개발용 그림입니다.
 
 ### 18-5 공격 수치

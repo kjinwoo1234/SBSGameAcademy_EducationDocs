@@ -18,7 +18,7 @@
 
 ## 목차
 
-장은 아래 목차에 적힌 순서대로 배웁니다. Chapter 29와 30은 장 번호와 달리 Chapter 13 바로 다음에 29, 30 순서로 배우고, Chapter 25는 Chapter 17 바로 다음에 배웁니다.
+장 번호는 배우는 순서입니다.
 
 ### Part 01. C# 문법 기초
 - [Chapter 01 출력](./01-output.md)
@@ -36,33 +36,33 @@
 - [Chapter 11 static](./11-static.md)
 - [Chapter 12 상속](./12-inheritance.md)
 - [Chapter 13 다형성과 인터페이스](./13-polymorphism.md)
-- [Chapter 29 enum](./29-enum.md)
-- [Chapter 30 struct와 값 형식](./30-struct-value-type.md)
+- [Chapter 14 enum](./14-enum.md)
+- [Chapter 15 struct와 값 형식](./15-struct-value-type.md)
 
 ### Part 03. 실전 문법 확장
-- [Chapter 14 예외 처리](./14-exception-handling.md)
-- [Chapter 15 파일 입출력](./15-file-io.md)
-- [Chapter 16 제네릭](./16-generics.md)
-- [Chapter 17 람다](./17-lambda.md)
-- [Chapter 25 컬렉션 심화](./25-collections-advanced.md)
-- [Chapter 18 LINQ](./18-linq.md)
-- [Chapter 19 콘솔 텍스트 RPG 만들기](./19-console-text-rpg.md)
+- [Chapter 16 예외 처리](./16-exception-handling.md)
+- [Chapter 17 파일 입출력](./17-file-io.md)
+- [Chapter 18 제네릭](./18-generics.md)
+- [Chapter 19 람다](./19-lambda.md)
+- [Chapter 20 컬렉션 심화](./20-collections-advanced.md)
+- [Chapter 21 LINQ](./21-linq.md)
+- [Chapter 22 콘솔 텍스트 RPG 만들기](./22-console-text-rpg.md)
 
 ### Part 04. 비동기와 런타임 이해
-- [Chapter 20 async/await](./20-async-await.md)
-- [Chapter 21 메모리 관리](./21-memory-management.md)
+- [Chapter 23 async/await](./23-async-await.md)
+- [Chapter 24 메모리 관리](./24-memory-management.md)
 
 ### Part 05. 이벤트 기반 프로그래밍
-- [Chapter 22 delegate](./22-delegate.md)
-- [Chapter 23 event](./23-event.md)
+- [Chapter 25 delegate](./25-delegate.md)
+- [Chapter 26 event](./26-event.md)
 
 ### Part 06. 콘솔 게임 실전
-- [Chapter 24 콘솔 제어로 뱀/테트리스 만들기](./24-console-game-snake-tetris.md)
+- [Chapter 27 콘솔 제어로 뱀/테트리스 만들기](./27-console-game-snake-tetris.md)
 
 ### Part 07. 실무 확장
-- [Chapter 26 Null 안전성](./26-null-safety.md)
-- [Chapter 27 테스트/디버깅 기초](./27-test-debug-basics.md)
-- [Chapter 28 비동기 심화](./28-advanced-async.md)
+- [Chapter 28 Null 안전성](./28-null-safety.md)
+- [Chapter 29 테스트/디버깅 기초](./29-test-debug-basics.md)
+- [Chapter 30 비동기 심화](./30-advanced-async.md)
 
 ### Part 08. 유니티로 넘어가기 전에
 - [Chapter 31 어트리뷰트](./31-attribute.md)

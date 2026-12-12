@@ -148,7 +148,7 @@ MOVE|LEFT → 허락: 서버가 정한 위치 x = 1
 
 서버 권한에는 대가가 있습니다. 오른쪽 키를 누르면 요청이 서버까지 가고, 서버가 옮긴 결과가 돌아와야 내 캐릭터가 움직입니다. 이렇게 데이터가 오가는 데 걸리는 시간을 **지연**(레이턴시)이라고 하고, 갔다가 돌아오는 시간을 **왕복 시간**이라고 합니다. 게임에서 "핑이 높다"고 할 때의 그 숫자입니다.
 
-C# 소켓 과정 Chapter 03-6의 에코 서버로 왕복 시간을 직접 재 봅시다. 시간은 C# 과정 Chapter 20-9에서 쓴 `System.Diagnostics`의 **`Stopwatch`**로 잽니다. `Stopwatch.StartNew()`로 초시계를 만들어 바로 시작하고, `Stop()`으로 멈추고, `Elapsed.TotalMilliseconds`로 흐른 시간을 밀리초로 읽습니다. 출력의 `{ms:F3}`은 소수 셋째 자리까지 보여 달라는 표시입니다. C# 소켓 과정 Chapter 03-6의 `EchoServer`를 먼저 시작한 뒤 새 콘솔 앱에서 아래를 실행해 보세요.
+C# 소켓 과정 Chapter 03-6의 에코 서버로 왕복 시간을 직접 재 봅시다. 시간은 C# 과정 Chapter 23-9에서 쓴 `System.Diagnostics`의 **`Stopwatch`**로 잽니다. `Stopwatch.StartNew()`로 초시계를 만들어 바로 시작하고, `Stop()`으로 멈추고, `Elapsed.TotalMilliseconds`로 흐른 시간을 밀리초로 읽습니다. 출력의 `{ms:F3}`은 소수 셋째 자리까지 보여 달라는 표시입니다. C# 소켓 과정 Chapter 03-6의 `EchoServer`를 먼저 시작한 뒤 새 콘솔 앱에서 아래를 실행해 보세요.
 
 ```csharp
 using System;

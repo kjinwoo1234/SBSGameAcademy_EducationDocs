@@ -234,7 +234,7 @@ namespace NetArena.UI
 - `ISession session`: 지금 들어가 있는 세션입니다. 만들거나 참가하면 채워지고, 나가면 `null`로 비웁니다.
 - `async void Start()`: `Start` 안에서 `await`를 쓰려고 `async`를 붙였습니다. 유니티는 `Start`를 부른 뒤 기다리지 않으므로, 로그인을 기다리는 동안에도 게임은 계속 돕니다.
 - `async Task SignIn()`: 로그인이 끝날 때까지 Create와 Join 버튼을 누를 수 없게 `interactable`을 `false`로 둡니다. 로그인되기 전에 세션을 만들면 실패하기 때문입니다.
-- `try`, `catch`: C# 과정 Chapter 14의 예외 처리입니다. 인터넷이 끊겼거나 프로젝트가 연결되지 않았으면 예외가 나므로, Console에 이유를 찍고 상태 글자로 알려 줍니다.
+- `try`, `catch`: C# 과정 Chapter 16의 예외 처리입니다. 인터넷이 끊겼거나 프로젝트가 연결되지 않았으면 예외가 나므로, Console에 이유를 찍고 상태 글자로 알려 줍니다.
 - `new SessionOptions { MaxPlayers = 4 }`: 세션에 들어올 수 있는 최대 인원입니다. 호스트도 한 명으로 칩니다.
 - `.WithRelayNetwork()`: 이 세션의 연결을 Relay로 하겠다는 뜻입니다. 이 한 줄 덕분에 Relay 자리 잡기와 Unity Transport 설정이 자동으로 됩니다.
 - `CreateSessionAsync(options)`: 세션을 만들고 나를 호스트로 만듭니다. NGO 호스트도 이 안에서 시작되므로 `StartHost()`를 따로 부르지 않습니다.

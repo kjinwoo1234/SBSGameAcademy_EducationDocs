@@ -111,7 +111,7 @@ namespace Bastion.Player
 
 #### 코드 해석
 
-- `Animator.StringToHash("SpeedX")`: 파라미터 이름을 숫자로 바꿔 둡니다. 매 프레임 글자를 비교하는 것보다 빠르고, 이름 오타를 한곳에서만 고치면 됩니다. `static`(C# 과정 Chapter 11)이라 객체마다가 아니라 클래스에 하나만 있어 처음 한 번만 계산하고, `readonly`(C# 과정 Chapter 30)라서 그 뒤로 값이 바뀌지 않습니다.
+- `Animator.StringToHash("SpeedX")`: 파라미터 이름을 숫자로 바꿔 둡니다. 매 프레임 글자를 비교하는 것보다 빠르고, 이름 오타를 한곳에서만 고치면 됩니다. `static`(C# 과정 Chapter 11)이라 객체마다가 아니라 클래스에 하나만 있어 처음 한 번만 계산하고, `readonly`(C# 과정 Chapter 15)라서 그 뒤로 값이 바뀌지 않습니다.
 - `animator.SetFloat(이름, 값)`, `SetBool(이름, 값)`: 파라미터 값을 바꿉니다.
 - `Mathf.Abs(...)`: 왼쪽으로 달릴 때 속도가 음수이므로 크기만 넘깁니다. 방향은 Chapter 06의 회전이 처리합니다.
 - `LateUpdate()`: 모든 `Update`가 끝난 뒤에 실행되는 이벤트 함수입니다. 이번 프레임의 이동과 상태 변화가 다 정해진 뒤에 애니메이션 값을 넘깁니다. Animator는 `Update`와 `LateUpdate` 사이에 상태를 계산하므로, 여기서 넘긴 값은 다음 프레임에 반영됩니다. 한 프레임 차이라 눈으로는 구분되지 않습니다.

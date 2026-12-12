@@ -91,7 +91,7 @@ namespace Lantern.Player
 - `animator.deltaPosition`: 이번 프레임에 루트가 움직인 거리입니다. 월드 기준 `Vector3`라서 캐릭터가 바라보는 쪽이 이미 반영되어 있습니다.
 - `rootDelta +=`: 바로 쓰지 않고 모아 둡니다. Animator는 `Update`가 모두 끝난 뒤에 계산되므로, `PlayerController`는 다음 프레임 `Update`에서 모인 값을 꺼내 씁니다. 한 프레임 늦지만 눈으로는 알 수 없습니다.
 - `ConsumeRootDelta`: 꺼내면서 비웁니다. 루트 모션을 쓰지 않는 동안에도 불러서 비워 둬야, 나중에 켰을 때 그동안 쌓인 값이 한꺼번에 튀어나오지 않습니다.
-- `event Action<string> EventFired`, `AnimEvent`: 애니메이션 이벤트가 `AnimEvent`를 부르면, 이벤트에 적힌 글자(`stringParameter`)를 `EventFired`로 알립니다. `Action<string>`은 C# 과정 Chapter 22, 23에서 배운 대로 문자열 하나를 받는 함수 모양입니다. 구독하는 쪽은 `"Footstep"` 같은 이름을 받아 무슨 순간인지 가립니다.
+- `event Action<string> EventFired`, `AnimEvent`: 애니메이션 이벤트가 `AnimEvent`를 부르면, 이벤트에 적힌 글자(`stringParameter`)를 `EventFired`로 알립니다. `Action<string>`은 C# 과정 Chapter 25, 26에서 배운 대로 문자열 하나를 받는 함수 모양입니다. 구독하는 쪽은 `"Footstep"` 같은 이름을 받아 무슨 순간인지 가립니다.
 
 ### 11-5 루트 이동을 Character Controller로
 

@@ -191,7 +191,7 @@ namespace Bastion.Hazards
 
 **상태 종류 (enum)**
 
-- `public enum Phase { Idle, Warning, Active, Recover }`: 함정이 가질 수 있는 네 가지 상태에 이름을 붙인 타입입니다. 클래스 안에 선언했으므로 바깥에서는 `Trap.Phase.Active`처럼 씁니다. `KnockbackMode`처럼 `[SerializeField]` 필드의 타입으로 쓰면 Inspector에 드롭다운으로 나옵니다. `enum` 문법은 C# 과정 Chapter 29에 있습니다.
+- `public enum Phase { Idle, Warning, Active, Recover }`: 함정이 가질 수 있는 네 가지 상태에 이름을 붙인 타입입니다. 클래스 안에 선언했으므로 바깥에서는 `Trap.Phase.Active`처럼 씁니다. `KnockbackMode`처럼 `[SerializeField]` 필드의 타입으로 쓰면 Inspector에 드롭다운으로 나옵니다. `enum` 문법은 C# 과정 Chapter 14에 있습니다.
 - `Vector2Int activeFrames`: **`Vector2Int`**는 `Vector2`와 같이 x, y 두 값을 담지만 정수만 담는 타입입니다. 프레임 번호는 정수이므로 피해 구간의 첫 번호를 `x`, 끝 번호를 `y`에 넣습니다.
 - `FacingDirection`: **`transform.right`**는 오브젝트의 빨간 화살표(X축)가 지금 가리키는 방향입니다. Rotation Y를 180으로 돌리면 왼쪽을 가리켜 `x`가 음수가 되므로, 오른쪽을 보면 1, 왼쪽을 보면 -1이 됩니다.
 

@@ -303,7 +303,7 @@ static void ChangeName(ChatUser user, string newName)
 
 ### 05-5 /w 귓속말과 /list 목록
 
-`WHISPER|받는사람|내용`은 인자를 한 번 더 나눠야 합니다. `args.Split('|', 2)`로 받는 사람과 내용을 나누고, 목록에서 그 이름의 사람을 찾아 **그 사람에게만** `SendTo`합니다. 찾는 일은 `FindUser`로 떼어 둡니다. 없으면 `null`을 돌려주므로 반환 타입을 C# Chapter 26의 `ChatUser?`로 씁니다.
+`WHISPER|받는사람|내용`은 인자를 한 번 더 나눠야 합니다. `args.Split('|', 2)`로 받는 사람과 내용을 나누고, 목록에서 그 이름의 사람을 찾아 **그 사람에게만** `SendTo`합니다. 찾는 일은 `FindUser`로 떼어 둡니다. 없으면 `null`을 돌려주므로 반환 타입을 C# Chapter 28의 `ChatUser?`로 씁니다.
 
 `LIST`는 접속한 사람 이름을 모아 한 줄로 만듭니다. C# Chapter 07-15의 **`string.Join(",", names)`**는 목록의 문자열들을 첫 인자 `","`를 사이에 끼워 하나로 이어 붙입니다. `철수`, `영희`가 들어 있으면 `"철수,영희"`가 됩니다. `Split`의 반대입니다.
 

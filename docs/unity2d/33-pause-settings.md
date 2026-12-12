@@ -175,7 +175,7 @@ namespace Bastion.UI
 
 #### 코드 해석
 
-- `onValueChanged.AddListener(value => GameSettings.MusicVolume = value)`: 슬라이더가 움직일 때마다 새 값을 받아 바로 저장합니다. `value => ...`는 이름 없는 짧은 함수(**람다**)입니다. C# 과정 Chapter 17에서 배운 문법입니다. 따로 "저장" 버튼이 없어도 움직인 순간 저장되고 소리도 바로 바뀝니다.
+- `onValueChanged.AddListener(value => GameSettings.MusicVolume = value)`: 슬라이더가 움직일 때마다 새 값을 받아 바로 저장합니다. `value => ...`는 이름 없는 짧은 함수(**람다**)입니다. C# 과정 Chapter 19에서 배운 문법입니다. 따로 "저장" 버튼이 없어도 움직인 순간 저장되고 소리도 바로 바뀝니다.
 - `SetValueWithoutNotify`: 창이 열릴 때 저장된 값으로 슬라이더를 맞춥니다. 그냥 `value = ...`로 넣으면 `onValueChanged`가 불려 같은 값을 다시 저장하고, 효과음 미리듣기 소리까지 납니다. 알림 없이 값만 바꿉니다.
 - `previewSound`: 효과음 슬라이더를 움직이면 짧은 소리를 들려줘 지금 크기를 바로 알 수 있게 합니다. 배경음은 이미 나오고 있으므로 필요 없습니다.
 - `event Action Closed`: 닫혔다고 알립니다. 타이틀 메뉴(Chapter 31)와 일시정지 메뉴가 듣고 각자 알맞은 버튼을 다시 고릅니다. 설정 창은 누가 자신을 열었는지 몰라도 되므로 두 곳에서 같은 창을 씁니다.

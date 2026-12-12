@@ -15,7 +15,7 @@
 
 ## 선수지식
 
-- [C#](../csharp/README.md) 과정 Chapter 01~33. 그 가운데 Chapter 15 파일 입출력, 16 제네릭, 17 람다, 20과 28 async, 21 `using`, 25 컬렉션, 26 null 연산자, 33 코루틴과 `Awaitable`을 이 과정에서 그대로 씁니다.
+- [C#](../csharp/README.md) 과정 Chapter 01~33. 그 가운데 Chapter 17 파일 입출력, 18 제네릭, 19 람다, 20 컬렉션, 23과 30 async, 24 `using`, 28 null 연산자, 33 코루틴과 `Awaitable`을 이 과정에서 그대로 씁니다.
 - [Unity 2D 과정](../unity2d/README.md) Chapter 01~35. 특히 Chapter 10 ScriptableObject, 26 체크포인트, 31 타이틀 화면, 33 PlayerPrefs와 `GameSettings`를 이어서 씁니다.
 - [Unity 3D 과정](../unity3d/README.md) Chapter 01~24와 Chapter 29 인벤토리. `Lantern.Player`, `Lantern.Combat`의 `Health`, `Lantern.Items`의 `ItemData`와 `Inventory`를 고치거나 저장합니다.
 

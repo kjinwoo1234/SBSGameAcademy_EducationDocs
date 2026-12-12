@@ -83,7 +83,7 @@ Player 1 체력 80
 
 #### 코드 해석
 
-- `NetworkVariable<int>`: C# 과정 Chapter 16의 제네릭입니다. `<>` 안에 담을 값의 자료형을 적습니다. `int`, `float`, `bool`, `Vector3`, `enum`처럼 04-3에서 RPC로 보낼 수 있던 값이 대부분 들어갑니다. `string`은 넣지 않습니다.
+- `NetworkVariable<int>`: C# 과정 Chapter 18의 제네릭입니다. `<>` 안에 담을 값의 자료형을 적습니다. `int`, `float`, `bool`, `Vector3`, `enum`처럼 04-3에서 RPC로 보낼 수 있던 값이 대부분 들어갑니다. `string`은 넣지 않습니다.
 - `= new NetworkVariable<int>()`: 선언하는 줄에서 바로 만들어야 합니다. NGO는 NetworkBehaviour가 네트워크에 등장하기 전에 이 변수들을 찾아 번호를 붙여 두기 때문입니다. `OnNetworkSpawn` 안에서 만들면 너무 늦습니다.
 - `health.Value`: 담긴 값을 읽고 쓰는 곳입니다. `health`는 상자이고, 값은 `Value`에 들어 있습니다. `health = 80`이 아니라 `health.Value = 80`으로 씁니다.
 - `if (IsServer) health.Value = maxHealth`: 처음 값은 서버가 정합니다. 서버가 바꾼 값은 그 자리에서 바로 가지 않고, 정해진 짧은 간격마다 모아서 모두에게 보내집니다. 이 간격을 **틱**이라 하고, 기본은 1초에 30번입니다.

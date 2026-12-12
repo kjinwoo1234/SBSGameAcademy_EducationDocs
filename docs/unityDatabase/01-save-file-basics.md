@@ -130,7 +130,7 @@ PlayerPrefs는 값을 하나씩 따로 넣는 저장소라서, 여러 값이 묶
 
 ### 01-3 저장 폴더 persistentDataPath
 
-C# 과정 Chapter 15에서는 `"save.txt"`처럼 파일 이름만 적었습니다. 그러면 프로그램이 실행된 폴더에 파일이 생깁니다. 게임에서는 이렇게 하면 곤란합니다. 게임이 설치된 폴더는 Windows가 쓰기를 막아 두는 경우가 있고, 게임을 업데이트하거나 다시 설치할 때 함께 지워질 수 있습니다.
+C# 과정 Chapter 17에서는 `"save.txt"`처럼 파일 이름만 적었습니다. 그러면 프로그램이 실행된 폴더에 파일이 생깁니다. 게임에서는 이렇게 하면 곤란합니다. 게임이 설치된 폴더는 Windows가 쓰기를 막아 두는 경우가 있고, 게임을 업데이트하거나 다시 설치할 때 함께 지워질 수 있습니다.
 
 Unity는 운영체제마다 **"이 게임이 마음대로 써도 되고, 업데이트해도 지워지지 않는 폴더"**를 하나씩 정해 두고, 그 경로를 `Application.persistentDataPath`로 알려 줍니다. persistent는 "오래 남는"이라는 뜻입니다.
 
@@ -163,7 +163,7 @@ void Start()
 
 폴더 경로 뒤에 파일 이름을 붙여야 파일 경로가 됩니다. `persistentDataPath + "coins.txt"`처럼 그냥 더하면 가운데 구분 기호가 빠져 `.../Lanterncoins.txt`라는 엉뚱한 이름이 됩니다. 구분 기호를 직접 `"/"`로 넣을 수도 있지만, 폴더 경로가 이미 `/`로 끝나는지 매번 따져야 합니다.
 
-C# 과정 Chapter 15에서 쓴 **`Path.Combine(앞 경로, 뒤 이름)`**은 두 조각 사이에 구분 기호를 알맞게 하나만 넣어 이어 줍니다. `Path`는 `File`과 같은 `System.IO` 이름 공간에 있으므로, 스크립트 맨 위에 `using System.IO;`를 적어야 씁니다. 아래처럼 써 봅니다.
+C# 과정 Chapter 17에서 쓴 **`Path.Combine(앞 경로, 뒤 이름)`**은 두 조각 사이에 구분 기호를 알맞게 하나만 넣어 이어 줍니다. `Path`는 `File`과 같은 `System.IO` 이름 공간에 있으므로, 스크립트 맨 위에 `using System.IO;`를 적어야 씁니다. 아래처럼 써 봅니다.
 
 ```csharp
 string path = Path.Combine(Application.persistentDataPath, "coins.txt");
@@ -183,7 +183,7 @@ C:/Users/사용자이름/AppData/LocalLow/DefaultCompany/Lantern\coins.txt
 
 ### 01-5 파일로 저장하고 불러오기
 
-이제 PlayerPrefs 대신 파일에 동전 수를 적습니다. C# 과정 Chapter 15의 `File.WriteAllText(경로, 내용)`와 `File.ReadAllText(경로)`를 유니티에서도 그대로 씁니다. 읽기 전에는 같은 장에서 배운 `File.Exists`로 파일이 있는지 먼저 확인합니다.
+이제 PlayerPrefs 대신 파일에 동전 수를 적습니다. C# 과정 Chapter 17의 `File.WriteAllText(경로, 내용)`와 `File.ReadAllText(경로)`를 유니티에서도 그대로 씁니다. 읽기 전에는 같은 장에서 배운 `File.Exists`로 파일이 있는지 먼저 확인합니다.
 
 `CoinSaveTester`를 아래처럼 바꿉니다. C로 동전을 늘리고, F5로 저장하고, F9로 불러옵니다.
 
@@ -342,7 +342,7 @@ if (keyboard.gKey.wasPressedThisFrame)
 동전 수와 플레이어 이름 두 값을 한 파일에 저장하세요. 파일 이름은 `profile.txt`, 첫 줄에 이름, 둘째 줄에 동전 수를 적고, 불러올 때 두 값을 모두 되돌립니다.
 - 입력: 이름은 코드에 `"Arin"`으로 고정, 동전은 C 키로 늘림
 - 출력: F9를 누르면 `Arin의 동전: 3`
-- 조건: 저장은 `File.WriteAllText`에 `\n`으로 두 줄, 불러오기는 C# 과정 Chapter 15의 `File.ReadAllLines` 사용. 경로는 `Path.Combine`으로 만들 것
+- 조건: 저장은 `File.WriteAllText`에 `\n`으로 두 줄, 불러오기는 C# 과정 Chapter 17의 `File.ReadAllLines` 사용. 경로는 `Path.Combine`으로 만들 것
 
 <details><summary>정답</summary>
 

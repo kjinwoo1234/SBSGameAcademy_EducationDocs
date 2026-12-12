@@ -85,9 +85,9 @@ namespace Bastion.Core
 
 - `IState`: 모든 상태가 갖춰야 할 네 함수입니다. `Enter`는 상태에 들어올 때 한 번, `Exit`는 나갈 때 한 번, `Tick`은 `Update`마다, `FixedTick`은 `FixedUpdate`마다 불립니다.
 - `ChangeState`: 이전 상태의 `Exit` → 새 상태의 `Enter` 순서로 부르고, 바뀌었다고 `StateChanged` 이벤트로 알립니다. 애니메이션처럼 상태 변화를 알아야 하는 다른 스크립트가 이 이벤트를 구독합니다.
-- `event Action<IState, IState>`: C# Chapter 22의 `Action<string>`처럼 반환값 없는 메서드를 담는데, 매개변수가 둘(이전 상태, 새 상태)입니다.
-- `?? throw`: `a ?? b`는 `a`가 `null`이 아니면 `a`, `null`이면 `b`를 씁니다. 여기서는 `b` 자리에 `throw`(C# Chapter 14)를 두어, 시작 상태가 `null`이면 바로 예외를 내 실수를 일찍 알립니다. `ArgumentNullException`은 "인수가 null이다"를 뜻하는 예외이고, `nameof(startState)`는 변수 이름을 문자열 `"startState"`로 바꿔 오류 메시지에 넣습니다.
-- `previous?.Exit()`, `StateChanged?.Invoke(...)`: `?.`는 앞의 값이 `null`이면 호출을 건너뜁니다. 맨 처음에는 이전 상태가 없고, 이벤트에 구독자가 없을 수도 있기 때문입니다. `?.`와 `??`는 C# Chapter 26에서 자세히 다룹니다.
+- `event Action<IState, IState>`: C# Chapter 25의 `Action<string>`처럼 반환값 없는 메서드를 담는데, 매개변수가 둘(이전 상태, 새 상태)입니다.
+- `?? throw`: `a ?? b`는 `a`가 `null`이 아니면 `a`, `null`이면 `b`를 씁니다. 여기서는 `b` 자리에 `throw`(C# Chapter 16)를 두어, 시작 상태가 `null`이면 바로 예외를 내 실수를 일찍 알립니다. `ArgumentNullException`은 "인수가 null이다"를 뜻하는 예외이고, `nameof(startState)`는 변수 이름을 문자열 `"startState"`로 바꿔 오류 메시지에 넣습니다.
+- `previous?.Exit()`, `StateChanged?.Invoke(...)`: `?.`는 앞의 값이 `null`이면 호출을 건너뜁니다. 맨 처음에는 이전 상태가 없고, 이벤트에 구독자가 없을 수도 있기 때문입니다. `?.`와 `??`는 C# Chapter 28에서 자세히 다룹니다.
 - 상태 객체는 MonoBehaviour가 아닌 **일반 C# 클래스**입니다. 게임 오브젝트에 붙이지 않고, 컨트롤러가 `new`로 한 번 만들어 계속 재사용합니다.
 
 ### 17-3 플레이어 상태의 기반 클래스

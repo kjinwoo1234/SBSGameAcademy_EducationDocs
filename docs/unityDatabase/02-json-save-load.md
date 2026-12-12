@@ -121,7 +121,7 @@ namespace Lantern.Save
 
 ### 02-4 JSON을 객체로: FromJson
 
-반대로 **`JsonUtility.FromJson<클래스>(글)`**은 JSON 글을 읽어 그 클래스의 새 객체를 만들어 돌려줍니다. `< >` 안에 무엇으로 되돌릴지 적는 모양은 C# 과정 Chapter 16의 제네릭 메서드와 같습니다.
+반대로 **`JsonUtility.FromJson<클래스>(글)`**은 JSON 글을 읽어 그 클래스의 새 객체를 만들어 돌려줍니다. `< >` 안에 무엇으로 되돌릴지 적는 모양은 C# 과정 Chapter 18의 제네릭 메서드와 같습니다.
 
 `JsonSaveTester`의 `Start`를 아래로 바꿔 실행합니다. 코드 안에서 JSON 글을 적을 때는 큰따옴표 앞에 `\`를 붙여 `\"`로 적습니다.
 
@@ -277,8 +277,8 @@ namespace Lantern.Save
 #### 코드 해석
 
 - `$"save_{slot}.json"`: 슬롯 0이면 `save_0.json`, 슬롯 2면 `save_2.json`입니다. 확장자 `.json`은 JSON이 들어 있다는 표시입니다.
-- `public static bool Exists(int slot) => ...;`: 본문이 식 하나뿐인 메서드를 C# 과정 Chapter 17의 식 본문 멤버로 줄여 적었습니다. `{ return File.Exists(GetPath(slot)); }`와 같습니다.
-- `Write<T>(int slot, T data)`: C# 과정 Chapter 16의 제네릭 메서드입니다. `PlayerSave`든 나중에 만들 다른 저장용 클래스든 같은 함수로 저장합니다.
+- `public static bool Exists(int slot) => ...;`: 본문이 식 하나뿐인 메서드를 C# 과정 Chapter 19의 식 본문 멤버로 줄여 적었습니다. `{ return File.Exists(GetPath(slot)); }`와 같습니다.
+- `Write<T>(int slot, T data)`: C# 과정 Chapter 18의 제네릭 메서드입니다. `PlayerSave`든 나중에 만들 다른 저장용 클래스든 같은 함수로 저장합니다.
 - `where T : class`: `T`는 클래스여야 한다는 제약 조건입니다. 파일이 없을 때 "없음"을 뜻하는 `null`을 돌려주려면 `T`가 `null`을 담을 수 있는 클래스여야 하기 때문입니다. `int` 같은 값 타입은 `null`을 담지 못합니다.
 - `Read<T>`는 파일이 없으면 `null`을 돌려줍니다. 부르는 쪽은 `null`인지 확인하고 "저장된 게임 없음"으로 처리합니다.
 
@@ -452,7 +452,7 @@ if (keyboard.f9Key.wasPressedThisFrame)
 
 저장하는 도중에 전원이 나가거나, 플레이어가 메모장으로 고치다 괄호 하나를 지우면 저장 파일이 **깨집니다**. JSON 약속에 맞지 않는 글이 된다는 뜻입니다. 이런 글을 `JsonUtility.FromJson`에 넘기면 **예외**가 납니다. 잡지 않으면 불러오기 코드가 그 자리에서 멈추고, 이어하기 버튼을 눌러도 아무 일이 일어나지 않는 게임이 됩니다.
 
-C# 과정 Chapter 14의 `try-catch`로 감싸, 실패하면 경고를 남기고 "불러올 저장 없음"처럼 `null`을 돌려줍니다. `SaveFiles.Read`를 아래처럼 고치고, 맨 위에 `using System;`을 더합니다.
+C# 과정 Chapter 16의 `try-catch`로 감싸, 실패하면 경고를 남기고 "불러올 저장 없음"처럼 `null`을 돌려줍니다. `SaveFiles.Read`를 아래처럼 고치고, 맨 위에 `using System;`을 더합니다.
 
 ```csharp
 public static T Read<T>(int slot) where T : class
@@ -478,7 +478,7 @@ public static T Read<T>(int slot) where T : class
 
 - `catch (Exception e)`: 파일을 읽다 나는 오류와 JSON을 해석하다 나는 오류를 함께 잡습니다. 어느 쪽이든 "이 파일은 쓸 수 없다"는 결론이 같기 때문입니다.
 - `Debug.LogWarning`: Console 창에 노란 경고로 남깁니다. `Debug.Log`와 쓰는 법은 같고, 눈에 잘 띕니다.
-- `e.Message`: 무엇이 잘못됐는지 알려 주는 문장입니다. C# 과정 Chapter 14에서 본 것과 같습니다.
+- `e.Message`: 무엇이 잘못됐는지 알려 주는 문장입니다. C# 과정 Chapter 16에서 본 것과 같습니다.
 
 시험해 봅니다. 저장 폴더의 `save_1.json`을 메모장으로 열고, 맨 앞의 `{`를 지워 저장합니다. Unity에서 1, F9를 누르면 빨간 오류 대신 노란 경고가 나오고, 게임은 계속 움직입니다.
 

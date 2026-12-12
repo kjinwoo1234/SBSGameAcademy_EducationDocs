@@ -215,15 +215,15 @@ class Program
 #### 코드 해석
 
 - `class ScoreEntry`, `class ScoreList`: 09-3에서 정한 JSON 모양과 같습니다. `Entries`가 배열이 됩니다. Chapter 02의 주의처럼, 맨 바깥을 `{ }` 객체로 감싸 두어야 Unity의 `JsonUtility`가 읽을 수 있습니다.
-- `= "";`와 `= new List<ScoreEntry>()`: 처음 값을 넣어 둡니다. 넣지 않으면 Visual Studio가 C# 과정 Chapter 26의 null 경고를 띄웁니다.
+- `= "";`와 `= new List<ScoreEntry>()`: 처음 값을 넣어 둡니다. 넣지 않으면 Visual Studio가 C# 과정 Chapter 28의 null 경고를 띄웁니다.
 - `JsonOptions`: `JsonSerializer`는 따로 정하지 않으면 한글을 `\uC11C\uC544`처럼 번호로 바꿔 적습니다. 틀린 것은 아니지만 사람이 읽기 어려우므로 모든 글자를 그대로 쓰게 설정합니다. 이 설정은 바뀌지 않으므로 `static readonly`로 한 번만 만듭니다. `readonly`는 처음 넣은 뒤 다시 대입하지 못하게 막는 표시입니다.
-- `request.Url?.AbsolutePath ?? ""`: 주소에서 경로 `/scores`만 꺼냅니다. `?limit=3` 같은 쿼리 문자열은 빠집니다. `Url`이 `null`일 수 있다고 알려져 있어 C# 과정 Chapter 26의 `?.`와 `??`로 받습니다.
+- `request.Url?.AbsolutePath ?? ""`: 주소에서 경로 `/scores`만 꺼냅니다. `?limit=3` 같은 쿼리 문자열은 빠집니다. `Url`이 `null`일 수 있다고 알려져 있어 C# 과정 Chapter 28의 `?.`와 `??`로 받습니다.
 - `Send`: 상태 코드와 JSON 본문을 보내는 일을 함수로 묶었습니다. 이제 `Content-Type`은 JSON이라는 뜻의 `application/json`입니다.
 - 404 본문의 `\"`: C# 문자열 안에서 JSON의 큰따옴표를 적는 방법입니다. Chapter 02와 같습니다.
 
 ### 09-6 POST로 점수 받기
 
-이제 클라이언트가 보낸 점수를 받습니다. POST 요청의 본문은 `request.InputStream`으로 들어옵니다. 바이트의 흐름이라, C# 과정 Chapter 21의 `StreamReader`로 감싸 `ReadToEnd()`로 글자 전체를 읽습니다. 읽은 JSON은 **`JsonSerializer.Deserialize<클래스>(글)`**로 객체로 바꿉니다. `JsonUtility.FromJson`과 같은 일입니다.
+이제 클라이언트가 보낸 점수를 받습니다. POST 요청의 본문은 `request.InputStream`으로 들어옵니다. 바이트의 흐름이라, C# 과정 Chapter 24의 `StreamReader`로 감싸 `ReadToEnd()`로 글자 전체를 읽습니다. 읽은 JSON은 **`JsonSerializer.Deserialize<클래스>(글)`**로 객체로 바꿉니다. `JsonUtility.FromJson`과 같은 일입니다.
 
 받은 데이터는 **믿지 않고 검사합니다**. 클라이언트는 실수로, 또는 일부러 엉뚱한 값을 보낼 수 있습니다. JSON이 아닌 글이 오거나, 이름이 비었거나, 점수가 음수면 400으로 거절합니다.
 
@@ -364,7 +364,7 @@ curl http://localhost:5000/scores
 - `ScoreEntry? entry`: `Deserialize`는 본문이 `null`이라는 JSON이면 `null`을 돌려줄 수 있어 `?`를 붙인 타입으로 받습니다.
 - `catch (JsonException)`: JSON이 아닌 글이면 이 예외가 납니다. 잡지 않으면 서버 프로그램 전체가 멈춥니다.
 - 이름 검사: `null`, 빈 이름, 12글자보다 긴 이름을 막습니다. JSON 키 이름은 **대소문자까지 같아야** 들어갑니다. `{"name":"Arin"}`처럼 소문자로 보내면 `Name`이 빈 채로 남아 400이 됩니다.
-- `ranking.Entries.Sort((a, b) => b.Score.CompareTo(a.Score))`: C# 과정 Chapter 17의 람다로, 점수가 큰 것이 앞에 오게 줄 세웁니다. `a`와 `b`의 자리를 바꿔 내림차순이 됩니다.
+- `ranking.Entries.Sort((a, b) => b.Score.CompareTo(a.Score))`: C# 과정 Chapter 19의 람다로, 점수가 큰 것이 앞에 오게 줄 세웁니다. `a`와 `b`의 자리를 바꿔 내림차순이 됩니다.
 
 서버를 껐다 켜고 `curl http://localhost:5000/scores`를 쳐 보면 `{"Entries":[]}`입니다. 점수가 메모리에만 있어서 서버를 끄면 사라졌습니다. Chapter 01에서 본 문제가 서버에서도 똑같이 생깁니다.
 

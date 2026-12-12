@@ -129,7 +129,7 @@ namespace Lantern.Ranking
 
 - `using UnityEngine.Networking;`: `UnityWebRequest`가 들어 있는 이름 공간입니다.
 - `serverAddress`: 서버 주소를 Inspector 칸으로 둡니다. 서버를 다른 PC로 옮기거나 포트를 바꿔도 코드를 고치지 않습니다.
-- `using (UnityWebRequest request = …)`: 요청 객체도 내부에서 연결과 메모리를 붙잡으므로 다 쓰면 닫습니다. C# 과정 Chapter 21의 `using`입니다.
+- `using (UnityWebRequest request = …)`: 요청 객체도 내부에서 연결과 메모리를 붙잡으므로 다 쓰면 닫습니다. C# 과정 Chapter 24의 `using`입니다.
 - `yield return request.SendWebRequest();`: 요청을 보내고, 응답이 오거나 실패할 때까지 기다립니다. 기다리는 동안 게임은 계속 움직입니다.
 - `request.result`: 결과 종류입니다. `UnityWebRequest.Result.Success`면 2로 시작하는 상태 코드를 받았다는 뜻입니다. 다른 경우는 10-6에서 봅니다.
 - `request.error`: 실패했을 때 무엇이 잘못됐는지 알려 주는 영어 문장입니다.
@@ -217,7 +217,7 @@ async Awaitable Start()
 
 #### 코드 해석
 
-- `async Awaitable<ScoreList> GetTopAsync(int limit)`: 기다렸다가 `ScoreList`를 돌려주는 함수입니다. 부르는 쪽은 `await GetTopAsync(3)`으로 결과를 받습니다. C# 과정 Chapter 20의 `async Task<T>`와 같은 자리입니다.
+- `async Awaitable<ScoreList> GetTopAsync(int limit)`: 기다렸다가 `ScoreList`를 돌려주는 함수입니다. 부르는 쪽은 `await GetTopAsync(3)`으로 결과를 받습니다. C# 과정 Chapter 23의 `async Task<T>`와 같은 자리입니다.
 - `request.timeout = timeoutSeconds;`: 서버가 켜져 있지만 대답이 없을 때 끝없이 기다리지 않도록, 5초가 지나면 실패로 끝냅니다.
 - `Awaitable.FromAsyncOperation(…, destroyCancellationToken)`: 기다리는 도중 이 컴포넌트가 파괴되면 `OperationCanceledException`이 나서, 사라진 오브젝트를 건드리는 줄로 넘어가지 않습니다. 이 예외는 부르는 쪽에서 잡습니다. 10-7에서 봅니다.
 - `Parse<T>`: Chapter 02의 `SaveFiles.Read`처럼 JSON 해석 실패를 `try-catch`로 잡아 `null`로 바꿉니다. 서버가 JSON이 아닌 글을 보내도 게임이 멈추지 않습니다.

@@ -116,7 +116,7 @@ namespace Bastion.Player
 #### 코드 해석
 
 - `JumpPressed`: 키를 누른 순간 `true`가 되고, `ConsumeJump()`를 부를 때까지 남아 있습니다. 입력은 `Update` 박자, 점프 처리는 `FixedUpdate` 박자라서 "누른 순간"을 그대로 넘기면 놓칠 수 있습니다. 표시를 세워 두면 다음 물리 단계에서 확실히 처리됩니다.
-- `=> JumpPressed = true;`: 본문이 식 하나뿐인 함수를 `=>`로 줄여 쓴 형태입니다. C# 과정 Chapter 17의 식 본문 멤버입니다. `{ JumpPressed = true; }`와 같습니다.
+- `=> JumpPressed = true;`: 본문이 식 하나뿐인 함수를 `=>`로 줄여 쓴 형태입니다. C# 과정 Chapter 19의 식 본문 멤버입니다. `{ JumpPressed = true; }`와 같습니다.
 
 이어서 `PlayerController`에 바닥 판정과 점프를 넣습니다.
 
@@ -216,7 +216,7 @@ namespace Bastion.Player
 - `[RequireComponent(..., typeof(Collider2D), ...)]`: 바닥 검사에 콜라이더를 쓰므로 필요한 컴포넌트에 `Collider2D`를 더했습니다. 기사의 Capsule Collider 2D가 여기에 해당합니다.
 - `ContactFilter2D`: 검사 조건 묶음입니다. 여기서는 "groundLayer에 속하고, 트리거(Chapter 23)가 아닌 콜라이더만"입니다. `new ContactFilter2D { ... }`는 C# 과정 Chapter 10의 객체 이니셜라이저로, 만들면서 칸 세 개에 값을 바로 넣습니다.
 - `bodyCollider.Cast(방향, 조건, 결과배열, 거리)`: 내 콜라이더를 아래로 0.1만큼 밀어 보고, 부딪힌 것들을 `groundHits` 배열에 채운 뒤 개수를 돌려줍니다. 결과를 담을 배열을 미리 만들어 두고 재사용하면 매 프레임 새 배열을 만들지 않아도 됩니다. 배열 칸이 4개라 한 번에 최대 4개까지만 담기며, 바닥 판정에는 충분합니다.
-- `readonly RaycastHit2D[] groundHits`: `readonly` 필드는 선언할 때나 생성자에서만 값을 넣을 수 있고 그 뒤로는 다른 배열로 바꿀 수 없습니다. 배열 안의 칸은 `Cast`가 계속 채울 수 있습니다. 자세한 내용은 C# 과정 Chapter 30에서 다룹니다.
+- `readonly RaycastHit2D[] groundHits`: `readonly` 필드는 선언할 때나 생성자에서만 값을 넣을 수 있고 그 뒤로는 다른 배열로 바꿀 수 없습니다. 배열 안의 칸은 `Cast`가 계속 채울 수 있습니다. 자세한 내용은 C# 과정 Chapter 15에서 다룹니다.
 - `groundHits[i].normal.y > 0.7f`: 부딪힌 면의 법선이 충분히 위를 향하면 바닥입니다.
 - 마지막 `if`: 점프 직후 올라가는 동안 발판 모서리를 스치면 바닥으로 잘못 판단해 공중에서 또 점프할 수 있습니다. 위로 움직이는 중에는 바닥이 아니라고 봅니다.
 

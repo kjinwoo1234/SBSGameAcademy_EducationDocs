@@ -440,7 +440,7 @@ Program.cs(19,6): error CS0592: 이 선언 형식에서는 'Label' 특성이 유
 - `AttributeTargets.Field`는 "필드에만 붙일 수 있다"는 뜻입니다. 19번째 줄은 메서드 `Reset` 위의 `[Label("초기화")]`이므로 빌드 오류가 납니다. 메시지의 **특성**은 어트리뷰트를 가리킵니다.
 - `MoveSpeed` 필드에 붙인 `[Label]`은 문제가 없습니다. `Reset` 위의 줄을 지우면 빌드되고 `MoveSpeed: 12`가 출력됩니다.
 
-`AttributeTargets`에는 붙일 대상의 종류가 들어 있습니다. `AttributeTargets`는 Chapter 29의 열거형입니다.
+`AttributeTargets`에는 붙일 대상의 종류가 들어 있습니다. `AttributeTargets`는 Chapter 14의 열거형입니다.
 
 | 값 | 붙일 수 있는 곳 |
 |---|---|
@@ -535,7 +535,7 @@ MoveSpeed (Single) = 5.5
 
 ### 31-9 어트리뷰트 읽기
 
-필드 정보 `FieldInfo`에는 붙어 있는 어트리뷰트를 꺼내는 `GetCustomAttribute<T>()`가 있습니다. Chapter 16의 제네릭 메서드처럼 `<>` 안에 꺼낼 어트리뷰트 클래스를 적습니다.
+필드 정보 `FieldInfo`에는 붙어 있는 어트리뷰트를 꺼내는 `GetCustomAttribute<T>()`가 있습니다. Chapter 18의 제네릭 메서드처럼 `<>` 안에 꺼낼 어트리뷰트 클래스를 적습니다.
 
 ```text
 LabelAttribute? label = field.GetCustomAttribute<LabelAttribute>();
@@ -544,7 +544,7 @@ LabelAttribute? label = field.GetCustomAttribute<LabelAttribute>();
  없으면      → null
 ```
 
-없을 수도 있으므로 결과는 Chapter 26의 nullable 타입 `LabelAttribute?`로 받고, 쓰기 전에 `null`인지 확인합니다. 31-6의 `PlayerSettings`를 그대로 쓰고, 이번에는 이름표를 읽어 봅니다.
+없을 수도 있으므로 결과는 Chapter 28의 nullable 타입 `LabelAttribute?`로 받고, 쓰기 전에 `null`인지 확인합니다. 31-6의 `PlayerSettings`를 그대로 쓰고, 이번에는 이름표를 읽어 봅니다.
 
 ```csharp
 using System;
@@ -1763,12 +1763,12 @@ class Program
 - 파일에는 글자만 저장되므로, 불러올 때 `field.FieldType == typeof(int)`로 필드 타입을 확인하고 `int.Parse`로 바꿔 넣습니다. `int` 필드에 문자열을 그대로 `SetValue`하면 `ArgumentException`이 납니다.
 - `ComboCount`에는 `[Save]`가 없어 파일에 쓰이지 않았고, 불러온 객체에서는 처음 값 0 그대로입니다.
 - 저장할 필드를 늘릴 때는 `Player`에 `[Save("키")]`만 붙이면 됩니다. `SaveTo`와 `LoadFrom`은 고치지 않습니다.
-- Visual Studio에서 실행하면 `save.txt`는 Chapter 15처럼 프로젝트의 `bin\Debug\net8.0` 폴더에 생깁니다.
+- Visual Studio에서 실행하면 `save.txt`는 Chapter 17처럼 프로젝트의 `bin\Debug\net8.0` 폴더에 생깁니다.
 
 </details>
 
 ---
 
-[<< 이전 문서](./28-advanced-async.md) / [다음 문서 >>](./32-ienumerator-yield.md)
+[<< 이전 문서](./30-advanced-async.md) / [다음 문서 >>](./32-ienumerator-yield.md)
 
 [상위 문서로 돌아가기](./README.md)

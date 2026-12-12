@@ -869,7 +869,7 @@ Unhandled exception. System.InvalidCastException: Unable to cast object of type 
 - 반복문에서 슬라임은 `as`가 객체를 돌려주어 보상이 출력되었고, 용사는 `as`가 `null`을 돌려주어 `else` 쪽이 실행되었습니다.
 - `(Monster)characters[0]`은 안에 든 객체가 `Monster`라서 성공했습니다.
 - `(Monster)characters[1]`은 안에 든 객체가 `Player`라서 `InvalidCastException`이 나고 프로그램이 멈췄습니다. 메시지는 `'Player'` 타입 객체를 `'Monster'` 타입으로 바꿀 수 없다는 뜻이고, 마지막 줄의 `Program.cs:line 52`가 예외가 난 52번째 줄입니다.
-- 38번째 줄의 CS8600 경고는 `as`의 결과가 `null`일 수 있다는 알림입니다. 바로 다음 줄에서 `null`인지 검사하므로 실행에는 문제가 없습니다. 이 경고를 없애는 방법은 Chapter 26에서 다룹니다.
+- 38번째 줄의 CS8600 경고는 `as`의 결과가 `null`일 수 있다는 알림입니다. 바로 다음 줄에서 `null`인지 검사하므로 실행에는 문제가 없습니다. 이 경고를 없애는 방법은 Chapter 28에서 다룹니다.
 
 세 방법을 비교하면 다음과 같습니다.
 
@@ -879,7 +879,7 @@ Unhandled exception. System.InvalidCastException: Unable to cast object of type 
 | `(Monster)c` | 바뀐 참조 | `InvalidCastException` | 반드시 그 타입이라고 확신할 때 |
 | `c as Monster` | 바뀐 참조 | `null` | 결과를 받아 `null` 검사를 할 때 |
 
-예외를 처리하는 방법은 Chapter 14에서 다룹니다. 확신이 없을 때는 캐스트 대신 `is`나 `as`를 씁니다.
+예외를 처리하는 방법은 Chapter 16에서 다룹니다. 확신이 없을 때는 캐스트 대신 `is`나 `as`를 씁니다.
 
 ### 13-10 추상 클래스와 추상 메서드
 
@@ -1407,7 +1407,7 @@ class Program
 - 검은 `IUsable`을 구현하지 않아서 `is IUsable` 검사를 통과하지 못했습니다. 인터페이스가 "사용할 수 있다"는 기능을 표시했습니다.
 - `Item`은 추상 메서드가 없어도 `abstract`를 붙일 수 있습니다. "그냥 아이템"을 `new`로 만들지 못하게 막는 효과가 있습니다.
 
-.NET에도 미리 만들어진 인터페이스가 많습니다. 그중 `IComparable<T>`는 두 객체의 크기를 비교하는 메서드를 약속하는 인터페이스로, 정렬할 때 쓰입니다. `IComparable<T>`로 값을 비교하는 방법은 Chapter 16에서 다룹니다. 인터페이스 메서드에 본문을 적는 기능도 있지만 이 과정에서는 쓰지 않습니다.
+.NET에도 미리 만들어진 인터페이스가 많습니다. 그중 `IComparable<T>`는 두 객체의 크기를 비교하는 메서드를 약속하는 인터페이스로, 정렬할 때 쓰입니다. `IComparable<T>`로 값을 비교하는 방법은 Chapter 18에서 다룹니다. 인터페이스 메서드에 본문을 적는 기능도 있지만 이 과정에서는 쓰지 않습니다.
 
 ## 연습문제
 
@@ -2446,6 +2446,6 @@ BossGoblin.Cry
 
 ---
 
-[<< 이전 문서](./12-inheritance.md) / [다음 문서 >>](./29-enum.md)
+[<< 이전 문서](./12-inheritance.md) / [다음 문서 >>](./14-enum.md)
 
 [상위 문서로 돌아가기](./README.md)
