@@ -34,14 +34,13 @@
 ## 목차
 
 - [Chapter 01 블로그·GitHub 프로필·Notion 만들기](./01-blog-profile-notion.md)
-- [Chapter 02 이슈와 보드로 작업 관리하기](./02-task-management.md)
-- [Chapter 03 기획과 범위 정하기](./03-plan-scope.md)
-- [Chapter 04 제작과 완성](./04-build-finish.md)
-- [Chapter 05 포트폴리오 정리와 발표](./05-wrapup-presentation.md)
+- [Chapter 02 기획과 범위 정하기](./02-plan-scope.md)
+- [Chapter 03 제작과 완성](./03-build-finish.md)
+- [Chapter 04 포트폴리오 정리와 발표](./04-wrapup-presentation.md)
 
 ## 제출 체크리스트
 
-과정을 마칠 때 아래가 모두 되어 있어야 합니다. 항목별 기준은 [Chapter 05](./05-wrapup-presentation.md)에 있습니다.
+과정을 마칠 때 아래가 모두 되어 있어야 합니다. 항목별 기준은 [Chapter 04](./04-wrapup-presentation.md)에 있습니다.
 
 - [ ] 게임 저장소가 GitHub에 공개되어 있고 README가 채워져 있다.
 - [ ] 실행되는 Windows 빌드를 받을 수 있는 링크가 README에 있다.
