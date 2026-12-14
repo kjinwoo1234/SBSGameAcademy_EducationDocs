@@ -280,19 +280,19 @@ public void AnimEvent(AnimationEvent animationEvent)
 
 1. GitHub에서 `portfolio`라는 이름의 공개 저장소를 README와 함께 새로 만든다. 저장소를 만드는 방법은 [Git Chapter 06](../git/06-github-features.md)까지 배운 그대로다.
 
-   ![새 저장소 화면에서 이름 portfolio, Public, README 추가를 고른 모습]()
+   ![새 저장소 화면에서 이름 portfolio, Public, README 추가를 고른 모습](./img/05-portfolio-new-repo.png)
 2. `README.md`에 위 구성대로 내용을 적고 커밋한다.
 
-   ![README.md에 자기소개와 프로젝트 카드를 적은 모습]()
+   ![README.md에 자기소개와 프로젝트 카드를 적은 모습](./img/05-portfolio-readme.png)
 3. 저장소 이름 아래의 **Settings**를 누르고, 왼쪽 목록의 「Code, planning, and automation」 묶음에서 **Pages**를 누른다.
 
-   ![Settings 왼쪽 목록의 Pages 항목]()
+   ![Settings 왼쪽 목록의 Pages 항목](./img/05-pages-menu.png)
 4. 「Build and deployment」의 **Source**에서 **Deploy from a branch**를 고른다. 그 아래 브랜치 목록에서 `main`을, 폴더 목록에서 `/(root)`를 고르고 **Save**를 누른다.
 
-   ![Source에 Deploy from a branch, 브랜치 main, 폴더 /(root)를 고르고 Save를 누르는 모습]()
+   ![Source에 Deploy from a branch, 브랜치 main, 폴더 /(root)를 고르고 Save를 누르는 모습](./img/05-pages-source.png)
 5. `https://chulsoo-dev.github.io/portfolio/`를 연다. 반영되기까지 최대 10분이 걸릴 수 있다.
 
-   ![브라우저에서 열린 포트폴리오 사이트 첫 화면]()
+   ![브라우저에서 열린 포트폴리오 사이트 첫 화면](./img/05-pages-site.png)
 
 이후에는 `README.md`를 고쳐 푸시하면 사이트도 바뀝니다.
 
