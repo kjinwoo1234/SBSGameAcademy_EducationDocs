@@ -64,11 +64,11 @@ velog를 고른 경우의 순서입니다. 다른 플랫폼을 골랐다면 같�
 
 1. 브라우저에서 `https://velog.io`를 엽니다. 오른쪽 위의 **로그인**을 누릅니다.
 
-   ![velog 첫 화면 오른쪽 위의 로그인 버튼]()
+   ![velog 첫 화면 오른쪽 위의 로그인 버튼](./img/01-velog-login-button.png)
 
 2. 로그인 창에서 GitHub 아이콘을 누릅니다. GitHub에 로그인되어 있으면 권한을 묻는 화면이 나옵니다. 승인하면 velog로 돌아옵니다. 처음이면 프로필 이름과 아이디를 정하는 화면이 나옵니다. 아이디는 블로그 주소 `velog.io/@아이디`에 들어가므로 GitHub 아이디와 같게 맞춥니다.
 
-   ![이메일 입력란과 GitHub, Google, Facebook 아이콘이 있는 로그인 창]()
+   ![이메일 입력란과 GitHub, Google, Facebook 아이콘이 있는 로그인 창](./img/01-velog-login-modal.png)
 
 3. 로그인하면 오른쪽 위에 **새 글 작성** 버튼이 생깁니다. 누릅니다.
 
@@ -300,25 +300,25 @@ GitHub 공식 문서가 밝힌 표시 조건은 네 가지입니다.
 
 **고정(pin)**은 프로필에서 README 바로 아래에 대표 저장소를 골라 놓는 기능입니다. 고정하지 않으면 GitHub가 고른 저장소가 「Popular repositories」로 보입니다. 저장소와 gist를 합쳐 6개까지 고정할 수 있습니다.
 
-1. 오른쪽 위 프로필 사진을 누르고 **Your profile**을 고릅니다.
+1. 오른쪽 위 프로필 사진을 누르고 **Profile**을 고릅니다.
 
-   ![프로필 사진 메뉴의 Your profile]()
+   ![프로필 사진 메뉴의 Profile](./img/01-github-profile-menu.png)
 
 2. 「Popular repositories」 또는 「Pinned」 구역의 오른쪽 위에서 **Customize your pins**를 누릅니다.
 
-   ![Popular repositories 구역 오른쪽 위의 Customize your pins]()
+   ![Popular repositories 구역 오른쪽 위의 Customize your pins](./img/01-github-customize-pins.png)
 
-3. 목록에서 고정할 저장소를 체크합니다. 저장소가 많으면 **Filter repositories and gists** 칸에 이름을 적어 찾습니다.
+3. 목록에서 고정할 저장소를 체크합니다. 저장소가 많으면 **Filter repositories** 칸에 이름을 적어 찾습니다.
 
-   ![고정할 저장소를 체크하는 창]()
+   ![고정할 저장소를 체크하는 창](./img/01-github-pin-select.png)
 
 4. **Save pins**를 누릅니다.
 
-   ![Save pins 버튼]()
+   ![Save pins 버튼](./img/01-github-save-pins.png)
 
 5. 고정된 카드의 오른쪽 위 손잡이 아이콘을 끌어 순서를 바꿉니다. 가장 보여 주고 싶은 저장소를 맨 앞에 둡니다.
 
-   ![고정된 저장소 카드와 오른쪽 위의 손잡이 아이콘]()
+   ![고정된 저장소 카드와 오른쪽 위의 손잡이 아이콘](./img/01-github-pinned-cards.png)
 
 고정하는 순서는 게임 저장소, 학습노트 저장소 순입니다. 「잿빛 탑」 저장소는 만들면 바로 고정합니다. 오늘은 이전 과정에서 만든 게임 저장소와 학습노트 저장소를 고정합니다.
 
@@ -507,7 +507,7 @@ Notion 포트폴리오
 
 1. GitHub에서 공개 저장소 `devlog`를 **Add README**를 켠 채로 만듭니다.
 
-   ![devlog 저장소를 Public, Add README로 만드는 화면]()
+   ![devlog 저장소를 Public, Add README로 만드는 화면](./img/01-devlog-new-repo.png)
 
 2. 저장소를 클론하고 아래 구조로 폴더와 파일을 만듭니다.
 
@@ -544,7 +544,7 @@ Notion 포트폴리오
 
 6. 커밋하고 푸시합니다. 브라우저에서 저장소를 열어 README의 링크를 눌렀을 때 글이 열리는지 확인합니다.
 
-   ![GitHub에서 본 devlog 저장소의 README 글 목록]()
+   ![GitHub에서 본 devlog 저장소의 README 글 목록](./img/01-devlog-readme.png)
 
 7. `devlog` 저장소를 프로필에 고정하고, 프로필 README의 블로그와 포트폴리오 줄에 이 저장소 주소와 `portfolio.md` 주소를 넣습니다.
 

@@ -303,33 +303,33 @@
 
 3. GitHub에서 게임 저장소의 첫 화면을 열고, 파일 목록 오른쪽의 **Releases**를 누른다.
 
-   ![저장소 첫 화면에서 파일 목록 오른쪽의 Releases 위치]()
+   ![저장소 첫 화면에서 파일 목록 오른쪽의 Releases 위치](./img/04-repo-releases.png)
 
-4. 화면 위쪽의 **Draft a new release**를 누른다.
+4. 릴리스가 없는 저장소에서는 화면 가운데의 **Create a new release**를, 이미 있는 저장소에서는 화면 위쪽의 **Draft a new release**를 누른다.
 
-   ![Releases 화면의 Draft a new release 버튼]()
+   ![Releases 화면의 Create a new release 버튼](./img/04-create-release.png)
 
-5. **Choose a tag** 드롭다운을 열고 `v1.0`을 입력한 뒤 **Create new tag**를 누른다.
+5. **Tag: Select tag** 드롭다운을 열고 `v1.0`을 입력한 뒤 **Create new tag**를 누른다. 뜨는 창에서 **Create**를 누른다.
 
-   ![Choose a tag 드롭다운에 v1.0을 입력하고 Create new tag를 누르는 모습]()
+   ![Tag 드롭다운에 v1.0을 입력하고 Create new tag를 누르는 모습](./img/04-release-tag.png)
 
 6. **Target** 드롭다운에서 최종 빌드를 만든 브랜치를 고른다.
 
 7. **Release title** 칸에 제목을 적는다. 예: `잿빛 탑 v1.0`
 
-8. **Describe this release** 칸에 설명을 적는다. 실행 방법, 조작법, 알려진 문제를 짧게 적는다.
+8. **Release notes** 아래의 **Describe this release** 칸에 설명을 적는다. 실행 방법, 조작법, 알려진 문제를 짧게 적는다.
 
-   ![Release title과 Describe this release 칸을 채운 모습]()
+   ![Release title과 Describe this release 칸을 채운 모습](./img/04-release-notes.png)
 
 9. 설명 칸 아래의 파일 첨부 상자에 압축 파일을 끌어다 놓는다. 올라가는 막대가 끝까지 찰 때까지 기다린다.
 
-   ![파일 첨부 상자에 빌드 압축 파일이 올라간 모습]()
+   ![파일 첨부 상자에 빌드 압축 파일이 올라간 모습](./img/04-release-attach.png)
 
-10. **This is a pre-release**는 체크하지 않는다. 마무리 단계의 점검용 빌드처럼 완성 전의 빌드를 올릴 때만 체크한다.
+10. **Release label**은 **None** 그대로 두고 **Pre-release**는 고르지 않는다. 마무리 단계의 점검용 빌드처럼 완성 전의 빌드를 올릴 때만 고른다.
 
 11. **Publish release**를 누른다. 나중에 이어서 쓰려면 **Save draft**를 누른다.
 
-    ![Publish release 버튼과 Save draft 버튼]()
+    ![Publish release 버튼과 Save draft 버튼](./img/04-release-publish.png)
 
 12. 게시된 릴리스 화면에서 압축 파일을 내려받아, 받은 파일로 04-8의 점검을 한 번 더 한다.
 
