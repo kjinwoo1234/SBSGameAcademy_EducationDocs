@@ -1162,7 +1162,7 @@ spawn: (4, 0)
 
 실제로는 `struct`를 직접 만들 일보다 Unity가 만든 `struct`를 쓸 일이 훨씬 많습니다. 그래서 "이 타입이 `struct`인가"를 알아보는 것이 중요합니다. Visual Studio에서 타입 이름 위에 마우스를 올리면 설명 창의 첫 단어로 알 수 있습니다. 이 장의 `Vec2` 위에 올리면 `struct Vec2`, Unity 프로젝트에서 `Vector3` 위에 올리면 `struct UnityEngine.Vector3`가 보입니다. `struct`라면 프로퍼티에서 꺼낸 값은 복사본이라는 것을 떠올리면 됩니다.
 
-벡터의 길이와 방향을 구하는 계산은 알고리즘 과정 Chapter 08에서 이 `Vec2`와 같은 모양의 `struct`로 이어 갑니다.
+벡터의 길이와 방향을 구하는 계산은 알고리즘 과정 Chapter 07에서 이 `Vec2`와 같은 모양의 `struct`로 이어 갑니다.
 
 ## 연습문제
 

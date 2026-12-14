@@ -5,6 +5,9 @@
 - 약수를 √n까지만 검사해 구하고, 검사 횟수가 얼마나 줄어드는지 설명할 수 있다.
 - 유클리드 호제법으로 최대공약수를 구하고, 그 값으로 최소공배수를 계산할 수 있다.
 - 10진수와 2진수를 서로 바꾸는 메서드를 직접 만들고 `Convert`로 결과를 확인할 수 있다.
+- 되풀이되는 패턴을 배열 하나에 적어 두고 `i % 길이`로 몇 번째 칸인지 읽을 수 있다.
+- 올림 나눗셈을 정수 계산만으로 쓰고, `int` 범위를 넘는 곱과 합을 `long`으로 계산할 수 있다.
+- 돌려도 되는 물건의 크기를 긴 변과 짧은 변으로 정리해 비교할 수 있다.
 
 ## 본문
 
@@ -497,7 +500,326 @@ class Program
 - `value * 2` 뒤에 글자가 `'1'`일 때만 1을 더합니다. 표의 한 줄이 반복 한 번입니다.
 - `Convert.ToInt32(t, 2)`의 `2`도 "이 문자열은 2진수"라는 뜻입니다.
 
+### 04-9 나머지로 되풀이되는 패턴 읽기
+
+보스가 "베기, 베기, 찌르기, 방어"를 차례로 쓰고, 끝나면 처음으로 돌아가 같은 순서를 되풀이합니다. 100번째 턴에 보스가 무엇을 하는지 알려면 패턴을 100칸짜리 배열로 늘려 적어야 할까요? 그럴 필요가 없습니다. 패턴은 4칸만 적어 두고, 턴 번호를 4로 나눈 **나머지**를 칸 번호로 쓰면 됩니다.
+
+어떤 수를 4로 나눈 나머지는 0, 1, 2, 3 넷뿐이고, 수가 1씩 커지면 나머지도 0, 1, 2, 3, 0, 1, 2, 3으로 돕니다. 길이가 4인 배열의 칸 번호도 0부터 3까지이므로 나머지가 그대로 칸 번호가 됩니다.
+
+| 턴 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 턴 `% 4` | 0 | 1 | 2 | 3 | 0 | 1 | 2 | 3 | 0 | 1 |
+| 행동 | 베기 | 베기 | 찌르기 | 방어 | 베기 | 베기 | 찌르기 | 방어 | 베기 | 베기 |
+
+아래를 실행해 표와 같은 순서로 행동이 나오는지 확인해 보세요.
+
+```csharp
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        string[] pattern = { "베기", "베기", "찌르기", "방어" };
+
+        for (int turn = 0; turn < 10; turn++)
+        {
+            int index = turn % pattern.Length;
+            Console.WriteLine($"{turn}턴: {index}번 칸 {pattern[index]}");
+        }
+    }
+}
+```
+
+**예상 출력**
+
+```text
+0턴: 0번 칸 베기
+1턴: 1번 칸 베기
+2턴: 2번 칸 찌르기
+3턴: 3번 칸 방어
+4턴: 0번 칸 베기
+5턴: 1번 칸 베기
+6턴: 2번 칸 찌르기
+7턴: 3번 칸 방어
+8턴: 0번 칸 베기
+9턴: 1번 칸 베기
+```
+
+**코드 해석**
+- `turn % pattern.Length`는 언제나 `0` 이상 `pattern.Length` 미만입니다. 그래서 `turn`이 아무리 커져도 배열 범위를 벗어나지 않습니다.
+- 4를 직접 적지 않고 `pattern.Length`로 나눴습니다. 패턴에 행동을 하나 더 넣어도 이 줄은 고칠 필요가 없습니다.
+- 턴을 1부터 센다면 1턴이 0번 칸이어야 하므로 `(turn - 1) % pattern.Length`로 씁니다. 0부터 세는지 1부터 세는지를 먼저 정하고 식을 씁니다.
+
+패턴이 여러 개이고 길이가 서로 달라도 방법은 같습니다. 패턴마다 **자기 길이**로 나눈 나머지를 쓰면 됩니다. 보스가 위나 아래로 10번 공격한 기록이 있습니다. 자동 방패 A는 "위, 아래"를, 자동 방패 B는 "위, 위, 아래"를 되풀이해 막습니다. 방패가 막는 방향과 공격 방향이 같으면 막은 것입니다.
+
+| 공격 번호 `i` | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 공격 | 위 | 아래 | 아래 | 위 | 위 | 아래 | 위 | 위 | 아래 | 아래 |
+| 방패 A, `i % 2`번 칸 | 위 | 아래 | 위 | 아래 | 위 | 아래 | 위 | 아래 | 위 | 아래 |
+| 방패 B, `i % 3`번 칸 | 위 | 위 | 아래 | 위 | 위 | 아래 | 위 | 위 | 아래 | 위 |
+
+아래를 실행해 표에서 공격과 같은 칸을 센 수가 그대로 나오는지 확인해 보세요. 배열을 메서드에 넘기는 방법은 C# Chapter 08-10에서 배웠습니다.
+
+```csharp
+using System;
+
+class Program
+{
+    static int CountBlocks(string[] shield, string[] attacks)
+    {
+        int blocks = 0;
+
+        for (int i = 0; i < attacks.Length; i++)
+        {
+            if (shield[i % shield.Length] == attacks[i])
+            {
+                blocks++;
+            }
+        }
+        return blocks;
+    }
+
+    static void Main()
+    {
+        string[] attacks = { "위", "아래", "아래", "위", "위", "아래", "위", "위", "아래", "아래" };
+        string[] shieldA = { "위", "아래" };
+        string[] shieldB = { "위", "위", "아래" };
+
+        Console.WriteLine($"방패 A가 막은 횟수: {CountBlocks(shieldA, attacks)}");
+        Console.WriteLine($"방패 B가 막은 횟수: {CountBlocks(shieldB, attacks)}");
+    }
+}
+```
+
+**예상 출력**
+
+```text
+방패 A가 막은 횟수: 6
+방패 B가 막은 횟수: 8
+```
+
+**코드 해석**
+- `for`는 공격 기록의 길이만큼 돕니다. 기록은 `attacks[i]`로 그대로 읽고, 방패만 `shield[i % shield.Length]`로 돌려 읽습니다.
+- `CountBlocks`는 방패의 길이를 `shield.Length`로 알아냅니다. 그래서 길이가 2인 방패 A와 길이가 3인 방패 B를 같은 메서드로 셉니다.
+- 방패 A는 0, 1, 4, 5, 6, 9번 공격을 막아 6번이고, 방패 B는 1번과 9번만 놓쳐 8번입니다.
+
+### 04-10 올림 나눗셈
+
+가방 한 쪽에 아이템이 12칸 들어갑니다. 아이템이 25개이면 가방은 몇 쪽이 필요할까요? `25 / 12`는 정수 나눗셈이라 `2`입니다. 하지만 2쪽에는 24개만 들어가고 1개가 남으므로 3쪽이 필요합니다. 이렇게 "나누어 떨어지지 않으면 하나 더"가 필요한 계산을 **올림 나눗셈**이라고 합니다. 몬스터를 몇 번 때려야 쓰러지는지, 병사 37명을 4명씩 태우면 수레가 몇 대 필요한지도 같은 계산입니다.
+
+나머지가 있는지 `if`로 물어 1을 더해도 되지만, 식 하나로 쓰는 방법이 있습니다. 나누는 수를 `b`라고 할 때 나누기 전에 `b - 1`을 먼저 더합니다.
+
+```text
+올림 나눗셈 = (a + b - 1) / b
+```
+
+`b - 1`은 "하나만 더 있으면 한 묶음이 되는 양"입니다. `a`가 나누어 떨어지는 수이면 `b - 1`을 더해도 다음 묶음에 못 미쳐 몫이 그대로입니다. `a`에 남는 것이 하나라도 있으면 `b - 1`을 더한 순간 다음 묶음을 채워 몫이 1 커집니다.
+
+| 아이템 `a` | `a / 12` | 남는 아이템 | `a + 11` | `(a + 11) / 12` |
+|---|---|---|---|---|
+| 24 | 2 | 0 | 35 | 2 |
+| 25 | 2 | 1 | 36 | 3 |
+| 35 | 2 | 11 | 46 | 3 |
+| 36 | 3 | 0 | 47 | 3 |
+| 37 | 3 | 1 | 48 | 4 |
+
+아래를 실행해 표의 마지막 칸과 같은 값이 나오는지 확인해 보세요.
+
+```csharp
+using System;
+
+class Program
+{
+    static int CeilDiv(int a, int b)
+    {
+        return (a + b - 1) / b;
+    }
+
+    static void Main()
+    {
+        int[] counts = { 24, 25, 35, 36, 37 };
+
+        foreach (int count in counts)
+        {
+            Console.WriteLine($"아이템 {count}개: 버림 {count / 12}쪽, 올림 {CeilDiv(count, 12)}쪽");
+        }
+
+        Console.WriteLine($"체력 100, 공격력 30: {CeilDiv(100, 30)}번");
+        Console.WriteLine($"체력 90, 공격력 30: {CeilDiv(90, 30)}번");
+    }
+}
+```
+
+**예상 출력**
+
+```text
+아이템 24개: 버림 2쪽, 올림 2쪽
+아이템 25개: 버림 2쪽, 올림 3쪽
+아이템 35개: 버림 2쪽, 올림 3쪽
+아이템 36개: 버림 3쪽, 올림 3쪽
+아이템 37개: 버림 3쪽, 올림 4쪽
+체력 100, 공격력 30: 4번
+체력 90, 공격력 30: 3번
+```
+
+**코드 해석**
+- `CeilDiv(25, 12)`는 `(25 + 11) / 12`, 곧 `36 / 12`로 3입니다. `CeilDiv(24, 12)`는 `35 / 12`로 2입니다.
+- 체력 100인 몬스터는 30씩 세 번 때려도 10이 남으므로 4번, 체력 90이면 딱 3번입니다.
+- 이 식은 `a`가 0 이상이고 `b`가 1 이상일 때 맞습니다. 개수나 횟수를 셀 때 쓰는 식입니다.
+- C# Chapter 04-16의 `Math.Ceiling`으로도 올림을 할 수 있지만, 그러려면 정수를 실수로 바꿔 나눠야 합니다. 정수끼리만 계산하면 실수 오차를 걱정할 일이 없습니다.
+
+### 04-11 `int` 범위를 넘을 때 `long`
+
+`int`가 담을 수 있는 가장 큰 값은 2,147,483,647, 약 21억입니다. 이 값을 넘으면 오류 없이 엉뚱한 수로 바뀐다는 것을 C# Chapter 04-15에서 **오버플로**로 배웠습니다. 값 하나하나는 작아도 **곱하거나 여러 번 더하면** 21억을 쉽게 넘습니다. 가로 5만 칸, 세로 5만 칸인 맵의 칸 수는 25억입니다.
+
+이럴 때는 약 922경까지 담는 `long`을 씁니다. `long`은 C# Chapter 02-5에서 배웠습니다. 그런데 결과를 `long` 변수에 받는 것만으로는 부족합니다. `int`와 `int`를 곱하면 곱셈 자체가 `int`로 계산되어, `long` 변수에 담기기 전에 이미 값이 틀어집니다. 곱하기 전에 한쪽을 `(long)`으로 바꿔야 곱셈이 `long`으로 계산됩니다. `(long)`처럼 괄호 안에 자료형을 적어 바꾸는 캐스트는 C# Chapter 04-13에서 배웠습니다.
+
+아래를 실행해 세 줄 가운데 마지막 줄만 25억이 나오는지 확인해 보세요.
+
+```csharp
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int width = 50000;
+        int height = 50000;
+
+        int wrong = width * height;
+        long stillWrong = width * height;
+        long right = (long)width * height;
+
+        Console.WriteLine($"int에 담기: {wrong}");
+        Console.WriteLine($"long에 담기만 하기: {stillWrong}");
+        Console.WriteLine($"곱하기 전에 long으로: {right}");
+    }
+}
+```
+
+**예상 출력**
+
+```text
+int에 담기: -1794967296
+long에 담기만 하기: -1794967296
+곱하기 전에 long으로: 2500000000
+```
+
+**코드 해석**
+- `width * height`는 두 쪽이 모두 `int`라서 `int`로 계산됩니다. 25억은 `int`에 담기지 않아 `-1794967296`이 됩니다.
+- `long stillWrong = width * height`는 이미 틀어진 `int` 값을 `long` 변수에 옮겨 담을 뿐입니다.
+- `(long)width * height`는 `width`를 먼저 `long`으로 바꿉니다. 한쪽이 `long`이면 곱셈이 `long`으로 계산되어 25억이 그대로 나옵니다.
+
+여러 번 더할 때도 같습니다. 합계를 담는 변수를 처음부터 `long`으로 만듭니다. 매일 3,000만 골드를 100일 동안 모으면 30억입니다. 04-4의 `i * i <= n`도 `n`이 21억에 가까우면 `i * i`가 넘칩니다. 아래를 실행해 `int`로 계산한 줄만 음수가 되는지 확인해 보세요.
+
+```csharp
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int intTotal = 0;
+        long longTotal = 0;
+
+        for (int day = 1; day <= 100; day++)
+        {
+            intTotal += 30000000;
+            longTotal += 30000000;
+        }
+
+        Console.WriteLine($"int 합계: {intTotal}");
+        Console.WriteLine($"long 합계: {longTotal}");
+
+        int i = 46341;
+        Console.WriteLine($"i * i: {i * i}");
+        Console.WriteLine($"(long)i * i: {(long)i * i}");
+    }
+}
+```
+
+**예상 출력**
+
+```text
+int 합계: -1294967296
+long 합계: 3000000000
+i * i: -2147479015
+(long)i * i: 2147488281
+```
+
+**코드 해석**
+- `intTotal`은 72일째에 21억을 넘어 음수로 바뀌고, 100일 뒤에는 `-1294967296`이 됩니다. `longTotal`은 30억을 그대로 담습니다.
+- 46341을 두 번 곱하면 2,147,488,281로 `int`의 최댓값을 넘습니다. 그래서 `i * i`는 음수가 됩니다.
+- 04-4의 반복 조건을 `i * i <= n`으로 두면, 음수가 된 `i * i`가 `n`보다 작아 멈춰야 할 곳에서 반복이 멈추지 않습니다. `(long)i * i <= n`으로 쓰면 `n`이 `int`의 최댓값이어도 안전합니다.
+
+코드를 쓰기 전에 값이 가장 클 때를 어림해 봅니다. 두 수의 곱, 넓이, 긴 시간 동안의 합계처럼 21억을 넘을 수 있는 값은 변수, 계산, 메서드의 반환형을 모두 `long`으로 맞춥니다.
+
+### 04-12 돌려도 되는 물건은 긴 변과 짧은 변으로 정리하기
+
+방패 보관함의 칸은 가로 8, 세로 5입니다. 가로 3, 세로 7인 방패는 그대로는 세로가 넘치지만, 눕히면 가로 7, 세로 3이 되어 들어갑니다. 물건을 돌려도 된다면 "가로"와 "세로"라는 이름은 의미가 없습니다. 돌려도 바뀌지 않는 것은 **긴 변**과 **짧은 변**입니다.
+
+그래서 비교하기 전에 두 값을 긴 변과 짧은 변으로 정리합니다. 긴 변은 `Math.Max(가로, 세로)`, 짧은 변은 `Math.Min(가로, 세로)`입니다. 방패의 긴 변이 칸의 긴 변 이하이고 짧은 변이 칸의 짧은 변 이하이면 들어갑니다. 반대로 방패의 긴 변이 칸의 긴 변보다 길면 어느 쪽으로 돌려도 들어가지 않습니다. `Math.Max`와 `Math.Min`은 C# Chapter 04-16에서 배웠습니다.
+
+| 방패 | 긴 변 | 짧은 변 | 가로 8, 세로 5 칸에 |
+|---|---|---|---|
+| 3 x 7 | 7 | 3 | 들어감 |
+| 6 x 4 | 6 | 4 | 들어감 |
+| 9 x 2 | 9 | 2 | 긴 변이 넘침 |
+| 5 x 5 | 5 | 5 | 들어감 |
+
+방패 여러 개의 크기는 한 줄이 방패 하나인 2차원 배열에 담습니다. 아래를 실행해 표와 같은 판정이 나오는지 확인해 보세요.
+
+```csharp
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int[,] shields = { { 3, 7 }, { 6, 4 }, { 9, 2 }, { 5, 5 } };
+        int slotLong = 8;
+        int slotShort = 5;
+        int longest = 0;
+
+        for (int i = 0; i < shields.GetLength(0); i++)
+        {
+            int big = Math.Max(shields[i, 0], shields[i, 1]);
+            int small = Math.Min(shields[i, 0], shields[i, 1]);
+            bool fits = big <= slotLong && small <= slotShort;
+
+            Console.WriteLine($"{shields[i, 0]} x {shields[i, 1]}: 긴 변 {big}, 짧은 변 {small}, 들어감 {fits}");
+            longest = Math.Max(longest, big);
+        }
+
+        Console.WriteLine($"가장 긴 변: {longest}");
+    }
+}
+```
+
+**예상 출력**
+
+```text
+3 x 7: 긴 변 7, 짧은 변 3, 들어감 True
+6 x 4: 긴 변 6, 짧은 변 4, 들어감 True
+9 x 2: 긴 변 9, 짧은 변 2, 들어감 False
+5 x 5: 긴 변 5, 짧은 변 5, 들어감 True
+가장 긴 변: 9
+```
+
+**코드 해석**
+- `shields.GetLength(0)`은 줄 수, 곧 방패의 개수 4입니다. `shields[i, 0]`이 `i`번 방패의 가로, `shields[i, 1]`이 세로입니다.
+- `big`과 `small`로 정리하고 나면 3 x 7 방패와 7 x 3 방패가 같은 값이 됩니다. 그래서 돌린 경우를 따로 검사하지 않습니다.
+- `longest = Math.Max(longest, big)`은 지금까지의 최댓값과 이번 값을 견주어 큰 쪽을 남깁니다. Chapter 01-6의 최댓값 찾기를 `if` 없이 한 줄로 쓴 것입니다.
+- 모든 방패가 들어가는 칸을 새로 만든다면 칸의 긴 변은 9 이상이어야 한다는 것을 `longest`가 알려 줍니다.
+
 > **Unity에서는** `%`를 그대로 씁니다. `Time.frameCount % 60 == 0`처럼 "60프레임마다 한 번" 같은 규칙을 만들고, 체스판 무늬 바닥을 `(x + y) % 2`로 칠합니다. 2진수는 Unity의 **LayerMask**에서 만납니다. Inspector에서 여러 레이어를 체크하면, 레이어마다 2진수 한 자리를 켜고 끈 정수 하나로 저장됩니다. 최대공약수·최소공배수 메서드는 Unity에 따로 없어서 이 장처럼 직접 만들어 씁니다.
+
+### 04-13 프로그래머스에서 풀어 보기
+
+- [최소직사각형](https://school.programmers.co.kr/learn/courses/30/lessons/86491): 04-12처럼 물건마다 긴 변과 짧은 변으로 정리하고 `Math.Max`로 최댓값을 남깁니다.
+- [모의고사](https://school.programmers.co.kr/learn/courses/30/lessons/42840): 04-9처럼 길이가 다른 패턴을 `i % 길이`로 읽어 맞은 수를 셉니다.
+- [카펫](https://school.programmers.co.kr/learn/courses/30/lessons/42842): 04-4처럼 전체 칸 수의 약수 짝을 하나씩 꺼내 조건에 맞는 가로와 세로를 찾습니다.
 
 ## 연습문제
 
@@ -671,6 +993,129 @@ Convert: 1100, 10010
 ```
 
 `Lcm`은 04-6처럼 `a / Gcd(a, b) * b` 순서로 계산합니다. 마지막 줄은 `ToBinary`의 결과를 `Convert.ToString`과 비교하기 위한 출력입니다.
+
+</details>
+
+### 4. 타일 48장으로 만드는 직사각형
+
+정사각형 타일 48장을 남김없이 써서 직사각형 바닥을 깝니다. 가로가 세로보다 길거나 같은 모든 경우를 세로가 짧은 것부터 출력하고, 둘레가 가장 짧은 경우를 마지막에 출력하세요. 04-4처럼 `i * i <= n`까지만 검사하면 약수 `i`가 세로, 짝 `n / i`가 가로입니다. 둘레는 `(가로 + 세로) * 2`입니다.
+
+```text
+48 x 1 둘레 98
+24 x 2 둘레 52
+16 x 3 둘레 38
+12 x 4 둘레 32
+8 x 6 둘레 28
+둘레가 가장 짧은 바닥: 8 x 6
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int n = 48;
+        int bestWidth = n;
+        int bestHeight = 1;
+
+        for (int i = 1; i * i <= n; i++)
+        {
+            if (n % i != 0)
+            {
+                continue;
+            }
+
+            int height = i;
+            int width = n / i;
+            int around = (width + height) * 2;
+            Console.WriteLine($"{width} x {height} 둘레 {around}");
+
+            if (around < (bestWidth + bestHeight) * 2)
+            {
+                bestWidth = width;
+                bestHeight = height;
+            }
+        }
+
+        Console.WriteLine($"둘레가 가장 짧은 바닥: {bestWidth} x {bestHeight}");
+    }
+}
+```
+
+`i`가 √n 이하이므로 `i`는 언제나 짝 `n / i`보다 작거나 같습니다. 그래서 `i`를 세로로, `n / i`를 가로로 두면 가로가 세로보다 길거나 같은 경우만 한 번씩 나옵니다. 약수 짝을 꺼낼 때마다 둘레를 계산해 지금까지의 가장 짧은 둘레와 견줍니다.
+
+</details>
+
+### 5. 가장 많이 막은 방패
+
+보스가 `위, 아래, 아래, 위, 위, 아래, 위, 아래` 순서로 8번 공격했습니다. 방패 A는 `위, 아래`, 방패 B는 `위, 위, 아래`, 방패 C는 `아래, 위`를 되풀이해 막습니다. 04-9의 `CountBlocks`로 방패마다 막은 횟수를 출력하고, 가장 많이 막은 방패의 이름을 모두 출력하세요. 횟수가 같은 방패가 여럿이면 A, B, C 순서로 모두 나와야 합니다.
+
+```text
+방패 A: 6
+방패 B: 6
+방패 C: 2
+가장 많이 막은 방패: A B
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+class Program
+{
+    static int CountBlocks(string[] shield, string[] attacks)
+    {
+        int blocks = 0;
+
+        for (int i = 0; i < attacks.Length; i++)
+        {
+            if (shield[i % shield.Length] == attacks[i])
+            {
+                blocks++;
+            }
+        }
+        return blocks;
+    }
+
+    static void Main()
+    {
+        string[] attacks = { "위", "아래", "아래", "위", "위", "아래", "위", "아래" };
+        string[] shieldA = { "위", "아래" };
+        string[] shieldB = { "위", "위", "아래" };
+        string[] shieldC = { "아래", "위" };
+
+        string[] names = { "A", "B", "C" };
+        int[] scores = new int[3];
+        scores[0] = CountBlocks(shieldA, attacks);
+        scores[1] = CountBlocks(shieldB, attacks);
+        scores[2] = CountBlocks(shieldC, attacks);
+
+        int best = 0;
+        for (int i = 0; i < scores.Length; i++)
+        {
+            Console.WriteLine($"방패 {names[i]}: {scores[i]}");
+            best = Math.Max(best, scores[i]);
+        }
+
+        Console.Write("가장 많이 막은 방패:");
+        for (int i = 0; i < scores.Length; i++)
+        {
+            if (scores[i] == best)
+            {
+                Console.Write(" " + names[i]);
+            }
+        }
+        Console.WriteLine();
+    }
+}
+```
+
+최댓값을 먼저 구한 다음, 배열을 처음부터 다시 돌며 점수가 최댓값과 **같은** 칸을 모두 출력합니다. 최댓값을 구하면서 이름 하나만 기억해 두면 점수가 같은 방패를 놓칩니다.
 
 </details>
 

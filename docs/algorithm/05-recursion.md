@@ -1,10 +1,12 @@
-# Chapter 05 재귀: 팩토리얼과 피보나치
+# Chapter 05 재귀
 
 ## 학습 목표
 - 메서드가 자기 자신을 부르는 재귀 메서드를 종료 조건과 함께 만들 수 있다.
 - 재귀 호출이 쌓였다가 돌아오는 순서를 표로 추적할 수 있다.
 - 팩토리얼과 피보나치를 재귀로 구현하고, 피보나치의 중복 계산을 호출 횟수로 확인할 수 있다.
 - 배열에 결과를 기억해 중복 계산을 없애고, StackOverflow가 나는 상황을 설명할 수 있다.
+- 갈래가 둘 이상인 재귀로 가능한 모든 경우를 만들고, 조건에 맞는 경우를 셀 수 있다.
+- 경우를 순서대로 세다가 찾는 것이 나오면 남은 갈래를 보지 않고 멈출 수 있다.
 
 ## 본문
 
@@ -428,6 +430,307 @@ Repeated 19285 times:
 
 > **Unity에서는** Hierarchy 창의 오브젝트가 부모 아래 자식, 그 아래 또 자식으로 이어집니다. "이름이 `Hand`인 자식을 깊이와 상관없이 찾기"는 `transform.childCount`와 `transform.GetChild(i)`로 자식마다 같은 메서드를 다시 부르는 재귀로 만듭니다. 재귀 안에서 `Debug.Log`를 찍으며 따라가면 이 장의 들여쓰기 출력과 같은 모양을 볼 수 있습니다.
 
+### 05-9 갈래마다 다른 선택을 하는 재귀
+
+05-5의 `Fib`는 자기 자신을 두 번 불렀습니다. 두 번 부르는 재귀에는 쓸모가 하나 더 있습니다. 두 호출에 **서로 다른 선택**을 하나씩 맡기면, 재귀가 끝까지 내려가는 길 하나하나가 선택을 이어 붙인 **경우** 하나가 됩니다. 그래서 가능한 경우를 빠짐없이 만들 수 있습니다.
+
+강화 주문서가 힘, 민첩, 행운 세 장 있습니다. 주문서마다 "쓴다"와 "안 쓴다" 둘 중 하나를 고릅니다. 쓸 수 있는 조합을 전부 나열하려면 어떻게 해야 할까요? 주문서가 세 장으로 정해져 있다면 `for`를 세 겹으로 쓸 수 있지만, 열 장이 되면 열 겹을 써야 합니다. 재귀는 "몇 번째 주문서를 정할 차례인지"를 매개변수로 들고 다니므로 장수가 바뀌어도 코드가 그대로입니다.
+
+규칙은 이렇습니다. `index`번째 주문서를 **쓰기로 하고** 다음 주문서로 넘어가는 호출 하나, **안 쓰기로 하고** 다음 주문서로 넘어가는 호출 하나를 차례로 부릅니다. `index`가 주문서 수와 같아지면 모든 주문서를 정한 것이므로 그때까지 고른 것을 출력합니다. 아래를 실행해 조합이 몇 개 나오는지 세어 보세요.
+
+```csharp
+using System;
+
+class Program
+{
+    static string[] scrolls = { "힘", "민첩", "행운" };
+
+    static void Choose(int index, string picked)
+    {
+        if (index == scrolls.Length)
+        {
+            Console.WriteLine($"쓴 주문서:{picked}");
+            return;
+        }
+
+        Choose(index + 1, picked + " " + scrolls[index]);
+        Choose(index + 1, picked);
+    }
+
+    static void Main()
+    {
+        Choose(0, "");
+    }
+}
+```
+
+**예상 출력**
+
+```text
+쓴 주문서: 힘 민첩 행운
+쓴 주문서: 힘 민첩
+쓴 주문서: 힘 행운
+쓴 주문서: 힘
+쓴 주문서: 민첩 행운
+쓴 주문서: 민첩
+쓴 주문서: 행운
+쓴 주문서:
+```
+
+**코드 해석**
+- `index`는 지금 정할 주문서의 번호이고, `picked`는 여기까지 오면서 쓰기로 한 주문서 이름을 이어 붙인 문자열입니다.
+- 첫 번째 재귀 호출은 `picked` 뒤에 이름을 붙여서 넘기고, 두 번째 재귀 호출은 `picked`를 그대로 넘깁니다. 두 호출의 차이는 이것 하나입니다.
+- 종료 조건 `index == scrolls.Length`에 닿을 때마다 한 줄이 찍힙니다. 한 줄이 경우 하나입니다. 마지막 줄은 아무것도 안 쓴 경우입니다.
+
+호출이 갈라지는 모습을 그리면 아래와 같습니다. 왼쪽 가지가 "쓴다", 오른쪽 가지가 "안 쓴다"이고, 맨 아래 여덟 칸이 출력된 여덟 줄입니다.
+
+```text
+                       Choose(0)
+              ┌───────────┴───────────┐
+           힘 쓴다                 힘 안 쓴다
+        ┌─────┴─────┐           ┌─────┴─────┐
+    민첩 쓴다   민첩 안 쓴다   민첩 쓴다   민첩 안 쓴다
+     ┌──┴──┐     ┌──┴──┐     ┌──┴──┐     ┌──┴──┐
+    행운   -    행운   -    행운   -    행운   -
+```
+
+첫 번째 재귀 호출이 **완전히 끝난 뒤에** 두 번째 재귀 호출이 시작됩니다. 그래서 출력의 위 네 줄은 모두 힘을 쓴 경우이고, 아래 네 줄은 모두 힘을 안 쓴 경우입니다.
+
+`picked`를 되돌리는 코드가 없는데도 "안 쓴다" 쪽에 앞 갈래의 이름이 섞이지 않습니다. C# Chapter 08-9에서 본 대로 인자는 값이 복사되어 넘어가고, `picked + " " + scrolls[index]`는 새 문자열을 만들어 넘길 뿐 지금 호출의 `picked`를 바꾸지 않기 때문입니다. 첫 번째 호출이 끝나고 돌아왔을 때 이 호출의 `picked`는 처음 그대로입니다.
+
+경우의 수는 주문서가 한 장 늘 때마다 두 배가 됩니다.
+
+| 주문서 수 | 경우의 수 |
+|---|---|
+| 3 | 8 |
+| 10 | 1,024 |
+| 20 | 1,048,576 |
+| 30 | 1,073,741,824 |
+
+모든 경우를 만드는 방법은 빠뜨리는 것이 없어 믿을 수 있지만, 고를 것이 30개쯤 되면 10억 가지를 넘습니다. 고를 것이 스무 개 안팎일 때까지 쓰는 방법입니다.
+
+### 05-10 조건에 맞는 경우 세기
+
+모든 경우를 출력하는 대신 **조건에 맞는 경우가 몇 개인지** 알고 싶을 때가 많습니다. 상점에 가격이 3, 5, 2, 7, 4, 1골드인 물건이 하나씩 있고, 가진 돈은 10골드입니다. 돈을 남기지 않고 딱 맞게 쓰는 방법은 몇 가지일까요?
+
+물건마다 "산다"와 "안 산다" 두 갈래로 내려가는 것은 05-9와 같습니다. 달라지는 것은 두 가지입니다.
+
+- 고른 이름 대신 **지금까지 쓴 돈** `sum`을 들고 내려갑니다.
+- 끝에 닿으면 출력하는 대신 조건에 맞으면 1, 아니면 0을 돌려줍니다. 중간 호출은 두 갈래가 돌려준 수를 더해 돌려줍니다.
+
+`Sum(n)`이 `n + Sum(n - 1)`로 아래에서 올라온 값을 더했듯이, 여기서는 "산 쪽에서 찾은 개수 + 안 산 쪽에서 찾은 개수"가 올라옵니다. 아래를 실행해 방법이 몇 가지인지 확인해 보세요.
+
+```csharp
+using System;
+
+class Program
+{
+    static int CountWays(int[] prices, int target, int index, int sum)
+    {
+        if (index == prices.Length)
+        {
+            if (sum == target)
+            {
+                return 1;
+            }
+            return 0;
+        }
+
+        int buy = CountWays(prices, target, index + 1, sum + prices[index]);
+        int skip = CountWays(prices, target, index + 1, sum);
+        return buy + skip;
+    }
+
+    static void Main()
+    {
+        int[] prices = { 3, 5, 2, 7, 4, 1 };
+
+        Console.WriteLine($"10골드를 딱 맞게 쓰는 방법: {CountWays(prices, 10, 0, 0)}가지");
+        Console.WriteLine($"22골드를 딱 맞게 쓰는 방법: {CountWays(prices, 22, 0, 0)}가지");
+        Console.WriteLine($"30골드를 딱 맞게 쓰는 방법: {CountWays(prices, 30, 0, 0)}가지");
+    }
+}
+```
+
+**예상 출력**
+
+```text
+10골드를 딱 맞게 쓰는 방법: 5가지
+22골드를 딱 맞게 쓰는 방법: 1가지
+30골드를 딱 맞게 쓰는 방법: 0가지
+```
+
+**코드 해석**
+- 매개변수 네 개 가운데 `prices`와 `target`은 내려가는 동안 바뀌지 않는 문제 자체이고, `index`와 `sum`이 "지금 어디까지 정했고 그 결과가 얼마인지"입니다. 재귀를 만들 때는 이 두 종류를 먼저 정합니다.
+- `Main`에서는 `CountWays(prices, 10, 0, 0)`처럼 "0번 물건부터, 쓴 돈 0에서" 시작합니다.
+- 끝에 닿은 호출은 경우 하나를 뜻하므로 1 또는 0만 돌려줍니다. 물건이 6개이므로 끝에 닿는 호출은 64번이고, 그 가운데 1을 돌려준 것이 5번입니다.
+- 10골드가 되는 다섯 가지는 `3+5+2`, `3+7`, `3+2+4+1`, `5+4+1`, `2+7+1`입니다. 22골드는 전부 사는 한 가지뿐이고, 전부 사도 22골드이므로 30골드는 0가지입니다.
+
+두 갈래가 꼭 "고른다/안 고른다"일 필요는 없습니다. "더한다/뺀다", "왼쪽으로 간다/오른쪽으로 간다"처럼 차례마다 둘 중 하나를 정하는 문제는 모두 같은 틀입니다. 두 재귀 호출에 넘기는 값만 달라집니다.
+
+### 05-11 갈래가 여럿일 때
+
+차례마다 고를 수 있는 것이 셋 이상이면 재귀 호출을 그만큼 늘려 적는 대신 **반복문 안에서** 재귀 호출을 합니다. 반복문이 한 바퀴 돌 때마다 갈래가 하나 생깁니다.
+
+격투 게임에 버튼이 `D`(대시), `J`(점프), `K`(킥) 세 개 있고, 버튼을 한 개 이상 차례로 눌러 만드는 입력을 콤보라고 합시다. 길이가 2 이하인 콤보를 전부 만들어 번호를 붙여 봅니다. 번호는 사전에 실리는 순서대로 붙입니다. 사전에서는 앞 글자가 같으면 짧은 것이 먼저 나오므로 `D` 다음이 `DD`, `DJ`, `DK`이고 그다음이 `J`입니다.
+
+이 순서는 재귀가 내려가는 순서와 똑같습니다. 지금까지 만든 콤보를 **먼저 세고**, 그 뒤에 버튼을 하나씩 더 붙인 콤보로 내려가면 됩니다. 번호는 05-6처럼 `static` 필드 `count`로 셉니다. 아래를 실행해 순서를 확인해 보세요.
+
+```csharp
+using System;
+
+class Program
+{
+    static string buttons = "DJK";
+    static int count = 0;
+
+    static void MakeCombos(string current, int maxLength)
+    {
+        if (current.Length > 0)
+        {
+            count++;
+            Console.WriteLine($"{count}번: {current}");
+        }
+
+        if (current.Length == maxLength)
+        {
+            return;
+        }
+
+        foreach (char b in buttons)
+        {
+            MakeCombos(current + b, maxLength);
+        }
+    }
+
+    static void Main()
+    {
+        MakeCombos("", 2);
+    }
+}
+```
+
+**예상 출력**
+
+```text
+1번: D
+2번: DD
+3번: DJ
+4번: DK
+5번: J
+6번: JD
+7번: JJ
+8번: JK
+9번: K
+10번: KD
+11번: KJ
+12번: KK
+```
+
+**코드 해석**
+- `foreach (char b in buttons)`는 C# Chapter 07-13에서 본 대로 문자열의 글자를 하나씩 꺼냅니다. `current + b`는 지금 콤보 뒤에 버튼 하나를 붙인 새 문자열입니다.
+- 처음 호출의 `current`는 빈 문자열 `""`입니다. 버튼을 하나도 안 누른 것은 콤보가 아니므로 `current.Length > 0`일 때만 셉니다.
+- 종료 조건은 `current.Length == maxLength`입니다. 길이가 다 찼으면 더 붙이지 않고 돌아갑니다.
+- `D`를 센 다음 반복문이 `DD`, `DJ`, `DK`로 내려갔다가 모두 돌아온 뒤에야 처음 호출의 반복문이 다음 글자 `J`로 넘어갑니다. `buttons`에 글자를 사전 순서로 적어 두었기 때문에 만들어지는 순서가 곧 사전 순서입니다.
+
+"세는 줄"을 재귀 호출보다 **앞에** 두었다는 점이 중요합니다. 세는 줄을 반복문 뒤로 옮기면 `DD`, `DJ`, `DK`가 먼저 번호를 받고 `D`가 4번이 됩니다. 재귀에서는 같은 줄이라도 재귀 호출의 앞에 있느냐 뒤에 있느냐에 따라 실행 순서가 달라집니다. 05-3에서 "시작" 줄과 "돌려줌" 줄의 순서가 달랐던 것과 같은 이유입니다.
+
+갈래가 셋이면 경우의 수는 더 빨리 늘어납니다. 길이가 정확히 `n`인 콤보는 3을 `n`번 곱한 만큼 있습니다. 길이 5 이하를 모두 합치면 `3 + 9 + 27 + 81 + 243 = 363`개입니다.
+
+### 05-12 찾으면 멈추기
+
+"콤보 `DKJ`는 사전 순서로 몇 번째인가"를 알고 싶다면 363개를 전부 만들 필요가 없습니다. 순서대로 세어 가다가 `DKJ`가 나오는 순간의 `count`가 답이고, 그 뒤의 콤보는 볼 이유가 없습니다.
+
+반복문이라면 `break` 한 번으로 멈춥니다. 재귀에서는 멈추기가 조금 더 까다롭습니다. `DKJ`를 찾은 호출이 `return`해도, 그 호출을 부르고 **기다리던 바깥 호출들**은 자기 반복문을 계속 돌리기 때문입니다. 찾았다는 사실을 바깥 호출에 차례로 전해야 합니다.
+
+방법은 반환값을 쓰는 것입니다. 메서드가 `bool`을 돌려주게 하고, 찾았으면 `true`를 돌려줍니다. 재귀 호출이 `true`를 돌려주면 받은 쪽도 남은 갈래를 보지 않고 곧바로 `true`를 돌려줍니다. 이렇게 `true`가 호출 스택을 타고 맨 위까지 올라갑니다. 아래를 실행해 콤보마다 몇 번째인지 확인해 보세요.
+
+```csharp
+using System;
+
+class Program
+{
+    static string buttons = "DJK";
+    static int count = 0;
+
+    static bool Find(string current, string target, int maxLength)
+    {
+        if (current.Length > 0)
+        {
+            count++;
+            if (current == target)
+            {
+                return true;
+            }
+        }
+
+        if (current.Length == maxLength)
+        {
+            return false;
+        }
+
+        foreach (char b in buttons)
+        {
+            if (Find(current + b, target, maxLength))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static void Main()
+    {
+        string[] targets = { "DD", "DKJ", "K", "KKKKK", "DJX" };
+
+        foreach (string target in targets)
+        {
+            count = 0;
+            bool found = Find("", target, 5);
+
+            if (found)
+            {
+                Console.WriteLine($"{target}: {count}번");
+            }
+            else
+            {
+                Console.WriteLine($"{target}: 없음, {count}개를 모두 확인함");
+            }
+        }
+    }
+}
+```
+
+**예상 출력**
+
+```text
+DD: 2번
+DKJ: 96번
+K: 243번
+KKKKK: 363번
+DJX: 없음, 363개를 모두 확인함
+```
+
+**코드 해석**
+- `count++` 바로 다음에 `current == target`을 검사합니다. 같으면 지금의 `count`가 그 콤보의 번호이므로 더 내려가지 않고 `true`를 돌려줍니다.
+- `if (Find(current + b, target, maxLength)) return true;`가 멈춤을 위로 전하는 줄입니다. 안쪽에서 찾았다면 반복문의 남은 글자를 보지 않습니다.
+- 맨 아래 `return false;`는 이 호출 아래의 모든 갈래를 보았는데 없었다는 뜻입니다. 이때는 부른 쪽의 반복문이 다음 글자로 넘어갑니다.
+- `DD`는 콤보를 2개만 만들고 끝났습니다. 맨 마지막 콤보인 `KKKKK`와 목록에 없는 `DJX`는 363개를 모두 만들었습니다.
+
+`K`가 243번인 이유는 손으로도 확인할 수 있습니다. `D`로 시작하는 콤보는 `D` 하나와 그 뒤에 버튼을 1개에서 4개 더 붙인 것들이므로 `1 + 3 + 9 + 27 + 81 = 121`개입니다. `J`로 시작하는 콤보도 121개이므로 `K`는 `121 + 121 + 1 = 243`번입니다.
+
+세기와 멈추기는 반환형과 돌려주는 값이 다릅니다.
+
+| 하려는 일 | 반환형 | 끝에서 하는 일 | 중간 호출이 하는 일 |
+|---|---|---|---|
+| 조건에 맞는 경우 세기 | `int` | 맞으면 1, 아니면 0을 돌려줌 | 갈래들이 돌려준 수를 더해 돌려줌 |
+| 찾으면 멈추기 | `bool` | 찾았으면 `true`를 돌려줌 | 한 갈래라도 `true`면 바로 `true`를 돌려줌 |
+
+### 05-13 프로그래머스에서 풀어 보기
+
+- 타겟 넘버: <https://school.programmers.co.kr/learn/courses/30/lessons/43165> 05-10처럼 차례마다 두 갈래로 내려가며 `index`와 지금까지의 합을 매개변수로 넘기고, 끝에서 1이나 0을 돌려주어 셉니다.
+- 모음사전: <https://school.programmers.co.kr/learn/courses/30/lessons/84512> 05-11의 순서대로 단어를 만들면서 세고, 05-12처럼 찾는 단어가 나오면 멈춥니다.
+
 ## 연습문제
 
 ### 1. 거듭제곱
@@ -555,6 +858,120 @@ class Program
 ```
 
 05-7의 `Fib`와 종료 조건만 다릅니다. 측정마다 `memo = new long[n + 1];`로 새 배열을 만듭니다.
+
+</details>
+
+### 4. 발판 건너기
+
+캐릭터가 위치 0에서 출발해 발판 다섯 개를 차례로 밟습니다. 발판에는 `2, 1, 3, 2, 4`가 적혀 있고, 발판을 밟을 때마다 적힌 칸 수만큼 오른쪽(+)이나 왼쪽(-)으로 움직여야 합니다. 다섯 번을 모두 움직인 뒤 위치가 `goal`인 경우의 수를 돌려주는 `static int CountPaths(int[] steps, int goal, int index, int position)`을 05-10처럼 재귀로 만드세요. `goal`이 2, 0, 12, 5일 때를 차례로 출력합니다.
+
+```text
+4
+4
+1
+0
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+class Program
+{
+    static int CountPaths(int[] steps, int goal, int index, int position)
+    {
+        if (index == steps.Length)
+        {
+            if (position == goal)
+            {
+                return 1;
+            }
+            return 0;
+        }
+
+        int right = CountPaths(steps, goal, index + 1, position + steps[index]);
+        int left = CountPaths(steps, goal, index + 1, position - steps[index]);
+        return right + left;
+    }
+
+    static void Main()
+    {
+        int[] steps = { 2, 1, 3, 2, 4 };
+
+        Console.WriteLine(CountPaths(steps, 2, 0, 0));
+        Console.WriteLine(CountPaths(steps, 0, 0, 0));
+        Console.WriteLine(CountPaths(steps, 12, 0, 0));
+        Console.WriteLine(CountPaths(steps, 5, 0, 0));
+    }
+}
+```
+
+05-10과 틀이 같고 두 갈래가 "산다/안 산다"에서 "더한다/뺀다"로 바뀌었습니다. 12는 다섯 번 모두 오른쪽으로 가는 한 가지뿐입니다. 발판 숫자의 합이 12로 짝수이고 한 발판의 방향을 바꾸면 위치가 짝수만큼 달라지므로, 홀수인 5에는 닿을 수 없습니다.
+
+</details>
+
+### 5. 이름 번호 찾기
+
+글자 `가`, `나`, `다`, `라`를 한 개 이상 네 개 이하로 늘어놓아 만든 이름을 사전 순서로 셉니다. `가`가 1번, `가가`가 2번, `가가가`가 3번입니다. 05-12처럼 찾으면 멈추는 재귀로 `가가나`, `나다`, `라라라라`가 각각 몇 번인지 출력하세요.
+
+```text
+가가나: 8번
+나다: 129번
+라라라라: 340번
+```
+
+<details><summary>정답</summary>
+
+```csharp
+using System;
+
+class Program
+{
+    static string letters = "가나다라";
+    static int count = 0;
+
+    static bool Find(string current, string target, int maxLength)
+    {
+        if (current.Length > 0)
+        {
+            count++;
+            if (current == target)
+            {
+                return true;
+            }
+        }
+
+        if (current.Length == maxLength)
+        {
+            return false;
+        }
+
+        foreach (char c in letters)
+        {
+            if (Find(current + c, target, maxLength))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static void Main()
+    {
+        string[] targets = { "가가나", "나다", "라라라라" };
+
+        foreach (string target in targets)
+        {
+            count = 0;
+            Find("", target, 4);
+            Console.WriteLine($"{target}: {count}번");
+        }
+    }
+}
+```
+
+갈래가 넷으로 늘고 최대 길이가 4로 바뀌었을 뿐 05-12와 같습니다. 전체 이름은 `4 + 16 + 64 + 256 = 340`개이고, 마지막 이름인 `라라라라`가 340번입니다. 찾을 때마다 `count = 0;`으로 되돌려야 앞에서 센 수가 섞이지 않습니다.
 
 </details>
 
