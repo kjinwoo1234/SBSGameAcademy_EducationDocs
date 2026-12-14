@@ -34,7 +34,7 @@
 ## 목차
 
 - [Chapter 01 블로그·GitHub 프로필·Notion 만들기](./01-blog-profile-notion.md)
-- [Chapter 02 기획과 범위 정하기](./02-plan-scope.md)
+- [Chapter 02 개발 범위 정하기](./02-plan-scope.md)
 - [Chapter 03 제작과 완성](./03-build-finish.md)
 - [Chapter 04 포트폴리오 정리와 발표](./04-wrapup-presentation.md)
 
