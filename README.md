@@ -42,4 +42,4 @@ Windows 프로그래밍
 
 커리큘럼 · 포트폴리오
 - [언리얼 엔진 + C/C++ 6개월 커리큘럼](./curriculum.md)
-- [포트폴리오](./docs/porfolio/README.md)
+- [포트폴리오](./docs/portfolio/README.md)

@@ -38,7 +38,7 @@
 | 5개월 | 언리얼 Chapter 26\~27, 28\~29, 언리얼 멀티플레이 Chapter 01, 02 |
 | 6개월 | 언리얼 멀티플레이 Chapter 03\~04, 05\~06, 07, 08 |
 
-언리얼 Chapter 30은 주차표 밖의 보충 장이라 넣지 않았습니다. [Git](./docs/git/README.md)과 [포트폴리오](./docs/porfolio/README.md)는 이 주차표에 넣지 않았습니다. 포트폴리오 단계에서는 Pull Request로 코드 리뷰를 진행하므로, 그 전에 Git Chapter 0~3을 마쳐야 합니다.
+언리얼 Chapter 30은 주차표 밖의 보충 장이라 넣지 않았습니다. [Git](./docs/git/README.md)과 [포트폴리오](./docs/portfolio/README.md)는 이 주차표에 넣지 않았습니다. 포트폴리오 단계는 3주를 스프린트 세 개로 나눠 스크럼 방식으로 진행하고, 작업을 GitHub 이슈와 프로젝트 보드로 관리합니다. 그 전에 Git Chapter 0\~3, 6, 15\~17을 마쳐야 합니다.
 
 ---
 
