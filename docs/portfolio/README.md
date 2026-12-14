@@ -34,7 +34,7 @@
 ## 목차
 
 - [Chapter 01 블로그·GitHub 프로필·Notion 만들기](./01-blog-profile-notion.md)
-- [Chapter 02 스크럼으로 3주 진행하기](./02-scrum.md)
+- [Chapter 02 이슈와 보드로 작업 관리하기](./02-task-management.md)
 - [Chapter 03 기획과 범위 정하기](./03-plan-scope.md)
 - [Chapter 04 제작과 완성](./04-build-finish.md)
 - [Chapter 05 포트폴리오 정리와 발표](./05-wrapup-presentation.md)
@@ -46,7 +46,7 @@
 - [ ] 게임 저장소가 GitHub에 공개되어 있고 README가 채워져 있다.
 - [ ] 실행되는 Windows 빌드를 받을 수 있는 링크가 README에 있다.
 - [ ] 플레이 영상 링크가 README에 있다.
-- [ ] 개발 블로그에 주간 개발 기록 3개, 트러블슈팅 글 2개, 회고 1개가 있다.
+- [ ] 개발 블로그에 개발 기록, 트러블슈팅 글 2개, 회고 1개가 있다.
 - [ ] GitHub 프로필 README에 만든 게임과 과목별로 배운 내용이 정리되어 있다.
 - [ ] 게임 저장소가 프로필에 고정되어 있다.
 - [ ] 포트폴리오 사이트(Notion, PPT, GitHub Pages 가운데 하나)의 링크가 프로필 README에 있다.
