@@ -840,7 +840,7 @@ class Program
 
 - [가장 큰 수](https://school.programmers.co.kr/learn/courses/30/lessons/42746): 20-12의 두 가지 순서로 이어 보고 비교하는 람다를 씁니다.
 - [입국심사](https://school.programmers.co.kr/learn/courses/30/lessons/43238): 20-5의 판정 메서드와 20-6의 가장 작은 가능한 값 찾기를 쓰고, 20-7처럼 `long`으로 계산합니다.
-- [징검다리](https://school.programmers.co.kr/learn/courses/30/lessons/43236): 20-8처럼 정렬한 뒤 앞에서부터 세는 판정으로 가장 큰 가능한 값을 찾습니다.
+- [징검다리](https://school.programmers.co.kr/learn/courses/30/lessons/43236): 20-8처럼 정렬한 뒤 앞에서부터 세는 판정으로 가장 큰 가능한 값을 찾습니다. 출발 지점과 도착 지점도 간격을 재는 자리이므로, 마지막으로 남긴 바위에서 도착 지점까지의 거리도 같은 기준으로 검사합니다.
 
 ## 연습문제
 
