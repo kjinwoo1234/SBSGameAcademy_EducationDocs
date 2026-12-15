@@ -388,7 +388,7 @@ class Program
 
 위치는 x와 y 두 값입니다. 스택 한 칸에 두 값을 함께 넣어야 하므로, C# 과정 Chapter 15에서 실수 두 개를 `struct Vec2`로 묶은 것처럼 칸 번호 정수 두 개를 `struct Cell`로 묶어 `Stack<Cell>`에 담습니다.
 
-키 입력 대신 명령 문자열 `"ZRRDRDDZZ"`를 차례로 실행합니다. `R`, `D`, `L`, `U`는 오른쪽, 아래, 왼쪽, 위 이동, `Z`는 되돌리기입니다. 맵과 `IsWalkable`은 Chapter 03의 약속 그대로이고, 플레이어는 `@`가 있는 `(1, 1)`에서 출발합니다. 아래를 실행해 명령마다 위치가 어떻게 바뀌는지 확인해 보세요.
+키 입력 대신 명령 문자열 `"ZRRDRDDZZ"`를 차례로 실행합니다. `R`, `D`, `L`, `U`는 오른쪽, 아래, 왼쪽, 위 이동, `Z`는 되돌리기입니다. 맵과 `IsWalkable`은 Chapter 04의 약속 그대로이고, 플레이어는 `@`가 있는 `(1, 1)`에서 출발합니다. 아래를 실행해 명령마다 위치가 어떻게 바뀌는지 확인해 보세요.
 
 ```csharp
 using System;
@@ -506,7 +506,7 @@ Z: 되돌림 (4, 1)
 ```
 
 **코드 해석**
-- `foreach (char command in "ZRRDRDDZZ")`는 명령 문자열을 한 글자씩 꺼냅니다. 키 입력으로 바꾸려면 이 자리에 Chapter 03의 `Console.ReadKey(true).Key` 루프를 넣으면 됩니다.
+- `foreach (char command in "ZRRDRDDZZ")`는 명령 문자열을 한 글자씩 꺼냅니다. 키 입력으로 바꾸려면 이 자리에 Chapter 04의 `Console.ReadKey(true).Key` 루프를 넣으면 됩니다.
 - `Cell`은 C# Chapter 15의 `struct`입니다. `ToString`을 재정의해 두었으므로 `{player}`처럼 문자열에 넣으면 `(x, y)` 모양으로 찍힙니다.
 - 움직이기 전에 `history.Push(player);`로 지금 위치를 적어 둡니다. `Cell`은 `struct`라서 넣는 순간의 값이 복사되어 저장됩니다. 그 뒤에 `player`를 바꿔도 스택 안의 기록은 변하지 않습니다.
 - 네 번째 명령 `D`는 `(3, 2)`가 벽이라 막혔고, 기록에도 남지 않았습니다. 그래서 되돌리기 두 번이 `(4, 2)`, `(4, 1)`로 정확히 돌아옵니다.
