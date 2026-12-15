@@ -2,3 +2,4 @@
 # 학습 문서 검사. 켜기: git config core.hooksPath .githooks
 powershell -NoProfile -ExecutionPolicy Bypass -File .githooks/check-strikethrough.ps1 || exit 1
 powershell -NoProfile -ExecutionPolicy Bypass -File .githooks/check-lecture.ps1 || exit 1
+powershell -NoProfile -ExecutionPolicy Bypass -File .githooks/check-links.ps1 || exit 1
