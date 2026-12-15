@@ -1,0 +1,10 @@
+# lychee 검사에서 뺄 링크. 한 줄에 정규식 하나.
+
+# 실습용 로컬 서버 주소
+^https?://localhost
+
+# 상대 경로를 설명하려고 일부러 넣은 예시 (docs/markdown/01-markdown-basics.md)
+docs/markdown/day2\.md$
+
+# 자동 접속을 403으로 막는 사이트
+^https://www\.unrealengine\.com/

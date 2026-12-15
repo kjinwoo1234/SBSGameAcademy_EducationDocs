@@ -1,0 +1,40 @@
+# 문서 링크 검사 (lychee)
+# push: 저장소 안 링크와 앵커만 본다. 깨지면 실패한다.
+# 매주 월요일 09:00(KST)과 수동 실행: 외부 웹 링크까지 본다.
+# 검사에서 뺄 링크는 .lycheeignore에 한 줄씩 적는다.
+name: 링크 검사
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'docs/**'
+      - 'README.md'
+      - 'curriculum.md'
+      - '.lycheeignore'
+      - '.github/workflows/links.yml'
+  schedule:
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: 저장소 안 링크
+        if: github.event_name == 'push'
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --include-fragments --no-progress docs README.md curriculum.md
+          fail: true
+          jobSummary: true
+
+      - name: 웹 링크 포함 전체
+        if: github.event_name != 'push'
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --include-fragments --no-progress --max-concurrency 8 docs README.md curriculum.md
+          fail: true
+          jobSummary: true
