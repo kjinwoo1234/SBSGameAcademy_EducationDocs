@@ -5,6 +5,10 @@ Unity Certified Professional: Programmer 시험을 준비하는 연습 문제 60
 
 문항은 Unity가 공개한 [Exam Objectives](https://images.response.unity3d.com/Web/Unity/%5C%7Ba85695db-dc54-44cc-bc6c-893ff2922ee2%7D_Unity_Certified_Professional_Programmer_2021_LTS_Exam_Objectives_document.pdf)의 6개 영역, 세부 항목 24개에 맞춰 새로 만든 것입니다. 실제 시험 문항이 아닙니다.
 
+## 무료 모의고사
+
+- [Open Exam Prep: Unity Certified Professional Programmer](https://open-exam-prep.com/practice/unity-certified-professional-programmer): 웹에서 바로 풀어 볼 수 있는 무료 모의고사 사이트입니다.
+
 ## 권장 대상
 
 - [유니티 2D](../unity2d/README.md), [유니티 3D](../unity3d/README.md) 과정을 마치고 자격증 시험을 준비하는 학습자
