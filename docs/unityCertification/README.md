@@ -7,6 +7,8 @@ Unity 자격증 시험을 준비하는 연습 문제입니다. 자격증 등급(
 
 등급마다 폴더가 있고, 모의고사 한 회분이 마크다운 파일 하나입니다. 파일 이름은 만든 날짜입니다.
 
+[퀴즈 페이지](https://kjinwoo1234.github.io/SBSGameAcademy_EducationDocs/unityCertification/)에서 문제집을 골라 풀면 자동으로 채점하고 문항마다 정답과 해설을 보여 줍니다. 퀴즈 페이지는 아래 표의 링크에서 문제집 목록을 읽으므로, 새 문제집을 추가하면 표에 한 줄을 넣습니다.
+
 | 등급 | 시험 | 만든 날짜 | 문항 수 | 문서 |
 |---|---|---|---|---|
 | Professional | Unity Certified Professional: Programmer | 2026-12-21 | 60 | [professional/2026-12-21.md](./professional/2026-12-21.md) |
