@@ -35,7 +35,7 @@ Windows 프로그래밍
 - [유니티 3D](./docs/unity3d/README.md)
 - [유니티 데이터베이스](./docs/unityDatabase/README.md)
 - [유니티 멀티플레이](./docs/unityMultiplayer/README.md)
-- [Unity Certified Professional: Programmer 문제집](./docs/unityCertification/README.md)
+- [Unity 자격증 문제집](./docs/unityCertification/README.md)
 
 게임 엔진: 언리얼
 - [언리얼 엔진](./docs/unrealEngine/README.md)

@@ -1,9 +1,17 @@
-# Unity Certified Professional: Programmer 문제집
+# Unity 자격증 문제집
 
-Unity Certified Professional: Programmer 시험을 준비하는 연습 문제 60문항입니다.
+Unity 자격증 시험을 준비하는 연습 문제입니다. 자격증 등급(User, Associate, Professional)별로 문제집을 나눕니다.
 실제 시험이 영어로 출제되므로 문제, 보기, 해설을 모두 영어로 적었습니다.
 
-문항은 Unity가 공개한 [Exam Objectives](https://images.response.unity3d.com/Web/Unity/%5C%7Ba85695db-dc54-44cc-bc6c-893ff2922ee2%7D_Unity_Certified_Professional_Programmer_2021_LTS_Exam_Objectives_document.pdf)의 6개 영역, 세부 항목 24개에 맞춰 새로 만든 것입니다. 실제 시험 문항이 아닙니다.
+## 문제집 목록
+
+등급마다 폴더가 있고, 모의고사 한 회분이 마크다운 파일 하나입니다. 파일 이름은 만든 날짜입니다.
+
+| 등급 | 시험 | 만든 날짜 | 문항 수 | 문서 |
+|---|---|---|---|---|
+| Professional | Unity Certified Professional: Programmer | 2026-12-21 | 60 | [professional/2026-12-21.md](./professional/2026-12-21.md) |
+
+Professional 문항은 Unity가 공개한 [Exam Objectives](https://images.response.unity3d.com/Web/Unity/%5C%7Ba85695db-dc54-44cc-bc6c-893ff2922ee2%7D_Unity_Certified_Professional_Programmer_2021_LTS_Exam_Objectives_document.pdf)의 6개 영역, 세부 항목 24개에 맞춰 새로 만든 것입니다. 실제 시험 문항이 아닙니다.
 
 ## 무료 모의고사
 
@@ -19,20 +27,9 @@ Unity Certified Professional: Programmer 시험을 준비하는 연습 문제 60
 - 상황을 설명하는 지문, 굵은 글씨의 질문, 보기 A~D로 이루어진 4지선다입니다. 정답은 하나입니다.
 - 가장 좋은 방법, 가장 성능이 좋은 방법을 고르는 문제가 많습니다. 틀린 보기도 동작은 하는 경우가 있으므로 지문의 요구 사항을 끝까지 읽습니다.
 - 기준 버전은 Unity 2021 LTS입니다. 문제에 따로 적혀 있지 않으면 Built-in Render Pipeline을 씁니다.
-- 각 파일의 앞쪽에 문제가, 뒤쪽 `Answers and Explanations`에 정답표와 해설이 있습니다. 문제를 모두 푼 다음 채점합니다.
+- 파일 앞쪽에 영역 순서대로 문제가, 뒤쪽 `Answers and Explanations`에 정답표와 해설이 있습니다. 문제를 모두 푼 다음 채점합니다.
 
-## 목차
-
-| 영역 | 문항 | 문서 |
-|---|---|---|
-| 1. Programming core interactions | 1~12 | [Domain 1](./01-programming-core-interactions.md) |
-| 2. Working in the art pipeline | 13~24 | [Domain 2](./02-working-in-the-art-pipeline.md) |
-| 3. Developing application systems | 25~34 | [Domain 3](./03-developing-application-systems.md) |
-| 4. Optimizing for performance and platforms | 35~44 | [Domain 4](./04-optimizing-for-performance-and-platforms.md) |
-| 5. Engaging in professional software development teams | 45~52 | [Domain 5](./05-professional-software-development-teams.md) |
-| 6. Common C# programming constructs | 53~60 | [Domain 6](./06-common-csharp-programming-constructs.md) |
-
-## 세부 항목
+## Professional: Programmer 세부 항목
 
 1. Programming core interactions
    - 1.1 MonoBehaviour와 ScriptableObject
