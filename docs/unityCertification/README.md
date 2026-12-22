@@ -12,6 +12,7 @@ Unity 자격증 시험을 준비하는 연습 문제입니다. 자격증 등급(
 | 등급 | 시험 | 만든 날짜 | 문항 수 | 문서 |
 |---|---|---|---|---|
 | Professional | Unity Certified Professional: Programmer | 2026-12-21 | 60 | [professional/2026-12-21.md](./professional/2026-12-21.md) |
+| Professional | Unity Certified Professional: Programmer | 2026-12-22 | 60 | [professional/2026-12-22.md](./professional/2026-12-22.md) |
 
 Professional 문항은 Unity가 공개한 [Exam Objectives](https://images.response.unity3d.com/Web/Unity/%5C%7Ba85695db-dc54-44cc-bc6c-893ff2922ee2%7D_Unity_Certified_Professional_Programmer_2021_LTS_Exam_Objectives_document.pdf)의 6개 영역, 세부 항목 24개에 맞춰 새로 만든 것입니다. 실제 시험 문항이 아닙니다.
 
