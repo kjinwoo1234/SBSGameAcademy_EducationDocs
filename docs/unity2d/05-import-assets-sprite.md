@@ -19,30 +19,30 @@
 | 무료, 재배포 금지 | 내 게임에 넣어 쓰는 것은 되지만, 에셋 파일 자체를 다른 사람에게 나눠 주면 안 된다 |
 | 크레딧 표기 조건 | 쓸 수 있지만 게임이나 문서에 만든 사람을 적어야 한다 |
 
-이 과정에서 쓰는 에셋은 아래와 같습니다. 재배포 금지 에셋은 강사가 나눠 줄 수 없으므로 각자 에셋 판매 사이트인 itch.io에서 이름으로 검색해 무료로 받습니다. 나머지는 강사가 묶어서 나눠 줍니다.
+이 과정에서 쓰는 에셋은 아래와 같습니다. 모두 다시 나눠 줘도 되는 것만 골랐으므로 강사가 묶어서 나눠 줍니다. 완성본 저장소의 `Assets/ThirdParty`에도 같은 파일이 들어 있습니다.
 
-| 용도 | 에셋 이름 | 만든 사람 | 조건 | 받는 방법 |
-|---|---|---|---|---|
-| 플레이어 기사 | Fantasy Knight | aamatniekss | 무료, 재배포 금지 | 각자 itch.io에서 받기 |
-| 보스 | Undead Executioner | Kronovi- | 무료, 재배포 금지 | 각자 itch.io에서 받기 |
-| 해골 병사 등 몬스터 | Monsters Creatures Fantasy 1, 2 | LuizMelo | CC0 | 강사 배포 |
-| 성채 배경·타일·마법사 | GothicVania Church Pack | ansimuz | CC0 | 강사 배포 |
-| 함정 | Animated Traps | Stealthix | CC0 | 강사 배포 |
-| 한글 글꼴 | Galmuri | 이민서 | OFL(무료, 함께 배포 가능) | 강사 배포 |
+| 용도 | 에셋 이름 | 만든 사람 | 조건 |
+|---|---|---|---|
+| 플레이어 기사 | BastionKnight | 이 과정을 위해 제작 | 자유롭게 사용 |
+| 보스 | HollowWarden | 이 과정을 위해 제작 | 자유롭게 사용 |
+| 해골 병사 등 몬스터 | Monsters Creatures Fantasy 1, 2 | LuizMelo | CC0 |
+| 성채 배경·타일·마법사 | GothicVania Church Pack | ansimuz | CC0 |
+| 함정 | Animated Traps | Stealthix | CC0 |
+| 한글 글꼴 | Galmuri | 이민서 | OFL(무료, 함께 배포 가능) |
 
-> 재배포 금지 에셋은 포트폴리오를 공개 저장소에 올릴 때 함께 올리면 안 됩니다. 올리면 라이선스 조건을 어기게 됩니다.
+> 내 게임을 만들 때는 재배포 금지 에셋을 쓸 일도 많습니다. 그런 에셋은 포트폴리오를 공개 저장소에 올릴 때 함께 올리면 안 됩니다. 올리면 라이선스 조건을 어기게 됩니다.
 
 ### 05-2 ThirdParty 폴더에 원본 넣기
 
 남이 만든 에셋은 내가 만든 것과 섞이지 않게 `Assets/ThirdParty` 폴더에 모읍니다. 그리고 **원본 파일은 고치지 않습니다.** 원본을 고쳐 두면 나중에 에셋을 다시 받았을 때 고친 내용이 사라지고, 어디를 바꿨는지도 알기 어렵습니다.
 
 1. Project 창의 `Assets`에 `ThirdParty` 폴더를 만든다.
-2. 받은 Fantasy Knight 압축 파일을 풀어 나온 폴더 이름을 `FreeKnight_v1`로 맞춘다.
-3. Windows 파일 탐색기에서 `FreeKnight_v1` 폴더를 Unity의 Project 창 `ThirdParty` 폴더 위로 끌어다 놓는다.
+2. 받은 압축 파일을 풀어 `BastionKnight` 폴더를 찾는다.
+3. Windows 파일 탐색기에서 `BastionKnight` 폴더를 Unity의 Project 창 `ThirdParty` 폴더 위로 끌어다 놓는다.
 
 Unity는 폴더에 들어온 파일을 자기가 쓸 수 있는 형태로 바꿔 둡니다. 이 과정을 **임포트**(Import)라고 합니다. 파일이 많으면 진행 막대가 잠시 나타납니다.
 
-`FreeKnight_v1/Colour1/NoOutline/120x80_PNGSheets` 폴더를 열면 `_Idle`, `_Run`, `_Attack` 같은 그림 파일이 있습니다. 하나를 눌러 보면 가로로 긴 그림에 기사가 여러 번 그려져 있습니다. 동작 하나의 프레임들을 한 장에 이어 붙인 이런 그림을 **스프라이트 시트**라고 합니다.
+`BastionKnight` 폴더를 열면 `_Idle`, `_Run`, `_AttackNoMovement` 같은 그림 파일이 있습니다. 하나를 눌러 보면 가로로 긴 그림에 기사가 여러 번 그려져 있습니다. 동작 하나의 프레임들을 한 장에 이어 붙인 이런 그림을 **스프라이트 시트**라고 합니다.
 
 ### 05-3 임포트 설정
 
@@ -62,7 +62,7 @@ Unity는 폴더에 들어온 파일을 자기가 쓸 수 있는 형태로 바꿔
 
 폴더 안의 그림을 한꺼번에 바꾸면 편합니다.
 
-1. `120x80_PNGSheets` 폴더에서 첫 번째 그림을 누르고 `Shift`를 누른 채 마지막 그림을 눌러 모두 고른다.
+1. `BastionKnight` 폴더에서 첫 번째 그림을 누르고 `Shift`를 누른 채 마지막 그림을 눌러 모두 고른다.
 2. Inspector에서 Pixels Per Unit을 `16`, Filter Mode를 `Point (no filter)`, Compression을 `None`으로 바꾼다.
 3. 오른쪽 아래의 **Apply**를 누른다.
 
@@ -106,8 +106,8 @@ Unity는 폴더에 들어온 파일을 자기가 쓸 수 있는 형태로 바꿔
 
 ### 05-6 따라하기 — 기사 가져오기
 
-1. `Assets/ThirdParty/FreeKnight_v1`에 기사 에셋을 넣는다.
-2. `120x80_PNGSheets` 폴더의 그림을 모두 골라 PPU 16, Point, 압축 None으로 설정한다.
+1. `Assets/ThirdParty/BastionKnight`에 기사 에셋을 넣는다.
+2. `BastionKnight` 폴더의 그림을 모두 골라 PPU 16, Point, 압축 None으로 설정한다.
 3. `_Idle`, `_Run`, `_Jump`, `_Fall`을 120×80 크기, Bottom Center 피벗으로 자른다.
 4. `Visual`의 스프라이트를 `_Idle_0`으로 바꾸고 기사가 바닥 위에 서게 위치를 맞춘다.
 5. Game 탭에서 기사가 또렷한 픽셀로 보이는지 확인하고 씬을 저장한다.

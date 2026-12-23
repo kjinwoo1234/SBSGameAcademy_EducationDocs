@@ -282,7 +282,7 @@ namespace Bastion.UI
 
 Canvas Group의 **Interactable**과 **Blocks Raycasts**는 끕니다. 켜 두면 투명한 상태에서도 화면 전체를 덮는 판이 되어, 이 아래에 그려지는 버튼(Chapter 31, 33)의 클릭을 가로챌 수 있습니다.
 
-![사망 화면: 쓰러진 기사 위로 어두운 바탕과 붉은 YOU DIED 문구가 서서히 나타나는 모습](./img/29-you-died.png)
+![사망 화면: 어두운 바탕과 붉은 YOU DIED 문구가 서서히 나타나는 모습](./img/29-you-died.png)
 
 ### 29-8 따라하기 — 한글 폰트와 게임 흐름
 

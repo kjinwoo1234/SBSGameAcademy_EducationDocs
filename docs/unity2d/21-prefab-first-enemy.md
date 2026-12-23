@@ -356,7 +356,7 @@ namespace Bastion.Enemy
 
 ### 21-7 해골 프리팹 만들기
 
-1. 빈 오브젝트 `Skeleton`을 만들고 Layer를 `Enemy`로 둔다. 자식 `Visual`에 해골 그림(Order in Layer 5)을 넣는다.
+1. 빈 오브젝트 `Skeleton`을 만들고 Layer를 `Enemy`로 둔다. 자식 `Visual`에 해골 그림(Order in Layer 5)을 넣는다. 이 그림은 해골 둘레에 빈 자리가 넓으므로, 발이 `Skeleton`의 원점에 오도록 `Visual`의 위치를 옮긴다. 완성본은 (-0.44, -3.06)이다.
 2. `Assets/_Bastion`에 `Animations/Skeleton` 폴더를 만든다. Hierarchy에서 부모 `Skeleton`을 고르고 **Window > Animation > Animation** 창의 **Create** 버튼으로 이 폴더에 `Skeleton_Idle` 클립을 만든다. Chapter 15-2처럼 `Skeleton`이라는 Animator Controller가 함께 생기고, `Skeleton`에 Animator가 붙어 그 컨트롤러가 연결된다.
 3. Hierarchy에서 자식 `Visual`을 고르고 Idle 그림의 프레임을 모두 Animation 창의 시간 영역으로 끌어다 놓는다. 창 왼쪽에 `Visual :`로 시작하는 줄이 생겨야 해골 그림이 바뀐다.
 4. 클립 이름 칸의 **Create New Clip...**으로 `Skeleton_Walk`, `Skeleton_Attack`, `Skeleton_Block`(Shield 그림), `Skeleton_Hurt`(Take Hit 그림), `Skeleton_Death` 클립을 만들고 3번처럼 `Visual`을 고른 채 프레임을 넣는다.

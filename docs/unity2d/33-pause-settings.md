@@ -323,8 +323,8 @@ namespace Bastion.UI
 |---|---|---|
 | `PauseMenu` | stretch | PauseMenu. 켜 둔다 |
 | └ `Panel` | stretch | Image, 반투명 검정. 게임 화면을 어둡게 덮는다 |
-| 　└ `Box` | 가운데, 520×460 | 테두리 있는 상자, 제목 "일시정지", 버튼 세 개 |
-| └ `SettingsPanel` | 가운데, 760×480 | SettingsPanel, 슬라이더 두 개, 닫기 버튼 |
+| 　└ `Box` | 가운데, 520×500 | 테두리 있는 상자, 제목 "일시정지", 버튼 세 개 |
+| └ `SettingsPanel` | 가운데, 760×580 | SettingsPanel, 슬라이더 두 개, 닫기 버튼 |
 
 `PauseMenu`의 칸을 채웁니다. Pause Action에 `BastionControls/Gameplay/Pause`, Player Input에 기사, Title Scene에 `Title`을 적습니다. 설정 창은 일시정지 메뉴의 `Panel` **밖**에 두어서, 설정 창이 열려도 어두운 바탕은 그대로 남습니다.
 

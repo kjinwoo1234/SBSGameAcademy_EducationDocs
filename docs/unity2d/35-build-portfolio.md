@@ -84,11 +84,9 @@ Chapter 05에서 확인한 에셋 조건을 지킬 차례입니다. **크레딧 
 Bastion — 크레딧
 
 그림
-- 기사: Fantasy Knight — aamatniekss
-- 보스: Undead Executioner — Kronovi-
+- 기사, 보스: Bastion 과정 제공
 - 몬스터: Monsters Creatures Fantasy 1, 2 — LuizMelo (CC0)
 - 성채 배경·타일·마법사·수호령: GothicVania Church Pack — ansimuz (CC0)
-- 다리·환경 추가 그림: Gothicvania Bridge Expansion Pack 1 — ansimuz (CC0)
 - 함정: Animated Traps — Stealthix (CC0)
 - 회복 물약: 직접 제작
 
@@ -99,31 +97,27 @@ Bastion — 크레딧
 - 효과음·배경음: 이 게임을 위해 제작
 ```
 
-크레딧에는 **실제로 쓴 에셋만** 적습니다. `Gothicvania Bridge Expansion Pack 1`은 Chapter 05의 에셋 표에 없는, 완성본 레벨에만 쓰인 그림입니다. 자기 레벨에 쓰지 않았다면 그 줄은 뺍니다.
+크레딧에는 **실제로 쓴 에셋만** 적습니다. 따로 구해 쓴 그림이나 소리가 있으면 그 줄을 더하고, 쓰지 않은 에셋의 줄은 뺍니다.
 
 **OFL 폰트**는 함께 받은 `LICENSE.txt`를 지우지 않고 프로젝트에 남겨 둡니다(Chapter 29). 빌드한 게임 폴더에도 라이선스 문서를 함께 넣으면 가장 확실합니다.
 
 ### 35-6 재배포 금지 에셋을 저장소에서 빼기
 
-포트폴리오를 공개 저장소(GitHub 등)에 올리면 누구나 파일을 받을 수 있습니다. **재배포 금지** 에셋(Fantasy Knight, Undead Executioner)을 그대로 올리면 라이선스를 어기게 됩니다.
+포트폴리오를 공개 저장소(GitHub 등)에 올리면 누구나 파일을 받을 수 있습니다. 이 과정에서 나눠 준 에셋은 함께 올려도 됩니다. 하지만 레벨을 꾸미려고 따로 받은 에셋에 **재배포 금지** 조건이 있다면, 그대로 올리는 것만으로 라이선스를 어기게 됩니다.
 
-Unity는 `Assets` 폴더 안의 파일과 폴더마다 이름 끝에 `.meta`가 붙은 파일을 하나씩 만듭니다. **`.meta` 파일**은 그 에셋의 임포트 설정을 담은 파일입니다. Project 창에는 보이지 않지만 탐색기에서는 `FreeKnight_v1` 폴더 옆에 `FreeKnight_v1.meta`가 있습니다. `.meta` 파일 안에는 **GUID**도 들어 있습니다. GUID는 Unity가 에셋마다 붙이는 고유 번호입니다. 프리팹과 애니메이션 클립은 에셋을 이름이 아니라 이 GUID로 찾습니다. 그래서 폴더를 뺄 때는 그 폴더의 `.meta` 파일도 함께 빼야 합니다.
+Unity는 `Assets` 폴더 안의 파일과 폴더마다 이름 끝에 `.meta`가 붙은 파일을 하나씩 만듭니다. **`.meta` 파일**은 그 에셋의 임포트 설정을 담은 파일입니다. Project 창에는 보이지 않지만 탐색기에서는 폴더 옆에 `폴더 이름.meta`가 있습니다. `.meta` 파일 안에는 **GUID**도 들어 있습니다. GUID는 Unity가 에셋마다 붙이는 고유 번호입니다. 프리팹과 애니메이션 클립은 에셋을 이름이 아니라 이 GUID로 찾습니다. 그래서 폴더를 뺄 때는 그 폴더의 `.meta` 파일도 함께 빼야 합니다.
 
-프로젝트의 [`.gitignore`](../git/02-solo-sourcetree.md#ch2-3) 맨 아래에 두 폴더와 `.meta` 파일을 추가합니다.
+예를 들어 `ThirdParty/PaidCastle`이라는 재배포 금지 에셋을 썼다면, 프로젝트의 [`.gitignore`](../git/02-solo-sourcetree.md#ch2-3) 맨 아래에 폴더와 `.meta` 파일을 추가합니다.
 
 ```gitignore
-# Project: redistribution-restricted assets (download via README links)
-/[Aa]ssets/ThirdParty/FreeKnight_v1/
-/[Aa]ssets/ThirdParty/FreeKnight_v1.meta
-/[Aa]ssets/ThirdParty/Undead executioner puppet/
-/[Aa]ssets/ThirdParty/Undead executioner puppet.meta
+/[Aa]ssets/ThirdParty/PaidCastle/
+/[Aa]ssets/ThirdParty/PaidCastle.meta
 ```
 
 주의할 점이 두 가지 있습니다.
 
-1. 이미 두 폴더를 커밋했다면 `.gitignore`만으로는 빠지지 않습니다. SourceTree에서 두 폴더의 파일을 **추적 중지**하고 커밋합니다. 과거 커밋에는 파일이 남으므로, 공개 저장소를 만들기 전에 `.gitignore`부터 정리하세요.
-
-2. 그림을 빼면 저장소를 받은 사람의 프로젝트에서는 기사와 보스가 보이지 않습니다. README에 "에셋 이름과 만든 사람을 적고, 각자 받아 어느 폴더에 넣으면 된다"고 안내합니다. `.meta` 파일도 함께 빠지므로, 받은 사람이 넣으면 GUID가 새로 만들어져 애니메이션 연결이 끊어질 수 있다는 점도 적어 둡니다. 완성본은 프리팹과 애니메이션이 참조하는 `.meta`의 GUID를 맞추는 방법을 개발 문서에 정리해 두었습니다.
+1. 이미 폴더를 커밋했다면 `.gitignore`만으로는 빠지지 않습니다. SourceTree에서 그 폴더의 파일을 **추적 중지**하고 커밋합니다. 과거 커밋에는 파일이 남으므로, 공개 저장소를 만들기 전에 `.gitignore`부터 정리하세요.
+2. 그림을 빼면 저장소를 받은 사람의 프로젝트에서는 그 그림이 보이지 않습니다. 각자 받아 넣어도 `.meta`가 새로 만들어져 GUID가 달라지므로 연결이 끊어집니다. 공개할 프로젝트라면 처음부터 CC0 에셋을 고르거나, 비슷한 그림을 직접 그려 바꾸는 편이 낫습니다. Bastion의 기사와 보스도 그렇게 만든 그림입니다.
 
 ### 35-7 포트폴리오 정리
 
