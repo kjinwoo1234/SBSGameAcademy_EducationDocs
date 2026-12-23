@@ -620,7 +620,7 @@ namespace Lantern.Enemies
 ### 21-8 보스방
 
 1. 사원 안쪽에 넓은 방을 만들고 골렘을 가운데에 둔다. `slamPoint`는 골렘 앞 2.5미터 땅 위, `throwPoint`는 오른손 위에 둔다.
-2. 방 입구 바깥에 Box Collider 트리거 `BossArena`를 두고, 입구를 막을 벽 `ArenaGate`를 만들어 꺼 둔다.
+2. 방 입구 바로 안쪽, 문에서 3미터쯤 들어온 자리에 Box Collider 트리거 `BossArena`를 두고, 입구를 막을 벽 `ArenaGate`를 만들어 꺼 둔다.
 3. 방 구석에 해골 전사 둘을 놓고 꺼 둔다. 골렘의 Phase 2 Summons에 넣는다.
 4. `BossArena`에 아래 스크립트를 붙인다.
 

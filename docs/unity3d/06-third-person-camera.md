@@ -94,11 +94,12 @@ Scene 뷰에서 `CM PlayerCamera`를 선택하면 `Player` 둘레에 궤도 선�
 3. `CM PlayerCamera`의 **Cinemachine Input Axis Controller**에서 **Look Orbit X** 항목을 펼친다.
 4. Project 창에서 `LanternControls`를 펼쳐 `Gameplay/Look`을 **Input Action** 칸에 끌어다 놓는다. 처음에 들어 있던 Cinemachine 기본 액션 `Player/Look`은 이것으로 바뀐다. Look Orbit X는 그 값의 x(좌우)를 Horizontal Axis에 넣는다.
 5. **Look Orbit Y**도 펼쳐 같은 `Gameplay/Look`을 끌어다 놓는다. y(위아래)는 Vertical Axis에 들어간다.
-6. 실행하고 마우스를 움직여 본다.
+6. 두 항목 모두 **Cancel Delta Time**을 켠다. 마우스 Delta는 한 프레임 동안 움직인 거리라서 이미 프레임 시간이 들어 있다. 꺼 두면 여기에 프레임 시간이 한 번 더 곱해져, 프레임 수가 높은 컴퓨터일수록 카메라가 느리게 돈다.
+7. 실행하고 마우스를 움직여 본다.
 
 ![Input Axis Controller: 1 Look Orbit X의 Input Action(Gameplay/Look)과 Gain, 2 Look Orbit Y의 Input Action과 Gain](./img/06-input-axis-controller.png)
 
-마우스를 위로 올렸는데 카메라가 아래로 내려가거나, 너무 빠르거나 느리면 **Gain**을 고칩니다. Gain은 입력에 곱하는 수입니다. 음수로 바꾸면 방향이 뒤집히고, 크기를 줄이면 느려집니다. 마우스 감도는 사람마다 취향이 달라서 정답이 없으니 직접 움직여 보며 맞춥니다.
+마우스를 위로 올렸는데 카메라가 아래로 내려가거나, 너무 빠르거나 느리면 **Gain**을 고칩니다. Gain은 입력에 곱하는 수입니다. 이 과정에서는 X를 0.1, Y를 -0.1에서 시작합니다. 음수로 바꾸면 방향이 뒤집히고, 크기를 줄이면 느려집니다. 마우스 감도는 사람마다 취향이 달라서 정답이 없으니 직접 움직여 보며 맞춥니다.
 
 > 게임패드의 오른쪽 스틱은 마우스와 값의 크기가 크게 달라서 같은 Gain으로 맞출 수 없습니다. 이 과정은 카메라를 마우스로만 돌립니다.
 
@@ -161,7 +162,7 @@ namespace Lantern.Core
 1. Cinemachine을 설치하고 `Player` 아래에 `CameraTarget`을 (0, 1.5, 0)에 만든다.
 2. FreeLook Camera로 `CM PlayerCamera`를 만들고 Tracking Target에 `CameraTarget`, Vertical FOV 50을 넣는다.
 3. Orbital Follow를 Sphere, Radius 4, Vertical Range (-10, 60)으로 둔다.
-4. `Look` 액션을 만들어 Input Axis Controller의 Look Orbit X, Y에 연결하고 Gain을 취향대로 맞춘다.
+4. `Look` 액션을 만들어 Input Axis Controller의 Look Orbit X, Y에 연결하고, 둘 다 Cancel Delta Time을 켠 뒤 Gain을 취향대로 맞춘다.
 5. `CursorLock`을 `CM PlayerCamera`에 붙인다.
 6. `Player` 레이어를 만들어 플레이어에 지정하고, Deoccluder를 추가해 Collide Against에 `Player`가 빠져 있는지 확인한다.
 7. 실행해 마우스로 카메라를 한 바퀴 돌리고, 벽 쪽으로 돌려 카메라가 앞으로 당겨지는지 확인한다.

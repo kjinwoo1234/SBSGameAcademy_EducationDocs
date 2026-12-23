@@ -790,6 +790,6 @@ void Close()
 
 ---
 
-[<< 이전 문서](./28-stamina-cooldown-hud.md) / ...
+[<< 이전 문서](./28-stamina-cooldown-hud.md) / [다음 문서 >>](./30-title-pause-clear.md)
 
 [상위 문서로 돌아가기](./README.md)

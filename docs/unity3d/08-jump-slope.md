@@ -101,8 +101,16 @@ bool TryGetGround(out RaycastHit hit)
 {
     float radius = controller.radius;
     Vector3 origin = transform.position + Vector3.up * (radius + 0.05f);
-    return Physics.SphereCast(origin, radius, Vector3.down, out hit,
-        0.05f + data.GroundCheckDistance, data.GroundLayer, QueryTriggerInteraction.Ignore);
+    if (!Physics.SphereCast(origin, radius, Vector3.down, out hit,
+        0.05f + data.GroundCheckDistance, data.GroundLayer, QueryTriggerInteraction.Ignore))
+        return false;
+
+    // 계단 모서리에 닿으면 법선이 비스듬하다. 닿은 점 조금 안쪽에서 진짜 면의 법선을 다시 읽는다.
+    Vector3 inward = new Vector3(-hit.normal.x, 0f, -hit.normal.z).normalized * 0.02f;
+    Vector3 above = hit.point + inward + Vector3.up * 0.1f;
+    if (Physics.Raycast(above, Vector3.down, out RaycastHit face, 0.2f, data.GroundLayer, QueryTriggerInteraction.Ignore))
+        hit = face;
+    return true;
 }
 ```
 
@@ -112,6 +120,7 @@ bool TryGetGround(out RaycastHit hit)
 - `origin`: 캡슐 바닥의 둥근 부분과 같은 자리에 공을 둡니다. 발밑(`transform.position`)에서 반지름만큼 올리고, 시작부터 바닥에 파묻히지 않게 0.05미터 더 올립니다.
 - `out RaycastHit hit`: 부딪힌 결과가 여기에 담깁니다. `hit.normal`이 바닥의 법선, `hit.point`가 닿은 점입니다. `out`은 함수가 값을 돌려줄 칸을 하나 더 쓰는 표시로, C# 과정 Chapter 08-12에서 배운 `out` 매개변수입니다. 이 함수도 `bool`과 `hit` 두 가지를 돌려줍니다.
 - `QueryTriggerInteraction.Ignore`: 트리거(Chapter 16)는 바닥으로 치지 않습니다.
+- `face`: 공이 계단 모서리처럼 뾰족한 곳에 닿으면 `hit.normal`은 면이 아니라 모서리에서 공 중심을 향해 비스듬히 나옵니다. 그대로 쓰면 평평한 계단을 가파른 비탈로 보고 미끄러져 내려오게 됩니다. 그래서 닿은 점에서 계단 안쪽으로 2센티미터 들어간 곳을 위에서 광선으로 한 번 더 내려다보고, 그 면의 법선으로 바꿉니다. `Physics.Raycast`는 공 대신 가는 선을 쏘는 것이고 Chapter 16에서 자세히 다룹니다.
 
 바닥 각도는 `Vector3.Angle(hit.normal, Vector3.up)`으로 구합니다. 두 방향 사이의 각도를 도 단위로 돌려주는 함수입니다. 평평한 바닥이면 0, 20도 경사로면 20이 나옵니다.
 
@@ -236,8 +245,16 @@ namespace Lantern.Player
         {
             float radius = controller.radius;
             Vector3 origin = transform.position + Vector3.up * (radius + 0.05f);
-            return Physics.SphereCast(origin, radius, Vector3.down, out hit,
-                0.05f + data.GroundCheckDistance, data.GroundLayer, QueryTriggerInteraction.Ignore);
+            if (!Physics.SphereCast(origin, radius, Vector3.down, out hit,
+                0.05f + data.GroundCheckDistance, data.GroundLayer, QueryTriggerInteraction.Ignore))
+                return false;
+
+            // 계단 모서리에 닿으면 법선이 비스듬하다. 닿은 점 조금 안쪽에서 진짜 면의 법선을 다시 읽는다.
+            Vector3 inward = new Vector3(-hit.normal.x, 0f, -hit.normal.z).normalized * 0.02f;
+            Vector3 above = hit.point + inward + Vector3.up * 0.1f;
+            if (Physics.Raycast(above, Vector3.down, out RaycastHit face, 0.2f, data.GroundLayer, QueryTriggerInteraction.Ignore))
+                hit = face;
+            return true;
         }
 
         Vector3 OnSlope(Vector3 horizontal, Vector3 groundNormal)
@@ -291,7 +308,7 @@ namespace Lantern.Player
 3. `PlayerController`를 08-7의 코드로 바꾸고 Data 칸에 에셋을 넣는다.
 4. 경사 40도와 경사 60도의 비탈을 하나씩 만들어 `Ground` 레이어로 둔다.
 5. 실행해 `Space`로 점프하고, 단 끝에서 막 떨어진 순간에도 점프가 되는지 확인한다.
-6. 40도 비탈을 내려가며 통통 튀지 않는지, 60도 비탈 위로 뛰어올라 미끄러져 내려오는지 확인한다.
+6. 계단을 걸어 올라 단 위에 서는지, 40도 비탈을 내려가며 통통 튀지 않는지, 60도 비탈 위로 뛰어올라 미끄러져 내려오는지 확인한다.
 7. 실행 중 에셋의 JumpHeight를 바꿔 보고, 멈춘 뒤에도 값이 남는지 확인한다. 2D 과정 Chapter 10에서 본 것처럼 에셋 값은 남는다.
 
 이제 모험가는 걷고, 돌고, 뛰고, 비탈을 다닙니다. 하지만 미끄러지듯 움직이는 T자 자세 그대로입니다. 다음 장부터 사람 모양 캐릭터에 애니메이션을 입힙니다.

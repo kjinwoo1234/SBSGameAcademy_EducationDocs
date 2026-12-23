@@ -101,7 +101,7 @@ namespace Lantern.Audio
 
 `PlayerAnimation`의 `OnAnimationEvent`에서 `Debug.Log("발소리")`를 지우고 `footstep.Play();`를 부르게 합니다. `footstep`은 `[SerializeField] RandomClipPlayer footstep;` 칸으로 만들어 `FootstepAudio`를 넣습니다.
 
-해골에게도 같은 `FootstepAudio`를 달고, Chapter 20의 `EnemyAnimationEvents`가 보내는 `EventFired`를 구독해 `Footstep`이 오면 재생하는 짧은 스크립트를 해골 루트에 붙입니다.
+해골에게도 같은 `FootstepAudio`를 달고, Chapter 20의 `EnemyAnimationEvents`가 보내는 `EventFired`를 구독해 정해 둔 이벤트가 오면 재생하는 짧은 스크립트를 해골 루트에 붙입니다.
 
 ```csharp
 using Lantern.Enemies;
@@ -109,26 +109,97 @@ using UnityEngine;
 
 namespace Lantern.Audio
 {
-    /// <summary>적의 애니메이션 이벤트 중 Footstep이 오면 발소리를 낸다.</summary>
-    public sealed class EnemyFootsteps : MonoBehaviour
+    /// <summary>적의 애니메이션 이벤트 중 정해 둔 이름이 오면 소리를 낸다.</summary>
+    public sealed class AnimationEventSound : MonoBehaviour
     {
         [SerializeField] EnemyAnimationEvents animationEvents;
-        [SerializeField] RandomClipPlayer footstep;
+        [SerializeField] string eventName = "Footstep";
+        [SerializeField] RandomClipPlayer sound;
 
         void OnEnable() => animationEvents.EventFired += OnAnimationEvent;
 
         void OnDisable() => animationEvents.EventFired -= OnAnimationEvent;
 
-        void OnAnimationEvent(string eventName)
+        void OnAnimationEvent(string firedName)
         {
-            if (eventName == "Footstep")
-                footstep.Play();
+            if (firedName == eventName)
+                sound.Play();
         }
     }
 }
 ```
 
-**Animation Events** 칸에는 해골의 `Visual`을, **Footstep** 칸에는 해골의 `FootstepAudio`를 넣습니다. 실행해서 해골을 등지고 서 있으면, 해골이 등 뒤에서 다가오는 발소리가 들립니다. 칼 휘두르는 소리, 맞는 소리, 화염구 터지는 소리도 같은 `RandomClipPlayer`를 그 자리에 두고 이벤트에서 부릅니다.
+**Animation Events** 칸에는 해골의 `Visual`을, **Sound** 칸에는 해골의 `FootstepAudio`를 넣습니다. 실행해서 해골을 등지고 서 있으면, 해골이 등 뒤에서 다가오는 발소리가 들립니다.
+
+골렘에는 이 스크립트를 두 개 붙이고 **Event Name**을 `Slam`과 `Shockwave`로 둡니다. Chapter 21에서 단 이벤트가 그대로 땅을 치는 소리가 됩니다.
+
+맞는 소리는 `Health`의 `Damaged` 이벤트에서, 칼과 화염구 소리는 상태가 보내는 이벤트에서 부릅니다. `Scripts/Audio`에 둘을 만듭니다.
+
+```csharp
+using Lantern.Combat;
+using UnityEngine;
+
+namespace Lantern.Audio
+{
+    /// <summary>피해를 받을 때마다 맞는 소리를 낸다. 모험가, 해골, 골렘이 함께 쓴다.</summary>
+    public sealed class HurtSound : MonoBehaviour
+    {
+        [SerializeField] Health health;
+        [SerializeField] RandomClipPlayer sound;
+
+        void OnEnable() => health.Damaged += OnDamaged;
+
+        void OnDisable() => health.Damaged -= OnDamaged;
+
+        void OnDamaged(DamageInfo _) => sound.Play();
+    }
+}
+```
+
+```csharp
+using Lantern.Player;
+using UnityEngine;
+
+namespace Lantern.Audio
+{
+    /// <summary>모험가가 칼을 휘두르거나 화염구를 쏠 때 소리를 낸다.</summary>
+    public sealed class PlayerAttackSounds : MonoBehaviour
+    {
+        [SerializeField] PlayerController player;
+        [SerializeField] RandomClipPlayer swing;
+        [SerializeField] RandomClipPlayer fire;
+
+        void Start()
+        {
+            player.AttackState.StepStarted += OnStepStarted;
+            player.AimState.Fired += fire.Play;
+        }
+
+        void OnDestroy()
+        {
+            player.AttackState.StepStarted -= OnStepStarted;
+            player.AimState.Fired -= fire.Play;
+        }
+
+        void OnStepStarted(int step) => swing.Play();
+    }
+}
+```
+
+#### 코드 해석
+
+- `OnDamaged(DamageInfo _)`: 피해 정보는 쓰지 않으므로 이름을 `_`로 둡니다. 구르기 무적 중에는 `Damaged`가 오지 않아 소리도 나지 않습니다.
+- `Start`에서 구독하는 이유: 두 상태는 `PlayerController`의 `Awake`에서 만들어집니다. Chapter 17의 `PlayerAnimation`과 같습니다.
+
+소리마다 `FootstepAudio`처럼 자식 오브젝트를 하나 만들어 AudioSource와 `RandomClipPlayer`를 붙입니다. 소리 파일은 `Kenney_ImpactSounds`와 `Kenney_RPGAudio`에서 고릅니다.
+
+| 자식 오브젝트 | 붙이는 곳 | 소리 |
+|---|---|---|
+| `SwingAudio` | `Player` | `drawKnife1`~`drawKnife3` |
+| `FireAudio` | `Player` | `cloth1`~`cloth4` |
+| `HurtAudio` | `Player`, 해골 | `impactPunch_medium_000`~`004` |
+| `HurtAudio` | 골렘 | `impactMining_000`~`004` |
+| `SlamAudio` | 골렘 | `impactPlate_heavy_000`~`004` |
 
 ### 23-5 Audio Mixer
 
@@ -196,7 +267,7 @@ namespace Lantern.Audio
 
 빈 오브젝트 `Audio`를 만들어 이 스크립트를 붙이고 Mixer 칸에 `LanternMixer`를 넣습니다. 이제 AudioSource의 `volume`에는 설정 음량을 넣지 않습니다. 2D 과정의 `SoundManager`나 `Trap`처럼 `volume`에 `GameSettings` 값을 넣는 코드를 옮겨 왔다면 그 줄은 지웁니다. Mixer가 대신하므로 두 번 줄어들기 때문입니다.
 
-Lantern에는 설정 화면이 없으므로, 음량이 바뀌는지는 시험 코드로 확인합니다. 아래를 잠깐 `MixerVolumeApplier`에 넣고 실행 중에 `-`와 `=` 키를 누릅니다. 파일 맨 위에 `using UnityEngine.InputSystem;`도 더합니다. 확인이 끝나면 지웁니다. 2D 과정 Chapter 33의 설정 창을 옮겨 오면 슬라이더로도 바꿀 수 있습니다.
+아직 설정 화면이 없으므로, 음량이 바뀌는지는 시험 코드로 확인합니다. 아래를 잠깐 `MixerVolumeApplier`에 넣고 실행 중에 `-`와 `=` 키를 누릅니다. 파일 맨 위에 `using UnityEngine.InputSystem;`도 더합니다. 확인이 끝나면 지웁니다. 슬라이더로 바꾸는 설정 창은 Chapter 30에서 만듭니다.
 
 ```csharp
 void Update()

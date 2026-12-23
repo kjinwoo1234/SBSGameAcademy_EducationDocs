@@ -149,7 +149,7 @@ World Space Canvas는 다른 3D 물체처럼 그려지므로 기둥 뒤에 있�
 맞은 자리에서 "12" 같은 숫자가 떠올랐다 사라지면, 얼마나 세게 때렸는지 바로 보입니다. 숫자 하나하나가 작은 World Space Canvas입니다.
 
 1. 빈 오브젝트 `DamageNumber`를 만들고 자식으로 **UI > Canvas**를 둔다. Render Mode `World Space`, Width 200, Height 80, Scale 0.01.
-2. Canvas 아래 **UI > Text - TextMeshPro**를 만들고, 2D 과정 Chapter 29의 한글 폰트 에셋을 넣는다. 글자 크기 60, 가운데 정렬, 노란색.
+2. Canvas 아래 **UI > Text - TextMeshPro**를 만들고, 2D 과정 Chapter 29의 한글 폰트 에셋 `Galmuri11 Pixel`을 넣는다. 글자 크기 60, 가운데 정렬, 노란색. 폰트 에셋은 2D 프로젝트에서 오른쪽 클릭하고 **Export Package**를 골라, **Include dependencies**를 켠 채 내보낸 뒤 이 프로젝트로 가져온다. 탐색기로 `.asset` 파일만 복사하면 글꼴 파일과 연결이 끊겨 한글이 네모(□)로 보인다.
 3. Canvas에 `CanvasGroup`과 22-3의 `Billboard`를 붙인다.
 4. `DamageNumber` 루트에 아래 스크립트를 붙이고 **Label** 칸에 2번의 Text를, **Group** 칸에 Canvas의 CanvasGroup을 넣는다. 프리팹으로 저장한 뒤 씬에서 지운다.
 

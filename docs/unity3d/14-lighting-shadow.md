@@ -98,8 +98,9 @@ Terrain은 처음부터 Contribute GI가 켜져 있습니다.
 
 1. **Lighting Settings Asset** 칸 옆의 **New**를 눌러 설정 파일을 만들고 `Stage01_Lighting`으로 이름을 지어 `_Lantern/Scenes`로 옮긴다.
 2. **Mixed Lighting**의 **Baked Global Illumination**이 켜져 있는지, **Lighting Mode**가 `Shadowmask`인지 본다. Shadowmask는 Mixed 빛이 움직이지 않는 물체에 만드는 그림자를 따로 구워 두는 방식이라, 실시간 그림자가 그려지지 않는 먼 곳(14-9)에도 그림자가 남는다.
-3. **Lightmapping Settings**의 **Lightmapper**를 `Progressive GPU`로 둔다. 그래픽 카드로 계산해 빠르다. 오류가 나면 `Progressive CPU`로 바꾼다.
-4. 창 아래 **Generate Lighting**을 누른다. 오른쪽 아래에 진행 막대가 나오고, 끝나면 씬 파일 옆 `_Lantern/Scenes/Stage01` 폴더에 라이트맵 그림이 생긴다.
+3. **Lightmapping Settings**의 **Lightmapper**를 `Progressive GPU`로 둔다. 그래픽 카드로 계산해 빠르다. 오류가 나면 `Progressive CPU`로 바꾼다. **Lightmap Resolution**은 16으로 둔다. 1미터에 몇 칸으로 빛을 적을지 정하는 값으로, 너무 낮으면 등불 빛이 뭉개지고 높으면 굽는 시간과 용량이 늘어난다.
+4. 씬에 놓은 벽, 기둥, 바위 모델을 Project 창에서 함께 고르고, Inspector의 **Model** 탭에서 **Generate Lightmap UVs**를 켠 뒤 **Apply**를 누른다. 라이트맵은 모델 겉면을 겹치지 않게 펼친 자리에 빛을 적는데, 가져온 모델에는 그 자리가 없다. 켜지 않으면 벽 한 장이 통째로 한 가지 밝기가 되어 벽 사이가 줄처럼 끊겨 보인다.
+5. 창 아래 **Generate Lighting**을 누른다. 오른쪽 아래에 진행 막대가 나오고, 끝나면 씬 파일 옆 `_Lantern/Scenes/Stage01` 폴더에 라이트맵 그림이 생긴다.
 
 ![Lighting 창: 1 Environment 탭의 Skybox Material과 Sun Source, 2 Scene 탭의 Lighting Settings Asset, 3 Lighting Mode Shadowmask, 4 Lightmapper Progressive GPU, 5 Generate Lighting 버튼](./img/14-lighting-window.png)
 

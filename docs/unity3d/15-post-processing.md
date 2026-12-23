@@ -84,10 +84,12 @@ Emission 색 창의 Intensity는 1 올릴 때마다 밝기가 두 배가 되는 
 
 | 칸 | 뜻 | 이 게임 |
 |---|---|---|
-| Post Exposure | 화면 전체 밝기 | 0 |
+| Post Exposure | 화면 전체 밝기 | 1.5 |
 | Contrast | 밝은 곳과 어두운 곳의 차이 | 10 |
 | Color Filter | 화면 전체에 곱할 색 | 살짝 푸른 회색 |
 | Saturation | 색의 진하기. 낮추면 흑백에 가까워진다 | -15 |
+
+ACES는 어두운 곳을 더 눌러 어둡게 만듭니다. Post Exposure를 0으로 두면 등불에서 조금만 떨어져도 길과 적이 검게 묻힙니다. 밤처럼 보이면서도 길과 적의 윤곽이 읽힐 때까지 올립니다.
 
 **Vignette**은 화면 가장자리를 어둡게 해 시선을 가운데로 모읍니다. **Intensity**를 0.3, **Smoothness**를 0.4쯤으로 둡니다. 너무 세면 화면이 좁고 답답해 보입니다.
 
@@ -130,7 +132,7 @@ Emission 색 창의 Intensity는 1 올릴 때마다 밝기가 두 배가 되는 
 1. Hierarchy의 **+ > Volume > Box Volume**을 만들고 이름을 `TempleVolume`으로 짓는다.
 2. Box Collider의 크기를 사원 안을 덮을 만큼 키운다.
 3. Volume 컴포넌트의 **Profile**에서 **New**를 눌러 `Temple_Volume` Profile을 만든다.
-4. **Color Adjustments**를 넣고 **Post Exposure**를 -0.5, **Color Filter**를 더 푸른색으로 둔다.
+4. **Color Adjustments**를 넣고 **Post Exposure**를 스테이지의 1.5보다 조금 낮은 1.2, **Color Filter**를 더 푸른색으로 둔다.
 5. Volume의 **Blend Distance**를 3으로 둔다. 구역 3미터 바깥부터 효과가 서서히 섞여 들어온다.
 6. **Priority**를 1로 둔다. Global Volume(0)보다 높아야 겹치는 값이 이 Volume 쪽으로 정해진다.
 

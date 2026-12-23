@@ -27,7 +27,7 @@ Chapter 11의 시험용 구르기는 `RootMotionTester`가 따로 돌며 `UseRoo
    │
    │ 구르기 입력 (쿨다운이 끝났을 때)
    ▼
- [구르기] ── 0.8초 뒤 바닥이면 지상, 아니면 공중으로
+ [구르기] ── 0.55초 뒤 바닥이면 지상, 아니면 공중으로
 ```
 
 ### 12-2 상태 머신 옮겨 오기
@@ -94,12 +94,16 @@ namespace Lantern.Core
 ```csharp
 [Header("Roll")]
 [Tooltip("구르기 상태가 이어지는 시간. 동작 길이에 맞춘다")]
-[Min(0.1f)] public float RollDuration = 0.8f;
+[Min(0.1f)] public float RollDuration = 0.55f;
+[Tooltip("구르기 동작의 루트 이동에 곱하는 값. 클수록 멀리 구른다")]
+[Min(0f)] public float RollDistanceScale = 10f;
 [Tooltip("구르기가 끝난 뒤 다시 구를 수 있을 때까지의 시간")]
 [Min(0f)] public float RollCooldown = 0.3f;
 ```
 
-`RollDuration`은 `Roll` 상태에 넣은 `Dodge_Forward` 클립 길이에 맞춥니다. Project 창에서 `Rig_Medium_MovementAdvanced.fbx` 안의 `Dodge_Forward` 클립을 선택하면 Inspector 아래 미리보기 창에 길이가 초로 나옵니다.
+`RollDuration`은 `Roll` 상태에 넣은 `Dodge_Forward` 클립 길이에 맞춥니다. Project 창에서 `Rig_Medium_MovementAdvanced.fbx` 안의 `Dodge_Forward` 클립을 선택하면 Inspector 아래 미리보기 창에 길이가 초로 나옵니다. 이 클립은 0.4초라서 게임에서는 눈에 띄지 않을 만큼 빨리 지나갑니다. Animator 창에서 `Roll` 상태를 골라 **Speed**를 0.7로 낮추면 0.4 ÷ 0.7 ≈ 0.57초가 되고, 여기에 맞춰 0.55로 둡니다.
+
+`RollDistanceScale`은 구르는 거리를 정합니다. 휴머노이드 동작의 이동 거리는 캐릭터의 몸 크기에 맞춰 바뀌는데, 다리가 짧은 이 모험가는 `Dodge_Forward` 한 번에 0.3미터쯤만 나아갑니다. 이 거리를 그대로 쓰면 적의 칼을 피하지 못합니다. 루트 모션은 언제 빨라지고 언제 느려지는지를 동작에 맞춰 주고, 얼마나 멀리 갈지는 이 값이 맡습니다.
 
 ### 12-4 PlayerController를 몸으로 정리하기
 
@@ -140,6 +144,9 @@ namespace Lantern.Player
         public bool IsSliding { get; private set; }
         public Vector3 GroundNormal { get; private set; } = Vector3.up;
         public bool UseRootMotion { get; set; }
+
+        /// <summary>루트 이동에 곱하는 값. 평소에는 1이다.</summary>
+        public float RootMotionScale { get; set; } = 1f;
         public float HorizontalSpeed => currentSpeed;
         public float VerticalSpeed => verticalSpeed;
 
@@ -232,7 +239,7 @@ namespace Lantern.Player
             if (UseRootMotion)
             {
                 rootDelta.y = 0f;
-                horizontal = rootDelta / Time.deltaTime;
+                horizontal = rootDelta * RootMotionScale / Time.deltaTime;
             }
             else
             {
@@ -270,8 +277,16 @@ namespace Lantern.Player
         {
             float radius = controller.radius;
             Vector3 origin = transform.position + Vector3.up * (radius + 0.05f);
-            return Physics.SphereCast(origin, radius, Vector3.down, out hit,
-                0.05f + data.GroundCheckDistance, data.GroundLayer, QueryTriggerInteraction.Ignore);
+            if (!Physics.SphereCast(origin, radius, Vector3.down, out hit,
+                0.05f + data.GroundCheckDistance, data.GroundLayer, QueryTriggerInteraction.Ignore))
+                return false;
+
+            // 계단 모서리에 닿으면 법선이 비스듬하다. 닿은 점 조금 안쪽에서 진짜 면의 법선을 다시 읽는다.
+            Vector3 inward = new Vector3(-hit.normal.x, 0f, -hit.normal.z).normalized * 0.02f;
+            Vector3 above = hit.point + inward + Vector3.up * 0.1f;
+            if (Physics.Raycast(above, Vector3.down, out RaycastHit face, 0.2f, data.GroundLayer, QueryTriggerInteraction.Ignore))
+                hit = face;
+            return true;
         }
 
         static Vector3 OnSlope(Vector3 horizontal, Vector3 groundNormal)
@@ -402,12 +417,14 @@ namespace Lantern.Player
             Player.SnapFacing(Player.GetMoveDirection());
             Player.StopImmediately();
             Player.UseRootMotion = true;
+            Player.RootMotionScale = Player.Data.RollDistanceScale;
             endTime = Time.time + Player.Data.RollDuration;
         }
 
         public override void Exit()
         {
             Player.UseRootMotion = false;
+            Player.RootMotionScale = 1f;
             readyTime = Time.time + Player.Data.RollCooldown;
         }
 
@@ -425,6 +442,7 @@ namespace Lantern.Player
 - `SnapFacing(GetMoveDirection())`: 누르고 있는 방향으로 즉시 돌아서서 구릅니다. 아무 키도 안 누르면 방향이 (0, 0, 0)이라 `SnapFacing`이 아무것도 하지 않고, 바라보던 쪽으로 구릅니다. 위험을 피하려고 구르는 것이므로 방향을 바로 받아 주는 것이 중요합니다.
 - `StopImmediately`: 달리던 속도를 지웁니다. 구르기가 끝나고 걷기로 돌아갔을 때 남은 속도로 튀어 나가지 않게 합니다.
 - `UseRootMotion = true`: 구르는 동안은 Chapter 11의 루트 이동으로 움직입니다. `Exit`에서 반드시 끕니다. 구르기가 끝나는 방법이 시간이 되어서든 다른 이유든, `Exit`은 항상 불리므로 끄는 곳을 한곳에 둘 수 있습니다.
+- `RootMotionScale`: 구르는 동안만 루트 이동을 키우고 `Exit`에서 1로 되돌립니다. Chapter 17의 공격도 루트 모션을 쓰므로, 되돌리지 않으면 칼을 휘두를 때 몸이 크게 밀립니다.
 - `readyTime`: 구르기가 끝나고 0.3초 뒤부터 다시 구를 수 있습니다. 연달아 굴러 계속 도망만 다니는 것을 막습니다.
 
 ### 12-6 상태에 맞춰 애니메이션 보내기
@@ -461,7 +479,7 @@ Animator에도 전이 하나를 더합니다. 착지 동작 `JumpLand`가 재생
 ### 12-7 따라하기 — 상태로 움직이는 모험가
 
 1. `Scripts/Core`에 `IState`와 `StateMachine`을 만든다.
-2. `PlayerMovementData`에 `RollDuration`과 `RollCooldown`을 더하고, `RollDuration`을 `Dodge_Forward` 클립 길이에 맞춘다.
+2. `PlayerMovementData`에 `RollDuration`, `RollDistanceScale`, `RollCooldown`을 더하고, `Roll` 상태의 Speed를 0.7로 낮춘다.
 3. `PlayerController`를 12-4의 코드로 바꾼다.
 4. `PlayerState`, `PlayerGroundedState`, `PlayerAirborneState`, `PlayerRollState`를 만든다.
 5. `PlayerAnimation`에 `StateChanged` 구독과 `Roll` 트리거를 더하고, `PlayerAnimator`에 `JumpLand → Roll` 전이를 만든다.
@@ -522,7 +540,7 @@ public override void Tick()
 public override void Enter() => Player.AirborneState.ResetAirRoll();
 ```
 
-구르기는 0.8초인데 점프 체공은 Chapter 08의 `TimeToJumpApex` 0.35초의 두 배인 약 0.7초라, 공중에서 구르면 대개 구르는 중에 착지합니다. 그러면 구르기가 끝날 때 `ReturnToMovement`가 바로 `GroundedState`로 보내고, 공중 상태 `Tick`의 착지 갈래는 거치지 않습니다. 착지 갈래에서 되돌리면 `airRollUsed`가 `true`로 남아 다음 체공에서 구를 수 없습니다. 지상 상태로 들어오는 길은 어느 쪽이든 `Enter`를 지나므로 여기서 되돌려야 빠지지 않습니다.
+구르기는 0.55초이고 점프 체공은 Chapter 08의 `TimeToJumpApex` 0.35초의 두 배인 약 0.7초라, 뛰어오르고 0.15초쯤 지난 뒤에 구르면 구르는 중에 착지합니다. 그러면 구르기가 끝날 때 `ReturnToMovement`가 바로 `GroundedState`로 보내고, 공중 상태 `Tick`의 착지 갈래는 거치지 않습니다. 착지 갈래에서 되돌리면 `airRollUsed`가 `true`로 남아 다음 체공에서 구를 수 없습니다. 지상 상태로 들어오는 길은 어느 쪽이든 `Enter`를 지나므로 여기서 되돌려야 빠지지 않습니다.
 
 Animator에는 `JumpStart → Roll`과 `JumpAir → Roll`(조건 `Roll`, Has Exit Time 끔, Duration 0.05)을 더합니다. `Roll` 전이가 `Locomotion`과 `JumpLand`에서만 나가면 공중에서는 트리거가 쓰이지 않아 구르는 동작이 나오지 않습니다. 그동안 `UseRootMotion`이 켜져 있어 수평 이동이 점프 클립의 루트 이동, 곧 0이 되어 캐릭터가 허공에서 멈춥니다. 구르기가 공중에서 끝나면 `Roll → Locomotion` 다음 `Locomotion → JumpAir`가 이어 받습니다.
 

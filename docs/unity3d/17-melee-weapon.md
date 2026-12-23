@@ -241,8 +241,8 @@ namespace Lantern.Player
     {
         public AttackStep[] Combo =
         {
-            new AttackStep { Damage = 10, Knockback = 2f, Duration = 0.6f },
-            new AttackStep { Damage = 12, Knockback = 2f, Duration = 0.6f },
+            new AttackStep { Damage = 10, Knockback = 2f, Duration = 0.7f },
+            new AttackStep { Damage = 12, Knockback = 2f, Duration = 0.65f },
             new AttackStep { Damage = 20, Knockback = 5f, Duration = 0.9f },
         };
     }
@@ -251,19 +251,23 @@ namespace Lantern.Player
 
 `_Lantern/Data`에 `PlayerCombatData` 에셋을 만듭니다.
 
+`Duration`은 17-6에서 다는 `ComboOpen` 이벤트보다 늦게 끝나야 합니다. 먼저 끝나면 이벤트가 오기 전에 이동 상태로 돌아가 다음 단계로 넘어가지 못하고 1타만 되풀이됩니다. 반대로 Animator의 공격 상태보다는 먼저 끝나야 합니다. Animator가 먼저 `Locomotion`으로 돌아가면, 코드는 2타로 넘어가도 `Attack1 → Attack2` 전이를 탈 수 없어 칼을 휘두르지 않습니다. `Attack1`과 `Attack2` 클립은 약 1초이고 Speed가 1.5라서 0.7초쯤에 끝나므로, 17-8에서 Exit Time을 1로 둡니다.
+
 ### 17-6 판정 이벤트 달기
 
-`Rig_Medium_CombatMelee.fbx` 안의 한 손 공격 클립 셋 `Melee_1H_Attack_Chop`(1타), `Melee_1H_Attack_Slice_Diagonal`(2타), `Melee_1H_Attack_Stab`(3타)을 Chapter 11의 구르기처럼 설정합니다. 아래에서는 셋을 차례로 `Attack1`, `Attack2`, `Attack3`이라고 부릅니다. Loop Time은 끄고, Root Transform Rotation과 Position (Y)는 Bake하고, Position (XZ)는 Bake하지 않아 루트 모션으로 앞으로 내딛게 합니다.
+`Rig_Medium_CombatMelee.fbx` 안의 한 손 공격 클립 셋 `Melee_1H_Attack_Chop`(1타), `Melee_1H_Attack_Slice_Diagonal`(2타), `Melee_1H_Attack_Stab`(3타)을 Chapter 11의 구르기처럼 설정합니다. 아래에서는 셋을 차례로 `Attack1`, `Attack2`, `Attack3`이라고 부릅니다. Loop Time은 끄고, Root Transform Rotation과 Position (Y)는 Bake하고, Position (XZ)는 Bake하지 않아 동작에 든 이동만 몸에 전합니다.
 
 그다음 각 클립에 Chapter 11-6의 방법으로 이벤트 셋을 답니다. Function은 모두 `AnimEvent`이고 String만 다릅니다.
 
-| String | 다는 곳 |
-|---|---|
-| `HitStart` | 칼이 몸 앞으로 나오기 시작하는 프레임 |
-| `HitEnd` | 칼이 다 지나간 프레임 |
-| `ComboOpen` | `HitEnd` 바로 뒤. 이때부터 다음 공격으로 넘어갈 수 있다 |
+| String | 다는 곳 | Attack1 | Attack2 | Attack3 |
+|---|---|---|---|---|
+| `HitStart` | 들어 올린 칼이 앞으로 내려오기 시작하는 프레임 | 0:50 | 0:37 | 0:24 |
+| `HitEnd` | 칼이 다 지나간 프레임 | 0:70 | 0:55 | 0:50 |
+| `ComboOpen` | `HitEnd` 바로 뒤. 이때부터 다음 공격으로 넘어갈 수 있다 | 0:72 | 0:58 | 없음 |
 
-![Attack1(Melee_1H_Attack_Chop)의 Events: 1 칼을 들어 올린 HitStart, 2 칼이 다 지나간 HitEnd, 3 바로 뒤의 ComboOpen, 4 공격 동작을 재생해 볼 수 있는 미리보기 창](./img/17-attack-events.png)
+숫자는 Events 눈금에서 읽는 위치입니다. 칼을 들어 올리는 동안에 `HitStart`를 달면 판정이 켜져 있어도 칼날이 적의 머리 위에 있어서 맞지 않습니다. 미리보기 창에서 칼이 내려오는 순간을 직접 확인하고 답니다.
+
+![Attack1(Melee_1H_Attack_Chop)의 Events: 1 칼이 내려오기 시작하는 HitStart, 2 칼이 다 지나간 HitEnd, 3 바로 뒤의 ComboOpen, 4 공격 동작을 재생해 볼 수 있는 미리보기 창](./img/17-attack-events.png)
 
 `Attack3`는 마지막 단계라서 `ComboOpen`이 없어도 됩니다.
 
@@ -381,7 +385,7 @@ namespace Lantern.Player
 - `buffered`: 2D 과정의 **입력 버퍼**입니다. 콤보를 이을 수 있는 순간보다 조금 일찍 눌러도 기억해 두었다가, `ComboOpen`이 오면 다음 단계로 넘깁니다.
 - `StartStep`: 단계마다 누르고 있는 방향으로 돌아서서 휘두릅니다. 적 쪽으로 방향을 고쳐 가며 콤보를 이을 수 있습니다. 앞 단계의 판정이 켜진 채 넘어오지 않도록 먼저 끕니다.
 - `Exit`에서 `Weapon.End()`를 꼭 부릅니다. 공격 도중 맞아서 다른 상태로 바뀌면 `HitEnd` 이벤트가 오지 않으므로, 여기서 끄지 않으면 칼날 판정이 켜진 채로 남습니다.
-- `UseRootMotion = true`: 공격 동작의 내딛는 걸음을 루트 모션으로 씁니다.
+- `UseRootMotion = true`: 휘두르는 동안에는 걷던 속도로 미끄러지지 않고 동작에 든 이동만 따릅니다. 이 세 클립은 제자리에서 휘두르는 동작이라 거의 나아가지 않습니다. 앞으로 내딛는 클립으로 바꾸면 코드를 고치지 않아도 그만큼 나아갑니다.
 
 `PlayerGroundedState.Tick`의 구르기 갈래 위에 공격 갈래를 넣습니다.
 
@@ -395,14 +399,18 @@ if (Player.Input.AttackPressed)
 
 ### 17-8 애니메이션 잇기
 
-`PlayerAnimator`에 `Attack` 트리거와 `Combo` 정수(Int) 파라미터를 만들고, `Attack1`, `Attack2`, `Attack3` 상태를 만듭니다.
+`PlayerAnimator`에 `Attack` 트리거와 `Combo` 정수(Int) 파라미터를 만들고, `Attack1`, `Attack2`, `Attack3` 상태를 만듭니다. 세 상태의 **Speed**는 1.5로 둡니다. 원래 빠르기로는 버튼을 누르고 0.5초가 지나야 칼이 내려와 답답합니다. 이벤트는 클립 안의 위치에 달려 있으므로 재생 속도를 바꿔도 칼과 함께 빨라집니다.
 
 | 전이 | 조건 | Has Exit Time | Duration |
 |---|---|---|---|
 | Locomotion → Attack1 | `Attack`, `Combo` Equals 1 | 끔 | 0.05 |
+| JumpLand → Attack1 | `Attack`, `Combo` Equals 1 | 끔 | 0.05 |
 | Attack1 → Attack2 | `Attack`, `Combo` Equals 2 | 끔 | 0.1 |
 | Attack2 → Attack3 | `Attack`, `Combo` Equals 3 | 끔 | 0.1 |
-| Attack1, 2, 3 → Locomotion | 없음 | 켬(Exit Time 0.9) | 0.2 |
+| Attack1, Attack2 → Locomotion | 없음 | 켬, Exit Time 1 | 0.2 |
+| Attack3 → Locomotion | 없음 | 켬, Exit Time 0.8 | 0.2 |
+
+`JumpLand → Attack1`은 Chapter 12의 `JumpLand → Roll`과 같은 이유로 둡니다. 이 전이가 없으면 착지하자마자 공격했을 때 착지 동작이 끝난 뒤에야 칼을 휘두르고, `HitStart`가 오기 전에 공격 상태의 시간이 끝나 버려 칼이 적을 지나가도 맞지 않습니다.
 
 `PlayerAnimation`에 단계가 시작될 때 파라미터를 보내는 코드를 더합니다.
 

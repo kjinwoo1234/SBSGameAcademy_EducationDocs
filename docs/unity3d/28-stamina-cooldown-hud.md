@@ -299,6 +299,7 @@ namespace Lantern.Player
             Player.SnapFacing(Player.GetMoveDirection());
             Player.StopImmediately();
             Player.UseRootMotion = true;
+            Player.RootMotionScale = Player.Data.RollDistanceScale;
             endTime = Time.time + Player.Data.RollDuration;
 
             float until = Time.time + Player.Data.RollInvincibleTime;
@@ -308,6 +309,7 @@ namespace Lantern.Player
         public override void Exit()
         {
             Player.UseRootMotion = false;
+            Player.RootMotionScale = 1f;
             Cooldown.Begin(Player.Data.RollCooldown);
         }
 
