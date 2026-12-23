@@ -3,11 +3,13 @@
 Unity 자격증 시험을 준비하는 연습 문제입니다. 자격증 등급(User, Associate, Professional)별로 문제집을 나눕니다.
 실제 시험이 영어로 출제되므로 문제, 보기, 해설을 모두 영어로 적었습니다.
 
-## 문제집 목록
+## 무료 모의고사
+- [퀴즈 페이지](https://kjinwoo1234.github.io/SBSGameAcademy_EducationDocs/unityCertification/) : 문제집을 골라 풀면 자동으로 채점하고 문항마다 정답과 해설을 보여 줍니다. 퀴즈 페이지는 아래 표의 링크에서 문제집 목록을 읽으므로, 새 문제집을 추가하면 표에 한 줄을 넣습니다.
+- [Open Exam Prep: Unity Certified Professional Programmer](https://open-exam-prep.com/practice/unity-certified-professional-programmer): 웹에서 바로 풀어 볼 수 있는 외부 무료 모의고사 사이트입니다.
+
+## 퀴즈 페이지 문제집 목록
 
 등급마다 폴더가 있고, 모의고사 한 회분이 마크다운 파일 하나입니다. 파일 이름은 만든 날짜입니다.
-
-[퀴즈 페이지](https://kjinwoo1234.github.io/SBSGameAcademy_EducationDocs/unityCertification/)에서 문제집을 골라 풀면 자동으로 채점하고 문항마다 정답과 해설을 보여 줍니다. 퀴즈 페이지는 아래 표의 링크에서 문제집 목록을 읽으므로, 새 문제집을 추가하면 표에 한 줄을 넣습니다.
 
 | 등급 | 시험 | 만든 날짜 | 문항 수 | 문서 |
 |---|---|---|---|---|
@@ -15,10 +17,6 @@ Unity 자격증 시험을 준비하는 연습 문제입니다. 자격증 등급(
 | Professional | Unity Certified Professional: Programmer | 2026-12-22 | 60 | [professional/2026-12-22.md](./professional/2026-12-22.md) |
 
 Professional 문항은 Unity가 공개한 [Exam Objectives](https://images.response.unity3d.com/Web/Unity/%5C%7Ba85695db-dc54-44cc-bc6c-893ff2922ee2%7D_Unity_Certified_Professional_Programmer_2021_LTS_Exam_Objectives_document.pdf)의 6개 영역, 세부 항목 24개에 맞춰 새로 만든 것입니다. 실제 시험 문항이 아닙니다.
-
-## 무료 모의고사
-
-- [Open Exam Prep: Unity Certified Professional Programmer](https://open-exam-prep.com/practice/unity-certified-professional-programmer): 웹에서 바로 풀어 볼 수 있는 무료 모의고사 사이트입니다.
 
 ## 권장 대상
 
