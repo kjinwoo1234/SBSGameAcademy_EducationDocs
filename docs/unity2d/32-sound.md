@@ -34,7 +34,7 @@
 
 ### 32-3 소리 파일 준비
 
-이 과정의 효과음 23개와 배경음 3곡은 강사가 나눠 줍니다. 이 게임을 위해 새로 만든 소리라 함께 배포해도 됩니다. 직접 구할 때는 Chapter 05의 에셋 조건(CC0, 크레딧 표기, 재배포 금지)을 똑같이 확인합니다.
+이 과정의 효과음 23개와 배경음 3곡은 Chapter 05에서 받은 [Bastion 에셋 묶음](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion/archive/refs/tags/assets.zip)의 `Audio` 폴더에 있습니다. 이 게임을 위해 새로 만든 소리라 함께 배포해도 됩니다. 직접 구할 때는 Chapter 05의 에셋 조건(CC0, 크레딧 표기, 재배포 금지)을 똑같이 확인합니다.
 
 - `Audio/SFX`: `sfx_jump`, `sfx_swing_1`~`3`, `sfx_hit`, `sfx_roll`, `sfx_player_hurt`, `sfx_fire_burst`, `sfx_checkpoint`, `sfx_pickup`, `sfx_dialogue_blip`, `sfx_ui_confirm` 등
 - `Audio/Music`: `bgm_title`, `bgm_stage`, `bgm_boss`

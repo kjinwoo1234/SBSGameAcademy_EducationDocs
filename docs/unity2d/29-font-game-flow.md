@@ -26,7 +26,7 @@ TMP는 글꼴 파일(.ttf)을 그대로 쓰지 않습니다. 글꼴에서 필요
 
 이 게임은 픽셀 아트라서 글자도 픽셀 모양이어야 어울립니다. **Galmuri**는 한글 픽셀 폰트이며 **SIL Open Font License(OFL)** 로 배포됩니다. OFL 폰트는 게임에 넣어 무료로 배포할 수 있습니다. 다만 폰트 파일만 따로 팔 수는 없고, 함께 받은 라이선스 문서(`LICENSE.txt`)를 지우지 않아야 합니다. Chapter 35의 크레딧에도 적습니다.
 
-강사가 나눠 준 `Galmuri11.ttf`와 `LICENSE.txt`를 `Assets/ThirdParty/Galmuri`에 넣습니다. 이름의 11은 글자 높이가 11픽셀(줄 높이 12픽셀)로 그려진 폰트라는 뜻입니다.
+Chapter 05에서 받은 [Bastion 에셋 묶음](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion/archive/refs/tags/assets.zip)의 `Galmuri` 폴더에 있는 `Galmuri11.ttf`와 `LICENSE.txt`를 `Assets/ThirdParty/Galmuri`에 넣습니다. 이름의 11은 글자 높이가 11픽셀(줄 높이 12픽셀)로 그려진 폰트라는 뜻입니다.
 
 ### 29-3 폰트 에셋 만들기
 

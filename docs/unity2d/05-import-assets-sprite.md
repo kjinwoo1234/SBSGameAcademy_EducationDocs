@@ -19,7 +19,7 @@
 | 무료, 재배포 금지 | 내 게임에 넣어 쓰는 것은 되지만, 에셋 파일 자체를 다른 사람에게 나눠 주면 안 된다 |
 | 크레딧 표기 조건 | 쓸 수 있지만 게임이나 문서에 만든 사람을 적어야 한다 |
 
-이 과정에서 쓰는 에셋은 아래와 같습니다. 모두 다시 나눠 줘도 되는 것만 골랐으므로 강사가 묶어서 나눠 줍니다. 완성본 저장소의 `Assets/ThirdParty`에도 같은 파일이 들어 있습니다.
+이 과정에서 쓰는 에셋은 아래와 같습니다. 모두 다시 나눠 줘도 되는 것만 골라 [Bastion 에셋 묶음](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion/archive/refs/tags/assets.zip)으로 모아 두었습니다. 링크를 누르면 압축 파일이 내려옵니다.
 
 | 용도 | 에셋 이름 | 만든 사람 | 조건 |
 |---|---|---|---|
@@ -37,7 +37,7 @@
 남이 만든 에셋은 내가 만든 것과 섞이지 않게 `Assets/ThirdParty` 폴더에 모읍니다. 그리고 **원본 파일은 고치지 않습니다.** 원본을 고쳐 두면 나중에 에셋을 다시 받았을 때 고친 내용이 사라지고, 어디를 바꿨는지도 알기 어렵습니다.
 
 1. Project 창의 `Assets`에 `ThirdParty` 폴더를 만든다.
-2. 받은 압축 파일을 풀어 `BastionKnight` 폴더를 찾는다.
+2. [Bastion 에셋 묶음](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion/archive/refs/tags/assets.zip)을 내려받아 압축을 풀고 `BastionKnight` 폴더를 찾는다. 나머지 폴더는 뒤 장에서 쓰므로 지우지 않는다.
 3. Windows 파일 탐색기에서 `BastionKnight` 폴더를 Unity의 Project 창 `ThirdParty` 폴더 위로 끌어다 놓는다.
 
 Unity는 폴더에 들어온 파일을 자기가 쓸 수 있는 형태로 바꿔 둡니다. 이 과정을 **임포트**(Import)라고 합니다. 파일이 많으면 진행 막대가 잠시 나타납니다.

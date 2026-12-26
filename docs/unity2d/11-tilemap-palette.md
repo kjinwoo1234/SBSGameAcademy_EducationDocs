@@ -25,7 +25,7 @@
 
 ### 11-2 타일셋 자르기
 
-1. 강사가 나눠 준 `gothicvania church files` 폴더를 `Assets/ThirdParty`에 넣는다.
+1. Chapter 05에서 받은 [Bastion 에셋 묶음](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion/archive/refs/tags/assets.zip)의 `gothicvania church files` 폴더를 `Assets/ThirdParty`에 넣는다.
 2. `ENVIRONMENT/tileset.png`를 선택하고 Import Settings를 Chapter 05와 같이 PPU `16`, Filter Mode `Point`, Compression `None`으로 두고, Sprite Mode를 `Multiple`로 바꾼 뒤 Apply를 누른다. `Single`이면 Slice를 쓸 수 없다.
 3. **Open Sprite Editor**를 누르고 **Slice**에서 Type `Grid By Cell Size`, Pixel Size `16 × 16`, Pivot `Center`로 두고, **Keep Empty Rects**가 꺼져 있는지 확인한 뒤 **Slice** 버튼을 누르고 Apply를 누른다.
 
@@ -55,7 +55,7 @@
 
 ![Tile Palette 창: 1 칠하기 도구 모음, 2 칠할 타일맵(Active Tilemap)이 Level, 3 팔레트 Church, 4 팔레트에 놓인 바닥 덩어리 타일, 5 브러시 설정](./img/11-tile-palette.png)
 
-> 위 그림은 완성본의 `Church` 팔레트입니다. 원본 타일 아래쪽에 완성본 제작자가 만든 파생 타일(발판 밑면, 벽 블록 등)이 더 들어 있습니다. 강사가 나눠 주는 완성본의 `Assets/_Bastion/Art` 폴더를 가져오면 같은 팔레트를 쓸 수 있습니다.
+> 위 그림은 완성본의 `Church` 팔레트입니다. 원본 타일 아래쪽에 완성본 제작자가 만든 파생 타일(발판 밑면, 벽 블록 등)이 더 들어 있습니다. [Bastion 완성본 저장소](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion)의 `Assets/_Bastion/Art` 폴더를 가져오면 같은 팔레트를 쓸 수 있습니다.
 
 ### 11-5 칠하기 도구
 

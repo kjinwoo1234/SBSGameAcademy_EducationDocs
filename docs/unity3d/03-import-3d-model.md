@@ -11,7 +11,7 @@
 
 ### 03-1 에셋 묶음 받기
 
-캐릭터나 나무 같은 복잡한 모양은 기본 도형으로 만들 수 없습니다. 이런 모양은 Blender 같은 3D 모델링 프로그램에서 만들어 파일로 내보내고, Unity가 그 파일을 가져옵니다. 이 과정에서는 강사가 나눠 주는 `LanternAssets` 묶음을 씁니다. 여러 제작자가 무료로 공개한 에셋 팩을 모은 것으로, 모두 **CC0**라서 출처 표기 없이 고치고 나눠 줄 수 있습니다. 2D 과정 Chapter 05에서 본 라이선스 표의 첫 줄입니다.
+캐릭터나 나무 같은 복잡한 모양은 기본 도형으로 만들 수 없습니다. 이런 모양은 Blender 같은 3D 모델링 프로그램에서 만들어 파일로 내보내고, Unity가 그 파일을 가져옵니다. 이 과정에서는 [Lantern 에셋 묶음](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyLantern/archive/refs/tags/assets.zip)에 든 `LanternAssets` 폴더를 씁니다. 링크를 누르면 압축 파일(약 130MB)이 내려옵니다. 여러 제작자가 무료로 공개한 에셋 팩을 모은 것으로, 모두 **CC0**라서 출처 표기 없이 고치고 나눠 줄 수 있습니다. 2D 과정 Chapter 05에서 본 라이선스 표의 첫 줄입니다.
 
 | 폴더 | 만든 곳 | 들어 있는 것 |
 |---|---|---|
@@ -23,7 +23,7 @@
 | `ambientCG` | ambientCG | 바닥과 지형용 그림(풀, 흙, 바위, 이끼) |
 | `Kenney_ImpactSounds`, `Kenney_RPGAudio` | Kenney | 발소리, 타격음, 무기 소리 |
 
-1. 압축을 풀어 나온 `LanternAssets` 폴더를 Project 창의 `Assets/ThirdParty` 위로 끌어다 놓는다.
+1. [Lantern 에셋 묶음](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyLantern/archive/refs/tags/assets.zip)을 내려받아 압축을 풀고, 그 안의 `LanternAssets` 폴더를 Project 창의 `Assets/ThirdParty` 위로 끌어다 놓는다.
 2. 임포트가 끝나면 `ThirdParty/LanternAssets/Quaternius_StylizedNatureMegaKit/FBX (Unity)` 폴더를 열어 본다.
 
 팩마다 압축을 푼 모양이 달라서 모델 파일은 한두 단계 더 안쪽에 있습니다. 예를 들어 `KayKit_Dungeon`은 `KayKit_Dungeon_Pack_1.1_FREE/Assets/fbx(unity)`, `KayKit_Adventurers`는 `KayKit_Adventurers_2.0_FREE/Characters/fbx`에 있습니다. 이름으로 찾을 때는 Project 창 위쪽 검색 칸에 `barrel`처럼 이름 일부를 치면 빠릅니다.

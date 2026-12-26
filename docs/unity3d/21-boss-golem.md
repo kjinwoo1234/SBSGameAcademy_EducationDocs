@@ -420,7 +420,7 @@ namespace Lantern.Enemies
 - `hasHit`: 고리는 두께가 있어서 여러 프레임 동안 플레이어 발밑에 걸쳐 있습니다. 한 번 맞히면 `true`로 바꿔 같은 충격파에 두 번 맞지 않게 합니다.
 - `GetComponent<IDamageable>()`: 인터페이스로도 컴포넌트를 찾을 수 있습니다. 플레이어의 `Health`가 찾아집니다.
 
-빈 오브젝트 `Shockwave`를 만들어 이 스크립트를 붙이고, 자식에 고리 모양 모델을 넣어 **Ring Visual**에 연결합니다. `LanternAssets`에는 고리 모델이 없으므로 Blender 같은 도구로 지름 1미터(반지름 0.5미터)의 납작한 도넛(Torus)을 만들어 FBX로 가져오거나, 강사가 나눠 주는 완성본의 `Ring` 모델을 씁니다. 고리 머티리얼은 Emission을 켠 주황색으로 둡니다. 프리팹으로 저장해 `GolemData`의 Shockwave Prefab에 넣습니다. Rock Prefab에는 Chapter 20의 화살처럼 `Fireball`을 복제해 바위 모델(`Quaternius_StylizedNatureMegaKit`의 `Rock_Medium_3`)로 바꾸고 `EnemyAttack` 레이어로 둔 것을 넣습니다.
+빈 오브젝트 `Shockwave`를 만들어 이 스크립트를 붙이고, 자식에 고리 모양 모델을 넣어 **Ring Visual**에 연결합니다. `LanternAssets`에는 고리 모델이 없으므로 Blender 같은 도구로 지름 1미터(반지름 0.5미터)의 납작한 도넛(Torus)을 만들어 FBX로 가져오거나, [Lantern 완성본 저장소](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyLantern)의 `Assets/_Lantern/Models/Ring.asset`을 씁니다. 고리 머티리얼은 Emission을 켠 주황색으로 둡니다. 프리팹으로 저장해 `GolemData`의 Shockwave Prefab에 넣습니다. Rock Prefab에는 Chapter 20의 화살처럼 `Fireball`을 복제해 바위 모델(`Quaternius_StylizedNatureMegaKit`의 `Rock_Medium_3`)로 바꾸고 `EnemyAttack` 레이어로 둔 것을 넣습니다.
 
 ### 21-7 골렘의 상태
 
