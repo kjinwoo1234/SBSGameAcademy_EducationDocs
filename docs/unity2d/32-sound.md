@@ -53,8 +53,8 @@ Project 창에서 소리 파일을 고르면 Inspector에 가져오기 설정이
 
 - **Decompress On Load**: 클립을 불러올 때(그 소리를 쓰는 씬을 열 때) 압축을 풀어 메모리에 올려 둡니다. 재생할 때 지연이 없어서, 칼을 휘두르는 순간 바로 소리가 나야 하는 효과음에 맞습니다. 대신 메모리를 많이 씁니다.
 - **Streaming**: 파일을 조금씩 읽으며 재생합니다. 메모리를 거의 쓰지 않아 몇 분짜리 배경음에 맞습니다. 처음 재생할 때 아주 작은 지연이 있습니다.
-- **Vorbis**: 압축률이 높아 파일이 작습니다. 완성본의 32초 배경음은 원본 5.4MB가 약 48KB가 되었습니다. 압축을 푸는 계산이 들어서 효과음 수십 개를 동시에 쓰기에는 무겁습니다.
-- **ADPCM**: 압축률은 낮지만 풀기 가볍습니다. 짧은 효과음에 알맞습니다.
+- **Vorbis**: 압축률이 높아 파일이 작습니다. 완성본의 32초 배경음은 원본 5.4MB가 약 48KB가 되었습니다. 대신 압축을 푸는 계산이 많습니다. Decompress On Load로 두면 이 계산은 재생할 때가 아니라 클립을 불러올 때 일어납니다.
+- **ADPCM**: 압축률은 낮지만 풀기 가볍습니다. 짧은 효과음은 파일이 작아 압축률이 낮아도 부담이 없고, 불러올 때 빨리 풀립니다.
 
 ![bgm_stage의 가져오기 설정: 1 Load Type Streaming, 2 Compression Format Vorbis, 3 원본과 가져온 뒤의 크기](./img/32-clip-import.png)
 
@@ -226,7 +226,7 @@ namespace Bastion.Audio
 
 **배경음 (PlayMusic, StopMusic, Fade)**
 
-- 같은 곡이 이미 나오고 있으면 무시합니다. 그러지 않으면 보스방에 다시 들어갈 때마다 곡이 처음부터 다시 시작합니다.
+- 같은 곡이 이미 나오고 있으면 무시합니다. 그러지 않으면 같은 곡을 두 번 요청했을 때 곡이 줄었다가 처음부터 다시 시작합니다.
 - `Fade`: 지금 곡을 `fadeTime`초 동안 줄인 뒤 멈추고, 새 곡을 0부터 키웁니다. 곡이 갑자기 끊기지 않고 자연스럽게 넘어갑니다. `musicFade`(0~1)는 설정 음량에 곱하는 값이라, 페이드 중에 설정을 바꿔도 둘이 함께 반영됩니다.
 - `Time.unscaledDeltaTime`: 일시정지 중에도 페이드가 진행되게 합니다.
 - `fadeRoutine`: 페이드 도중에 새 곡을 요청하면 이전 페이드를 멈추고 새로 시작합니다. 두 페이드가 동시에 음량을 바꾸며 다투지 않게 합니다.
@@ -242,7 +242,7 @@ namespace Bastion.Audio
 
 ### 32-8 이벤트로 소리 붙이기
 
-이제 기사가 점프할 때 소리를 내야 합니다. `PlayerController`의 점프 코드에 `SoundManager.PlaySfx(jumpSound)`를 넣으면 될 것 같지만, 그렇게 하면 이동 로직 안에 소리 코드가 섞입니다. 소리를 바꾸거나 빼려면 로직을 열어야 하고, Chapter 34의 테스트도 소리 관리자 없이는 돌기 어려워집니다.
+이제 기사가 점프할 때 소리를 내야 합니다. `PlayerController`의 점프 코드에 `SoundManager.PlaySfx(jumpSound)`를 넣으면 될 것 같지만, 그렇게 하면 이동 로직 안에 소리 코드가 섞입니다. 소리를 바꾸거나 빼려면 로직을 열어야 하고, 행동이 늘 때마다 이동 코드에 소리 칸과 호출이 쌓입니다.
 
 Chapter 19의 `PlayerAnimator`를 떠올려 보세요. 애니메이션은 로직의 상태와 이벤트를 **듣기만** 했습니다. 소리도 똑같이 합니다. 로직은 이미 필요한 이벤트를 모두 알리고 있습니다.
 
@@ -382,7 +382,7 @@ namespace Bastion.Audio
 - 구르기는 따로 알리는 이벤트가 없지만, 상태 머신이 구르기 상태로 바뀌는 순간을 `StateChanged`로 알 수 있습니다.
 - `player.StateMachine`은 `PlayerController`가 만들어질 때 필드 초기화(`= new StateMachine()`)로 생기므로, `PlayerSounds.OnEnable`이 `PlayerController.Awake`보다 먼저 불려도 안전합니다. Chapter 19의 `PlayerAnimator`도 같은 방식으로 구독합니다.
 
-적과 보스용도 같은 모양입니다. 완성본의 `EnemySounds.cs`는 `AttackReleased`를 듣고 공격음 하나를 냅니다. `BossSounds.cs`는 행동 이름과 소리의 짝 목록을 받아, `ActionStarted`로 온 이름(`Attack`, `Skill`, `Summon`, `Phase`)에 맞는 소리를 냅니다. 행동이 늘어나도 코드를 고치지 않고 Inspector에서 짝을 추가하면 됩니다.
+적과 보스용도 같은 모양이라 완성본의 `Scripts/Audio/EnemySounds.cs`와 `BossSounds.cs`를 가져와 `Scripts/Audio`에 넣습니다. `EnemySounds.cs`는 `AttackReleased`를 듣고 공격음 하나를 냅니다. `BossSounds.cs`는 행동 이름과 소리의 짝 목록을 받아, `ActionStarted`로 온 이름(`Attack`, `Skill`, `Summon`, `Phase`)에 맞는 소리를 냅니다. 행동이 늘어나도 코드를 고치지 않고 Inspector에서 짝을 추가하면 됩니다. 아래는 `BossSounds.cs`에서 짝을 찾는 부분입니다.
 
 ```csharp
 [Serializable]
@@ -408,6 +408,21 @@ void OnActionStarted(string action)
 ```
 
 `[Serializable]`은 Chapter 18의 `AttackStep`에서 본 것과 같고, 파일 위쪽에 `using System;`이 있어야 씁니다. `[Serializable]`을 붙인 구조체는 Inspector에서 칸 묶음으로 보입니다. 배열로 두면 짝을 여러 개 적는 표가 됩니다.
+
+프리팹마다 넣는 소리는 아래와 같습니다. 표에 없는 칸은 비워 둡니다.
+
+| 프리팹 | 컴포넌트 | 칸과 소리 |
+|---|---|---|
+| 기사 | `HealthSounds` | Hurt `sfx_player_hurt`, Block `sfx_block`, Death `sfx_player_death`, Heal `sfx_pickup` |
+| 기사 | `PlayerSounds` | Jump `sfx_jump`, Air Jump `sfx_air_jump`, Roll `sfx_roll`, Swing Sounds `sfx_swing_1`~`3`, Hit `sfx_hit` |
+| 해골 | `HealthSounds` | Hurt `sfx_enemy_hurt`, Block `sfx_block`, Death `sfx_enemy_death` |
+| 해골 | `EnemySounds` | Attack `sfx_skeleton_attack` |
+| 마법사 | `HealthSounds` | Hurt `sfx_enemy_hurt`, Death `sfx_enemy_death` |
+| 마법사 | `EnemySounds` | Attack `sfx_fireball` |
+| 보스 | `HealthSounds` | Hurt `sfx_enemy_hurt`, Death `sfx_enemy_death` |
+| 보스 | `BossSounds` | `Attack`은 `sfx_boss_attack`, `Skill`은 `sfx_fire_burst`, `Summon`은 `sfx_boss_summon`, `Phase`는 `sfx_boss_phase` |
+
+보스의 `Skill`은 Chapter 25의 가시 폭발입니다. 전용 소리가 없어 불기둥 함정과 같은 소리를 씁니다.
 
 ### 32-9 위치가 있는 소리
 
@@ -438,7 +453,7 @@ void OnActionStarted(string action)
 [SerializeField] AudioSource activeSound;
 ```
 
-`SetFrame`에서 피해 단계에 들어서는 순간 재생합니다. 이 소리는 `SoundManager`를 거치지 않으므로 Chapter 33의 효과음 음량을 직접 반영합니다.
+`SetFrame`의 `CurrentFrame = frame;`과 `CurrentPhase = phase;` 사이에 아래 코드를 넣어, 피해 단계에 들어서는 순간 재생합니다. `CurrentPhase = phase;` 뒤에 넣으면 이전 단계가 이미 지워져 조건이 늘 거짓이 되고 소리가 나지 않습니다. 이 소리는 `SoundManager`를 거치지 않으므로 Chapter 33의 효과음 음량을 직접 반영합니다.
 
 ```csharp
 if (phase == Phase.Active && CurrentPhase != Phase.Active && activeSound != null)
@@ -461,10 +476,12 @@ if (phase == Phase.Active && CurrentPhase != Phase.Active && activeSound != null
 | `DialogueBox` | `blipSound`, `blipEvery` 칸과 글자가 나올 때 소리 (아래) | `sfx_dialogue_blip` |
 | `BossArena` | `[SerializeField] AudioClip bossMusic;`, 보스전 시작 때 `SoundManager.PlayMusic(bossMusic);` | `bgm_boss` |
 | `GameFlow` | 보스 처치 때 `ClearAfterDelay` 첫 줄에 `SoundManager.StopMusic(victoryDelay);` | (음악 끄기) |
-| `TitleMenu` | Chapter 31에서 막아 둔 `confirmSound` 줄 풀기 | `sfx_ui_confirm` |
+| `TitleMenu` | Chapter 31에서 막아 둔 소리 줄 풀기 | `sfx_ui_confirm` |
 | `HealthSounds` (기사) | Heal Sound 칸 | `sfx_pickup` |
 
-`Checkpoint`, `DialogueBox`, `BossArena`, `GameFlow`는 `SoundManager`를 처음 쓰므로 네 파일 위쪽에 `using Bastion.Audio;`를 추가합니다.
+`Checkpoint`, `DialogueBox`, `BossArena`, `GameFlow`는 `SoundManager`를 처음 쓰므로 네 파일 위쪽에 `using Bastion.Audio;`를 추가합니다. `TitleMenu`는 Chapter 31에서 주석으로 막은 맨 위의 `using Bastion.Audio;`, `confirmSound` 칸, `SoundManager.PlaySfx(confirmSound);` 두 줄을 풉니다. `settingsPanel`이 들어간 줄은 Chapter 33까지 그대로 막아 둡니다.
+
+이 스크립트들은 이벤트를 거치지 않고 `SoundManager`를 직접 부릅니다. 저마다 소리가 하나뿐이라 소리 컴포넌트를 따로 만들면 파일만 늘어나기 때문입니다. 기사와 적처럼 소리가 여러 개이고 로직이 복잡한 곳은 이벤트로 나눕니다.
 
 대화 상자는 글자가 나올 때마다 짧은 소리를 냅니다. 모든 글자마다 내면 너무 시끄러워서 `blipEvery`(2)글자마다 냅니다.
 
@@ -490,8 +507,8 @@ if (IsTyping)
 
 1. 소리 파일을 `Audio/SFX`, `Audio/Music`에 넣고 32-4대로 가져오기 설정을 한다.
 2. 완성본의 `GameSettings.cs`를 가져오고 `SoundManager.cs`를 만든다. 32-7대로 두 씬에 SoundManager를 놓는다. 실행해 배경음이 나오는지 확인한다.
-3. `HealthSounds`, `PlayerSounds`를 만들어 Player 프리팹에 붙이고 소리를 넣는다. 점프, 공격 1~3타, 구르기, 맞기, 죽기 소리를 확인한다.
-4. 해골과 마법사에 `HealthSounds`, `EnemySounds`, 보스에 `HealthSounds`, `BossSounds`를 붙인다. `BossSounds`에 Attack, Skill, Summon, Phase 짝을 적는다.
+3. `HealthSounds`, `PlayerSounds`를 만들어 Player 프리팹에 붙이고 32-8의 표대로 소리를 넣는다. 점프, 공격 1~3타, 구르기, 맞기, 죽기 소리를 확인한다.
+4. 완성본의 `EnemySounds.cs`와 `BossSounds.cs`를 `Scripts/Audio`에 가져온다. 해골과 마법사에 `HealthSounds`, `EnemySounds`, 보스에 `HealthSounds`, `BossSounds`를 붙이고 32-8의 표대로 소리를 넣는다. `BossSounds`에는 Attack, Skill, Summon, Phase 짝을 적는다.
 5. 불기둥 프리팹에 3D AudioSource를 32-9대로 붙이고 `Trap`에 연결한다. 기사를 함정에서 점점 멀리 옮기며 소리가 작아지는지 들어 본다.
 6. 32-10의 나머지 소리를 연결한다. 보스방에 들어가면 음악이 부드럽게 바뀌는지, 보스를 쓰러뜨리면 음악이 꺼지는지 확인한다.
 7. 3D AudioSource의 Min Distance를 1로 바꿔 함정 바로 앞에서도 소리가 줄어드는지 확인하고 되돌린다.
@@ -524,7 +541,7 @@ if (IsTyping)
 
 <details><summary>정답</summary>
 
-로직 코드를 고치지 않고 소리를 바꾸거나 뺄 수 있고, 소리 관리자 없이도 로직만 테스트할 수 있습니다. 애니메이션(`PlayerAnimator`)처럼 연출은 로직의 이벤트를 듣기만 합니다.
+로직 코드를 고치지 않고 소리를 바꾸거나 뺄 수 있고, 이동 코드에 소리 칸과 호출이 섞이지 않습니다. 애니메이션(`PlayerAnimator`)처럼 연출은 로직의 이벤트를 듣기만 합니다.
 
 </details>
 

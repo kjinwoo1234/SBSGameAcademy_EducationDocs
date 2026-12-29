@@ -33,15 +33,16 @@ Sprite Renderer와 Tilemap Renderer에는 순서를 정하는 칸이 두 개 있
 | -100 | 배경 벽 (`BackgroundWall`) |
 | -1 | 벽 뒤로 이어지는 바닥 (`LevelUnder`) |
 | 0 | 지형 (`Level`), 발판 밑 돌 조각 (`LevelDecor`) |
-| 1 | 벽 옆면 (`LevelFront`) |
-| 2 | 함정 |
-| 3~4 | 체크포인트 촛대와 촛불 |
-| 5~6 | 적, 보스, NPC |
+| 1 | 벽 옆면 (`LevelFront`), NPC |
+| 2 | 함정, 체크포인트 촛대 |
+| 3 | 체크포인트 촛불 |
+| 4 | 회복 물약 |
+| 5~7 | 적, 보스, 보스가 부르는 졸개 |
 | 10 | 플레이어 |
 | 20 | 투사체 |
 | 30 | 공격 예고 입자 |
 
-숫자 사이를 넉넉히 비워 둔 데에는 이유가 있습니다. 나중에 "적보다 앞, 플레이어보다 뒤"인 그림이 생기면 7이나 8을 쓰면 되고, 다른 숫자를 고칠 필요가 없습니다.
+숫자 사이를 넉넉히 비워 둔 데에는 이유가 있습니다. 나중에 "적보다 앞, 플레이어보다 뒤"인 그림이 생기면 8이나 9를 쓰면 되고, 다른 숫자를 고칠 필요가 없습니다.
 
 ### 12-3 타일맵 층 나누기
 
@@ -50,8 +51,10 @@ Sprite Renderer와 Tilemap Renderer에는 순서를 정하는 칸이 두 개 있
 1. Hierarchy에서 `Grid`를 우클릭하고 **2D Object > Tilemap > Rectangular**를 눌러 타일맵을 하나 더 만든다. 이름을 `BackgroundWall`로 바꾼다.
 2. `BackgroundWall`의 Tilemap Renderer에서 **Additional Settings**를 펼치고 **Order in Layer**를 `-100`으로 둔다.
 3. 같은 방법으로 `LevelDecor`(0), `LevelFront`(1), `LevelUnder`(-1)를 만든다.
-4. Tile Palette의 **Active Tilemap**을 `BackgroundWall`로 바꾸고, 벽돌 타일을 Box Fill(`U`)로 화면 전체에 채운다.
-5. 벽돌 위에 아치 창문과 촛대 벽 타일을 군데군데 덮어 칠한다.
+4. [church_extra.png](https://raw.githubusercontent.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion/master/Assets/_Bastion/Art/Tiles/church_extra.png)를 내려받아 `Assets/_Bastion/Art/Tiles`에 넣는다. 밑면이 뜯긴 발판, 벽 옆면, 흩어지는 돌 조각은 원본 타일셋에 없어서 완성본에서 따로 그린 타일이다.
+5. `church_extra.png`를 Chapter 11의 `tileset.png`와 같은 설정으로 바꾸고 16×16으로 자른다. `Church` 팔레트의 빈 자리로 끌어다 놓고, 타일 에셋은 `Assets/_Bastion/Art/Tiles/ChurchExtra` 폴더를 만들어 저장한다.
+6. Tile Palette의 **Active Tilemap**을 `BackgroundWall`로 바꾼다. 팔레트에서 세로로 붙은 벽돌 타일 세 칸을 끌어 한꺼번에 고르고, Box Fill(`U`)로 화면 전체를 끌어 채운다. 고른 세 칸의 무늬가 되풀이되며 채워진다.
+7. 벽돌 위에 아치 창문과 촛대 벽 타일을 군데군데 덮어 칠한다.
 
 ![배경 벽 타일맵만 켠 모습: 벽돌, 아치 창문, 촛대 벽](./img/12-layers-bg.png)
 
@@ -73,7 +76,7 @@ Sprite Renderer와 Tilemap Renderer에는 순서를 정하는 칸이 두 개 있
 
 창문처럼 바둑판에 맞는 그림은 타일로 칠하고, 촛대 기둥이나 석상처럼 칸에 맞지 않는 큰 그림은 **스프라이트 오브젝트**로 놓습니다. Project 창에서 스프라이트를 Scene 뷰로 끌어다 놓으면 Sprite Renderer가 붙은 오브젝트가 바로 만들어집니다.
 
-바닥 위에 서는 장식은 피벗을 **Bottom Center**로 두면 Position Y를 바닥 높이에 맞추기만 하면 됩니다. Chapter 05의 기사와 같은 방법입니다. 피벗을 바꾸려면 그림의 Import Settings에서 Sprite Mode가 `Single`일 때는 **Pivot** 칸을, `Multiple`일 때는 Sprite Editor에서 칸마다 Pivot을 고칩니다.
+바닥 위에 서는 장식은 피벗을 **Bottom**으로 두면 Position Y를 바닥 높이에 맞추기만 하면 됩니다. Chapter 05의 기사와 같은 방법입니다. 피벗을 바꾸려면 그림의 Import Settings에서 Sprite Mode가 `Single`일 때는 **Pivot** 칸을, `Multiple`일 때는 Sprite Editor에서 칸마다 Pivot을 고칩니다.
 
 장식 오브젝트도 위 순서 표에 맞춰 Order in Layer를 정합니다. 배경 장식은 -50쯤, 바닥 앞에 놓는 소품은 1~2로 둡니다.
 
@@ -83,7 +86,7 @@ Sprite Renderer와 Tilemap Renderer에는 순서를 정하는 칸이 두 개 있
 
 1. `Grid` 아래에 `BackgroundWall`, `LevelUnder`, `LevelDecor`, `LevelFront` 타일맵을 만들고 순서 표대로 Order in Layer를 정한다.
 2. `BackgroundWall`에 벽돌 벽을 채우고 창문과 촛대 벽을 칠한다.
-3. 떠 있는 발판 두세 개를 `Level`에 칠하고, 발판 밑에 `LevelDecor`로 돌 조각을 흩어 둔다.
+3. `church_extra.png`의 발판 타일로 떠 있는 발판 두세 개를 `Level`에 칠하고, 발판 바로 아래 칸에 `LevelDecor`로 돌 조각을 흩어 둔다.
 4. `Player`의 `Visual`(Sprite Renderer)의 Order in Layer를 `10`으로 둔다.
 5. Game 뷰에서 기사가 벽 앞에 그려지는지, 발판 뒤로 숨지 않는지 확인한다.
 
@@ -103,11 +106,11 @@ B가 앞에 보입니다. Sorting Layer가 같으면 Order in Layer가 큰 쪽�
 
 ### 2. 적 무기 잔상의 Order
 
-적(5)보다 앞, 플레이어(10)보다 뒤에 그려야 하는 "적의 무기 잔상"의 Order in Layer를 정하고 이유를 쓰세요.
+적(5~7)보다 앞, 플레이어(10)보다 뒤에 그려야 하는 "적의 무기 잔상"의 Order in Layer를 정하고 이유를 쓰세요.
 
 <details><summary>정답</summary>
 
-7, 8, 9 중 하나(예: 7)를 정합니다. 적이 5와 6을 쓰므로 그보다 크고 플레이어 10보다 작은 빈 자리라 다른 값을 고치지 않아도 됩니다.
+8이나 9를 정합니다. 적이 5~7을 쓰므로 그보다 크고 플레이어 10보다 작은 빈 자리라 다른 값을 고치지 않아도 됩니다.
 
 </details>
 

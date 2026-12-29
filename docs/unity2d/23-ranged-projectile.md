@@ -32,7 +32,7 @@ var copy = Instantiate(prefab, position, rotation);
 
 ### 23-3 투사체 스크립트
 
-`Scripts/Enemy/Projectile.cs`입니다. Chapter 21에서 빈 클래스를 만들어 두었다면 내용을 채웁니다.
+`Scripts/Enemy/Projectile.cs`입니다. Chapter 21에서 만들어 둔 빈 클래스의 내용을 채웁니다.
 
 ```csharp
 using Bastion.Combat;
@@ -125,10 +125,11 @@ targetLayer.value  = 1000 0000  (128)
 
 ### 23-4 화염구 프리팹
 
-1. GothicVania Church 팩의 `SPRITES/fx/fireball` 프레임으로 화염구 애니메이션 클립을 만든다.
-2. 빈 오브젝트 `Fireball`을 만들고 Layer를 `Projectile`로 둔다. 자식 `Visual`에 그림(Order in Layer 20)을 넣는다.
-3. Rigidbody 2D(Gravity Scale 0, Collision Detection Continuous), Circle Collider 2D(Is Trigger, Radius 0.3), Animator, `Projectile`을 붙인다.
-4. `Prefabs` 폴더로 끌어 프리팹을 만들고 씬의 원본은 지운다.
+1. GothicVania Church 팩의 `SPRITES/fx/fireball/fireball-sprites` 그림 세 장을 Chapter 05처럼 PPU 16, Point, 압축 None으로 설정한다. Sprite Mode는 `Single`, Pivot은 `Center`로 둔다.
+2. 빈 오브젝트 `Fireball`을 만들고 Layer를 `Projectile`로 둔다. 자식 `Visual`에 첫 번째 그림(Order in Layer 20)을 넣는다.
+3. `Fireball`을 고르고 Chapter 21-7처럼 Animation 창의 **Create**로 `Animations/Fireball` 폴더에 `Fireball_Fly` 클립을 만든다. `Visual`을 고른 채 그림 세 장을 넣고 Samples를 12로 둔다. Loop Time은 켜 둔다. Animator와 컨트롤러는 이때 `Fireball`에 함께 붙는다.
+4. `Fireball`에 Rigidbody 2D(Gravity Scale 0, Collision Detection Continuous), Circle Collider 2D(Is Trigger, Radius 0.3), `Projectile`을 붙인다.
+5. `Prefabs` 폴더로 끌어 프리팹을 만들고 씬의 원본은 지운다.
 
 ![Fireball 프리팹: 1 Layer가 Projectile, 2 Circle Collider 2D의 Is Trigger, 3 Projectile 스크립트의 수명](./img/23-fireball-prefab.png)
 
@@ -235,12 +236,19 @@ namespace Bastion.Enemy
 
 ### 23-6 마법사 배치
 
-1. GothicVania 팩의 `SPRITES/wizard` 프레임으로 `Idle`, `Cast`(Fire 폴더 그림), `Hurt`, `Death` 상태의 클립과 컨트롤러를 만든다. 피격과 사망 전용 그림은 없으므로, 있는 그림 몇 장으로 짧은 `Hurt`, `Death` 클립을 만들어 둔다. 상태 이름만 맞으면 코드가 그대로 동작한다. `Cast`, `Hurt`, `Death` 클립은 Loop Time을 끈다.
-2. `Wizard` 프리팹을 해골과 같은 구조로 만들되 `MeleeEnemy` 대신 `RangedEnemy`를 붙인다.
-3. `WizardData` 에셋을 만들고 해골처럼 Target Layer를 `Player`, Ground Layer를 `Ground`로 둔다. 비워 두면 화염구가 기사를 그냥 지나가고 벽 너머도 보게 된다. Projectile Prefab에 `Fireball`, Attack의 Animation State를 `Cast`, Duration을 1, Active Start를 0.6으로 둔다. Block Chance는 0이다.
-4. 높은 발판 위에 마법사를 놓는다.
+1. GothicVania Church 팩의 `SPRITES/wizard/Idle/sprites`와 `SPRITES/wizard/Fire/sprites` 그림을 PPU 16, Point, 압축 None으로 설정한다. Sprite Mode는 `Single`, Pivot은 `Bottom`으로 둔다.
+2. 빈 오브젝트 `Wizard`를 만들고 Layer를 `Enemy`로 둔다. 자식 `Visual`에 Idle 첫 그림(Order in Layer 5)을 넣고 Position은 (0, 0, 0)으로 둔다. 이 그림은 왼쪽을 보고 있으므로 `Visual`의 Sprite Renderer에서 **Flip**의 X를 켜 오른쪽을 보게 한다. 코드는 회전하지 않은 적이 오른쪽을 본다고 여긴다.
+3. Chapter 21-7처럼 `Wizard`를 고르고 `Animations/Wizard` 폴더에 `Idle`, `Cast`, `Hurt`, `Death` 상태의 클립과 컨트롤러를 만든다. `Cast`에는 Fire 폴더 그림 열 장을 넣는다. 피격과 사망 전용 그림은 없으므로, 있는 그림 몇 장으로 짧은 `Hurt`, `Death` 클립을 만들어 둔다. 상태 이름만 맞으면 코드가 그대로 동작한다.
+4. Samples는 `Idle`과 `Hurt`를 8, `Cast`를 10, `Death`를 6으로 둔다. `Cast`는 열 장이 1초 동안 재생되어 6번에서 정할 공격의 Duration과 길이가 같아진다. `Cast`, `Hurt`, `Death` 클립은 Loop Time을 끈다.
+5. `Wizard`에 Rigidbody 2D(Freeze Rotation Z, Interpolate), Capsule Collider 2D(Offset (0, 1.2), Size (1, 2.4)), `Health`(Max Health 40), `DamageFlash`를 붙이고, `MeleeEnemy` 대신 `RangedEnemy`를 붙인다. `RangedEnemy`의 Animator와 Body Collider 칸을 채운다.
+6. `WizardData` 에셋을 만들고 해골처럼 Target Layer를 `Player`, Ground Layer를 `Ground`로 둔다. 비워 두면 화염구가 기사를 그냥 지나가고 벽 너머도 보게 된다. Projectile Prefab에 `Fireball`, Attack의 Animation State를 `Cast`, Duration을 1, Active Start를 0.6으로 둔다. Block Chance는 0이다.
+7. `WizardData`의 Detect Range는 9, Attack Cooldown은 2.2로 둔다. 쿨다운은 시전을 시작한 때부터 재므로 Duration 1초보다 넉넉히 길어야 쏘고 나서 쉬는 틈이 생긴다.
+8. `RangedEnemy`의 Data 칸에 `WizardData`를 넣고, `Wizard`를 `Prefabs` 폴더로 끌어 프리팹으로 만든다.
+9. 높은 발판 위에 마법사를 놓는다.
 
 ![마법사가 발판 위에서 기사를 노리는 장면](./img/23-wizard.png)
+
+그림은 뒤 장까지 마친 완성본입니다. 마법사 둘레의 불꽃 입자(Chapter 24), 바닥의 함정(Chapter 26), 물약(Chapter 27), 왼쪽 위의 체력 바(Chapter 28)는 아직 없어도 됩니다.
 
 ### 23-7 따라하기 — 화염구 마법사
 

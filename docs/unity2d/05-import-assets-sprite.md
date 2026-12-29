@@ -25,9 +25,10 @@
 |---|---|---|---|
 | 플레이어 기사 | BastionKnight | 이 과정을 위해 제작 | 자유롭게 사용 |
 | 보스 | HollowWarden | 이 과정을 위해 제작 | 자유롭게 사용 |
-| 해골 병사 등 몬스터 | Monsters Creatures Fantasy 1, 2 | LuizMelo | CC0 |
+| 해골 병사 | Monsters Creatures Fantasy | LuizMelo | CC0 |
 | 성채 배경·타일·마법사 | GothicVania Church Pack | ansimuz | CC0 |
 | 함정 | Animated Traps | Stealthix | CC0 |
+| 효과음, 배경음 | Audio 폴더 | 이 과정을 위해 제작 | 자유롭게 사용 |
 | 한글 글꼴 | Galmuri | 이민서 | OFL(무료, 함께 배포 가능) |
 
 > 내 게임을 만들 때는 재배포 금지 에셋을 쓸 일도 많습니다. 그런 에셋은 포트폴리오를 공개 저장소에 올릴 때 함께 올리면 안 됩니다. 올리면 라이선스 조건을 어기게 됩니다.
@@ -76,18 +77,18 @@ Unity는 폴더에 들어온 파일을 자기가 쓸 수 있는 형태로 바꿔
 2. Inspector의 **Open Sprite Editor**를 누른다.
 3. Sprite Editor 창 왼쪽 위의 **Slice**를 누른다.
 4. **Type**을 `Grid By Cell Size`로 바꾸고 **Pixel Size**를 X `120`, Y `80`으로 적는다.
-5. **Pivot**을 `Bottom Center`로 고르고 **Slice** 버튼을 누른다.
+5. **Pivot**을 `Bottom`으로 고르고 **Slice** 버튼을 누른다.
 6. 창 오른쪽 위의 **Apply**를 눌러 저장한다.
 
 ![Sprite Editor: 1 Slice 메뉴, 2 잘린 첫 프레임, 3 Pivot이 Bottom Center, 4 Apply 버튼, 5 프레임 이름 _Idle_0](./img/05-sprite-editor.png)
 
 잘린 칸을 하나 누르면 오른쪽 아래에 그 프레임의 이름과 위치가 나옵니다. 이름은 `_Idle_0`, `_Idle_1`처럼 순서대로 붙습니다.
 
-**피벗**(Pivot)은 스프라이트의 기준점입니다. 오브젝트의 Position이 스프라이트의 어느 지점에 놓일지를 정합니다. Bottom Center(아래 가운데)로 두면 기사의 발밑이 기준이 됩니다. Chapter 02에서 사각형을 0.5만큼 올려 `Player`의 위치를 발밑에 맞췄던 일을 피벗으로 한 번에 해결한 것입니다.
+**피벗**(Pivot)은 스프라이트의 기준점입니다. 오브젝트의 Position이 스프라이트의 어느 지점에 놓일지를 정합니다. Slice 메뉴에서 고른 `Bottom`은 자른 뒤 오른쪽 아래에 `Bottom Center`로 표시됩니다. 이름만 다르고 같은 피벗입니다. Bottom Center(아래 가운데)로 두면 기사의 발밑이 기준이 됩니다. Chapter 02에서 사각형을 0.5만큼 올려 `Player`의 위치를 발밑에 맞췄던 일을 피벗으로 한 번에 해결한 것입니다.
 
-나머지 그림(`_Run`, `_Attack` 등)도 같은 방법으로 자릅니다. 그림마다 반복하기 번거롭다면 지금은 `_Idle`, `_Run`, `_Jump`, `_Fall`만 잘라 두고, 필요한 그림은 해당 장에서 잘라도 됩니다.
+나머지 그림(`_Run`, `_AttackNoMovement` 등)도 같은 방법으로 자릅니다. 그림마다 반복하기 번거롭다면 지금은 `_Idle`, `_Run`, `_Jump`, `_Fall`만 잘라 두고, 필요한 그림은 해당 장에서 잘라도 됩니다.
 
-> 완성본 프로젝트에는 `ThirdParty` 폴더에 그림을 넣기만 하면 이 설정과 자르기를 자동으로 해 주는 에디터 스크립트(`PixelSpriteImporter`)가 들어 있습니다. 그림이 수백 장일 때 손으로 하던 일을 코드로 바꾼 예입니다. 지금은 손으로 하는 방법을 먼저 익힙니다.
+> 완성본 프로젝트에는 `ThirdParty` 폴더에 그림을 새로 넣으면 PPU, Filter Mode, Compression을 자동으로 맞춰 주는 에디터 스크립트 `PixelSpriteImporter`가 들어 있습니다. 프레임이 정사각형인 가로 시트는 자르기까지 해 줍니다. 기사는 프레임이 120×80이라 이 스크립트로는 바르게 잘리지 않으므로 손으로 자릅니다. 그림이 수백 장일 때 손으로 하던 일을 코드로 바꾼 예입니다. 지금은 손으로 하는 방법을 먼저 익힙니다.
 
 ### 05-5 기사 세우기
 
@@ -102,13 +103,15 @@ Unity는 폴더에 들어온 파일을 자기가 쓸 수 있는 형태로 바꿔
 
 ![기사를 세운 화면: 1 잘린 _Idle 프레임들, 2 바닥 위에 선 기사, 3 Sprite Renderer의 Sprite 칸에 _Idle_0](./img/05-knight-in-scene.png)
 
+그림의 Project 창은 폴더 이름과 그림 개수가 다릅니다. 여러분의 화면에는 `ThirdParty/BastionKnight` 폴더와 그림 10장이 보이면 맞습니다.
+
 바닥 `Floor`는 Position Y가 -3이고 높이가 1이므로 윗면이 -2.5입니다. 기사의 발이 정확히 바닥 윗면에 닿습니다. 숫자로 위치를 맞출 수 있는 것은 PPU를 통일하고 피벗을 발밑에 두었기 때문입니다.
 
 ### 05-6 따라하기 — 기사 가져오기
 
 1. `Assets/ThirdParty/BastionKnight`에 기사 에셋을 넣는다.
 2. `BastionKnight` 폴더의 그림을 모두 골라 PPU 16, Point, 압축 None으로 설정한다.
-3. `_Idle`, `_Run`, `_Jump`, `_Fall`을 120×80 크기, Bottom Center 피벗으로 자른다.
+3. `_Idle`, `_Run`, `_Jump`, `_Fall`을 120×80 크기, `Bottom` 피벗으로 자른다.
 4. `Visual`의 스프라이트를 `_Idle_0`으로 바꾸고 기사가 바닥 위에 서게 위치를 맞춘다.
 5. Game 탭에서 기사가 또렷한 픽셀로 보이는지 확인하고 씬을 저장한다.
 

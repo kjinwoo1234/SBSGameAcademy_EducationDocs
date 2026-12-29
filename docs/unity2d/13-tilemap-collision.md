@@ -39,36 +39,61 @@ Chapter 07에서 바닥 사각형에 Box Collider 2D를 붙였듯이, 타일맵�
 
 1. `Grid` 아래에 `Collision` 타일맵을 만든다. Layer는 `Ground`로 둔다.
 2. `Collision`에 Tilemap Collider 2D(Composite Operation `Merge`), Composite Collider 2D, Rigidbody 2D(`Static`)를 붙인다.
-3. `Collision`의 **Tilemap Renderer**는 체크를 꺼서 화면에 그리지 않는다. 완성본은 아예 컴포넌트를 지워서 위 그림에는 Tilemap Renderer가 보이지 않는다.
-4. 아무 네모 그림으로 타일 하나를 만들어(예: `Assets/_Bastion/Art/Tiles/Collision`) 팔레트에 넣고, Active Tilemap을 `Collision`으로 바꿔 바닥 기둥의 맨 윗칸 아래부터 칠한다.
-5. 13-1과 13-2에서 `Level`에 붙였던 Tilemap Collider 2D, Composite Collider 2D, Rigidbody 2D는 떼어 낸다.
+3. [Bastion 완성본 저장소](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion)의 `ch13` 태그에서 `Assets/_Bastion/Art/Tiles`에 있는 `collision.png`와 `Collision` 폴더를 `.meta` 파일까지 함께 내 프로젝트의 같은 위치로 복사한다. 한 칸을 꽉 채우는 16×16 네모 그림과, 그 그림으로 만든 타일 `collision_0_0`이다.
+4. 타일 `collision_0_0`을 팔레트의 빈칸에 끌어다 놓고, Active Tilemap을 `Collision`으로 바꿔 바닥 기둥의 맨 윗칸 아래부터 칠한다.
+5. 다 칠했으면 `Collision`의 **Tilemap Renderer**는 체크를 꺼서 화면에 그리지 않는다. 완성본은 아예 컴포넌트를 지워서 위 그림에는 Tilemap Renderer가 보이지 않는다.
+6. 13-1과 13-2에서 `Level`에 붙였던 Tilemap Collider 2D, Composite Collider 2D, Rigidbody 2D는 떼어 낸다.
 
-> 완성본에는 `Level`이나 `LevelFront`를 칠할 때마다 위 규칙대로 `Collision`을 자동으로 다시 만드는 에디터 스크립트(`Scripts/Editor/LevelCollisionBuilder.cs`)가 있습니다. 손으로 칠해 원리를 익힌 뒤, 이 파일을 내 프로젝트의 같은 위치로 복사하면 충돌 칠하기를 생략할 수 있습니다. 에디터 스크립트는 게임이 아니라 **에디터 작업을 자동화하는 코드**로, `Editor` 폴더에 두면 완성된 게임에는 들어가지 않습니다.
+> 완성본에는 `Level`이나 `LevelFront`를 칠할 때마다 위 규칙대로 `Collision`을 자동으로 다시 만드는 에디터 스크립트(`Scripts/Editor/LevelCollisionBuilder.cs`)가 있습니다. 손으로 칠해 원리를 익힌 뒤, 이 파일을 내 프로젝트의 같은 위치로 복사하면 충돌 칠하기를 생략할 수 있습니다. 이 스크립트는 `Assets/_Bastion/Art/Tiles/Collision/collision_0_0.asset` 타일로 충돌을 깔기 때문에 타일의 폴더와 이름이 같아야 합니다. 복사한 뒤 `Level`이나 `LevelFront`를 칠하면 그때마다 `Collision`을 모두 지우고 새로 채우므로, `Collision`에 손으로 칠한 내용은 남지 않습니다. 에디터 스크립트는 게임이 아니라 **에디터 작업을 자동화하는 코드**로, `Editor` 폴더에 두면 완성된 게임에는 들어가지 않습니다.
 
 ### 13-4 경사로
 
 계단 그림 위를 걸어 오르려 하면, 칸 단위로 깐 충돌은 계단 모양이라 턱에 막힙니다. 이럴 때는 경사면을 직접 그립니다.
 
-1. `Grid` 아래에 빈 오브젝트 `Ramp`를 만들고 Layer를 `Ground`로 둔다.
-2. `Polygon Collider 2D`를 붙이고 **Edit Collider** 버튼을 누른다.
-3. Scene 뷰에서 점을 끌어 계단 아래 끝, 위 끝, 그리고 그 아래 모서리를 잇는 삼각형을 만든다. 선 위를 누르면 점이 추가되고, `Ctrl`을 누른 채 점을 누르면 지워진다.
+1. `Level`에 3×3 바닥 덩어리 세 개를 나란히 칠하되, 첫 덩어리는 앞 바닥과 같은 높이에 두고 그다음부터 한 칸씩 높여 계단을 만든다. 덩어리 아래는 어둠 타일로 채우고, `Collision`에도 기둥마다 맨 윗칸을 빼고 충돌 타일을 칠한다. Tilemap Renderer를 껐다면 칠하는 동안만 다시 켠다.
+2. `Grid` 아래에 빈 오브젝트 `Ramp`를 만들고 Layer를 `Ground`로 둔다.
+3. `Polygon Collider 2D`를 붙이고 **Edit Collider** 버튼을 누른다.
+4. Scene 뷰에서 점을 끌어 삼각형을 만든다. 첫 덩어리의 왼쪽 끝, 셋째 덩어리의 왼쪽 끝, 그 바로 아래 모서리를 잇는다. 앞의 두 점은 그림의 윗면이 아니라 `Collision`의 윗면 높이에 맞춘다. 그러면 가로 6칸에 높이 2칸인 완만한 경사가 된다. 선 위를 누르면 점이 추가되고, `Ctrl`을 누른 채 점을 누르면 지워진다.
 
 ![계단 위에 그린 Ramp의 경사 삼각형 충돌(흰 선)](./img/13-ramp-polygon.png)
 
 ### 13-5 경사에서 붙어 다니기
 
-경사로를 만들고 걸어 보면 두 가지 문제가 생깁니다. 가만히 서 있으면 아래로 미끄러지고, 내려갈 때는 경사면에서 살짝 떠서 통통 튑니다. 바닥에 서 있을 때는 중력을 주지 않는데(Chapter 09), 경사면 위에서는 물리 엔진이 남은 속도를 비스듬히 바꾸기 때문입니다.
+경사로를 만들고 걸어 보면 세 가지 문제가 생깁니다. 경사에서 멈추거나 경사에 내려앉으면 바로 서지 못하고 조금 밀려나고, 내려갈 때는 경사면에서 살짝 떠서 통통 튑니다. 올라갈 때는 세로 속도가 위쪽이라 점프한 것으로 보고 `IsGrounded`가 `false`가 됩니다. 그대로 점프하면 코요테 시간이 지난 뒤라 지상 점프 대신 낮은 공중 점프가 나갑니다. 바닥에 서 있을 때는 중력을 주지 않는데(Chapter 09), 경사면 위에서는 물리 엔진이 남은 속도를 비스듬히 바꾸기 때문입니다.
 
-해결 방법은 **지상에서는 세로 속도를 직접 정하는 것**입니다. 가만히 있으면 0으로 두어 미끄러지지 않게 하고, 움직이는 중에는 아래로 약하게 눌러 내리막에서도 바닥에서 떨어지지 않게 합니다.
+해결 방법은 **지상에서는 속도를 경사에 맞춰 직접 정하는 것**입니다. 가로 속도가 없으면 세로 속도까지 0으로 지워 바로 서게 하고, 움직이는 중에는 경사를 따라 나아가면서 바닥 쪽으로 약하게 누릅니다. 바닥에서 떠났는지도 위로 움직이는지가 아니라 **바닥에서 멀어지는지**로 판단합니다. 두 가지 모두 바닥의 기울기를 알아야 하므로, Chapter 08에서 바닥인지 확인할 때 쓴 법선을 기억해 둡니다.
 
 `PlayerMovementData`의 Ground Check 묶음에 수치를 하나 추가합니다.
 
 ```csharp
-[Tooltip("지상에서 이동 중 바닥(경사 포함)에 붙어 있게 하는 아래 방향 속도")]
+[Tooltip("지상에서 이동 중 바닥(경사 포함)에 붙어 있게 바닥 쪽으로 누르는 속도")]
 [Min(0f)] public float GroundStickSpeed = 4f;
 ```
 
-`PlayerController`에 함수를 추가하고, 바닥에 있을 때 부릅니다.
+`PlayerController`의 `groundHits` 필드 아래에 밟고 있는 바닥의 법선을 담을 필드를 추가합니다.
+
+```csharp
+Vector2 groundNormal = Vector2.up;
+```
+
+`UpdateGrounded`에서 바닥을 찾으면 법선을 기억하고, 위로 움직이는지 보던 조건을 바꿉니다.
+
+```csharp
+if (groundHits[i].normal.y > 0.7f)
+{
+    IsGrounded = true;
+    groundNormal = groundHits[i].normal;
+    break;
+}
+```
+
+```csharp
+// 바닥에서 빠르게 멀어지는 중이면 점프한 것이므로 접지로 처리하지 않는다.
+if (IsGrounded && Vector2.Dot(body.linearVelocity, groundNormal) > 3f)
+    IsGrounded = false;
+```
+
+바닥에 붙이는 함수를 추가하고, 바닥에 있을 때 부릅니다.
 
 ```csharp
 void FixedUpdate()
@@ -88,28 +113,40 @@ void FixedUpdate()
 }
 
 /// <summary>
-/// 지상에서는 중력을 누적하지 않는다. 가만히 있으면 세로 속도 0 (경사에서 미끄러지지 않음),
-/// 움직이는 중에는 약하게 눌러 내리막에서도 바닥에서 떨어지지 않게 한다.
+/// 지상에서는 중력을 누적하지 않는다. 가만히 있으면 속도 0 (경사에서 밀려나지 않음),
+/// 움직이는 중에는 경사를 따라 나아가면서 바닥 쪽으로 약하게 눌러 떨어지지 않게 한다.
 /// </summary>
 void StickToGround()
 {
-    float vy = Mathf.Abs(body.linearVelocity.x) > 0.01f ? -data.GroundStickSpeed : 0f;
-    body.linearVelocity = new Vector2(body.linearVelocity.x, vy);
+    float speed = body.linearVelocity.x;
+    if (Mathf.Abs(speed) <= 0.01f)
+    {
+        body.linearVelocity = Vector2.zero;
+        return;
+    }
+
+    Vector2 alongGround = new Vector2(groundNormal.y, -groundNormal.x);
+    body.linearVelocity = alongGround * speed - groundNormal * data.GroundStickSpeed;
 }
 ```
 
 #### 코드 해석
 
-- `Mathf.Abs(body.linearVelocity.x) > 0.01f`: 가로로 움직이는 중이면 아래로 4만큼 누릅니다. 평지에서는 바닥이 막고 있어 실제로 내려가지 않고, 내리막에서는 경사를 따라 붙어 내려갑니다.
-- 가만히 서 있으면 세로 속도를 0으로 두어 경사에서도 제자리에 섭니다.
-- 점프하는 순간에는 `Jump()`가 세로 속도를 위로 바꿉니다. 다음 물리 단계에서 `UpdateGrounded()`는 위로 움직이는 중이면 `IsGrounded`를 `false`로 두므로(Chapter 08) 공중 처리로 넘어가고, 바닥에 붙이는 힘이 점프를 막지 않습니다.
+- **`Vector2.Dot(a, b)`**: 두 벡터의 **내적**입니다. 법선은 길이가 1이므로, 속도와 법선의 내적은 바닥에서 멀어지는 방향의 속도입니다. 바닥을 따라 움직이면 오르막이든 내리막이든 0이고, 위로 뛰면 양수입니다. 그래서 오르막을 달리는 동안에도 `IsGrounded`가 `true`로 남습니다.
+- `> 3f`: 경사가 평지로 바뀌는 꼭대기에서는 바닥의 방향이 갑자기 달라져, 달리기만 해도 내적이 잠깐 2 남짓까지 커집니다. 점프하면 오르막에서도 13이 넘으므로 그 사이의 3을 기준으로 두면 꼭대기를 지나는 것과 점프가 구분됩니다.
+- `Mathf.Abs(speed) <= 0.01f`: 가로 속도가 거의 없으면 남아 있던 세로 속도까지 0으로 지워 경사에서도 바로 섭니다.
+- `alongGround`: 법선을 시계 방향으로 90도 돌린 벡터로, 바닥을 따라 오른쪽을 가리킵니다. 여기에 가로 속도를 곱하면 경사를 따라 나아갑니다. 평지에서는 법선이 (0, 1)이라 `alongGround`가 (1, 0)이 되어 지금까지와 같습니다.
+- `- groundNormal * data.GroundStickSpeed`: 바닥 쪽으로 4만큼 누릅니다. 바닥이 막고 있어 실제로 파고들지 않고, 내리막에서 바닥을 떠나지 않습니다.
+- 점프하는 순간에는 `Jump()`가 세로 속도를 위로 바꿉니다. 다음 물리 단계에서 `UpdateGrounded()`는 바닥에서 빠르게 멀어지는 중이면 `IsGrounded`를 `false`로 두므로 공중 처리로 넘어가고, 바닥에 붙이는 힘이 점프를 막지 않습니다.
+
+완성본의 `PlayerController`는 법선을 쓰지 않는 이전 코드라, 비교하면 `UpdateGrounded`와 `StickToGround`가 이 본문과 다릅니다. 본문의 코드를 씁니다.
 
 ### 13-6 따라하기 — 걸을 수 있는 레벨
 
 1. `Collision` 타일맵을 만들어 Tilemap Collider 2D, Composite Collider 2D, Rigidbody 2D를 붙이고, 그림 바닥의 윗칸을 뺀 자리에 충돌 타일을 칠한다.
 2. 실행해 기사가 바닥 윗면 그림 안쪽을 밟는지, 이음매에서 걸리지 않는지 확인한다.
-3. 계단 그림 위에 `Ramp`를 만들어 경사로를 그린다.
-4. `GroundStickSpeed`와 `StickToGround`를 추가하고, 경사에서 멈춰 서도 미끄러지지 않는지, 내려갈 때 튀지 않는지 확인한다.
+3. 바닥 덩어리를 한 칸씩 높여 계단을 만들고, 그 위에 `Ramp`를 만들어 경사로를 그린다.
+4. 13-5대로 `GroundStickSpeed`, `groundNormal`, `StickToGround`를 추가하고 `UpdateGrounded`를 고친다. 경사에서 멈추면 밀리지 않고 바로 서는지, 내려갈 때 튀지 않는지, 달려 올라가다 뛰어도 평지에서처럼 높이 뛰는지 확인한다.
 5. Chapter 11의 구덩이에 떨어지면 끝없이 떨어지는지 확인한다. 떨어졌을 때 다시 시작하는 처리는 Chapter 29에서 만든다.
 
 레벨을 걸어 다닐 수 있게 되었습니다. 기사가 화면 밖으로 나가도 카메라가 따라가게 하는 방법은 Chapter 14에서 다룹니다.
@@ -139,11 +176,11 @@ Tilemap Collider 2D만 쓸 때와 Composite Collider 2D로 합칠 때의 차이�
 
 ### 3. 경사에서 멈춰 서기
 
-경사에 가만히 서 있을 때 미끄러지지 않는 것은 `StickToGround`의 어느 부분 덕분인지 쓰세요.
+경사에서 멈췄을 때 남은 세로 속도 때문에 밀려나지 않고 바로 서는 것은 `StickToGround`의 어느 부분 덕분인지 쓰세요.
 
 <details><summary>정답</summary>
 
-`Mathf.Abs(body.linearVelocity.x) > 0.01f`가 거짓일 때, 즉 가로 속도가 거의 0일 때 `vy`를 `0f`로 두어 세로 속도를 0으로 만드는 부분입니다.
+`Mathf.Abs(speed) <= 0.01f`일 때, 즉 가로 속도가 거의 0일 때 `body.linearVelocity`를 `Vector2.zero`로 두는 부분입니다.
 
 </details>
 

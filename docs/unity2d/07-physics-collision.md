@@ -106,7 +106,7 @@ namespace Bastion.Player
 - `[RequireComponent(typeof(Rigidbody2D), typeof(PlayerInputReader))]`: 꼭 함께 있어야 할 컴포넌트를 쉼표로 여러 개 적을 수 있습니다. 이제 `Rigidbody2D`도 반드시 붙어 있게 됩니다.
 - `body = GetComponent<Rigidbody2D>()`: `PlayerInputReader`를 찾을 때와 같은 방법으로, 같은 오브젝트의 Rigidbody 2D를 `Awake`에서 한 번 찾아 둡니다.
 - `body.linearVelocity`: Rigidbody의 속도입니다. `Vector2`로 (가로, 세로) 속도를 1초당 유닛 단위로 정합니다. 속도는 "1초에 이만큼"이라 `Time.deltaTime`을 곱하지 않습니다. 물리 엔진이 시간에 맞춰 위치를 옮깁니다.
-- `new Vector2(input.MoveX * moveSpeed, body.linearVelocity.y)`: 가로 속도는 입력으로 정하고, 세로 속도는 지금 값을 그대로 둡니다. 세로까지 0으로 덮어쓰면 중력으로 떨어지던 속도가 매번 지워져 공중에 둥둥 뜹니다.
+- `new Vector2(input.MoveX * moveSpeed, body.linearVelocity.y)`: 가로 속도는 입력으로 정하고, 세로 속도는 지금 값을 그대로 둡니다. 세로까지 0으로 덮어쓰면 중력으로 떨어지던 속도가 매번 지워져 공중에 뜬 듯 아주 천천히 내려옵니다.
 - `FixedUpdate()`: 물리 계산 직전에 실행되는 이벤트 함수입니다. 위치를 직접 바꾸던 줄은 지웠고, `Update`에는 방향 바꾸기만 남았습니다.
 
 ### 07-4 Update와 FixedUpdate
@@ -122,9 +122,9 @@ Unity는 화면 그리기와 물리 계산을 서로 다른 박자로 돌립니�
 
 ### 07-5 넘어짐, 떨림, 벽 달라붙기
 
-이대로 실행하면 세 가지 문제가 보입니다.
+이대로 두면 세 가지 문제가 생깁니다. 넘어짐은 지금 실행하면 바로 보입니다. 떨림과 벽 달라붙기는 뒤에서 카메라와 점프를 만들면 나타나므로 미리 막아 둡니다.
 
-**넘어짐.** 벽 모서리에 부딪히면 기사가 옆으로 쓰러져 데굴데굴 구릅니다. 물리 엔진이 회전까지 계산하기 때문입니다. Rigidbody 2D의 **Constraints**를 펼치고 **Freeze Rotation Z**를 체크해 회전을 막습니다.
+**넘어짐.** 바닥을 걷기만 해도 기사가 앞으로 쓰러집니다. 바닥과의 마찰이 발밑을 붙잡는데, 물리 엔진이 회전까지 계산하기 때문입니다. Rigidbody 2D의 **Constraints**를 펼치고 **Freeze Rotation Z**를 체크해 회전을 막습니다.
 
 **떨림.** 카메라가 따라가기 시작하면(Chapter 14) 캐릭터가 미세하게 떨려 보입니다. 물리는 1초에 50번, 화면은 1초에 60번 이상 갱신되어 박자가 어긋나기 때문입니다. **Interpolate**를 `Interpolate`로 두면 물리 계산 사이의 위치를 부드럽게 채워 그려 줍니다.
 
@@ -153,7 +153,7 @@ Unity는 화면 그리기와 물리 계산을 서로 다른 박자로 돌립니�
 2. `Visual`의 Position X를 0.34375로 옮겨 그림과 콜라이더를 맞춘다.
 3. `Floor`와 `Wall`에 Box Collider 2D를 붙인다.
 4. `PlayerController`를 속도 방식으로 고치고 실행해, 벽에 막히고 바닥 끝에서 떨어지는지 확인한다.
-5. Freeze Rotation Z를 잠깐 꺼서 벽 모서리에 부딪힐 때 넘어지는 것을 확인한 뒤 다시 켠다.
+5. Freeze Rotation Z를 끄고 Capsule Collider 2D의 **Material**을 `None`으로 바꾼 뒤 실행해, 걸으면 기사가 넘어지는 것을 확인한다. 실행을 멈추고 Freeze Rotation Z를 다시 켜고 **Material**에 `NoFriction`을 다시 넣는다.
 
 이제 기사가 땅을 딛고 서고, 벽에 막히고, 바닥 끝에서 떨어집니다.
 
@@ -178,7 +178,7 @@ Rigidbody 2D는 플레이어만 필요하고, Collider 2D는 셋 모두 필요�
 
 <details><summary>정답</summary>
 
-세로 속도를 0으로 덮어써서 중력으로 떨어지지 않습니다. 세로 속도는 `body.linearVelocity.y`로 그대로 둡니다.
+세로 속도를 매번 0으로 덮어써서 떨어지는 속도가 쌓이지 않습니다. 그래서 공중에서 1초에 약 0.2유닛씩 아주 천천히 내려옵니다. 세로 속도는 `body.linearVelocity.y`로 그대로 둡니다.
 
 ```csharp
 void FixedUpdate() { body.linearVelocity = new Vector2(input.MoveX * moveSpeed, body.linearVelocity.y); }

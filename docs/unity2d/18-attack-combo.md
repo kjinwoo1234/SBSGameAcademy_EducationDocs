@@ -28,7 +28,7 @@
 | Lunge | 공격하면서 앞으로 내딛는 속도 |
 | HitboxOffset, HitboxSize | 판정 상자의 위치와 크기 (오른쪽을 볼 때 기준) |
 
-판정 상자를 칼에 콜라이더로 붙여 두는 방법도 있지만, 이 게임은 판정 구간 동안 **매 물리 단계마다 "이 상자 안에 누가 있나"를 직접 물어봅니다**. 콜라이더 방식은 "들어온 순간"에만 알려 주어 프레임 타이밍에 따라 놓칠 수 있는데, 직접 물어보면 판정 시간을 코드가 정확히 정합니다. 테스트하기도 쉽습니다.
+판정 상자를 칼에 콜라이더로 붙여 두는 방법도 있지만, 이 게임은 판정 구간 동안 **매 물리 단계마다 "이 상자 안에 누가 있나"를 직접 물어봅니다**. 콜라이더 방식은 판정 구간에 맞춰 콜라이더를 켜고 끈 뒤 물리 엔진이 보내는 알림을 기다려야 하는데, 직접 물어보면 언제 어디를 검사할지 코드 한 곳에서 정합니다. 테스트하기도 쉽습니다.
 
 ### 18-2 공격 한 동작의 데이터
 
@@ -176,7 +176,7 @@ namespace Bastion.Combat
 - `Physics2D.OverlapBox(중심, 크기, 각도, 조건, 결과배열)`: 상자와 겹치는 콜라이더를 찾아 배열에 채우고 개수를 돌려줍니다. Chapter 08의 Cast처럼 결과 배열을 재사용합니다.
 - `GetComponentInParent<IDamageable>()`: 맞은 콜라이더나 그 부모에서 약속을 지키는 컴포넌트를 찾습니다. 인터페이스로도 찾을 수 있습니다.
 - `alreadyHit.Add(target)`: `HashSet`(C# Chapter 20)은 같은 값을 두 번 넣으면 `false`를 돌려줍니다. 판정 구간 동안 매 물리 단계마다 검사하지만, 한 번 휘두를 때 같은 대상은 한 번만 맞습니다.
-- `DrawGizmo`: Scene 뷰에 판정 상자를 선으로 그립니다. **Gizmos**는 Scene 뷰에서만 보이는 개발용 그림입니다.
+- `DrawGizmo`: Scene 뷰에 판정 상자를 선으로 그립니다. **Gizmos**는 에디터에서만 보이는 개발용 그림입니다. Game 뷰에서는 위쪽의 **Gizmos** 버튼을 켰을 때만 보이고, 빌드한 게임에는 나오지 않습니다.
 
 ### 18-5 공격 수치
 
@@ -376,7 +376,7 @@ void OnDrawGizmosSelected()
 ```
 
 - `using Bastion.Combat;`: `AttackStep`, `HitboxQuery`가 `Bastion.Combat` 이름 공간에 있어서 필요합니다. 빠뜨리면 형식을 찾을 수 없다는 컴파일 오류가 납니다.
-- `combatData`: 코드를 저장한 뒤 `Player`의 PlayerController에 생긴 **Combat Data** 칸에 18-5에서 만든 에셋을 끌어다 넣습니다. 비워 두면 실행할 때 NullReferenceException이 납니다.
+- `combatData`: `Player`의 PlayerController에 **Combat Data** 칸을 만듭니다. `LastAttackPressedTime`과 `ConsumeAttack`이 아직 없어 지금은 컴파일 오류가 나고 칸도 보이지 않습니다. 아래 **입력**의 코드까지 넣고 저장하면 오류가 사라지고 칸이 나타납니다. 그때 18-5에서 만든 에셋을 끌어다 넣습니다. 비워 두면 실행할 때 NullReferenceException이 납니다.
 - Chapter 17의 `TryStartDash()`를 `TryStartDashOrAttack()`으로 바꾸고, `PlayerGroundedState`와 `PlayerAirborneState`의 `Tick`에서도 이 이름으로 부릅니다. 구르기가 공격보다 먼저입니다. 위험할 때 회피가 공격보다 우선해야 하기 때문입니다.
 - `internal`: 같은 어셈블리 안의 코드만 부를 수 있게 합니다. 지금은 우리 스크립트가 모두 한 어셈블리에 들어 있어서 실제로 막히는 곳은 없습니다. 이 함수는 공격 상태에서만 부른다는 뜻을 코드에 남기는 표시로 씁니다. 어셈블리를 나누는 방법은 Chapter 34에서 다룹니다.
 - `OnDrawGizmosSelected()`: 오브젝트를 선택했을 때만 Unity가 부르는 함수입니다. 세 동작의 판정 상자를 빨간 선으로 보여 줍니다.
@@ -385,7 +385,7 @@ void OnDrawGizmosSelected()
 
 **입력.** `Attack` 액션(Button, `Z [Keyboard]`, `Button West [Gamepad]`)을 만들고, `PlayerInputReader`에 구르기와 같은 방식으로 `attackAction`, `LastAttackPressedTime`, `OnAttackPerformed`, `ConsumeAttack`을 추가합니다. `Player`의 PlayerInputReader에 생긴 **Attack Action** 칸에 `Gameplay/Attack`을 끌어다 넣습니다.
 
-**애니메이션.** `_AttackNoMovement`(그림 4장), `_Attack2NoMovement`(그림 6장), `_AttackComboNoMovement`(그림 10장)로 `Player_Attack1~3` 클립을 만들고 반복은 끕니다. 세 그림은 먼저 Chapter 05와 같은 방법으로 자릅니다. 클립의 Samples는 그림 장수 ÷ 동작 길이(Duration)에 가깝게 맞춥니다. 1타는 4 ÷ 0.27 ≈ 15입니다. Animator에서는 세 상태의 이름을 `Attack1`, `Attack2`, `Attack3`으로 바꿉니다. 18-5의 Animation State에 적은 이름과 같아야 코드가 상태를 찾습니다. 이어서 `InAction`(Bool) 파라미터와 각 공격 상태에서 Idle로 가는 전이(`InAction` = false)를 만듭니다. `PlayerAnimator`에 추가합니다.
+**애니메이션.** `_AttackNoMovement`(그림 4장), `_Attack2NoMovement`(그림 6장), `_AttackComboNoMovement`(그림 10장)로 `Player_Attack1~3` 클립을 만들고 반복은 끕니다. 세 그림은 먼저 Chapter 05와 같은 방법으로 자릅니다. 클립의 Samples는 그림 장수 ÷ 동작 길이(Duration)에 가깝게 맞춥니다. 1타는 4 ÷ 0.27 ≈ 15입니다. Animator에서는 세 상태의 이름을 `Attack1`, `Attack2`, `Attack3`으로 바꿉니다. 18-5의 Animation State에 적은 이름과 같아야 코드가 상태를 찾습니다. 이어서 `InAction`(Bool) 파라미터와 각 공격 상태에서 Idle로 가는 전이(`InAction` = false)를 만듭니다. 세 전이 모두 Chapter 16처럼 Has Exit Time을 끄고 Transition Duration을 0으로 둡니다. 공격 상태로 들어가는 전이는 만들지 않습니다. 코드가 `Animator.Play`로 바로 재생합니다. `PlayerAnimator`에 추가합니다.
 
 ```csharp
 static readonly int InAction = Animator.StringToHash("InAction");
@@ -438,7 +438,7 @@ namespace Bastion.Combat
 1. Hierarchy의 **+ > 2D Object > Sprites > Square**로 사각형을 만들고 이름을 `Dummy`로 바꾼다. 바닥 위에 세우고 Scale (1, 2, 1), Layer `Enemy`로 둔다.
 2. `Box Collider 2D`와 `TrainingDummy`를 붙인다.
 3. 기사를 허수아비 앞에 세우고 Z를 한 번 누른다. Console에 1타 피해가 한 줄 찍히는지 확인한다.
-4. 이번에는 Z를 빠르게 세 번 누른다. 아래처럼 피해가 10, 12, 22 순서로 찍히는지 확인한다.
+4. 이번에는 Z를 0.2초쯤 간격으로 톡, 톡, 톡 세 번 누른다. 아래처럼 피해가 10, 12, 22 순서로 찍히는지 확인한다. 너무 빨리 누르면 마지막에 누른 시각만 남아 두 번이 한 번으로 합쳐지고, 앞 동작이 끝난 뒤에 누르면 1타부터 다시 시작해 10이 또 찍힌다.
 5. 허수아비를 등지고 공격하면 아무것도 찍히지 않는지 확인한다.
 
 ```text
@@ -455,9 +455,9 @@ Dummy: 22 피해, 넉백 8
 
 1. `Scripts/Combat`에 `AttackStep`, `IDamageable`, `DamageInfo`, `HitboxQuery`를 만든다.
 2. `PlayerCombatData` 에셋을 만들고 `Enemy` 레이어를 Target Layer로 고른다.
-3. `PlayerAttackState`를 만들고 `PlayerController`와 두 이동 상태를 18-7대로 고친다. `Player`의 **Combat Data** 칸에 2번의 에셋을 넣는다.
-4. 입력과 애니메이션을 연결하고, 허수아비로 콤보 피해가 10 → 12 → 22로 들어가는지 확인한다.
-5. 공격 도중 X를 눌러 캔슬 시점 이후에 구르기로 끊기는지 확인한다.
+3. BastionControls에 `Attack` 액션을 만든다. `PlayerAttackState`를 만들고 `PlayerController`, 두 이동 상태, `PlayerInputReader`를 18-7대로 고친다. 컴파일 오류가 없으면 `Player`의 **Combat Data** 칸에 2번의 에셋을, **Attack Action** 칸에 `Gameplay/Attack`을 넣는다.
+4. 애니메이션을 연결하고, 허수아비로 콤보 피해가 10 → 12 → 22로 들어가는지 확인한다.
+5. 공격이 끝나갈 무렵 X를 눌러 구르기로 끊기는지 확인한다. 구르기 입력은 0.12초만 보관하므로, 캔슬 시점보다 그 이상 일찍 누르면 구르지 않는다.
 
 허수아비는 맞아도 아무 반응이 없습니다. 체력과 피격 반응은 Chapter 19에서 만듭니다.
 
@@ -469,7 +469,7 @@ Dummy: 22 피해, 넉백 8
 
 <details><summary>정답</summary>
 
-판정 구간 동안 매 물리 단계마다 직접 물어보므로 판정 시간을 코드가 정확히 정합니다. 콜라이더의 "들어온 순간" 알림처럼 프레임 타이밍에 따라 놓치지 않고, 테스트하기도 쉽습니다.
+판정 구간 동안 매 물리 단계마다 직접 물어보므로 언제 어디를 검사할지 코드가 정확히 정합니다. 콜라이더를 켜고 끄며 물리 엔진의 알림을 기다릴 필요가 없고, 테스트하기도 쉽습니다.
 
 </details>
 

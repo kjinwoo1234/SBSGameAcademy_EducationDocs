@@ -17,7 +17,7 @@
 
 - 빌드는 씬 목록의 0번 씬부터 시작한다. 에디터처럼 지금 열어 둔 씬에서 시작하지 않는다 (Chapter 31).
 - `#if UNITY_EDITOR` 안의 코드는 빌드에 들어가지 않는다 (Chapter 31의 종료 버튼).
-- 에디터는 창 크기가 제각각이지만 빌드는 전체 화면 1920×1080 같은 정해진 크기로 돈다.
+- 에디터의 Game 창은 크기가 제각각이지만 빌드는 Player Settings에서 정한 화면 모드로 돈다. 전체 화면이면 모니터 해상도에 맞춰진다.
 
 ### 35-2 Player Settings
 
@@ -26,15 +26,16 @@
 | 칸 | 완성본 값 | 뜻 |
 |---|---|---|
 | Company Name | (각자) | 만든 사람이나 팀 이름. PlayerPrefs 저장 위치에도 쓰인다 (Chapter 33) |
-| Product Name | Bastion | 게임 이름. 실행 파일과 창 제목이 된다 |
+| Product Name | Bastion | 게임 이름. 실행 파일과 창 제목이 되고 PlayerPrefs 저장 위치에도 쓰인다 |
 | Version | 1.0 | 버전. 고쳐서 다시 낼 때마다 올린다 |
 | Default Icon | (선택) | 실행 파일 아이콘. 비워 두면 Unity 기본 아이콘 |
 | Resolution and Presentation > Fullscreen Mode | Fullscreen Window | 테두리 없는 전체 화면 |
-| Default Screen Width / Height | 1920 / 1080 | 창 모드일 때 크기 |
+| Default Is Native Resolution | 켬 | 모니터 해상도 그대로 그린다 |
+| Default Screen Width / Height | 1920 / 1080 | 창 모드일 때 크기. Fullscreen Mode를 Windowed로 바꾸거나 Default Is Native Resolution을 꺼야 보인다 |
 
 Chapter 28의 Canvas Scaler와 Chapter 14의 Pixel Perfect Camera 덕분에 화면 크기가 달라도 UI와 그림이 같은 비율로 보입니다.
 
-Company Name을 바꾸면 PlayerPrefs 저장 위치가 바뀌어 이전에 저장한 음량이 사라집니다. 처음에 정해 두고 바꾸지 않는 것이 좋습니다.
+Company Name이나 Product Name을 바꾸면 PlayerPrefs 저장 위치가 바뀌어 이전에 저장한 음량을 읽지 못합니다. 이 장에서 이름을 바꾼 뒤 음량이 기본값으로 돌아가는 것은 이 때문입니다. 다른 사람에게 나눠 준 뒤에는 두 이름을 바꾸지 않습니다.
 
 ### 35-3 Build Profiles
 
@@ -58,7 +59,7 @@ Company Name을 바꾸면 PlayerPrefs 저장 위치가 바뀌어 이전에 저�
 
 `Bastion.exe` 하나만 복사하면 실행되지 않습니다. 다른 사람에게 줄 때는 이름에 `DoNotShip`이나 `DontShip`이 붙은 폴더를 뺀 나머지를 **폴더째 압축**합니다. 이런 폴더는 Burst 패키지가 있거나 Scripting Backend를 IL2CPP로 바꿨을 때(`Bastion_BackUpThisFolder_ButDontShipItWithYourGame`) 생기고, 없으면 생기지 않습니다. 완성본의 빌드 폴더는 약 120MB입니다.
 
-`Builds` 폴더는 저장소에 올리지 않습니다. Unity용 `.gitignore`에 `/[Bb]uilds/`가 들어 있는지 확인합니다.
+`Builds` 폴더는 저장소에 올리지 않습니다. 프로젝트를 아직 저장소로 만들지 않았다면 [Git 과정 2장](../git/02-solo-sourcetree.md)을 보고 `MyBastion` 폴더를 저장소로 만들고, 첫 커밋 전에 [2-3](../git/02-solo-sourcetree.md#ch2-3)의 유니티용 `.gitignore`를 넣습니다. `.gitignore`에 `/[Bb]uilds/` 줄이 없으면 더합니다.
 
 ### 35-4 빌드 점검
 
@@ -74,7 +75,7 @@ Company Name을 바꾸면 PlayerPrefs 저장 위치가 바뀌어 이전에 저�
 
 문제가 생기면 Development Build를 켜고 다시 빌드합니다. 빌드한 게임의 로그는 `%USERPROFILE%\AppData\LocalLow\회사 이름\Bastion\Player.log`에 남습니다. Console 창에서 보던 오류가 여기에 적힙니다.
 
-Chapter 34의 테스트를 빌드 전에 한 번 더 모두 돌리는 것도 좋은 습관입니다.
+Chapter 34처럼 `Bastion.Tests.PlayMode.dll`을 골라 우리 테스트를 빌드 전에 한 번 더 돌리는 것도 좋은 습관입니다.
 
 ### 35-5 크레딧
 
@@ -85,13 +86,14 @@ Bastion — 크레딧
 
 그림
 - 기사, 보스: Bastion 과정 제공
-- 몬스터: Monsters Creatures Fantasy 1, 2 — LuizMelo (CC0)
+- 해골: Monsters Creatures Fantasy — LuizMelo (CC0)
 - 성채 배경·타일·마법사·수호령: GothicVania Church Pack — ansimuz (CC0)
 - 함정: Animated Traps — Stealthix (CC0)
 - 회복 물약: 직접 제작
 
 글꼴
 - Galmuri — 이민서, SIL Open Font License 1.1
+- Liberation Sans — TextMesh Pro 기본 글꼴, SIL Open Font License 1.1
 
 소리
 - 효과음·배경음: 이 게임을 위해 제작
@@ -99,7 +101,7 @@ Bastion — 크레딧
 
 크레딧에는 **실제로 쓴 에셋만** 적습니다. 따로 구해 쓴 그림이나 소리가 있으면 그 줄을 더하고, 쓰지 않은 에셋의 줄은 뺍니다.
 
-**OFL 폰트**는 함께 받은 `LICENSE.txt`를 지우지 않고 프로젝트에 남겨 둡니다(Chapter 29). 빌드한 게임 폴더에도 라이선스 문서를 함께 넣으면 가장 확실합니다.
+**OFL 폰트**는 함께 받은 `LICENSE.txt`를 지우지 않고 프로젝트에 남겨 둡니다(Chapter 29). 빌드한 게임에도 글꼴이 들어가므로, 배포할 때는 이 문서를 `Galmuri-LICENSE.txt`로 복사해 빌드 폴더에 함께 넣습니다. `Assets/TextMesh Pro/Fonts`의 `LiberationSans - OFL.txt`도 같이 넣습니다.
 
 ### 35-6 재배포 금지 에셋을 저장소에서 빼기
 
@@ -141,8 +143,8 @@ Unity는 `Assets` 폴더 안의 파일과 폴더마다 이름 끝에 `.meta`가 
 1. Player Settings에서 Company Name, Product Name `Bastion`, Version `1.0`, Fullscreen Window를 정한다.
 2. Build Profiles에서 씬 목록을 확인하고 `Builds/Windows`로 빌드한다.
 3. `Bastion.exe`를 실행해 35-4의 점검 목록을 모두 확인한다.
-4. 빌드 폴더에서 이름에 `DoNotShip`이나 `DontShip`이 붙은 폴더를 뺀 나머지를 압축한다.
-5. `.gitignore`에 재배포 금지 에셋과 `Builds`가 들어 있는지, `git status`에 그 파일들이 보이지 않는지 확인한다.
+4. 빌드 폴더에 `Galmuri-LICENSE.txt`와 `LiberationSans - OFL.txt`를 넣고, 이름에 `DoNotShip`이나 `DontShip`이 붙은 폴더를 뺀 나머지를 압축한다.
+5. `.gitignore`에 재배포 금지 에셋과 `Builds`가 들어 있는지, SourceTree의 파일 상태에 그 파일들이 보이지 않는지 확인한다.
 6. README에 35-7의 항목과 35-5의 크레딧을 적는다.
 
 ## 연습문제
@@ -163,7 +165,7 @@ Unity는 `Assets` 폴더 안의 파일과 폴더마다 이름 끝에 `.meta`가 
 
 <details><summary>정답</summary>
 
-`.gitignore`는 아직 추적하지 않는 파일에만 적용됩니다. `git rm -r --cached 폴더`로 추적을 끊고 커밋합니다. 과거 커밋에는 파일이 남아 있으므로 처음부터 올리지 않는 것이 가장 좋습니다.
+`.gitignore`는 아직 추적하지 않는 파일에만 적용됩니다. SourceTree에서 그 폴더의 파일을 **추적 중지**하고 커밋합니다. 과거 커밋에는 파일이 남아 있으므로 처음부터 올리지 않는 것이 가장 좋습니다.
 
 </details>
 

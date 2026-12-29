@@ -97,7 +97,7 @@ public class Hello : MonoBehaviour
 1. Unity 에디터로 돌아온다. 오른쪽 아래에 잠깐 동그라미가 돌며 코드를 다시 읽어 들인다. 이 과정을 **컴파일**이라고 한다.
 2. Hierarchy에서 `Player`를 선택한다.
 3. Project 창의 `Hello` 파일을 Inspector의 빈 곳으로 끌어다 놓는다. Inspector의 **Add Component**에서 `Hello`를 검색해 눌러도 된다.
-4. ▶ 버튼을 눌러 실행하고, 아래쪽 **Console** 탭을 눌러 메시지를 확인한다.
+4. ▶ 버튼을 눌러 실행하고, 아래쪽 **Console** 탭을 눌러 메시지를 확인한다. 확인했으면 ▶ 버튼을 다시 눌러 멈춘다.
 
 ![Console 창: 1 안녕, 유니티!와 Update 1~3번째 실행 메시지, 2 오른쪽 위의 메시지 종류별 개수](./img/03-console-log.png)
 
@@ -107,7 +107,7 @@ public class Hello : MonoBehaviour
 
 ### 03-5 Inspector에 값 보여 주기
 
-인사말을 바꾸려면 매번 코드를 고쳐야 할까요? 변수를 Inspector에 보이게 하면 코드를 건드리지 않고 에디터에서 값을 바꿀 수 있습니다.
+인사말을 바꾸려면 매번 코드를 고쳐야 할까요? 변수를 Inspector에 보이게 하면 코드를 건드리지 않고 에디터에서 값을 바꿀 수 있습니다. 게임이 멈춘 상태에서 `Hello.cs`를 아래처럼 고치고 저장합니다.
 
 ```csharp
 using UnityEngine;
@@ -143,7 +143,7 @@ public class Hello : MonoBehaviour
 
 ![Player의 Inspector에 Hello (Script) 컴포넌트가 붙어 Message와 Repeat 칸이 보이는 화면](./img/03-hello-component.png)
 
-Inspector에서 **Message**를 다른 문장으로, **Repeat**를 5로 바꾸고 실행하면 코드는 그대로인데 결과가 바뀝니다. 변수를 `public`으로 선언해도 Inspector에 나타나지만, 그러면 다른 스크립트도 마음대로 값을 바꿀 수 있게 됩니다. 접근 제한자를 적지 않은 변수는 `private`이므로, `[SerializeField]`만 붙이면 Inspector에는 보이고 다른 스크립트에서는 못 고칩니다. 이 과정에서는 이 방식을 씁니다.
+게임이 멈춘 상태에서 Inspector의 **Message**를 다른 문장으로, **Repeat**를 5로 바꾸고 실행하면 코드는 그대로인데 결과가 바뀝니다. 변수를 `public`으로 선언해도 Inspector에 나타나지만, 그러면 다른 스크립트도 마음대로 값을 바꿀 수 있게 됩니다. 접근 제한자를 적지 않은 변수는 `private`이므로, `[SerializeField]`만 붙이면 Inspector에는 보이고 다른 스크립트에서는 못 고칩니다. 이 과정에서는 이 방식을 씁니다.
 
 ### 03-6 컴파일 오류 읽기
 

@@ -100,11 +100,11 @@ namespace Bastion.Core
 - **속성(Property)으로 감싸기**: 다른 코드는 `GameSettings.MusicVolume = 0.5f`처럼 변수를 쓰듯 씁니다. 안에서 PlayerPrefs를 읽고 쓰는 것은 숨겨져 있어서, 나중에 저장 방식을 바꿔도 쓰는 쪽은 고치지 않아도 됩니다.
 - `Mathf.Clamp01(value)`: 0~1 밖의 값이 들어와도 잘라서 저장합니다.
 - `public static event Action Changed`: 음량이 바뀌면 알립니다. Chapter 32의 `SoundManager`가 이 이벤트를 듣고 AudioSource의 음량을 바로 바꿉니다. 설정 창은 소리 관리자를 몰라도 됩니다.
-- `ResetToDefaults`: 저장값을 지우면 `Get`이 기본값을 돌려주므로 기본값으로 돌아갑니다. Chapter 34의 테스트가 시작 전에 설정을 깨끗이 할 때 씁니다.
+- `ResetToDefaults`: 저장값을 지우면 `Get`이 기본값을 돌려주므로 기본값으로 돌아갑니다. Chapter 34의 `FeatureTests`에 있는 설정 저장 테스트가 이 함수를 불러, 바꾼 음량이 기본값으로 돌아오는지 확인합니다.
 
 ### 33-4 Slider
 
-**+ > UI > Slider**로 만드는 **Slider**는 막대를 끌어 값을 고르는 UI입니다. 자식으로 `Background`(빈 막대), `Fill Area/Fill`(채워진 부분), `Handle Slide Area/Handle`(손잡이)이 생깁니다. Chapter 28의 체력바처럼 이미지 색만 바꿔 꾸밉니다.
+**+ > UI (Canvas) > Slider**로 만드는 **Slider**는 막대를 끌어 값을 고르는 UI입니다. 자식으로 `Background`(빈 막대), `Fill Area/Fill`(채워진 부분), `Handle Slide Area/Handle`(손잡이)이 생깁니다. Chapter 28의 체력바처럼 이미지 색만 바꿔 꾸밉니다.
 
 | 칸 | 값 |
 |---|---|
@@ -182,7 +182,20 @@ namespace Bastion.UI
 
 ![설정 창: 배경음과 효과음 슬라이더, 닫기 버튼](./img/33-settings.png)
 
-이제 Chapter 31의 `TitleMenu`에서 막아 두었던 설정 창 줄들을 풀고, 타이틀 씬의 `SettingsPanel`을 연결합니다.
+설정 창은 아래처럼 놓습니다.
+
+| 오브젝트 | Rect Transform | 내용 |
+|---|---|---|
+| `SettingsPanel` | 가운데, 760×580 | SettingsPanel, Image `WhiteSquare`, `#8A6FA0` |
+| └ `Inner` | stretch, 4 4 4 4 | Image `WhiteSquare`, `#2B2233` |
+| └ `Heading` | 앵커와 피벗 위 가운데, (0, -36), 600×64 | TextMeshPro (UI) "설정", 크기 48, `#F2D98C` |
+| └ `MusicSliderLabel`, `SfxSliderLabel` | 가운데, 160×48, (-250, 60)과 (-250, -38) | TextMeshPro (UI) "배경음"과 "효과음", 크기 36, `#EDE3CF` |
+| └ `MusicSlider`, `SfxSlider` | 가운데, 424×48, (110, 60)과 (110, -38) | 33-4의 Slider. `Background` `#241C22`, `Fill` `#BF1F26` |
+| └ `CloseButton` | 가운데, 240×72, (0, -172) | 글자 "닫기". 색과 `Inner`는 Chapter 31의 버튼과 같다 |
+
+두 슬라이더의 Normal Color는 `#EDE3CF`, Selected Color는 `#F2D98C`로 두어, 키보드로 고른 슬라이더의 손잡이가 금색으로 보이게 합니다. 글자는 모두 `Galmuri11 Pixel`을 씁니다.
+
+이제 Chapter 31의 `TitleMenu`에서 막아 두었던 설정 창 줄들을 풉니다. 타이틀 씬의 `Canvas`에도 같은 설정 창을 놓고 `TitleMenu`의 Settings Panel 칸에 연결합니다.
 
 ### 33-6 일시정지 입력
 
@@ -322,8 +335,10 @@ namespace Bastion.UI
 | 오브젝트 | Rect Transform | 내용 |
 |---|---|---|
 | `PauseMenu` | stretch | PauseMenu. 켜 둔다 |
-| └ `Panel` | stretch | Image, 반투명 검정. 게임 화면을 어둡게 덮는다 |
-| 　└ `Box` | 가운데, 520×500 | 테두리 있는 상자, 제목 "일시정지", 버튼 세 개 |
+| └ `Panel` | stretch | Image, 검정, 알파 153. 게임 화면을 어둡게 덮는다 |
+| 　└ `Box` | 가운데, 520×500 | Image `WhiteSquare`, `#8A6FA0`. 설정 창처럼 `Inner`를 넣어 테두리를 만든다 |
+| 　　└ `Heading` | 앵커와 피벗 위 가운데, (0, -36), 480×64 | "일시정지", 크기 48, `#F2D98C` |
+| 　　└ `ResumeButton`, `SettingsButton`, `TitleButton` | 가운데, 392×82, Y는 60, -42, -144 | "계속하기", "설정", "타이틀로". 색과 `Inner`는 Chapter 31의 버튼과 같다 |
 | └ `SettingsPanel` | 가운데, 760×580 | SettingsPanel, 슬라이더 두 개, 닫기 버튼 |
 
 `PauseMenu`의 칸을 채웁니다. Pause Action에 `BastionControls/Gameplay/Pause`, Player Input에 기사, Title Scene에 `Title`을 적습니다. 설정 창은 일시정지 메뉴의 `Panel` **밖**에 두어서, 설정 창이 열려도 어두운 바탕은 그대로 남습니다.
@@ -333,9 +348,9 @@ namespace Bastion.UI
 ### 33-9 따라하기 — 일시정지와 설정
 
 1. `GameSettings.cs`의 내용을 33-3과 비교하며 읽는다.
-2. `SettingsPanel.cs`를 만들고, 33-4대로 슬라이더 두 개와 닫기 버튼이 있는 설정 창을 만든다. Preview Sound에 `sfx_ui_move`를 넣는다.
-3. 타이틀 씬에 설정 창을 놓고 `TitleMenu`의 설정 관련 줄을 푼다. 타이틀에서 음량을 바꿔 배경음이 바로 작아지는지 확인한다.
-4. `PauseMenu.cs`를 만들고 33-8대로 `Stage1`의 `HUD`에 일시정지 메뉴와 설정 창을 놓는다.
+2. `SettingsPanel.cs`를 만든다. `Title` 씬을 열고 `Canvas` 맨 아래에 760×580 크기의 `SettingsPanel`을 만들어 스크립트를 붙인다. 33-4와 33-5의 표대로 슬라이더 두 개와 닫기 버튼을 넣고 SettingsPanel의 칸에 연결한다. Preview Sound에는 `sfx_ui_move`를 넣는다.
+3. `TitleMenu`의 설정 관련 줄을 풀고 Settings Panel 칸에 방금 만든 `SettingsPanel`을 넣는다. 씬을 저장하고 플레이해, 타이틀에서 음량을 바꾸면 배경음이 바로 작아지는지 확인한다.
+4. 33-6대로 `Pause` 액션을 만든다. `PauseMenu.cs`를 만들고 `Stage1`을 열어 33-8대로 `HUD`에 `PauseMenu`와 `Panel`, 버튼 세 개를 만들고 저장한다. 설정 창은 `Title` 씬에서 복사해 온다. `Title`을 열어 `SettingsPanel`을 Ctrl+C로 복사하고, 다시 `Stage1`을 열어 `PauseMenu`를 선택한 뒤 **Edit > Paste Special > Paste as Child (Keep Local Transform)**로 붙여 넣는다. 슬라이더와 버튼의 연결도 함께 복사된다. 붙여 넣은 설정 창까지 놓은 뒤 `PauseMenu`의 칸을 채운다.
 5. 게임 중 Esc로 멈추고, 설정을 열고, Esc로 설정만 닫히고, 다시 Esc로 게임에 돌아오는지 확인한다.
 6. 대화 중에 Esc를 눌러도 일시정지가 열리지 않는지 확인한다.
 7. 음량을 바꾸고 플레이를 끈 뒤 다시 켜서 슬라이더가 바꾼 값으로 열리는지 확인한다.

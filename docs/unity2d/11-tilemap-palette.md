@@ -47,7 +47,7 @@
 ### 11-4 타일 팔레트 만들기
 
 1. 메뉴에서 **Window > 2D > Tile Palette**를 눌러 창을 연다.
-2. 창 가운데의 팔레트 목록에서 **Create New Palette**를 고르고 이름을 `Church`로 지어 `Assets/_Bastion/Art/Palettes` 폴더에 만든다.
+2. 창 가운데의 팔레트 목록에서 **Create New Tile Palette**를 고른다. 작은 창이 뜨면 Name에 `Church`를 적고 나머지는 그대로 둔 채 **Create**를 누른다. 저장할 폴더를 물으면 `Assets/_Bastion/Art/Palettes` 폴더를 만들어 고른다.
 3. Project 창에서 잘라 둔 `tileset.png`를 팔레트 창의 빈 바둑판으로 끌어다 놓는다.
 4. 타일 에셋을 저장할 폴더를 물으면 `Assets/_Bastion/Art/Tiles/Church` 폴더를 만들어 고른다.
 
@@ -55,7 +55,7 @@
 
 ![Tile Palette 창: 1 칠하기 도구 모음, 2 칠할 타일맵(Active Tilemap)이 Level, 3 팔레트 Church, 4 팔레트에 놓인 바닥 덩어리 타일, 5 브러시 설정](./img/11-tile-palette.png)
 
-> 위 그림은 완성본의 `Church` 팔레트입니다. 원본 타일 아래쪽에 완성본 제작자가 만든 파생 타일(발판 밑면, 벽 블록 등)이 더 들어 있습니다. [Bastion 완성본 저장소](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion)의 `Assets/_Bastion/Art` 폴더를 가져오면 같은 팔레트를 쓸 수 있습니다.
+> 위 그림은 완성본의 `Church` 팔레트입니다. 원본 타일 아래쪽에 완성본 제작자가 만든 파생 타일(발판 밑면, 벽 블록 등)이 더 들어 있습니다. 파생 타일은 Chapter 12에서 그림 `church_extra.png`를 받아 직접 자릅니다.
 
 ### 11-5 칠하기 도구
 

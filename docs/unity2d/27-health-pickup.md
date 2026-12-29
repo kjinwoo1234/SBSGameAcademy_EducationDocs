@@ -15,6 +15,8 @@
 
 ![레벨에 놓인 회복 물약: 1 줄어든 체력바, 2 바닥 위에서 둥실거리는 물약](./img/27-potion-ingame.png)
 
+그림 왼쪽 위의 체력바는 Chapter 28에서 만듭니다.
+
 물약이 할 일은 단순합니다.
 
 1. 플레이어가 닿으면 체력을 30 채우고 사라진다.
@@ -23,15 +25,18 @@
 
 ### 27-2 직접 그린 그림 가져오기
 
-물약 그림 `Art/Items/HealthPotion.png`는 무료 에셋이 아니라 이 게임을 위해 직접 그린 16×16 픽셀 그림입니다. 완성본의 같은 폴더에서 가져옵니다. 작은 그림이라도 Chapter 05에서 배운 **픽셀 아트 설정**을 똑같이 해야 합니다.
+물약 그림 `Art/Items/HealthPotion.png`는 무료 에셋이 아니라 이 게임을 위해 직접 그린 16×16 픽셀 그림입니다. Chapter 05의 에셋 묶음에는 없으므로 [HealthPotion.png](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion/raw/ch27/Assets/_Bastion/Art/Items/HealthPotion.png)를 열어 내려받습니다. 작은 그림이라도 Chapter 05에서 배운 **픽셀 아트 설정**을 똑같이 해야 합니다.
 
 | 칸 | 값 | 빠뜨리면 |
 |---|---|---|
+| Sprite Mode | Single | `Multiple`이면 그림 한 장이 통째로 쓰이지 않고, 잘린 스프라이트 `HealthPotion_0`을 따로 골라야 한다 |
 | Pixels Per Unit | 16 | 기본값 100이면 16픽셀이 0.16칸이 되어 **점처럼 작게** 보인다 |
 | Filter Mode | Point (no filter) | 기본값 Bilinear면 테두리가 뿌옇게 번진다 |
 | Compression | None | 압축하면 색이 뭉개진다 |
 
 ![HealthPotion.png의 가져오기 설정: 1 Pixels Per Unit 16, 2 Filter Mode Point, 3 Compression None](./img/27-potion-import.png)
+
+위 그림에는 Sprite Mode가 `Multiple`로 보이지만 `Single`로 바꿉니다. 물약은 한 장에 그림이 하나뿐이라 자를 필요가 없습니다. 네 칸을 모두 맞춘 뒤 **Apply**를 누릅니다.
 
 이 게임의 모든 그림은 **16픽셀이 1칸**입니다. 기사, 타일, 함정 모두 같은 기준이라 크기가 서로 맞습니다. 새 그림을 넣을 때마다 이 기준을 맞추는 것을 잊지 마세요. Pixels Per Unit을 100으로 둔 채 레벨에 놓으면 게임 화면에서 물약이 거의 보이지 않습니다.
 
@@ -164,12 +169,12 @@ Chapter 23의 화염구와 Chapter 26의 체크포인트는 `Enter`를 썼습니
 
 ### 27-6 따라하기 — 회복 물약
 
-1. `HealthPotion.png`를 `Art/Items`에 넣고 27-2의 설정을 한다. Inspector 아래 미리보기 크기가 16×16인지 확인한다.
+1. `HealthPotion.png`를 `Art/Items`에 넣고 27-2의 설정을 한다. Sprite Mode를 `Single`로 바꾸고 Apply를 눌렀는지 확인한다. Inspector 아래 미리보기 크기가 16×16인지 확인한다.
 2. `Health`에 `Healed` 이벤트와 `Heal` 함수를 추가한다.
 3. `HealthPickup.cs`를 만들고 27-5대로 프리팹을 만든다.
 4. 레벨의 어려운 구간 앞에 물약 두 개를 놓는다. 완성본은 x = 38.4와 51.5에 있다.
 5. 체력이 가득한 채로 물약에 닿아 물약이 남는지 확인한다.
-6. 함정에 맞은 뒤 물약에 닿아 체력이 늘고 물약이 사라지는지 확인한다.
+6. 체력바가 아직 없으므로, 확인하는 동안만 `Health`의 `TakeDamage`와 `Heal`에 있는 `Changed?.Invoke(Current, maxHealth);` 아래에 `Debug.Log($"{name} 체력 {Current}");`를 넣는다. 함정에 맞은 뒤 물약에 닿아 Console 창에 찍히는 체력이 늘고 물약이 사라지는지 확인한다. 확인이 끝나면 넣은 줄을 지운다.
 7. Pixels Per Unit을 100으로 바꿔 게임 화면에서 물약 크기가 어떻게 되는지 보고 16으로 되돌린다.
 
 ## 연습문제

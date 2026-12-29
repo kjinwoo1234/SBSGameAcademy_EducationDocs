@@ -11,11 +11,11 @@
 
 ### 29-1 TextMeshPro
 
-Unity에서 글자는 **TextMeshPro**(줄여서 TMP)로 표시합니다. Chapter 28에서 보스 이름을 만들 때 쓴 **+ > UI > Text - TextMeshPro**가 그것입니다. 글자 컴포넌트는 두 종류입니다.
+Unity에서 글자는 **TextMeshPro**(줄여서 TMP)로 표시합니다. Chapter 28에서 보스 이름을 만들 때 쓴 **+ > UI (Canvas) > Text - TextMeshPro**가 그것입니다. 글자 컴포넌트는 두 종류입니다.
 
 | 컴포넌트 | 만드는 메뉴 | 놓이는 곳 |
 |---|---|---|
-| TextMeshPro - Text (UI) | + > UI > Text - TextMeshPro | Canvas 안. 체력바 이름, 대화창, 메뉴 |
+| TextMeshPro - Text (UI) | + > UI (Canvas) > Text - TextMeshPro | Canvas 안. 체력바 이름, 대화창, 메뉴 |
 | TextMeshPro - Text | + > 3D Object > Text - TextMeshPro | 게임 세계 안. NPC 머리 위 안내 문구 (Chapter 30) |
 
 TMP는 글꼴 파일(.ttf)을 그대로 쓰지 않습니다. 글꼴에서 필요한 글자를 그림으로 그려 한 장의 큰 텍스처(**아틀라스**)에 모아 둔 **폰트 에셋**을 씁니다. 처음에 Import TMP Essentials로 들어온 기본 폰트 에셋 `LiberationSans SDF`에는 영어 알파벳과 숫자만 들어 있습니다.
@@ -26,14 +26,16 @@ TMP는 글꼴 파일(.ttf)을 그대로 쓰지 않습니다. 글꼴에서 필요
 
 이 게임은 픽셀 아트라서 글자도 픽셀 모양이어야 어울립니다. **Galmuri**는 한글 픽셀 폰트이며 **SIL Open Font License(OFL)** 로 배포됩니다. OFL 폰트는 게임에 넣어 무료로 배포할 수 있습니다. 다만 폰트 파일만 따로 팔 수는 없고, 함께 받은 라이선스 문서(`LICENSE.txt`)를 지우지 않아야 합니다. Chapter 35의 크레딧에도 적습니다.
 
-Chapter 05에서 받은 [Bastion 에셋 묶음](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion/archive/refs/tags/assets.zip)의 `Galmuri` 폴더에 있는 `Galmuri11.ttf`와 `LICENSE.txt`를 `Assets/ThirdParty/Galmuri`에 넣습니다. 이름의 11은 글자 높이가 11픽셀(줄 높이 12픽셀)로 그려진 폰트라는 뜻입니다.
+Chapter 05에서 받은 [Bastion 에셋 묶음](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion/archive/refs/tags/assets.zip)의 `Galmuri` 폴더에 있는 `Galmuri11.ttf`와 `LICENSE.txt`를 `Assets/ThirdParty/Galmuri`에 넣습니다. 이름의 11은 대문자 높이가 11픽셀이라는 뜻입니다. 글꼴 크기를 12로 두면 폰트에 그려진 한 픽셀이 화면의 한 픽셀에 맞습니다.
 
 ### 29-3 폰트 에셋 만들기
 
 1. Project 창에서 `Galmuri11.ttf`를 오른쪽 클릭한다.
 2. **Create > TextMeshPro > Font Asset > Bitmap**을 고른다. 같은 폴더에 `Galmuri11 Bitmap` 같은 이름의 폰트 에셋이 생긴다.
-3. 만든 에셋을 `Art/Fonts`로 옮기고 이름을 `Galmuri11 Pixel`로 바꾼다.
-4. Inspector의 **Generation Settings**를 아래 표대로 확인하고 고친다.
+3. `Art` 아래에 `Fonts` 폴더를 만들고, 만든 에셋을 그 안으로 옮긴 뒤 이름을 `Galmuri11 Pixel`로 바꾼다.
+4. Inspector의 **Generation Settings**를 아래 표대로 확인하고 고친다. 처음에는 Render Mode가 SMOOTH, Sampling Point Size가 90이므로 이 둘은 반드시 바꾼다.
+5. 값을 바꾸면 글자 데이터가 지워진다는 경고와 함께 **Apply**와 **Revert** 버튼이 나타난다. **Apply**를 누른다. 누르지 않고 다른 것을 선택하면 바꾼 값이 원래대로 돌아간다.
+6. Project 창에서 폰트 에셋 왼쪽의 화살표를 눌러 펼치고, 안에 있는 `Galmuri11 Atlas`를 골라 **Filter Mode**를 `Point (no filter)`로 바꾼다.
 
 | 칸 | 값 | 뜻 |
 |---|---|---|
@@ -48,7 +50,7 @@ Chapter 05에서 받은 [Bastion 에셋 묶음](https://github.com/kjinwoo1234/S
 
 **Dynamic이 필요한 이유**: 한글은 조합 가능한 글자가 11,172자입니다. 영어처럼 모든 글자를 미리 그려 두면 아틀라스가 아주 커집니다. Dynamic은 대사에 실제로 나온 글자만 실행 중에 그려 넣으므로 작게 유지됩니다.
 
-**SDF와 Bitmap**: 기본 폰트 에셋은 SDF 방식이라 크게 키워도 테두리가 매끈하지만, 픽셀 폰트를 SDF로 그리면 모서리가 둥글게 뭉개집니다. Bitmap(RASTER_HINTED)은 픽셀을 그대로 옮겨 각진 모양을 살립니다.
+**SDF와 Bitmap**: 기본 폰트 에셋은 SDF 방식이라 크게 키워도 테두리가 매끈하지만, 픽셀 폰트를 SDF로 그리면 모서리가 둥글게 뭉개집니다. Bitmap(RASTER_HINTED)은 픽셀을 그대로 옮기고, 아틀라스의 Filter Mode를 Point로 두면 키워도 이웃 픽셀과 섞이지 않아 각진 모양이 살아납니다.
 
 **글자 크기**: 픽셀 폰트는 원래 크기 12의 정수 배(24, 36, 48)일 때 모든 픽셀이 같은 크기로 보여 가장 또렷합니다. 완성본의 대사와 버튼은 36, 제목은 48입니다. 크게 띄우는 사망 문구(110)처럼 아주 큰 글자는 정수 배가 아니어도 차이가 잘 보이지 않습니다.
 
@@ -143,7 +145,7 @@ namespace Bastion.Core
 - `WaitForSecondsRealtime`: Chapter 20의 `WaitForSeconds`는 `Time.timeScale`을 따릅니다. 기사가 죽는 순간 히트 스톱으로 `timeScale`이 잠깐 0이 될 수 있고, Chapter 33의 일시정지도 0으로 만듭니다. 연출 대기는 실제 시간을 따르는 `Realtime`으로 기다려야 멈추지 않습니다.
 - `static event Action PlayerDied`, `StageCleared`: 화면 문구(`ScreenMessage`)가 이 이벤트를 듣습니다. `GameFlow`는 누가 듣는지 모르고, 문구를 바꾸거나 소리를 더하고 싶으면 듣는 쪽만 고치면 됩니다.
 
-`SceneManager`는 맨 위의 `using UnityEngine.SceneManagement;`가 있어야 쓸 수 있는 씬 관리 클래스입니다. `LoadScene`으로 불러올 씬은 **Build Profiles의 씬 목록**에 들어 있어야 합니다. 목록에 없으면 에디터에서 플레이할 때도 Console에 `Scene '...' couldn't be loaded because it has not been added to the build settings` 오류가 나고 씬이 다시 불러와지지 않습니다. **File > Build Profiles**를 열어 왼쪽 **Scene List**에 지금 씬이 있는지 보고, 없으면 **Add Open Scenes**를 눌러 넣습니다. 씬 목록의 순서는 Chapter 31에서 정리합니다.
+`SceneManager`는 맨 위의 `using UnityEngine.SceneManagement;`가 있어야 쓸 수 있는 씬 관리 클래스입니다. `LoadScene`으로 불러올 씬은 **Build Profiles의 씬 목록**에 들어 있어야 합니다. 목록에 없으면 에디터에서 플레이할 때도 Console에 `Scene '...' couldn't be loaded because it has not been added to the active build profile or shared scene list`로 시작하는 오류가 나고 씬이 다시 불러와지지 않습니다. **File > Build Profiles**를 열어 왼쪽 **Scene List**에 지금 씬이 있는지 보고, 없으면 **Add Open Scenes**를 눌러 넣습니다. 씬 목록의 순서는 Chapter 31에서 정리합니다.
 
 ### 29-6 낙사 처리
 
@@ -287,7 +289,7 @@ Canvas Group의 **Interactable**과 **Blocks Raycasts**는 끕니다. 켜 두면
 ### 29-8 따라하기 — 한글 폰트와 게임 흐름
 
 1. `Galmuri11.ttf`와 `LICENSE.txt`를 `Assets/ThirdParty/Galmuri`에 넣고 29-3대로 `Galmuri11 Pixel` 폰트 에셋을 만든다.
-2. 보스 이름 글자의 Font Asset을 `Galmuri11 Pixel`로 바꾸고 이름을 한글로 바꿔 네모가 아닌 글자로 보이는지 확인한 뒤 되돌린다.
+2. 보스 이름 글자의 Font Asset을 `Galmuri11 Pixel`로 바꾸고, 이름을 잠시 한글로 바꿔 네모가 아닌 글자로 보이는지 확인한다. 확인한 뒤 이름만 `THE FALLEN WARDEN`으로 되돌리고 Font Asset은 `Galmuri11 Pixel`로 둔다.
 3. Hierarchy에 빈 오브젝트 `Systems`를 만든다. `GameFlow.cs`를 만들어 `Systems`에 붙이고 Player에 기사의 `Health`, Boss에 보스의 `Health`를 넣는다. **File > Build Profiles**의 Scene List에 지금 씬이 없으면 **Add Open Scenes**로 넣는다.
 4. `ScreenMessage`를 29-7대로 만들고, ScreenMessage 컴포넌트의 **Label** 칸에 자식 `Text`를 넣는다.
 5. 함정에 일부러 죽어 YOU DIED가 나타나고 2.5초 뒤 처음 자리에서 다시 시작하는지 확인한다.

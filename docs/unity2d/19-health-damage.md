@@ -92,7 +92,13 @@ namespace Bastion.Combat
 - `BlockFilter`: 함수를 담는 칸입니다. `Func<DamageInfo, bool>`은 `DamageInfo` 하나를 받아 `bool`을 돌려주는 함수 모양입니다. 해골 병사가 "정면에서 온 공격이면 30% 확률로 막는다"는 함수를 넣어 둡니다(Chapter 22). `Health`는 방어 규칙을 몰라도 됩니다.
 - `ResetHealth`: 체크포인트에서 체력을 채울 때 씁니다(Chapter 26).
 
-Chapter 18의 허수아비에서 `TrainingDummy`를 떼고 `Health`를 붙여 보세요. Max Health를 30으로 두고 세 번 때리면 `IsDead`가 되어 더 이상 맞지 않습니다.
+Chapter 18의 허수아비에서 `TrainingDummy`를 떼고 `Health`를 붙인 뒤 Max Health를 30으로 둡니다. `Health`는 화면에 아무것도 보여 주지 않으므로, 체력이 줄어드는지 보려면 `TakeDamage`의 `Changed?.Invoke(Current, maxHealth);` 아래에 시험용으로 한 줄을 넣습니다.
+
+```csharp
+Debug.Log($"{name}: 체력 {Current}/{maxHealth}");
+```
+
+3타 콤보를 맞히면 체력이 20, 8, 0으로 찍힙니다. 0이 된 뒤에는 `IsDead`이므로 아무리 때려도 더 찍히지 않습니다. 허수아비에는 이벤트를 듣는 컴포넌트가 없어 겉모습은 그대로입니다. 이 한 줄은 19-7까지 마친 뒤 지웁니다.
 
 ### 19-3 이벤트를 구독하는 법
 
@@ -177,7 +183,7 @@ namespace Bastion.Player
 
 - `Begin`: Chapter 18의 `PlayerCombatData`에 미리 넣어 둔 Hurt 값(`HurtDuration` 0.3, `HurtInvincibleTime` 0.8, `HurtKnockback` 6)을 씁니다. 맞으면 0.3초 동안 피격 상태가 되고, 0.8초 동안 무적입니다. 공격이 온 방향(`info.Direction`)으로 비스듬히 위로 밀려납니다. 방향 정보가 없으면 바라보는 반대쪽으로 밀립니다.
 - 피격 상태에는 이동, 점프, 공격 코드가 없으므로 경직 동안 아무것도 못 합니다. 0.3초가 지나면 이동 상태로 돌아가지만 무적은 0.8초까지 남아, 연달아 맞지 않고 빠져나올 시간이 생깁니다.
-- 사망 상태는 가로 속도를 서서히 줄이고 중력만 받습니다. 다른 상태로 나가는 코드가 없으므로 다시 일어나지 않습니다. 재시작은 Chapter 29에서 만듭니다.
+- 사망 상태는 들어가는 순간 가로 속도를 0으로 만들고, 그 뒤로는 중력만 받습니다. `FixedTick`의 `MoveTowards`는 쓰러진 뒤에 가로 속도가 다시 생겨도 0으로 줄여 멈추게 합니다. 다른 상태로 나가는 코드가 없으므로 다시 일어나지 않습니다. 재시작은 Chapter 29에서 만듭니다.
 
 ### 19-5 컨트롤러에 연결하기
 
@@ -234,7 +240,7 @@ if (UnityEngine.InputSystem.Keyboard.current.hKey.wasPressedThisFrame)
 
 ### 19-6 피격과 사망 애니메이션
 
-`_Hit`(1장)으로 `Player_Hurt`, `_DeathNoMovement`(10장)로 `Player_Death` 클립을 만들고 반복은 끕니다. 두 그림은 먼저 Chapter 05와 같은 방법으로 자릅니다. Animator에서 두 상태의 이름을 `Hurt`, `Death`로 바꾸고 `Hurt`에서 Idle로 가는 전이(`InAction` = false)를 만듭니다. `Death`에서는 나가는 전이를 만들지 않습니다.
+`_Hit`(1장)으로 `Player_Hurt`, `_DeathNoMovement`(10장)로 `Player_Death` 클립을 만듭니다. 두 그림은 먼저 Chapter 05와 같은 방법으로 자릅니다. 두 클립 모두 Samples를 12로 두고 반복은 끕니다. Animator에서 두 상태의 이름을 `Hurt`, `Death`로 바꾸고 `Hurt`에서 Idle로 가는 전이(`InAction` = false)를 만듭니다. 이 전이도 Chapter 16처럼 Has Exit Time을 끄고 Transition Duration을 0으로 둡니다. `Death`에서는 나가는 전이를 만들지 않습니다.
 
 `PlayerAnimator`는 상태 머신의 `StateChanged` 이벤트를 구독해, 피격·사망 상태로 바뀌는 순간 해당 애니메이션을 처음부터 틉니다.
 
@@ -279,7 +285,7 @@ animator.SetBool(InAction, state == player.AttackState || state == player.HurtSt
 2. `PlayerHurtState`, `PlayerDeadState`를 만들고 컨트롤러에 연결한다.
 3. 구르기 무적 한 줄을 넣는다.
 4. H 키 시험 코드로 맞아 보며, 밀려나고 0.8초 동안 연달아 맞지 않는지, 다섯 번째에 쓰러지는지 확인한다. 확인 뒤 시험 코드를 지운다.
-5. 허수아비를 Max Health 30으로 두고 콤보로 쓰러뜨려 본다.
+5. 허수아비를 Max Health 30으로 두고 3타 콤보를 맞혀, Console에 체력이 20, 8, 0으로 찍히고 그 뒤로는 때려도 찍히지 않는지 확인한다. 확인 뒤 `Health`의 시험용 `Debug.Log` 줄을 지운다.
 
 맞고 때리는 판정은 완성되었지만 아직 손맛이 밋밋합니다. 다음 장에서 화면 멈춤, 흔들림, 깜빡임으로 타격감을 더합니다.
 

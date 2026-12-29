@@ -39,7 +39,7 @@ Unity에서는 "어느 시간에 어떤 그림을 보여 줄지"를 기록한 �
 
 ![Animation 창: 1 지금 편집 중인 클립, 2 바꾸는 값(Visual의 Sprite), 3 프레임마다 찍힌 키프레임, 4 재생과 녹화 버튼](./img/15-animation-window.png)
 
-> 그림은 완성본의 `Player_Run` 클립입니다. 그래서 줄에 `Run_0`이 보이고, 완성본에는 마지막 그림이 한 번 더 들어 있어 키프레임이 11개입니다. 지금 만드는 `Player_Idle`에는 마름모가 열 개 생깁니다.
+> 그림은 마지막 그림을 한 번 더 넣었던 예전 `Player_Run` 클립이라 키프레임이 11개입니다. 지금 만드는 `Player_Idle`과 완성본의 `Player_Run`에는 마름모가 열 개 생깁니다.
 
 마름모 하나를 **키프레임**(Keyframe)이라고 합니다. "이 시간에 이 값으로 바꿔라"라는 표시입니다. 그림을 `Player`가 아니라 `Visual`에서 바꾸는 이유는 Sprite Renderer가 자식인 `Visual`에 붙어 있기 때문입니다. Animator는 부모(`Player`)에 붙어 있지만 자식의 값도 바꿀 수 있고, 클립에는 `Visual`이라는 자식 이름(경로)이 함께 기록됩니다. 그래서 `Visual`의 이름을 바꾸면 애니메이션이 끊기니 주의합니다.
 
@@ -70,11 +70,13 @@ Animation 창 위쪽의 ▶ 버튼을 누르면 Scene 뷰에서 미리 볼 수 �
 
 ![Player_Run 클립의 Inspector: 1 길이와 초당 프레임 수, 2 Loop Time 체크](./img/15-clip-loop.png)
 
+> 그림은 마지막 그림을 한 번 더 넣었던 예전 클립이라 길이가 0.786초입니다. 표대로 만들면 10 ÷ 14 ≈ 0.714초가 나옵니다.
+
 ### 15-6 클립 더 만들기
 
 나머지 클립도 같은 방법으로 만듭니다. Animation 창 왼쪽 위의 클립 이름 칸을 누르면 **Create New Clip...**이 있어, 같은 오브젝트에 클립을 계속 추가할 수 있습니다.
 
-1. `Player_Run`, `Player_Jump`, `Player_Fall`, `Player_Dash`를 위 표대로 만든다. `Player_Dash`에는 `_Roll` 그림을 쓴다. Chapter 05에서 자르지 않은 그림은 먼저 같은 방법(120×80, Bottom Center 피벗)으로 자른다.
+1. `Player_Run`, `Player_Jump`, `Player_Fall`, `Player_Dash`를 위 표대로 만든다. `Player_Dash`에는 `_Roll` 그림을 쓴다. Chapter 05에서 자르지 않은 그림은 먼저 같은 방법(120×80, Bottom 피벗)으로 자른다.
 2. 각 클립의 Samples와 Loop Time을 표대로 맞춘다.
 3. 공격(`_AttackNoMovement` 등), 피격(`_Hit`), 사망(`_DeathNoMovement`) 클립은 해당 장(Chapter 18, 19)에서 같은 방법으로 만든다.
 

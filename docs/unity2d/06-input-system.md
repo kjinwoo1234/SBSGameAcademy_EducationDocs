@@ -174,7 +174,7 @@ namespace Bastion.Player
                 return;
 
             FacingDirection = direction;
-            // 크기(Scale)를 뒤집는 대신 Y축으로 180도 돌려 자식 오브젝트까지 함께 뒤집는다.
+            // Y축으로 180도 돌리면 그림과 자식 오브젝트, 오브젝트가 향하는 방향이 함께 뒤집힌다.
             transform.rotation = Quaternion.Euler(0f, direction > 0 ? 0f : 180f, 0f);
         }
     }
@@ -192,7 +192,7 @@ namespace Bastion.Player
 - `moveX > 0f ? 1 : -1`: 조건 연산자입니다. 입력이 양수면 1, 아니면 -1을 `direction`에 넣습니다.
 - `Quaternion.Euler(0f, 180f, 0f)`: Y축으로 180도 돌린 회전입니다. 2D에서 Y축으로 뒤집으면 좌우가 반전됩니다. `Quaternion`은 회전을 나타내는 자료형이고, `Euler`로 각도를 넣어 만듭니다.
 
-Transform의 Scale X를 -1로 바꿔도 좌우가 뒤집히지만, 회전으로 뒤집는 쪽을 고른 이유가 있습니다. 나중에 기사의 앞쪽에 공격 판정 같은 자식 오브젝트를 둘 때, 회전은 자식의 위치와 방향까지 자연스럽게 함께 돌려 주기 때문입니다.
+Transform의 Scale X를 -1로 바꿔도 좌우가 뒤집히고 자식 오브젝트도 함께 뒤집힙니다. 그래도 회전으로 뒤집는 쪽을 고른 이유는 오브젝트가 향하는 방향까지 바뀌기 때문입니다. Y축으로 180도 돌리면 오브젝트의 X축도 왼쪽을 향하지만, Scale만 뒤집으면 회전값은 그대로라 코드에서 읽는 X축 방향도 계속 오른쪽입니다. 회전으로 뒤집어 두면 나중에 X축 방향만 보고도 어느 쪽을 바라보는지 알 수 있습니다.
 
 `Player`에 `PlayerController`를 붙이고 실행해 좌우 화살표로 기사를 움직여 봅니다.
 
@@ -227,7 +227,7 @@ Transform의 Scale X를 -1로 바꿔도 좌우가 뒤집히지만, 회전으로 
 
 <details><summary>정답</summary>
 
-`BastionControls` 에셋을 열어 `Jump` 액션의 `Up Arrow [Keyboard]` 바인딩 Path를 `Space [Keyboard]`로 바꾸고 **Save Asset**을 누릅니다. 코드는 액션 이름으로만 입력을 읽으므로 고치지 않습니다.
+`BastionControls` 에셋을 열어 `Jump` 액션의 `Up Arrow [Keyboard]` 바인딩 Path를 `Space [Keyboard]`로 바꾸고 **Save Asset**을 누릅니다. 코드는 Inspector에 연결한 `Jump` 액션만 읽고 어떤 키가 연결되었는지는 모르므로 고치지 않습니다.
 
 </details>
 

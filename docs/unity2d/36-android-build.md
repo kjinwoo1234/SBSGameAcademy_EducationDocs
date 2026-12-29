@@ -60,7 +60,7 @@ Build Profiles 오른쪽 위 **Player Settings**를 누릅니다. Chapter 35에�
 
 Bastion은 가로로 긴 횡스크롤 게임이라 세로 화면에서는 앞이 거의 보이지 않습니다. 그래서 가로로 고정합니다.
 
-**패키지 이름**은 휴대폰이 앱을 구분하는 이름입니다. 같은 패키지 이름의 앱을 다시 설치하면 새 앱이 생기지 않고 기존 앱을 바꿔 덮습니다. 보통 `com.회사나본인이름.게임이름`처럼 점으로 나눠 짓고, 칸마다 영어 소문자로 시작해 영어, 숫자, `_`만 씁니다. 한글, 띄어쓰기, `-`는 쓸 수 없습니다. Override를 켜지 않으면 Company Name과 Product Name으로 자동으로 지어지는데, Chapter 35에서 Company Name을 한글로 적었다면 그 이름이 규칙에 맞지 않아 빌드가 실패합니다.
+**패키지 이름**은 휴대폰이 앱을 구분하는 이름입니다. 같은 패키지 이름의 앱을 다시 설치하면 새 앱이 생기지 않고 기존 앱을 바꿔 덮습니다. 보통 `com.회사나본인이름.게임이름`처럼 점으로 나눠 짓고, 칸마다 영어 소문자로 시작해 영어, 숫자, `_`만 씁니다. 한글, 띄어쓰기, `-`는 쓸 수 없습니다. Override를 켜지 않으면 Company Name과 Product Name으로 자동으로 지어지는데, Chapter 35에서 Company Name을 한글로 적었다면 그 이름이 규칙에 맞지 않아 빌드가 실패할 수 있습니다.
 
 ![Player Settings의 Android 탭: 1 로봇 모양 Android 탭, 2 Default Orientation Landscape Left, 3 Override Default Package Name 체크와 Package Name, 4 Scripting Backend IL2CPP와 ARM64 체크](./img/36-player-settings-android.png)
 
@@ -84,7 +84,7 @@ Input System은 이것을 **가짜 게임패드**로 풉니다. 화면의 조이
 
 먼저 터치 조작만 담을 Canvas를 `Stage1`에 따로 만듭니다. `HUD` 아래에 두지 않는 이유는 36-8에서 PC에서는 통째로 숨기기 위해서입니다.
 
-1. Hierarchy의 **+ > UI > Canvas**로 `TouchControls`를 만든다. Render Mode는 Screen Space - Overlay, **Sort Order**를 10으로 둔다.
+1. Hierarchy의 **+ > UI (Canvas) > Canvas**로 `TouchControls`를 만든다. Render Mode는 Screen Space - Overlay, **Sort Order**를 10으로 둔다.
 2. Canvas Scaler를 Chapter 28처럼 Scale With Screen Size, 1920 × 1080으로 두고 **Match**만 1로 둔다. 이유는 36-9에서 설명한다.
 3. `TouchControls` 아래에 빈 오브젝트 `SafeArea`를 stretch로 만든다. 36-10에서 쓴다.
 
@@ -101,7 +101,7 @@ Input System은 이것을 **가짜 게임패드**로 풉니다. 화면의 조이
 
 | 칸 | 값 | 뜻 |
 |---|---|---|
-| Movement Range | 100 | 가운데에서 이만큼 끌면 스틱을 끝까지 민 것으로 친다. 바탕 반지름에 맞춘다 |
+| Movement Range | 100 | 가운데에서 이만큼 끌면 스틱을 끝까지 민 것으로 친다. 바탕의 반지름 130보다 조금 작게 둔다 |
 | Control Path | `Left Stick [Gamepad]` | 게임패드 왼쪽 스틱인 척한다. 경로 글자로는 `<Gamepad>/leftStick` |
 | Behaviour | Relative Position With Static Origin | 바탕은 제자리에 있고, 처음 누른 곳에서 얼마나 끌었는지로 기울인다 |
 
@@ -125,8 +125,8 @@ Chapter 06의 조작표에서 각 액션에 연결한 게임패드 버튼을 그
 | `InteractButton` | 앵커 오른쪽 아래, (-420, 360), 120×120 | 대화 | `Button North [Gamepad]` | Interact |
 | `PauseButton` | 앵커 오른쪽 위, (-90, -90), 100×100 | II | `Start [Gamepad]` | Pause |
 
-1. `SafeArea` 아래에 **UI > Image**로 `JumpButton`을 만들고 Source Image에 `Knob`, 흰색 투명도 40%를 둔다.
-2. 자식으로 **UI > Text - TextMeshPro**를 stretch로 만들고, Chapter 29의 `Galmuri11 Pixel` 폰트로 "점프"를 가운데에 쓴다.
+1. `SafeArea` 아래에 **UI (Canvas) > Image**로 `JumpButton`을 만들고 Source Image에 `Knob`, 흰색 투명도 40%를 둔다.
+2. 자식으로 **UI (Canvas) > Text - TextMeshPro**를 stretch로 만들고, Chapter 29의 `Galmuri11 Pixel` 폰트로 "점프"를 가운데에 쓴다.
 3. `JumpButton`에 **Add Component > Input > On-Screen Button**을 붙이고 Control Path에서 **Gamepad > Button South**를 고른다.
 4. 나머지 네 버튼도 위 표대로 만든다.
 
@@ -238,7 +238,7 @@ namespace Bastion.UI
 - `offsetMin`, `offsetMax`를 0으로: stretch 앵커의 Left, Top, Right, Bottom을 모두 0으로 두는 것과 같습니다. 오브젝트가 앵커 사각형을 꽉 채웁니다.
 - `Update`에서 `applied`와 비교: 매 프레임 앵커를 다시 쓰지 않고, 안전 영역이 바뀐 때만 맞춥니다. 처음 프레임에는 `applied`가 (0, 0, 0, 0)이라 반드시 한 번 맞춥니다.
 
-`TouchControls`의 `SafeArea`에 붙입니다. `HUD`에도 stretch 빈 오브젝트 `SafeArea`를 만들어 붙이고, `PlayerHealth`와 `BossHUD`를 그 아래로 끌어 옮깁니다. 화면 전체를 어둡게 덮는 `ScreenMessage`, `PauseMenu`와 대화 상자 `DialogueBox`는 그대로 `HUD` 바로 아래에 둡니다. 덮는 판은 노치까지 덮어야 자연스럽기 때문입니다. 자식으로 옮겨도 Inspector 칸에 넣은 연결은 끊어지지 않습니다.
+`TouchControls`의 `SafeArea`에 붙입니다. `HUD`에도 stretch 빈 오브젝트 `SafeArea`를 만들어 붙이고, `PlayerHealth`와 `BossHUD`를 그 아래로 끌어 옮깁니다. 새로 만든 `SafeArea`는 Hierarchy에서 `HUD`의 맨 위 자식으로 끌어 올립니다. 아래에 있는 오브젝트가 위에 그려지므로(Chapter 28), 맨 아래에 두면 일시정지 화면이 체력바를 덮지 못합니다. 화면 전체를 어둡게 덮는 `ScreenMessage`, `PauseMenu`와 대화 상자 `DialogueBox`는 그대로 `HUD` 바로 아래에 둡니다. 덮는 판은 노치까지 덮어야 자연스럽기 때문입니다. 자식으로 옮겨도 Inspector 칸에 넣은 연결은 끊어지지 않습니다.
 
 휴대폰 없이 확인하려면 Game 뷰 왼쪽 위의 **Game**을 눌러 **Simulator**로 바꿉니다. 위쪽 목록에서 노치가 있는 휴대폰 기종을 고르고 가로로 돌리면, 그 기종의 화면 모양과 안전 영역으로 실행됩니다. 마우스 클릭은 터치로 들어갑니다.
 
@@ -281,7 +281,7 @@ namespace Bastion.UI
 4. 휴대폰의 개발자 옵션과 USB 디버깅을 켜고 케이블로 연결해 허용한다.
 5. `Stage1`에 `TouchControls` Canvas(Sort Order 10, Match 1)와 `SafeArea`를 만든다.
 6. `StickBase`와 On-Screen Stick을 단 `Stick`, On-Screen Button을 단 버튼 다섯 개를 36-7의 표대로 만든다. 에디터에서 마우스로 모두 시험한다.
-7. `TouchControlsVisibility`를 `TouchControls`에, `SafeAreaFitter`를 두 `SafeArea`에 붙이고 `PlayerHealth`, `BossHUD`를 `HUD/SafeArea` 아래로 옮긴다.
+7. `TouchControlsVisibility`를 `TouchControls`에, `SafeAreaFitter`를 두 `SafeArea`에 붙이고 `PlayerHealth`, `BossHUD`를 `HUD/SafeArea` 아래로 옮긴다. `HUD/SafeArea`는 `HUD`의 맨 위 자식으로 둔다.
 8. `HUD`와 `Title`의 `Canvas`의 Match를 1로 바꾸고 Simulator에서 노치 있는 기종으로 확인한다.
 9. Run Device에 휴대폰을 고르고 Build And Run으로 `Builds/Android/Bastion.apk`를 만든다.
 10. 휴대폰에서 타이틀부터 보스까지 터치로 해 본다. 스틱을 끌면서 다른 손가락으로 점프가 되는지 확인한다.
@@ -325,7 +325,7 @@ On-Screen Button의 **Control Path**에서 **Gamepad > Button West**(`Button Wes
 
 <details><summary>정답</summary>
 
-- Match 0: 배율이 2340 ÷ 1920 ≈ 1.22입니다. 높이는 1080 ÷ 1.22 ≈ 886으로 줄어듭니다.
+- Match 0: 배율이 2340 ÷ 1920 = 1.21875입니다. 높이는 1080 ÷ 1.21875 ≈ 886으로 줄어듭니다.
 - Match 1: 배율이 1080 ÷ 1080 = 1입니다. 높이는 1080 그대로입니다.
 
 </details>

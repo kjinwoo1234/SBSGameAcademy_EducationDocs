@@ -15,7 +15,7 @@
 
 Unity의 UI는 모두 **Canvas**라는 오브젝트의 자식으로 만듭니다. Canvas는 "여기 아래에 있는 것은 화면에 붙여 그린다"는 판입니다.
 
-Hierarchy의 **+ > UI > Image**처럼 UI 오브젝트를 처음 만들면 Unity가 자동으로 두 오브젝트를 함께 만듭니다.
+Hierarchy의 **+ > UI (Canvas) > Image**처럼 UI 오브젝트를 처음 만들면 Unity가 자동으로 두 오브젝트를 함께 만듭니다. 같은 메뉴에 있는 **UI Toolkit**은 다른 방식의 UI라서 이 과정에서는 쓰지 않습니다.
 
 | 오브젝트 | 역할 |
 |---|---|
@@ -50,7 +50,7 @@ Game 뷰 위쪽의 해상도 목록을 `Full HD (1920x1080)`로 고르면 완성
 
 UI 오브젝트는 Transform 대신 **Rect Transform**을 씁니다. 위치와 함께 **크기**(Width, Height)와 **앵커**(Anchor)가 있습니다.
 
-**앵커**는 "화면의 어디를 기준으로 위치를 잴까"입니다. 체력바는 왼쪽 위 모서리에서 일정 거리에 있어야 합니다. 앵커를 왼쪽 위에 두고 Pos X 48, Pos Y -40으로 두면 화면이 어떤 크기든 왼쪽 위 모서리에서 오른쪽으로 48, 아래로 40 떨어진 자리에 붙습니다. 앵커를 가운데에 두면 화면 크기가 바뀔 때 체력바가 모서리에서 멀어지거나 화면 밖으로 나갑니다.
+**앵커**는 "부모의 어디를 기준으로 위치를 잴까"입니다. Canvas 바로 아래에 둔 오브젝트는 부모가 화면 전체를 덮는 Canvas라서 화면이 기준이 되고, 더 안쪽의 오브젝트는 바로 위 부모의 네모가 기준이 됩니다. 체력바는 왼쪽 위 모서리에서 일정 거리에 있어야 합니다. 앵커를 왼쪽 위에 두고 Pos X 48, Pos Y -40으로 두면 화면이 어떤 크기든 왼쪽 위 모서리에서 오른쪽으로 48, 아래로 40 떨어진 자리에 붙습니다. 앵커를 가운데에 두면 화면의 가로세로 비율이 바뀔 때 체력바가 모서리에서 멀어지거나 화면 밖으로 나갑니다.
 
 Rect Transform 왼쪽 위의 네모 그림(Anchor Presets)을 클릭하면 앵커를 고르는 표가 나옵니다.
 
@@ -73,9 +73,11 @@ Rect Transform 왼쪽 위의 네모 그림(Anchor Presets)을 클릭하면 앵�
 | `PlayerHealth` | 앵커·피벗 왼쪽 위, (48, -40), 480×36 | (없음) | `HealthBar` 컴포넌트 |
 | └ `Frame` | stretch, 0 0 0 0 | Simple, 거의 검정 `#0D0A12` | 테두리 |
 | └ `Inner` | stretch, 4 4 4 4 | (없음) | 테두리 안쪽 영역 |
-| 　└ `Back` | stretch | Simple, 어두운 자주 `#261A26` | 빈 체력 |
-| 　└ `Trail` | stretch | **Filled**, 연한 금색 `#F2D999` | 방금 잃은 체력 (잔상) |
-| 　└ `Fill` | stretch | **Filled**, 빨강 `#BF1F26` | 현재 체력 |
+| 　└ `Back` | stretch, 0 0 0 0 | Simple, 어두운 자주 `#261A26` | 빈 체력 |
+| 　└ `Trail` | stretch, 0 0 0 0 | **Filled**, 연한 금색 `#F2D999` | 방금 잃은 체력 (잔상) |
+| 　└ `Fill` | stretch, 0 0 0 0 | **Filled**, 빨강 `#BF1F26` | 현재 체력 |
+
+stretch 뒤의 숫자 네 개는 Left, Top, Right, Bottom입니다. 앵커 표에서 stretch를 **Alt**를 누른 채 클릭하면 네 값이 모두 0이 됩니다. `Inner`는 그다음 네 값을 4로 바꿉니다.
 
 Hierarchy에서 **아래에 있는 오브젝트가 위에 그려집니다.** Back 위에 Trail, 그 위에 Fill이 겹칩니다. Frame보다 4픽셀 작은 Inner를 위에 두어 둘레에 4픽셀 테두리가 보입니다.
 
@@ -194,15 +196,16 @@ namespace Bastion.UI
 
 ### 28-7 보스 체력바
 
-보스 체력바는 같은 `HealthBar`를 하나 더 써서 만듭니다. 위치와 크기만 다릅니다.
+보스 체력바는 같은 `HealthBar`를 하나 더 써서 만듭니다. 위치와 크기만 다릅니다. `HUD`를 오른쪽 클릭해 **Create Empty**로 `BossHUD`를 만들고, 그 아래에 나머지를 만듭니다. 앵커는 모두 **Shift**와 **Alt**를 함께 누른 채 클릭해 피벗도 같은 자리에 둡니다.
 
 | 오브젝트 | Rect Transform | 내용 |
 |---|---|---|
-| `BossHUD` | 앵커 아래 가운데, (0, 60), 1100×90 | 묶음 |
-| └ `Name` / `Text` | 앵커 위 가운데, 높이 44 | 보스 이름 "THE FALLEN WARDEN" (TextMeshPro) |
-| └ `BossHealth` | 앵커 아래 가운데, 1100×32 | `HealthBar`, Target은 보스의 `Health`. 속은 플레이어 체력바와 같고 Fill만 보라 `#8C2673` |
+| `BossHUD` | 앵커·피벗 아래 가운데, (0, 60), 1100×90 | 묶음 |
+| └ `Name` | 앵커·피벗 위 가운데, (0, 0), 1100×44 | 글자가 들어갈 자리 |
+| 　└ `Text` | stretch, 0 0 0 0 | TextMeshPro 글자 "THE FALLEN WARDEN", 크기 36, 가로와 세로 모두 가운데 정렬 |
+| └ `BossHealth` | 앵커·피벗 아래 가운데, (0, 0), 1100×32 | `HealthBar`, Target은 보스의 `Health`. 속은 플레이어 체력바와 같고 Fill만 보라 `#8C2673` |
 
-글자는 **+ > UI > Text - TextMeshPro**로 만듭니다. 처음 만들 때 **Import TMP Essentials** 창이 뜨면 누릅니다. TextMeshPro와 한글 글꼴은 Chapter 29에서 다룹니다.
+글자는 **+ > UI (Canvas) > Text - TextMeshPro**로 만듭니다. 처음 만들 때 **Import TMP Essentials** 창이 뜨면 누릅니다. TextMeshPro와 한글 글꼴은 Chapter 29에서 다룹니다.
 
 보스 체력바는 보스방에 들어가기 전에는 보이면 안 됩니다. Chapter 25의 `BossArena`에 비워 두었던 **Boss Hud** 칸에 `BossHUD`를 넣습니다. `BossArena`는 시작할 때 `bossHud.SetActive(false)`로 끄고, 플레이어가 들어오면 켭니다.
 
@@ -219,9 +222,9 @@ void Awake()
 
 ### 28-8 따라하기 — 체력바
 
-1. Hierarchy의 **+ > UI > Canvas**로 Canvas를 만들고 이름을 `HUD`로 바꾼다. 28-2대로 Canvas Scaler를 설정한다.
+1. Hierarchy의 **+ > UI (Canvas) > Canvas**로 Canvas를 만들고 이름을 `HUD`로 바꾼다. 28-2대로 Canvas Scaler를 설정한다.
 2. `HUD`를 오른쪽 클릭해 **Create Empty**로 자식을 만든다. Canvas 아래에 만든 빈 오브젝트는 Rect Transform을 갖는다. 이름을 `PlayerHealth`로 바꾸고, 앵커를 Shift+Alt로 왼쪽 위에 둔 뒤 (48, -40), 480×36으로 둔다.
-3. 28-4의 표대로 Frame, Inner, Back, Trail, Fill을 만든다. Source Image에 `WhiteSquare`를 넣고 색을 바꾼다.
+3. 28-4의 표대로 Frame, Inner, Back, Trail, Fill을 만든다. 부모가 될 오브젝트를 오른쪽 클릭해 **UI (Canvas) > Image**를 고르면 그 자식으로 생긴다. **+** 버튼으로 만들면 `HUD` 바로 아래에 생기므로 끌어 옮겨야 한다. `Inner`는 **Create Empty**로 만든다. Source Image에 `WhiteSquare`를 넣고 색을 바꾼다.
 4. Trail과 Fill의 Image Type을 Filled, Horizontal, Left로 바꾼다.
 5. `HealthBar.cs`를 만들어 `PlayerHealth`에 붙이고 Target에 기사, Fill과 Trail에 각 이미지를 넣는다.
 6. 실행해서 함정에 맞으면 빨간 막대가 줄고 금색 잔상이 따라 줄어드는지, 물약을 먹으면 늘어나는지 확인한다.
@@ -242,11 +245,11 @@ Canvas Scaler를 Constant Pixel Size로 두었을 때, 너비 480인 체력바�
 
 ### 2. 가운데 앵커의 문제
 
-체력바의 앵커를 화면 가운데에 두고 위치를 (-912, 500)으로 맞췄을 때 화면 크기가 바뀌면 어떤 문제가 생기는지 쓰세요.
+28-2대로 Canvas Scaler를 설정하고, 체력바의 앵커를 화면 가운데에 둔 채 위치를 (-912, 500)으로 맞췄습니다. 화면의 가로세로 비율이 16:9에서 4:3이나 21:9로 바뀌면 어떤 문제가 생기는지 쓰세요.
 
 <details><summary>정답</summary>
 
-위치가 화면 가운데에서 잰 거리라서 화면이 작아지면 체력바가 화면 밖으로 나가고, 커지면 모서리에서 멀어집니다. 앵커를 왼쪽 위에 둬야 모서리에 붙어 있습니다.
+위치가 화면 가운데에서 잰 거리라서 모서리와의 거리가 달라집니다. 4:3처럼 가로가 좁아지면 체력바의 왼쪽이 화면 밖으로 나가고 위쪽 모서리에서 멀어집니다. 21:9처럼 가로가 넓어지면 왼쪽 모서리에서 멀어지고 위쪽이 화면 밖으로 나갑니다. 3840×2160처럼 비율이 같은 화면에서는 Canvas Scaler가 전체를 같은 배율로 키우므로 자리가 그대로입니다. 앵커를 왼쪽 위에 둬야 비율이 바뀌어도 모서리에 붙어 있습니다.
 
 </details>
 

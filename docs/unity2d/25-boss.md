@@ -42,7 +42,7 @@
 
 ### 25-3 보스의 상태
 
-보스 코드(`Scripts/Boss/BossController.cs`)는 400줄이 넘어서 이 문서에는 핵심만 싣습니다. 전체 코드는 완성본의 같은 파일을 열어 함께 읽으세요. 상태는 아래와 같습니다.
+보스 코드(`Scripts/Boss/BossController.cs`)는 400줄이 넘어서 이 문서에는 핵심만 싣습니다. 전체 코드는 [완성본 ch25 태그의 Scripts/Boss 폴더](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion/tree/ch25/Assets/_Bastion/Scripts/Boss)에서 같은 파일을 열어 함께 읽으세요. 상태는 아래와 같습니다.
 
 ```text
 [휴면] ─ 보스방 진입 ─▶ [대기] ─┬─ 가까우면 45% ─▶ [가시 폭발] ─┐
@@ -201,21 +201,43 @@ namespace Bastion.Boss
 
 #### 코드 해석
 
-- 보스방 전체를 덮는 큰 트리거(Box Collider 2D)를 둡니다. Chapter 23의 트리거와 같습니다.
+- 보스방 안쪽을 덮는 큰 트리거(Box Collider 2D)를 둡니다. Chapter 23의 트리거와 같습니다. 트리거가 입구와 겹치면 기사가 입구에 닿는 순간 벽이 기사 위에 생기므로, 입구보다 안쪽에서 시작하게 둡니다.
 - `other.CompareTag("Player")`: 들어온 것이 플레이어인지 태그로 확인합니다. `other.tag == "Player"`보다 빠르고 오타를 경고해 줍니다.
 - `gate.SetActive(true)`: 꺼 두었던 입구 벽(콜라이더와 그림이 있는 오브젝트)을 켭니다. **SetActive**는 게임 오브젝트를 켜고 끄는 함수입니다. 꺼진 오브젝트는 보이지도 않고 부딪히지도 않습니다.
 - `boss.Activate()`: 휴면 상태의 보스를 깨웁니다. 휴면 중에는 무적이라 입구 밖에서 미리 때려 둘 수 없습니다.
 - 보스 체력바(`bossHud`)는 Chapter 28에서 만듭니다. 지금은 비워 둬도 됩니다.
 
-![완성본의 BossArena: 1 보스방 오브젝트들, 2 방 전체를 덮는 트리거(흰 테두리), 3 휴면 중인 보스, 4 BossArena 컴포넌트의 보스, 입구, 체력바, 보스 배경음 칸](./img/25-boss-arena.png)
+![완성본의 BossArena: 1 보스방 오브젝트들, 2 방 안쪽을 덮는 트리거(흰 테두리), 3 휴면 중인 보스, 4 BossArena 컴포넌트의 보스, 입구, 체력바, 보스 배경음 칸](./img/25-boss-arena.png)
+
+그림의 `Boss Music` 칸은 Chapter 32에서 코드를 더하면 생깁니다. 지금 Inspector에는 Boss, Gate, Boss Hud 세 칸만 보입니다.
 
 ### 25-9 따라하기 — 보스전
 
-1. 완성본에서 `BossData.cs`, `BossController.cs`, `SummonMinion.cs`, `BossArena.cs`를 가져와 `Scripts/Boss`에 넣고, 25-3~25-7의 설명을 따라가며 코드를 읽는다. `BossData` 에셋과 불꽃 정령 프리팹도 완성본에서 함께 가져온다.
-2. `HollowWarden` 그림으로 보스 애니메이션(Idle, Attack, Skill, Summon, Phase, Death)을 만들고, 보스 프리팹(Kinematic Rigidbody 2D, Capsule Collider 2D, Health 400, DamageFlash, BossController, 자식 `Telegraph`에 Chapter 24 끝에서 말한 `AttackTelegraph_Boss`)을 만든다. 보스 그림을 넣은 자식 `Visual`은 (0.5, -0.625)로 옮겨 몸통을 콜라이더 가운데에 맞춘다. `BossController`의 데이터 칸에 `BossData` 에셋을 넣고, 나머지 칸은 완성본 보스 프리팹과 같게 채운다.
-3. 레벨 끝에 보스방을 만들고 `BossArena`의 트리거와 입구(`Gate`, Layer `Ground`)를 놓는다. `BossController`의 Arena Floor Y와 Arena Range X를 방에 맞춘다.
-4. 보스방에 들어가 입구가 닫히고 보스가 깨어나는지, 공격 전에 입자가 모이는지 확인한다.
-5. 보스 체력을 절반까지 깎아 포효 뒤 빨라지고 정령을 소환하는지 확인한다.
+1. [완성본 ch25 태그의 Scripts/Boss 폴더](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion/tree/ch25/Assets/_Bastion/Scripts/Boss)에서 `BossData.cs`, `BossController.cs`, `SummonMinion.cs`를 받아 내 프로젝트의 `Scripts/Boss`에 넣는다. 세 파일은 서로를 쓰므로 한꺼번에 넣어야 컴파일된다. `BossArena.cs`는 25-8의 코드로 만든다. 완성본의 최신 `BossArena.cs`는 Chapter 32의 코드를 써서 지금은 컴파일되지 않는다. 25-3~25-7의 설명을 따라가며 코드를 읽는다.
+2. 보스가 소환할 불꽃 정령 프리팹을 만든다. 완성본의 프리팹을 복사하면 내가 만든 `Health`, `DamageFlash`와 연결이 끊기므로 그림만 받아 직접 만든다.
+   - [BossMinion_Idle.png](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion/raw/ch25/Assets/_Bastion/Art/Boss/BossMinion_Idle.png)와 [BossMinion_Death.png](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion/raw/ch25/Assets/_Bastion/Art/Boss/BossMinion_Death.png)를 받아 `Art/Boss` 폴더에 넣는다. Chapter 05처럼 가져오기 설정을 바꾸고 24×32 크기, Bottom 피벗으로 자른다.
+   - 빈 오브젝트 `BossMinion`을 만들고 Layer를 `Enemy`로 둔다. 자식 `Visual`에 Idle 그림을 넣고 Position (0, -1), Order in Layer 7로 둔다.
+   - Chapter 21처럼 `BossMinion_Idle`(Samples 10, 반복 켬)과 `BossMinion_Death`(Samples 10, 반복 끔) 클립을 만들고, Animator의 상태 이름을 `Idle`과 `Death`로 바꾼다.
+   - `BossMinion`에 Rigidbody 2D(Dynamic, Gravity Scale 0, Interpolate, Freeze Rotation Z), Circle Collider 2D(Is Trigger 켬, Radius 0.55), Health 10, DamageFlash, SummonMinion을 붙인다. SummonMinion의 Animator와 Body Collider 칸을 연결하고 Target Layer를 `Player`로 고른다.
+   - `Prefabs` 폴더로 끌어 프리팹으로 만들고 Hierarchy의 것은 지운다.
+3. `Data` 폴더에서 **Create > Bastion > Boss Data**로 `BossData` 에셋을 만든다. Target Layer를 `Player`로 고르고 Minion Prefab에 `BossMinion` 프리팹을 넣는다. 나머지 칸에는 25-2의 값이 기본값으로 들어 있다.
+4. Chapter 05에서 받은 Bastion 에셋 묶음의 `HollowWarden` 폴더를 `Assets/ThirdParty`에 넣는다. 그림 여섯 장을 Chapter 05처럼 PPU 16, Point, 압축 None으로 설정하고, 176×128 크기, Bottom 피벗으로 자른다. 빈 오브젝트 `Boss_FallenWarden`을 만들고 Layer를 `Enemy`로 둔다. 기사의 공격은 `Enemy` 레이어만 찾으므로 빠뜨리면 보스가 맞지 않는다. 자식 `Visual`에 Idle 그림을 넣고 Order in Layer 6, Position (0.5, -0.625)으로 두어 몸통을 콜라이더 가운데에 맞춘다.
+5. Chapter 21처럼 부모 `Boss_FallenWarden`에 클립 여섯 개를 만들고, Animator의 상태 이름을 아래 표와 똑같이 바꾼다. 클립 길이는 그림 장수 ÷ Samples이다. 길이가 `BossData`의 동작 길이와 크게 다르면 낫 그림과 판정이 어긋난다.
+
+   | 상태 이름 | 그림 장수 | 길이 | Samples | 반복 |
+   |---|---|---|---|---|
+   | `Idle` | 8 | 1초 | 8 | 켬 |
+   | `Attack` | 10 | 약 1.1초 | 9 | 끔 |
+   | `Skill` | 10 | 1초 | 10 | 끔 |
+   | `Summon` | 8 | 약 0.9초 | 9 | 끔 |
+   | `Phase` | 10 | 약 1.4초 | 7 | 끔 |
+   | `Death` | 12 | 1.2초 | 10 | 끔 |
+
+6. `Boss_FallenWarden`에 Rigidbody 2D(Kinematic, Interpolate), Capsule Collider 2D(Offset (-0.1, 2.4), Size (2, 4.8)), Health 400, DamageFlash, BossController를 붙인다. `AttackTelegraph` 프리팹을 복제해 Chapter 24 끝의 표대로 `AttackTelegraph_Boss`를 만들고, 보스의 자식으로 넣어 이름을 `Telegraph`, Position을 (0.3, 2.6)으로 둔다. `BossController`의 Data, Animator, Body Collider, Telegraph 칸을 연결하고 `Prefabs` 폴더로 끌어 프리팹으로 만든다.
+7. 레벨 끝에 보스방을 만들고 보스 프리팹을 놓는다. 입구에는 `Gate`를 만들어 Layer를 `Ground`로 고르고, 입구를 막는 크기의 Box Collider 2D와 벽 그림을 넣는다. 빈 오브젝트 `ArenaTrigger`에 Box Collider 2D와 `BossArena`를 붙이고 Boss와 Gate 칸을 연결한다. 트리거는 `Gate`보다 2~3칸 안쪽에서 시작하게 둔다.
+8. 씬에 놓은 보스의 `BossController`에서 Arena Floor Y를 방 바닥의 높이로, Arena Range X를 방의 왼쪽 끝과 오른쪽 끝 x로 적는다. 완성본은 2와 (61, 90)이다.
+9. 보스방에 들어가 입구가 닫히고 보스가 깨어나는지, 공격 전에 입자가 모이는지 확인한다.
+10. 보스 체력을 절반까지 깎아 포효 뒤 빨라지고 정령을 소환하는지 확인한다.
 
 보스를 쓰러뜨려도 아직 아무 일도 일어나지 않습니다. 클리어 처리는 Chapter 29에서, 보스 배경음은 Chapter 32에서 넣습니다.
 
@@ -234,12 +256,12 @@ namespace Bastion.Boss
 
 ### 2. 첫 판정까지 걸리는 시간
 
-예비 동작 0.5초, 낫 첫 판정 0.17초일 때 1페이즈와 2페이즈에서 공격 상태에 들어온 뒤 첫 판정까지 걸리는 시간을 계산하세요. 2페이즈의 예비 동작 배율은 0.7, 속도 배율은 1.35입니다.
+예비 동작 0.5초, 낫 첫 판정 0.22초일 때 1페이즈와 2페이즈에서 공격 상태에 들어온 뒤 첫 판정까지 걸리는 시간을 계산하세요. 2페이즈의 예비 동작 배율은 0.7, 속도 배율은 1.35입니다.
 
 <details><summary>정답</summary>
 
-- 1페이즈: 0.5 + 0.17 = 0.67초
-- 2페이즈: 예비 동작은 0.5 × 0.7 = 0.35초, 판정 시간표는 1.35배 빨라져 0.17 ÷ 1.35 ≈ 0.13초입니다. 합하면 약 0.48초입니다.
+- 1페이즈: 0.5 + 0.22 = 0.72초
+- 2페이즈: 예비 동작은 0.5 × 0.7 = 0.35초, 판정 시간표는 1.35배 빨라져 0.22 ÷ 1.35 ≈ 0.16초입니다. 합하면 약 0.51초입니다.
 
 25-6의 `windup + FirstActiveStart / Boss.SpeedMultiplier`와 같은 계산입니다.
 

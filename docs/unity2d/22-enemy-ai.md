@@ -271,9 +271,9 @@ public sealed class EnemyBlockState : EnemyState
 #### 코드 해석
 
 - `Health.BlockFilter = ShouldBlock;`: 함수 이름을 그대로 넣습니다. `Health`는 맞을 때마다 이 함수에 피해 정보를 넘겨 물어보고, `true`가 오면 피해 대신 `Blocked`를 알립니다.
-- `fromFront`: 공격 방향(`info.Direction.x`)이 내가 바라보는 방향과 반대면, 공격이 내 앞에서 날아온 것입니다. 뒤에서 때리면 막지 못하므로, 구르기로 뒤로 돌아가 때리는 전략이 생깁니다.
+- `fromFront`: 공격 방향(`info.Direction.x`)이 내가 바라보는 방향과 반대면, 공격이 내 앞에서 날아온 것입니다. 뒤에서 때리면 막지 못합니다. 추적 중인 해골은 늘 기사 쪽으로 돌아서지만 칼을 휘두르는 동안에는 방향을 바꾸지 않으므로, 이때 구르기로 뒤로 돌아가 때리는 전략이 생깁니다.
 - `Random.value`: 0~1 사이의 무작위 수입니다. 0.3보다 작을 확률은 30%입니다.
-- 맞는 중(`HurtState`)에는 막지 않습니다. 콤보 1타가 들어가면 나머지도 들어가게 해 콤보를 보상합니다.
+- 맞는 중(`HurtState`)에는 막지 않습니다. 1타가 들어간 뒤 곧바로 이은 2타는 피격 상태 0.3초가 끝나기 전에 닿아 막히지 않습니다. 3타는 칼을 휘두르기까지 시간이 더 걸려 그 사이 해골이 피격 상태에서 풀려나므로, 다시 30% 확률로 막힐 수 있습니다.
 
 `SkeletonData`의 Block Chance를 0.3, Knockback Resistance를 0.3으로 둡니다.
 
@@ -300,9 +300,9 @@ protected virtual void OnDrawGizmosSelected()
 1. `EnemyController`에 시야 감지, `AttackReleased` 이벤트, 방어, Gizmos를 추가합니다.
 2. `EnemyCommonStates.cs`에 `EnemyBlockState`를 추가합니다.
 3. `MeleeEnemy`에 추적, 공격 상태를 추가합니다.
-4. `SkeletonData`의 수치를 완성본 화면(Chapter 21)대로 맞춥니다. Attack은 Active Start 0.58, Damage 15 정도로 둡니다. Active Start를 올릴 때는 Active End도 그보다 큰 값(예: 0.7)으로 함께 올립니다. 코드 기본값 0.55를 그대로 두면 Active End가 Active Start보다 작아 공격 판정이 한 번도 켜지지 않습니다.
+4. `SkeletonData`의 수치를 완성본 화면(Chapter 21)대로 맞춥니다. 화면에서 접혀 있는 Attack은 펼쳐서 Active Start 0.58, Active End 0.7, Damage 15, Hitbox Offset (1.6, 1.2), Hitbox Size (2.8, 2)로 둡니다. Active End를 코드 기본값 0.55로 그대로 두면 Active End가 Active Start보다 작아 공격 판정이 한 번도 켜지지 않습니다.
 5. 벽 뒤에 숨으면 해골이 쫓아오지 않는지, 멀리 달아나면 순찰로 돌아가는지 확인합니다.
-6. 정면에서 때리면 가끔 방패로 막고, 뒤에서 때리면 항상 맞는지 확인합니다.
+6. 정면에서 때리면 가끔 방패로 막는지 확인합니다. 해골이 칼을 휘두르기 시작하면 구르기로 뒤로 돌아가 때리고, 이때 첫 타는 항상 맞는지 확인합니다. 해골은 맞으면 기사 쪽으로 돌아서므로 이어지는 3타는 막힐 수 있습니다.
 
 해골의 칼이 언제 날아올지 미리 알기 어렵다는 느낌이 들었다면 정상입니다. Chapter 24에서 공격 직전에 입자를 모아 예고합니다.
 

@@ -93,7 +93,7 @@ namespace Bastion.Player
 
 ![PlayerMovementData 에셋: 1 Project 창의 에셋 파일, 2 Run 묶음, 3 Jump 묶음, 4 Ground Check 묶음](./img/10-data-asset.png)
 
-`[Header]`로 묶은 덕분에 Run, Jump, Ground Check가 나뉘어 보입니다. Jump 항목에 마우스를 올려 툴팁이 뜨는지도 확인해 봅니다.
+`[Header]`로 묶은 덕분에 Run, Jump, Ground Check가 나뉘어 보입니다. Jump 묶음의 **Coyote Time**에 마우스를 올려 툴팁이 뜨는지도 확인해 봅니다.
 
 ### 10-4 컴포넌트가 데이터를 가리키게 하기
 
@@ -141,7 +141,7 @@ void Jump()
 
 ![PlayerController의 Inspector: 1 Data 칸에 PlayerMovementData 에셋이 연결된 모습](./img/10-player-data-field.png)
 
-Data 칸이 비어 있으면 실행하는 순간 `NullReferenceException` 오류가 납니다. "없는 것(null)을 쓰려 했다"는 뜻으로, Unity에서 가장 자주 보는 오류입니다. 이 오류가 나면 Inspector에서 빈 칸이 없는지부터 확인합니다.
+Data 칸이 비어 있으면 실행하는 순간 `NullReferenceException` 오류가 납니다. "없는 것(null)을 쓰려 했다"는 뜻으로, Unity에서 가장 자주 보는 오류입니다. 비어 있는 칸의 이름까지 알려 주는 `UnassignedReferenceException`이 대신 나오기도 하는데 원인은 같습니다. 이 오류가 나면 Inspector에서 빈 칸이 없는지부터 확인합니다.
 
 ### 10-5 플레이 중 수정은 남는다
 
@@ -178,7 +178,7 @@ MonoBehaviour와 ScriptableObject의 차이를 "붙는 곳"과 "용도" 기준�
 
 <details><summary>정답</summary>
 
-`Player`를 선택해 PlayerController의 **Data** 칸이 비어 있는지 확인합니다. 칸이 비어 있으면 `data`가 null이라 `data.GroundAcceleration`을 읽는 순간 오류가 납니다.
+`Player`를 선택해 PlayerController의 **Data** 칸이 비어 있는지 확인합니다. 칸이 비어 있으면 `data`가 null이라 `FixedUpdate`가 맨 먼저 부르는 `UpdateGrounded`에서 `data.GroundLayer`를 읽는 순간 오류가 납니다.
 
 </details>
 
@@ -205,7 +205,7 @@ namespace Bastion.Enemy
 }
 ```
 
-이름과 값은 달라도 됩니다. Project 창에서 **Create > Bastion > Enemy Data**로 에셋을 만들 수 있으면 맞습니다.
+이름과 값은 달라도 됩니다. Project 창에서 **Create > Bastion > Enemy Data**로 에셋을 만들 수 있으면 맞습니다. 확인했으면 스크립트와 에셋을 지웁니다. Chapter 21에서 같은 이름의 클래스를 새로 만들기 때문에, 남겨 두면 이름이 겹쳐 컴파일 오류가 납니다.
 
 </details>
 

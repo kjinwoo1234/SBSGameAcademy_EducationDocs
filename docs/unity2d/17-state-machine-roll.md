@@ -87,12 +87,14 @@ namespace Bastion.Core
 - `ChangeState`: 이전 상태의 `Exit` → 새 상태의 `Enter` 순서로 부르고, 바뀌었다고 `StateChanged` 이벤트로 알립니다. 애니메이션처럼 상태 변화를 알아야 하는 다른 스크립트가 이 이벤트를 구독합니다.
 - `event Action<IState, IState>`: C# Chapter 25의 `Action<string>`처럼 반환값 없는 메서드를 담는데, 매개변수가 둘(이전 상태, 새 상태)입니다.
 - `?? throw`: `a ?? b`는 `a`가 `null`이 아니면 `a`, `null`이면 `b`를 씁니다. 여기서는 `b` 자리에 `throw`(C# Chapter 16)를 두어, 시작 상태가 `null`이면 바로 예외를 내 실수를 일찍 알립니다. `ArgumentNullException`은 "인수가 null이다"를 뜻하는 예외이고, `nameof(startState)`는 변수 이름을 문자열 `"startState"`로 바꿔 오류 메시지에 넣습니다.
-- `previous?.Exit()`, `StateChanged?.Invoke(...)`: `?.`는 앞의 값이 `null`이면 호출을 건너뜁니다. 맨 처음에는 이전 상태가 없고, 이벤트에 구독자가 없을 수도 있기 때문입니다. `?.`와 `??`는 C# Chapter 28에서 자세히 다룹니다.
+- `previous?.Exit()`, `StateChanged?.Invoke(...)`: `?.`는 앞의 값이 `null`이면 호출을 건너뜁니다. `Initialize`보다 `ChangeState`가 먼저 불리면 이전 상태가 없고, 이벤트에 구독자가 없을 수도 있기 때문입니다. `?.`와 `??`는 C# Chapter 28에서 자세히 다룹니다.
 - 상태 객체는 MonoBehaviour가 아닌 **일반 C# 클래스**입니다. 게임 오브젝트에 붙이지 않고, 컨트롤러가 `new`로 한 번 만들어 계속 재사용합니다.
 
 ### 17-3 플레이어 상태의 기반 클래스
 
 플레이어 상태들은 모두 `PlayerController`를 다뤄야 하므로 공통 부모를 둡니다. `Scripts/Player/PlayerState.cs`입니다.
+
+이 파일부터 17-7에서 구르기 수치를 추가할 때까지는 Console에 컴파일 오류가 남아 있습니다. 상태 클래스가 아직 만들지 않은 `PlayerController`의 함수와 구르기 수치를 쓰기 때문입니다. 수치까지 넣은 다음 오류가 모두 사라졌는지 확인합니다.
 
 ```csharp
 using Bastion.Core;
@@ -282,6 +284,7 @@ namespace Bastion.Player
         Rigidbody2D body;
         Collider2D bodyCollider;
         readonly RaycastHit2D[] groundHits = new RaycastHit2D[4];
+        Vector2 groundNormal = Vector2.up;
 
         public PlayerMovementData Data => data;
         public PlayerInputReader Input { get; private set; }
@@ -340,12 +343,13 @@ namespace Bastion.Player
                 if (groundHits[i].normal.y > 0.7f)
                 {
                     IsGrounded = true;
+                    groundNormal = groundHits[i].normal;
                     break;
                 }
             }
 
-            // 상승 중에는 발판을 스쳐도 접지로 처리하지 않는다.
-            if (IsGrounded && body.linearVelocity.y > 0.01f)
+            // 바닥에서 빠르게 멀어지는 중이면 점프한 것이므로 접지로 처리하지 않는다.
+            if (IsGrounded && Vector2.Dot(body.linearVelocity, groundNormal) > 3f)
                 IsGrounded = false;
 
             if (IsGrounded)
@@ -382,13 +386,20 @@ namespace Bastion.Player
         }
 
         /// <summary>
-        /// 지상에서는 중력을 누적하지 않는다. 가만히 있으면 세로 속도 0 (경사에서 미끄러지지 않음),
-        /// 움직이는 중에는 약하게 눌러 내리막에서도 바닥에서 떨어지지 않게 한다.
+        /// 지상에서는 중력을 누적하지 않는다. 가만히 있으면 속도 0 (경사에서 밀려나지 않음),
+        /// 움직이는 중에는 경사를 따라 나아가면서 바닥 쪽으로 약하게 눌러 떨어지지 않게 한다.
         /// </summary>
         public void StickToGround()
         {
-            float vy = Mathf.Abs(body.linearVelocity.x) > 0.01f ? -data.GroundStickSpeed : 0f;
-            body.linearVelocity = new Vector2(body.linearVelocity.x, vy);
+            float speed = body.linearVelocity.x;
+            if (Mathf.Abs(speed) <= 0.01f)
+            {
+                body.linearVelocity = Vector2.zero;
+                return;
+            }
+
+            Vector2 alongGround = new Vector2(groundNormal.y, -groundNormal.x);
+            body.linearVelocity = alongGround * speed - groundNormal * data.GroundStickSpeed;
         }
 
         public void Jump()
@@ -443,13 +454,14 @@ namespace Bastion.Player
 
 - `StateMachine.Initialize(AirborneState)`: 처음에는 공중 상태로 시작합니다. 바닥 위에서 시작했다면 첫 물리 단계에서 바로 지상 상태로 넘어갑니다.
 - `public StateMachine StateMachine { get; } = new StateMachine();`: 상태들과 애니메이션 스크립트가 상태 머신을 읽을 수 있게 열어 둡니다.
-- `Input`, `Data`: Chapter 13까지 `private` 필드 `input`, `data`로만 쓰던 것을 상태 클래스가 읽을 수 있게 `public` 프로퍼티로 열었습니다. 상태 코드의 `Player.Input.MoveX`, `Player.Data.DashSpeed`가 이 프로퍼티를 읽습니다.
+- `Input`: Chapter 16까지 `private` 필드 `input`으로만 쓰던 것을 상태 클래스가 읽을 수 있게 `public` 프로퍼티로 바꿨습니다. `Data`는 Chapter 10에서 이미 열어 두었습니다. 상태 코드의 `Player.Input.MoveX`, `Player.Data.DashSpeed`가 두 프로퍼티를 읽습니다.
 - `Jumped`, `AirJumped` 이벤트: 점프했다는 사실을 다른 스크립트(애니메이션, Chapter 32의 소리)에 알립니다. 컨트롤러는 누가 듣는지 모릅니다.
 - `HasBufferedDash`: 구르기 입력도 점프처럼 0.12초 보관합니다.
+- `speedFactor = 1f`: 최고 속도에 곱하는 비율입니다. 값을 넘기지 않으면 1이라 지금까지와 똑같이 움직입니다. Chapter 18에서 공중 공격 중에 이동을 줄일 때 씁니다.
 
 ### 17-7 입력, 수치, 애니메이션 추가
 
-**입력.** BastionControls 에셋에 `Dash` 액션(Button)을 만들고 `X [Keyboard]`, `Right Shoulder [Gamepad]`를 연결합니다. `PlayerInputReader`에는 점프와 같은 방식으로 추가합니다.
+**입력.** BastionControls 에셋에 `Dash` 액션(Button)을 만들고 `X [Keyboard]`, `Right Shoulder [Gamepad]`를 연결한 뒤 **Save Asset**을 누릅니다. `PlayerInputReader`에는 점프와 같은 방식으로 추가합니다.
 
 ```csharp
 [SerializeField] InputActionReference dashAction;
@@ -468,8 +480,6 @@ void OnDashPerformed(InputAction.CallbackContext context) => LastDashPressedTime
 public void ConsumeDash() => LastDashPressedTime = NotPressed;
 ```
 
-코드를 저장한 뒤 `Player`의 PlayerInputReader에 생긴 **Dash Action** 칸에 `Gameplay/Dash`를 Chapter 06처럼 끌어다 넣습니다. 칸이 비어 있으면 실행할 때 NullReferenceException이 납니다.
-
 **수치.** `PlayerMovementData`의 Ground Check 묶음 위에 구르기 묶음을 추가합니다. 무적 시간은 Chapter 19에서 체력을 만들면 씁니다.
 
 ```csharp
@@ -482,6 +492,8 @@ public void ConsumeDash() => LastDashPressedTime = NotPressed;
 [Min(0f)] public float DashInvincibleTime = 0.32f;
 ```
 
+여기까지 저장하면 컴파일 오류가 사라지고 `Player`의 PlayerInputReader에 **Dash Action** 칸이 생깁니다. 이 칸에 `Gameplay/Dash`를 Chapter 06처럼 끌어다 넣습니다. 칸이 비어 있으면 실행할 때 NullReferenceException이 납니다.
+
 **애니메이션.** Animator에 `IsDashing`(Bool) 파라미터를 만들고, **Any State → Dash**(조건 `IsDashing` = true), **Dash → Idle**(조건 `IsDashing` = false) 전이를 만듭니다. 두 전이 모두 Chapter 16처럼 Has Exit Time을 끄고 Transition Duration을 0으로 둡니다. 공중에서 구르기가 끝나 Idle로 가도, Idle에서 Fall로 가는 전이가 이어서 처리합니다. Any State에서 Dash로 가는 전이는 Inspector에서 **Can Transition To Self**를 꺼야 구르는 동안 매 프레임 처음부터 다시 시작하지 않습니다. `PlayerAnimator`를 아래처럼 고칩니다.
 
 ```csharp
@@ -492,7 +504,7 @@ void OnEnable() => player.AirJumped += OnAirJumped;
 
 void OnDisable() => player.AirJumped -= OnAirJumped;
 
-// 공중 점프는 같은 Jump 상태라 전이가 일어나지 않으므로 처음부터 다시 재생한다.
+// 올라가는 중의 공중 점프는 같은 Jump 상태라 전이가 일어나지 않으므로 처음부터 다시 재생한다.
 void OnAirJumped() => animator.Play(JumpState, 0, 0f);
 
 void LateUpdate()

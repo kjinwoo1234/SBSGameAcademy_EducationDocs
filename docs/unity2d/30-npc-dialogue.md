@@ -65,10 +65,12 @@ namespace Bastion.Dialogue
 | └ `Panel` | 앵커 아래 가운데, (0, 60), 1400×260 | Image, 테두리 색 |
 | 　└ `Inner` | stretch, 4픽셀 안쪽 | Image, 어두운 바탕 |
 | 　└ `Speaker` | 앵커 왼쪽 위, (48, -28), 800×48 | TextMeshPro (UI), 금색, 크기 36 |
-| 　└ `Body` | stretch, 안쪽 여백 | TextMeshPro (UI), 흰색, 크기 36, 자동 줄바꿈 |
+| 　└ `Body` | stretch, Left 48, Right 48, Top 92, Bottom 32 | TextMeshPro (UI), 흰색, 크기 36, 자동 줄바꿈 |
 | 　└ `Next` | 앵커 오른쪽 아래, (-40, 24), 48×48 | TextMeshPro (UI), "▼" |
 
-글자는 모두 Chapter 29의 `Galmuri11 Pixel`을 씁니다. `DialogueBox` 오브젝트는 켜 두고, 실제로 보였다 사라지는 것은 자식 `Panel`입니다. `DialogueBox`를 끄면 스크립트도 멈춰 입력을 받을 수 없기 때문입니다.
+`Panel`, `Speaker`, `Next`는 Chapter 28에서처럼 **Shift**를 누른 채 앵커를 골라 피벗도 같은 자리로 바꿉니다. 표의 위치는 그 피벗을 기준으로 한 값입니다. `Next`의 글자는 가로세로 모두 가운데로 정렬합니다.
+
+글자는 모두 Chapter 29의 `Galmuri11 Pixel`을 씁니다. `DialogueBox` 오브젝트는 켜 두고, 실제로 보였다 사라지는 것은 자식 `Panel`입니다. `DialogueBox`를 끄면 스크립트도 멈춰 입력을 받을 수 없기 때문입니다. Advance Actions에 넣을 `Interact` 액션은 30-5에서 만듭니다.
 
 ![DialogueBox 컴포넌트: 1 Panel, 이름·대사 글자, 다음 표시, 넘기기 입력 두 개(Interact, Attack), 초당 글자 수 30. Blip Sound와 Blip Every는 Chapter 32에서 추가하는 칸](./img/30-dialogue-box-inspector.png)
 
@@ -365,24 +367,26 @@ namespace Bastion.Dialogue
 
 ### 30-7 NPC 프리팹
 
-1. GothicVania Church Pack에 들어 있는 천사 그림(`SPRITES/angel`)을 Chapter 05대로 가져오고, Chapter 15대로 대기 애니메이션 클립과 Animator Controller를 만든다. 완성본은 `Animations/NPC` 폴더에 있다.
-2. 빈 오브젝트 `GuardianSpirit`에 Sprite Renderer, Animator, Box Collider 2D, `DialogueNpc`를 붙인다.
-3. Box Collider 2D는 말을 걸 수 있는 범위다. Is Trigger를 켜고 크기를 정한다.
-4. 자식으로 **+ > 3D Object > Text - TextMeshPro**를 만들어 이름을 `Prompt`로 바꾸고, 글자를 "↓ 대화", Font Asset을 `Galmuri11 Pixel`, 크기를 8로 둔다. 날개에 가리지 않도록 그림 위쪽(Position Y 8.4)에 놓는다.
+1. GothicVania Church Pack의 `SPRITES/angel/idle/sprites`에서 `f-01`부터 `f-08`까지 모두 고르고 Chapter 05의 픽셀 아트 설정을 한다. 한 파일에 한 프레임씩 들어 있어 자르지 않는다. Sprite Mode를 `Single`, Pivot을 `Bottom`으로 바꾸고 **Apply**를 누른다.
+2. 빈 오브젝트 `GuardianSpirit`을 만들고 자식 `Visual`에 Sprite Renderer를 붙여 `f-01`을 넣는다. Order in Layer는 1로 둔다. `GuardianSpirit`을 고르고 Chapter 15대로 `Animations/NPC` 폴더에 `GuardianSpirit_Idle` 클립을 만든다. 여덟 프레임은 `Visual`을 고른 채 넣고, Samples는 8로 두고 Loop Time을 켠다. Animator와 Animator Controller는 이때 함께 생긴다. `GuardianSpirit`에 Box Collider 2D와 `DialogueNpc`를 붙인다.
+3. Box Collider 2D는 말을 걸 수 있는 범위다. Is Trigger를 켜고 Offset (-1.1, 1.5), Size (3, 3)으로 둔다.
+4. `GuardianSpirit`을 오른쪽 클릭해 **3D Object > Text - TextMeshPro**로 자식을 만들고 이름을 `Prompt`로 바꾸고, 글자를 "↓ 대화", Font Asset을 `Galmuri11 Pixel`, 크기를 8로 둔다. Rect Transform의 Width를 6, Height를 1.5로 줄이고 Alignment를 가로세로 모두 가운데로 바꾼다. 처음 값은 20×5 상자에 왼쪽 위 정렬이라 글자가 NPC에서 멀리 떨어져 보인다. 날개에 가리지 않도록 Position을 (0, 8.4, 0)으로 두고, Extra Settings의 Order in Layer를 20으로 둔다.
 5. `DialogueNpc`의 Dialogue에 `GuardianSpirit` 대화 에셋, Prompt에 `Prompt`를 넣고 프리팹으로 만든다.
 6. 레벨에 놓은 뒤 Dialogue Box 칸에 `HUD`의 `DialogueBox`를 넣는다. 씬 안의 오브젝트는 프리팹에 미리 넣을 수 없으므로 씬에서 연결한다.
 
 ![GuardianSpirit 프리팹: 1 Is Trigger, 2 말을 걸 수 있는 범위의 Offset과 Size, 3 DialogueNpc의 대화 에셋과 안내 표시](./img/30-npc-prefab.png)
 
+> 그림에는 Offset X가 1.1로 보이지만 -1.1이 맞습니다. 1.1을 넣으면 범위가 오른쪽으로 옮겨져 불기둥과 겹칩니다.
+
 **말을 거는 범위는 함정을 피해서** 정합니다. 완성본 수호령은 x = 5.2에 있고 오른쪽 x = 8에 첫 불기둥이 있습니다. 처음에는 범위를 NPC 그림 전체(Size X 5)로 잡았더니 범위 오른쪽이 불기둥과 겹쳐, 말을 걸려고 다가간 기사가 불에 맞았습니다. 범위를 왼쪽으로 옮겨(Offset X -1.1, Size X 3) 불기둥의 판정과 겹치지 않게 했습니다. 레벨 오브젝트를 놓을 때는 서로의 범위가 겹치는지 Scene 뷰의 기즈모로 확인하세요.
 
-**World Space 글자의 크기**: 3D Object 쪽 TextMeshPro는 게임 세계 안에 놓이므로 크기 단위가 픽셀이 아니라 세계 단위에 가깝습니다. UI 글자처럼 36으로 두면 화면을 가릴 만큼 커집니다. 화면을 보며 작은 값부터 맞춥니다.
+**World Space 글자의 크기**: 3D Object 쪽 TextMeshPro는 게임 세계 안에 놓이며, 크기 10이 약 1유닛입니다. 크기 8은 약 0.8유닛으로 타일 한 칸보다 조금 작습니다. UI 글자처럼 36으로 두면 약 3.6유닛이 되어 화면을 크게 가립니다. 화면을 보며 작은 값부터 맞춥니다.
 
 ### 30-8 따라하기 — NPC 대화
 
 1. `DialogueData.cs`를 만들고 `GuardianSpirit` 대화 에셋에 네 문장을 적는다.
-2. 30-3대로 `HUD` 아래에 대화 상자를 만들고 `DialogueBox`를 붙인다. Advance Actions에 Interact와 Attack을 넣는다.
-3. `PlayerInputReader`에 상호작용 입력을 추가하고 Player 프리팹에 연결한다.
+2. 30-5대로 BastionControls에 `Interact` 액션을 만들고 **Save Asset**을 누른다. `PlayerInputReader`에 상호작용 입력을 추가하고 Player 프리팹에 연결한다.
+3. `DialogueBox.cs`를 만들고, 30-3대로 `HUD` 아래에 대화 상자를 만들어 `DialogueBox`를 붙인다. Panel, Speaker Label, Body Label, Next Indicator 칸에 `Panel`, `Speaker`, `Body`, `Next`를 넣고, Advance Actions에 Interact와 Attack을 넣는다.
 4. `DialogueNpc.cs`를 만들고 30-7대로 NPC를 레벨 처음에 놓는다.
 5. 실행해 NPC 근처에서 안내가 뜨고, ↓ 키로 대화가 열리며, 대화 중에는 적과 함정이 멈추는지 확인한다.
 6. 글자가 나오는 도중에 키를 누르면 문장이 한 번에 나오고, 다시 누르면 다음 문장으로 넘어가는지 확인한다.
@@ -431,7 +435,7 @@ namespace Bastion.Dialogue
 
 <details><summary>정답</summary>
 
-대화를 연 ↓ 키를 대화 상자가 같은 프레임에 넘기기로 읽습니다. 그래서 첫 문장이 한 글자씩 나오지 않고 한 번에 나옵니다.
+NPC의 `Update`가 대화 상자의 `Update`보다 먼저 불리면, 대화를 연 ↓ 키를 대화 상자가 같은 프레임에 넘기기로 읽습니다. 그래서 첫 문장이 한 글자씩 나오지 않고 한 번에 나옵니다. 두 `Update` 중 어느 쪽이 먼저 불릴지는 정해져 있지 않으므로, 순서와 상관없이 맞게 동작하도록 연 프레임을 건너뜁니다.
 
 </details>
 

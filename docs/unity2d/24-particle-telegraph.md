@@ -37,16 +37,16 @@ Particle System의 설정은 **모듈**이라는 묶음으로 나뉩니다. 맨 
 
 ### 24-3 모여드는 입자 만들기
 
-`Assets/_Bastion/Prefabs/FX` 폴더에 예고용 입자를 만듭니다. 완성본의 `AttackTelegraph` 설정입니다.
+Hierarchy에서 예고용 입자를 만듭니다. 24-5에서 스크립트를 붙인 뒤 프리팹으로 저장합니다. 값은 완성본의 `AttackTelegraph` 설정입니다.
 
 1. **+ > Effects > Particle System**으로 만들고 이름을 `AttackTelegraph`로 바꾼다. Transform의 Rotation X를 `-90`에서 `0`으로 바꾼다. 새 Particle System은 입자를 위로 뿜도록 X축으로 눕혀서 만들어지는데, 그대로 두면 Shape의 원이 화면 안쪽으로 누워 2D 화면에서는 가로 선처럼 보인다.
-2. **Main**: Duration 1, Looping 체크, Start Lifetime `0.45`, Start Speed `0`, Start Size `0.18 ~ 0.32`(오른쪽 화살표로 **Random Between Two Constants**), Start Color 연한 노랑에서 주황 사이, Simulation Space `Local`, **Play On Awake 끄기**.
+2. **Main**: Duration 1, Looping 체크, Start Lifetime `0.45`, Start Speed `0`, Start Size `0.18 ~ 0.32`(오른쪽 화살표로 **Random Between Two Constants**), Start Color는 오른쪽 화살표로 **Random Between Two Colors**를 고르고 연한 노랑 `FFE699`와 주황 `FF8026`, Simulation Space `Local`, **Play On Awake 끄기**.
 3. **Emission**: Rate over Time `110`.
 4. **Shape**: Shape `Circle`, Radius `1.1`, Radius Thickness `0`. 원의 테두리에서만 입자가 생긴다.
 5. **Velocity over Lifetime**: 체크하고 **Radial**을 `-2.44`로 둔다.
-6. **Color over Lifetime**: 처음은 투명, 중간은 불투명, 끝은 밝게 사라지는 그레이디언트를 만든다.
-7. **Size over Lifetime**: 끝으로 갈수록 작아지는 곡선을 고른다.
-8. **Renderer**: Material `Sprite-Unlit-Default`, Order in Layer `30`.
+6. **Color over Lifetime**: 체크하고 Color 칸을 눌러 Gradient Editor를 연다. 색 막대 위쪽의 표시가 투명도, 아래쪽의 표시가 색이다. 막대 위쪽 빈 곳을 누르면 투명도 표시가 늘어난다. 투명도 표시 네 개를 Location 0%에 Alpha 0, 40%와 80%에 Alpha 255, 100%에 Alpha 77로 둔다. 색은 흰색 그대로 둔다. 입자가 투명하게 나타나 또렷해졌다가 끝에서 흐려진다.
+7. **Size over Lifetime**: 체크하고 Size 칸의 곡선을 누른다. Inspector 맨 아래 Particle System Curves에 곡선이 크게 나오면 왼쪽 끝 점을 1, 오른쪽 끝 점을 0.3으로 옮겨 내려가는 선으로 만든다.
+8. **Renderer**: Material 칸 오른쪽 동그라미를 눌러 선택 창을 연다. `Sprite-Unlit-Default`는 URP 패키지 안에 있어 처음에는 검색해도 나오지 않는다. 선택 창에서 숫자가 붙은 눈 아이콘을 눌러 숨은 패키지를 보이게 한 뒤 검색해 고른다. Order in Layer는 `30`으로 둔다.
 
 ![예고 입자의 Particle System: 1 Duration과 Looping, 2 Main 모듈의 수명, 속도, 크기, 색, 3 Play On Awake 꺼짐, 4 켜 둔 모듈 목록](./img/24-particle-system.png)
 
@@ -121,13 +121,13 @@ namespace Bastion.Combat
 
 - `Play(duration)`: 남아 있던 입자를 지우고(`Clear`) 새로 뿜기 시작해(`Play`), `duration`초 뒤에 멈춥니다. Chapter 20의 코루틴을 씁니다.
 - `Stop`: 기본은 **뿜기만 멈추고**(`StopEmitting`) 이미 나온 입자는 끝까지 살게 둡니다. 그래야 마지막 입자들이 중심으로 모여 사라지는 모습이 보입니다. `clearOnEnd`를 켜면 즉시 지웁니다(`StopEmittingAndClear`). `Stop`의 첫 번째 값 `true`는 자식 Particle System도 함께 멈추라는 뜻입니다.
-- `IsPlaying`: `isEmitting`은 Particle System이 지금 새 입자를 뿜고 있으면 `true`입니다. 예고가 켜져 있는지 밖에서 확인할 때 씁니다.
-- `PlayCount`: 몇 번 예고했는지 셉니다. 게임에는 필요 없지만 Chapter 34의 테스트가 "공격 전에 예고가 나왔는가"를 확인할 때 씁니다.
+- `IsPlaying`: `isEmitting`은 Particle System이 지금 새 입자를 뿜고 있으면 `true`입니다. 예고가 켜져 있는지 밖에서 확인할 때 씁니다. Chapter 34의 테스트가 "공격 전에 예고가 나왔는가"를 이 값으로 확인합니다.
+- `PlayCount`: 몇 번 예고했는지 셉니다. 게임에는 필요 없고, 예고가 몇 번 켜졌는지 확인하고 싶을 때 봅니다.
 - `OnDisable`: 오브젝트가 꺼지면 예고도 멈춰, 꺼진 사이에 코루틴이 남지 않게 합니다.
 
 ### 24-5 적에 연결하기
 
-1. `AttackTelegraph` 오브젝트에 `AttackTelegraph` 컴포넌트를 붙이고 Particles 칸에 자기 자신의 Particle System을 넣는다. `FX` 폴더로 끌어 프리팹으로 만든다.
+1. `AttackTelegraph` 오브젝트에 `AttackTelegraph` 컴포넌트를 붙이고 Particles 칸에 자기 자신의 Particle System을 넣는다. `Assets/_Bastion/Prefabs` 안에 `FX` 폴더를 만들고 끌어다 놓아 프리팹으로 만든 뒤, 씬에 남은 원본은 지운다.
 2. 해골 프리팹을 열고 `AttackTelegraph` 프리팹을 자식 `Telegraph`로 넣는다. 위치는 칼이 있는 곳(앞쪽 위)으로 옮긴다.
 
 이렇게 프리팹 안에 다른 프리팹을 넣는 것을 **중첩 프리팹**(Nested Prefab)이라고 합니다. 예고 입자의 설정을 고치면 해골, 마법사 모두에 반영됩니다.
@@ -177,7 +177,19 @@ Enemy.PlayTelegraph(Enemy.Data.Attack.ActiveStart);
 4. 실행해 입자가 모이는 것을 보고 구르기로 해골의 공격을 피해 본다.
 5. Radial을 -1로 바꿔 입자가 중심에 닿지 못하는 모습과 비교하고 되돌린다.
 
-함정의 불기둥(Chapter 26)과 보스(다음 장)도 같은 예고 컴포넌트를 씁니다. 완성본의 `FireTelegraph`는 불티가 위로 뿜어지게, `AttackTelegraph_Boss`는 더 크고 분홍색으로 바꾼 같은 구조의 입자입니다. 두 프리팹은 완성본에서 가져오거나, `AttackTelegraph` 프리팹을 복제(`Ctrl + D`)해 이름을 바꾸고 색, 크기, 입자가 움직이는 방향을 고쳐 만듭니다.
+함정의 불기둥(Chapter 26)과 보스(다음 장)도 같은 예고 컴포넌트를 씁니다. `AttackTelegraph_Boss`는 더 크고 분홍색인 입자이고, `FireTelegraph`는 불티가 위로 뿜어지는 입자입니다. 두 프리팹은 `FX` 폴더의 `AttackTelegraph` 프리팹을 복제(`Ctrl + D`)해 이름을 바꾸고 아래 값으로 고쳐 만듭니다. 표에 없는 설정은 `AttackTelegraph`와 같습니다.
+
+| 설정 | `AttackTelegraph_Boss` | `FireTelegraph` |
+|---|---|---|
+| Start Lifetime | 0.45 | 0.35 ~ 0.6 |
+| Start Speed | 0 | 1.5 ~ 3.2 |
+| Start Size | 0.28 ~ 0.5 | 0.08 ~ 0.18 |
+| Start Color | `FF8C99` ~ `E64DFF` | `FFBF40` ~ `FF4D1A` |
+| Rate over Time | 150 | 45 |
+| Shape | Circle, Radius 2.4, Radius Thickness 0 | Cone, Angle 14, Radius 0.5, Radius Thickness 1, Rotation X -90 |
+| Velocity over Lifetime | Radial -5.33 | 체크 끄기 |
+
+`FireTelegraph`의 Rotation은 Transform이 아니라 Shape 모듈 안의 값입니다. 원뿔이 위를 향하게 돌리고 Start Speed로 불티를 위로 올립니다. 완성본의 프리팹 파일만 복사해 오면 직접 만든 `AttackTelegraph` 스크립트와 연결되지 않아 컴포넌트가 Missing Script로 보이므로, 복제해서 만듭니다.
 
 ## 연습문제
 
@@ -193,11 +205,11 @@ Enemy.PlayTelegraph(Enemy.Data.Attack.ActiveStart);
 
 ### 2. Simulation Space World
 
-Simulation Space를 World로 바꾸면 달려오는 해골의 예고 입자가 어떻게 보이는지 쓰세요.
+달리면서 공격하는 적을 새로 만들었습니다. 이 적의 예고 입자에서 Simulation Space를 World로 바꾸면 어떻게 보이는지 쓰세요.
 
 <details><summary>정답</summary>
 
-입자가 태어난 자리에 남아 해골 뒤쪽으로 흩어집니다. 해골이 움직이는 동안 무기 주변에 모이지 않아 예고로 읽기 어려워집니다.
+입자가 태어난 자리에 남아 적 뒤쪽으로 흩어집니다. 적이 움직이는 동안 무기 주변에 모이지 않아 예고로 읽기 어려워집니다. 지금의 해골과 마법사는 멈춰 서서 공격하므로 World로 바꿔도 차이가 거의 보이지 않습니다.
 
 </details>
 

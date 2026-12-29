@@ -26,7 +26,7 @@
 
 **File > Build Profiles**를 엽니다. 왼쪽의 **Scene List**에 빌드에 들어갈 씬과 번호가 있습니다.
 
-1. Project 창에서 **Create > Scene > Scene**으로 `Scenes/Title` 씬을 만든다.
+1. `Ctrl + S`로 `Stage1`을 저장하고, **File > New Scene**에서 Lit 2D (URP)로 새 씬을 만들어 `Assets/_Bastion/Scenes` 폴더에 `Title`로 저장한다. 이제 열려 있는 씬은 `Title`이다.
 2. Build Profiles의 Scene List로 `Title`과 `Stage1`을 끌어 놓는다.
 3. `Title`이 0번, `Stage1`이 1번이 되도록 순서를 끌어 바꾼다.
 
@@ -47,22 +47,36 @@
 |---|---|
 | `Main Camera` | 화면을 지우는 카메라. Background를 어두운 색으로 둔다 |
 | `Systems` | Chapter 32에서 소리 관리자를 넣는다 |
-| `EventSystem` | 버튼 입력을 전달한다 (31-5) |
+| `EventSystem` | 버튼 입력을 전달한다. Canvas를 만들면 함께 생긴다 |
 | `Canvas` | Chapter 28과 같은 Canvas Scaler(1920×1080) |
-| └ `Background` | 성채 배경 그림 세 장(Image)을 나란히 깐다 |
+| └ `Background` | 성채 배경 그림 세 장을 나란히 깐다 |
 | └ `Shade` | 반투명 검정. 배경을 어둡게 눌러 글자가 잘 보이게 한다 |
-| └ `Title`, `Subtitle` | "BASTION", "저주받은 성채의 기사" |
+| └ `Title`, `Subtitle` | 게임 이름과 부제 |
 | └ `StartButton`, `SettingsButton`, `QuitButton` | 메뉴 버튼 세 개 |
-| └ `Hint` | "↑↓ 선택    Enter 결정" |
-| └ `SettingsPanel` | 설정 창 (Chapter 33). 처음에는 꺼 둔다 |
+| └ `Hint` | 조작 안내 |
+| └ `SettingsPanel` | 설정 창. Chapter 33에서 만든다 |
 
-![Title 씬의 Hierarchy: 1 Canvas, 2 메뉴 버튼 세 개](./img/31-title-hierarchy.png)
+Canvas 아래 UI의 위치와 값입니다.
+
+| 오브젝트 | Rect Transform | 내용 |
+|---|---|---|
+| `Background` | stretch, 0 0 0 0 | Image `WhiteSquare`, `#272736` |
+| 　└ `Left`, `Center`, `Right` | 앵커 가운데, 720×1080, X는 -720, 0, 720 | Image. `Left`와 `Right`는 `backgrounds_1`, `Center`는 `backgrounds_2` |
+| `Shade` | stretch, 0 0 0 0 | Image `WhiteSquare`, `#08050F`, 알파 115 |
+| `Title` | 앵커와 피벗 위 가운데, (0, -110), 1400×260 | TextMeshPro (UI) "BASTION", 크기 240, `#F2D98C` |
+| `Subtitle` | 앵커와 피벗 위 가운데, (0, -380), 1000×64 | TextMeshPro (UI) "저주받은 성채의 기사", 크기 48, `#EDE3CF` |
+| `StartButton`, `SettingsButton`, `QuitButton` | 앵커 가운데, 392×82, Y는 -60, -162, -264 | 글자는 "시작하기", "설정", "종료", 크기 36, `#EDE3CF` |
+| `Hint` | 앵커와 피벗 아래 가운데, (0, 24), 800×48 | TextMeshPro (UI) "↑↓ 선택    Enter 결정", 크기 24, `#B8AFC4` |
+
+글자는 모두 가로세로 가운데로 정렬합니다. 배경 그림은 `Assets/ThirdParty/gothicvania church files/Assets/ENVIRONMENT/backgrounds.png`입니다. Import Settings는 Chapter 11의 `tileset.png`와 같이 맞추고, Sprite Editor의 Slice에서 Type을 `Automatic`으로 골라 자릅니다. 왼쪽부터 `backgrounds_0`에서 `backgrounds_4`까지 다섯 장이 나옵니다.
+
+![Title 씬의 Hierarchy: 1 Canvas, 2 메뉴 버튼 세 개. SettingsPanel은 Chapter 33에서 만든다](./img/31-title-hierarchy.png)
 
 Hierarchy에서 아래에 있는 오브젝트가 위에 그려진다는 점(Chapter 28)을 떠올리면, 배경 → 어둡게 → 글자와 버튼 → 설정 창 순서로 놓은 이유를 알 수 있습니다.
 
 ### 31-4 버튼
 
-**+ > UI > Button - TextMeshPro**로 버튼을 만들면 Image와 **Button** 컴포넌트가 붙은 오브젝트와, 자식 글자가 생깁니다. 완성본은 버튼 안쪽에 어두운 `Inner` 이미지를 하나 더 겹쳐, 바깥 이미지가 테두리처럼 보이게 했습니다.
+**+ > UI (Canvas) > Button - TextMeshPro**로 버튼을 만들면 Image와 **Button** 컴포넌트가 붙은 오브젝트와, 자식 글자가 생깁니다. 버튼 Image의 Source Image는 `WhiteSquare`, Color는 흰색으로 둡니다. 버튼의 자식으로 Image `Inner`를 만들어 stretch에 상하좌우 4, Source Image `WhiteSquare`, Color `#0F0D18`로 두고, Hierarchy에서 글자보다 위에 놓습니다. 그러면 바깥 이미지가 4픽셀 두께의 테두리처럼 보이고 글자는 `Inner` 위에 그려집니다.
 
 Button 컴포넌트의 중요한 칸입니다.
 
@@ -76,7 +90,16 @@ Button 컴포넌트의 중요한 칸입니다.
 
 ![StartButton의 Button 컴포넌트: 1 Interactable, 2 Color Tint와 상태별 색](./img/31-button.png)
 
-**Selected Color**가 특히 중요합니다. 키보드나 패드로 고를 때는 마우스가 없으므로, 지금 어느 버튼이 골라졌는지 색으로만 알 수 있습니다. 완성본은 선택된 버튼을 밝은 금색으로 둡니다.
+**Selected Color**가 특히 중요합니다. 키보드나 패드로 고를 때는 마우스가 없으므로, 지금 어느 버튼이 골라졌는지 색으로만 알 수 있습니다. Unity의 기본값은 Normal과 Selected가 거의 같은 흰색이라 방향키로 골라도 표시가 나지 않습니다. 세 버튼의 색을 아래처럼 바꿉니다.
+
+| 칸 | 색 |
+|---|---|
+| Normal Color | `#4A3558` |
+| Highlighted Color | `#B79A5E` |
+| Pressed Color | `#FFF0C0` |
+| Selected Color | `#F2D98C` |
+
+위 그림의 색은 이 표와 조금 다릅니다. 표의 값을 넣습니다.
 
 On Click () 목록의 **+** 를 눌러 Inspector에서 함수를 연결할 수도 있습니다. 완성본은 코드에서 연결합니다. Inspector 연결은 버튼만 보고는 무엇이 실행되는지 코드에서 찾기 어렵고, 함수 이름을 바꾸면 연결이 조용히 끊어지기 때문입니다.
 
@@ -95,10 +118,10 @@ On Click () 목록의 **+** 를 눌러 Inspector에서 함수를 연결할 수�
 
 ### 31-6 TitleMenu 컴포넌트
 
-`Scripts/UI/TitleMenu.cs`입니다. 설정 창과 효과음은 Chapter 32, 33에서 만들므로, 지금은 해당 줄을 주석으로 막아 두었다가 그 장에서 풉니다.
+`Scripts/UI/TitleMenu.cs`입니다. `// `로 시작하는 코드 줄은 아직 없는 클래스를 쓰는 줄입니다. 효과음은 Chapter 32에서, 설정 창은 Chapter 33에서 만들므로, 지금은 막아 둔 채로 옮겨 적고 그 장에서 주석을 풉니다. `// 새 게임은 처음부터 시작한다.`는 코드가 아니라 설명이므로 그대로 둡니다.
 
 ```csharp
-using Bastion.Audio;
+// using Bastion.Audio;
 using Bastion.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -115,16 +138,16 @@ namespace Bastion.UI
         [SerializeField] Button startButton;
         [SerializeField] Button settingsButton;
         [SerializeField] Button quitButton;
-        [SerializeField] SettingsPanel settingsPanel;
-        [SerializeField] AudioClip confirmSound;
+        // [SerializeField] SettingsPanel settingsPanel;
+        // [SerializeField] AudioClip confirmSound;
 
         void Awake()
         {
             startButton.onClick.AddListener(StartGame);
             settingsButton.onClick.AddListener(OpenSettings);
             quitButton.onClick.AddListener(Quit);
-            settingsPanel.Closed += OnSettingsClosed;
-            settingsPanel.gameObject.SetActive(false);
+            // settingsPanel.Closed += OnSettingsClosed;
+            // settingsPanel.gameObject.SetActive(false);
         }
 
         void Start()
@@ -135,7 +158,7 @@ namespace Bastion.UI
 
         void StartGame()
         {
-            SoundManager.PlaySfx(confirmSound);
+            // SoundManager.PlaySfx(confirmSound);
             // 새 게임은 처음부터 시작한다.
             CheckpointSystem.Clear();
             SceneManager.LoadScene(firstStageScene);
@@ -143,8 +166,8 @@ namespace Bastion.UI
 
         void OpenSettings()
         {
-            SoundManager.PlaySfx(confirmSound);
-            settingsPanel.Open();
+            // SoundManager.PlaySfx(confirmSound);
+            // settingsPanel.Open();
         }
 
         void OnSettingsClosed() => Select(settingsButton);
@@ -173,17 +196,17 @@ namespace Bastion.UI
 - `string firstStageScene`: 불러올 씬 이름을 코드에 적지 않고 Inspector 칸으로 받습니다. 완성본은 `Stage1`을 적었습니다. 스테이지 이름이 바뀌거나 앞에 튜토리얼 씬을 넣어도 코드를 고치지 않아도 됩니다.
 - `CheckpointSystem.Clear()`: 이전 판의 체크포인트가 남아 있으면 새 게임이 중간부터 시작합니다. 새 게임은 기억을 비우고 시작합니다.
 - `SceneManager.LoadScene(이름)`: 지금 씬을 모두 내리고 그 씬을 불러옵니다. 지금 씬의 오브젝트는 모두 사라집니다.
-- `settingsPanel.Closed += OnSettingsClosed`: 설정 창이 닫힐 때 알리는 `event`에 함수를 등록합니다. `Closed`와 `Open()`은 Chapter 33의 `SettingsPanel`에 있습니다.
+- `settingsPanel.Closed += OnSettingsClosed`: Chapter 33에서 풀 줄입니다. 설정 창이 닫힐 때 알리는 `event`에 함수를 등록합니다. `Closed`와 `Open()`은 Chapter 33의 `SettingsPanel`에 있습니다.
 - `Time.timeScale = 1f`: Chapter 33에서 만들 일시정지 메뉴에서 "타이틀로"를 고르면 `timeScale`이 0인 채로 이 씬에 올 수 있습니다. `timeScale`은 씬을 바꿔도 그대로 남는 값이라, 타이틀이 시작할 때 1로 되돌립니다.
 - `Select(Selectable selectable)`: **Selectable**은 Button, Slider, Toggle처럼 키보드와 패드로 고를 수 있는 UI 컴포넌트가 모두 물려받는 부모 클래스입니다. 그래서 이 함수에는 버튼뿐 아니라 고를 수 있는 UI를 무엇이든 넘길 수 있습니다.
 - `EventSystem.current.SetSelectedGameObject`: 처음 선택될 버튼을 정합니다. 설정 창을 닫고 돌아왔을 때도 설정 버튼을 다시 골라, 키보드 사용자가 길을 잃지 않게 합니다.
 - `#if UNITY_EDITOR ... #else ... #endif`: **조건부 컴파일**입니다. 에디터에서 실행할 때와 빌드한 게임에서 다른 코드가 들어갑니다. `Application.Quit()`은 빌드한 게임을 끄지만 에디터에서는 아무 일도 하지 않으므로, 에디터에서는 플레이 모드를 끝냅니다.
 
-Chapter 32, 33을 하기 전이라면 `SoundManager` 두 줄, `settingsPanel`이 들어간 줄들, `confirmSound`, `using Bastion.Audio;`를 주석으로 막습니다. Settings Button 칸에는 버튼을 그대로 연결해 두고, 눌렀을 때 하는 일(`OpenSettings`의 내용)만 잠시 비워 둡니다. 칸 자체를 비우면 `Awake`에서 오류가 납니다.
+설정 버튼은 `OpenSettings`의 내용이 막혀 있어 지금은 눌러도 아무 일이 없습니다. 그래도 Settings Button 칸에는 버튼을 연결합니다. 칸을 비우면 `Awake`에서 오류가 납니다.
 
 `Canvas`에 `TitleMenu`를 붙이고 칸을 채웁니다.
 
-![Canvas의 TitleMenu: 1 첫 스테이지 씬 이름 Stage1, 2 설정 버튼, 종료 버튼, 설정 창. 그 밖에 Start Button과 Confirm Sound 칸도 채운다](./img/31-title-menu.png)
+![Canvas의 TitleMenu: 1 첫 스테이지 씬 이름 Stage1, 2 설정 버튼, 종료 버튼, 설정 창. 지금은 First Stage Scene과 버튼 세 칸만 나오고, Confirm Sound는 Chapter 32에서, Settings Panel은 Chapter 33에서 나타난다](./img/31-title-menu.png)
 
 ### 31-7 클리어 후 타이틀로
 
@@ -216,14 +239,14 @@ IEnumerator ClearAfterDelay()
 
 ### 31-8 따라하기 — 타이틀 화면
 
-1. `Title` 씬을 만들고 Build Profiles의 Scene List에 `Title`(0번), `Stage1`(1번)을 넣는다.
+1. 31-2대로 `Title` 씬을 만들고 Build Profiles의 Scene List에 `Title`(0번), `Stage1`(1번)을 넣는다. Hierarchy 맨 위가 `Title`인지 확인한다.
 2. 31-3대로 Canvas, 배경, 제목, 버튼 세 개, 안내 글자를 만든다. 글자는 `Galmuri11 Pixel`을 쓴다.
-3. 세 버튼의 Navigation을 Explicit로 바꾸고 위아래 버튼을 연결한다. Visualize로 화살표를 확인한다.
+3. 세 버튼의 색을 31-4의 표대로 바꾼다. Navigation을 Explicit로 바꾸고 위아래 버튼을 연결한다. Visualize로 화살표를 확인한다.
 4. `TitleMenu.cs`를 만들어 `Canvas`에 붙이고 First Stage Scene에 `Stage1`, 버튼 칸에 각 버튼을 넣는다.
-5. `Title` 씬을 열고 플레이해 방향키로 버튼을 고르고 Enter로 시작하기를 눌러 `Stage1`로 넘어가는지 확인한다. 마우스 클릭으로도 확인한다.
+5. `Title` 씬을 저장하고 플레이해 방향키로 버튼을 고르고 Enter로 시작하기를 눌러 `Stage1`로 넘어가는지 확인한다. 마우스 클릭으로도 확인한다.
 6. 종료를 눌러 플레이 모드가 끝나는지 확인한다.
-7. `GameFlow`에 31-7의 코드를 추가하고 Scene After Clear에 `Title`을 적는다. 보스를 쓰러뜨려 문구 4초 뒤 타이틀로 돌아오는지 확인한다.
-8. First Stage Scene에 일부러 `Stage2`처럼 없는 이름을 적어 Console에 나오는 오류를 읽어 보고 되돌린다.
+7. `Stage1` 씬을 연다. `GameFlow`에 31-7의 코드를 추가하고 Scene After Clear에 `Title`을 적는다. 보스를 쓰러뜨려 문구 4초 뒤 타이틀로 돌아오는지 확인한다.
+8. `Title` 씬을 다시 열고 `TitleMenu`의 First Stage Scene에 일부러 `Stage2`처럼 없는 이름을 적어 Console에 나오는 오류를 읽어 보고 되돌린다.
 
 ## 연습문제
 

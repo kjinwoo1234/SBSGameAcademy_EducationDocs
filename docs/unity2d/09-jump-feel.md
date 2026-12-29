@@ -102,7 +102,7 @@ void ApplyHorizontalMovement(float acceleration, float deceleration)
 bool IsInCoyoteTime => Time.time - LastGroundedTime <= coyoteTime;
 ```
 
-`Time.time`은 게임이 시작된 뒤 흐른 시간(초)입니다. 바닥에 서 있는 동안 매 물리 단계마다 `LastGroundedTime`에 지금 시각을 기록해 두고, 그 시각으로부터 0.1초 안이면 점프를 허락합니다. 점프하는 순간 `LastGroundedTime`을 아주 먼 과거로 돌려, 코요테 시간 안에 두 번 뛰는 일을 막습니다. `float.NegativeInfinity`는 float가 나타낼 수 있는 "음의 무한대"라서, 여기서 `Time.time`을 빼면 항상 무한대가 되어 0.1초 안이라는 조건이 절대 참이 되지 않습니다.
+`Time.time`은 게임이 시작된 뒤 흐른 시간(초)입니다. 바닥에 서 있는 동안 매 물리 단계마다 `LastGroundedTime`에 지금 시각을 기록해 두고, 그 시각으로부터 0.1초 안이면 점프를 허락합니다. 점프하는 순간 `LastGroundedTime`을 아주 먼 과거로 돌려, 코요테 시간 안에 두 번 뛰는 일을 막습니다. `float.NegativeInfinity`는 float가 나타낼 수 있는 "음의 무한대"입니다. `Time.time`에서 음의 무한대를 빼면 항상 양의 무한대가 되므로, 0.1초 안이라는 조건이 절대 참이 되지 않습니다.
 
 ### 09-6 점프 버퍼
 
@@ -377,8 +377,8 @@ namespace Bastion.Player
 
 1. 위 코드로 두 스크립트를 바꾸고 실행한다.
 2. 점프 버튼을 짧게 누를 때와 길게 누를 때 높이가 다른지 확인한다.
-3. 발판(벽) 위에서 달리다 끝에서 늦게 점프해도 뛰어지는지, 착지 직전에 누른 점프가 먹는지 확인한다.
-4. 공중에서 한 번 더 뛰어지고, 세 번째는 안 되는지 확인한다.
+3. 두 번 뛰어 발판(벽) 위에 올라선 뒤, 실행한 채로 Max Air Jumps를 0으로 바꾼다. 공중 점프가 남아 있으면 코요테 시간이 지난 뒤에 누른 점프도, 착지 직전에 누른 점프도 공중 점프로 나가 버려 차이를 볼 수 없다. 발판 끝을 막 벗어났을 때 눌러도 뛰어지는지, 바닥에 닿기 직전에 누른 점프가 착지하자마자 나가는지 확인한다.
+4. Max Air Jumps를 1로 되돌리고, 공중에서 한 번 더 뛰어지고 세 번째는 안 되는지 확인한다.
 5. Jump Height를 5, Time To Jump Apex를 0.5로 바꿔 보고 느낌을 비교한 뒤 원래 값으로 돌린다.
 
 수치가 Inspector에 열 개 넘게 늘어났습니다. 이 수치들을 코드와 분리해 따로 저장하는 방법은 Chapter 10에서 다룹니다.

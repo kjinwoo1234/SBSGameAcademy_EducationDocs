@@ -19,10 +19,10 @@
 
 **레이어**(Layer)는 게임 오브젝트를 종류별로 나누는 번호표입니다. 오브젝트 하나는 레이어를 하나 가지며, 물리 검사나 카메라 표시에서 "이 레이어만" 골라 쓸 수 있습니다.
 
-1. Inspector 오른쪽 위의 **Layer** 드롭다운에서 **Add Layer...**를 누른다. Tags and Layers 설정 화면이 열린다.
+1. Hierarchy에서 `Floor`를 선택하고, Inspector 오른쪽 위의 **Layer** 드롭다운에서 **Add Layer...**를 누른다. Tags and Layers 설정 화면이 열린다.
 2. **User Layer 6**에 `Ground`, **User Layer 7**에 `Player`를 적는다.
 
-![Project Settings의 Tags and Layers: 1 왼쪽 목록의 Tags and Layers, 2 User Layer 6 Ground와 User Layer 7 Player](./img/08-layers.png)
+![Project Settings의 Tags and Layers: 2번 상자가 User Layer 6 Ground와 User Layer 7 Player](./img/08-layers.png)
 
 3. `Floor`와 `Wall`을 선택하고 Inspector의 **Layer**를 `Ground`로 바꾼다.
 4. `Player`의 Layer를 `Player`로 바꾼다. 자식에게도 적용할지 묻는 창이 뜨면 **Yes, change children**을 누른다.
@@ -41,12 +41,12 @@ bool hit = Physics2D.Raycast(transform.position, Vector2.down, 0.1f, groundLayer
 
 `Physics2D.Raycast(시작점, 방향, 거리, 레이어)`처럼 씁니다. 돌려주는 값은 부딪힌 결과를 담은 `RaycastHit2D`이고, 이것을 `bool` 변수에 담으면 "무언가에 닿았는가"만 남아 닿았으면 `true`가 됩니다. 그런데 광선은 굵기가 없는 선이라, 기사 발의 가운데에서 한 줄만 쏘면 발판 끝에 한쪽 발만 걸쳤을 때 바닥을 찾지 못합니다.
 
-그래서 이 게임은 선 대신 **콜라이더 모양 그대로를 아래로 살짝 밀어 보는** 방법을 씁니다. 이것을 **콜라이더 캐스트**라고 합니다. 캡슐 전체로 검사하므로 발끝만 걸쳐도 바닥을 찾습니다.
+그래서 이 게임은 선 대신 **콜라이더 모양 그대로를 아래로 살짝 밀어 보는** 방법을 씁니다. 이것을 **콜라이더 캐스트**라고 합니다. 캡슐 전체로 검사하므로 몸의 가운데가 발판 밖으로 조금 나가도 바닥을 찾습니다. 다만 캡슐 아래쪽은 둥글어서, 발판 모서리에 아주 살짝만 걸치면 닿기는 해도 08-4의 기울기 검사에서 바닥으로 인정되지 않습니다.
 
 | 방법 | 검사하는 모양 | 장점 | 단점 |
 |---|---|---|---|
 | Raycast | 굵기 없는 선 | 간단하고 가볍다 | 발판 끝에서 놓친다 |
-| Collider Cast | 내 콜라이더 모양 | 몸 전체로 검사해 빈틈이 없다 | 조금 더 계산한다 |
+| Collider Cast | 내 콜라이더 모양 | 몸 폭으로 검사해 발판 끝에서도 찾는다 | 조금 더 계산한다 |
 
 ### 08-4 법선으로 바닥과 벽 구분하기
 
@@ -248,7 +248,7 @@ namespace Bastion.Player
 
 <details><summary>정답</summary>
 
-굵기 없는 선 하나는 발판 끝에 발끝만 걸쳤을 때 바닥을 놓치지만, 콜라이더 캐스트는 몸 모양 전체로 검사해 발판 끝도 찾습니다.
+굵기 없는 선 하나는 몸의 가운데가 발판 끝을 벗어나면 바닥을 놓치지만, 콜라이더 캐스트는 몸 모양 전체로 검사해 발판 끝도 찾습니다.
 
 </details>
 

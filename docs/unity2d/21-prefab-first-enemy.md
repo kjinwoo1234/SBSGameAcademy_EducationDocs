@@ -26,7 +26,7 @@
 
 ![완성본의 프리팹 편집 모드: 1 위쪽의 경로 표시(Scenes > Skeleton), 2 프리팹 안의 오브젝트 구조, 3 파란 배경의 편집 화면과 공격 범위, 4 루트의 컴포넌트, 5 Prefabs 폴더의 프리팹들](./img/21-prefab-mode.png)
 
-그림은 뒤 장까지 마친 완성본입니다. 자식 `Telegraph`(Chapter 24), Health Sounds와 Enemy Sounds(Chapter 32), Prefabs 폴더의 다른 프리팹들은 아직 없어도 됩니다. 지금 만드는 해골은 자식 `Visual` 하나와 21-7의 컴포넌트만 가집니다.
+그림은 뒤 장까지 마친 완성본입니다. 자식 `Telegraph`(Chapter 24), Health Sounds와 Enemy Sounds(Chapter 32), Prefabs 폴더의 다른 프리팹들은 아직 없어도 됩니다. 지금 만드는 해골은 자식 `Visual` 하나와 21-7의 컴포넌트만 가집니다. 그림의 콜라이더는 높이가 3으로 보이지만, 해골을 만들 때는 21-7에 적은 2.8로 둡니다.
 
 프리팹 편집 모드에서는 배경이 파랗게 바뀌고, 위쪽에 지금 어느 프리팹을 고치는지 경로가 보입니다. 왼쪽 화살표나 경로의 `Scenes`를 누르면 씬으로 돌아갑니다. **Auto Save**가 켜져 있으면 고치는 즉시 저장됩니다.
 
@@ -36,7 +36,7 @@
 
 해골은 Monsters Creatures Fantasy 팩의 `Skeleton` 폴더 그림을 씁니다. 동작마다 가로로 긴 그림이고 프레임은 정사각형(150×150)입니다.
 
-1. `Skeleton` 폴더의 그림을 Chapter 05처럼 PPU 16, Point, 압축 None으로 설정한다.
+1. Chapter 05에서 받은 Bastion 에셋 묶음의 `Monsters_Creatures_Fantasy` 폴더를 `Assets/ThirdParty`에 넣는다. `Skeleton` 폴더의 그림을 Chapter 05처럼 PPU 16, Point, 압축 None으로 설정한다.
 2. Sprite Editor에서 `Grid By Cell Size` 150×150, Pivot `Bottom`으로 자른다.
 
 클립은 Chapter 15처럼 오브젝트를 골라야 만들 수 있으므로 21-7에서 `Skeleton` 오브젝트를 만든 뒤 만듭니다.
@@ -93,7 +93,17 @@ namespace Bastion.Enemy
 }
 ```
 
-`Projectile`은 Chapter 23에서 만드는 투사체 클래스라 지금은 컴파일 오류가 납니다. 그 줄(`public Projectile ProjectilePrefab;`)은 Chapter 23에서 넣어도 되고, 지금 `Scripts/Enemy`에 빈 클래스 `public sealed class Projectile : MonoBehaviour { }`를 만들어 두어도 됩니다.
+`Projectile`은 Chapter 23에서 만드는 투사체 클래스라, 아직 없으면 컴파일 오류가 납니다. `Scripts/Enemy/Projectile.cs`에 빈 클래스를 먼저 만들어 두고, 내용은 Chapter 23에서 채웁니다.
+
+```csharp
+using UnityEngine;
+
+namespace Bastion.Enemy
+{
+    /// <summary>Chapter 23에서 채운다.</summary>
+    public sealed class Projectile : MonoBehaviour { }
+}
+```
 
 ![완성본의 SkeletonData 에셋: 1 이동 속도와 순찰 반경, 2 감지 레이어와 거리, 3 방패로 막을 확률과 시간](./img/21-enemy-data.png)
 
@@ -122,7 +132,7 @@ namespace Bastion.Enemy
 }
 ```
 
-다음은 `EnemyController.cs`입니다. 여기서는 순찰과 피격, 사망까지 다룹니다. 시야 감지와 방어는 Chapter 22, 공격 예고는 Chapter 24에서 추가합니다.
+다음은 `EnemyController.cs`입니다. 여기서는 순찰과 피격, 사망까지 다룹니다. 시야 감지와 방어는 Chapter 22, 공격 예고는 Chapter 24에서 추가합니다. `EnemyHurtState`와 `EnemyDeadState`는 21-5에서 만들므로, 그때까지는 Console에 두 형식을 찾을 수 없다는 컴파일 오류가 남아 있습니다.
 
 ```csharp
 using Bastion.Combat;
@@ -361,8 +371,18 @@ namespace Bastion.Enemy
 3. Hierarchy에서 자식 `Visual`을 고르고 Idle 그림의 프레임을 모두 Animation 창의 시간 영역으로 끌어다 놓는다. 창 왼쪽에 `Visual :`로 시작하는 줄이 생겨야 해골 그림이 바뀐다.
 4. 클립 이름 칸의 **Create New Clip...**으로 `Skeleton_Walk`, `Skeleton_Attack`, `Skeleton_Block`(Shield 그림), `Skeleton_Hurt`(Take Hit 그림), `Skeleton_Death` 클립을 만들고 3번처럼 `Visual`을 고른 채 프레임을 넣는다.
 5. **Window > Animation > Animator** 창에서 상태 이름을 Chapter 16-2처럼 `Idle`, `Walk`, `Attack`, `Block`, `Hurt`, `Death`로 바꾼다. 전이는 만들지 않는다.
-6. `Skeleton_Attack`, `Skeleton_Block`, `Skeleton_Hurt`, `Skeleton_Death` 클립은 Loop Time을 끈다. 켜 두면 쓰러지는 동작이 시체가 사라질 때까지 되풀이된다.
-7. `Skeleton`에 Rigidbody 2D(Freeze Rotation Z, Interpolate), Capsule Collider 2D, `Health`(Max Health 50), `DamageFlash`, `MeleeEnemy`를 붙인다. Animator는 2번에서 이미 붙었다.
+6. 각 클립의 Samples와 Loop Time을 Chapter 15-4, 15-5처럼 아래 표대로 맞춘다. `Skeleton_Death`의 Loop Time을 켜 두면 쓰러지는 동작이 시체가 사라질 때까지 되풀이된다.
+
+   | 클립 | 그림 | 프레임 수 | 샘플 속도 | 반복 |
+   |---|---|---|---|---|
+   | `Skeleton_Idle` | `Idle` | 4 | 8 | 반복 |
+   | `Skeleton_Walk` | `Walk` | 4 | 8 | 반복 |
+   | `Skeleton_Attack` | `Attack` | 8 | 10 | 한 번 |
+   | `Skeleton_Block` | `Shield` | 4 | 12 | 한 번 |
+   | `Skeleton_Hurt` | `Take Hit` | 4 | 14 | 한 번 |
+   | `Skeleton_Death` | `Death` | 4 | 8 | 한 번 |
+
+7. `Skeleton`에 Rigidbody 2D(Freeze Rotation Z, Interpolate), Capsule Collider 2D, `Health`(Max Health 50), `DamageFlash`, `MeleeEnemy`를 붙인다. Capsule Collider 2D는 Offset (0, 1.4), Size (1, 2.8)로 두어 아래쪽 끝이 발과 같은 높이에 오게 한다. Animator는 2번에서 이미 붙었다.
 8. `MeleeEnemy`의 Data, Animator, Body Collider 칸을 채운다. `Data` 폴더에 `SkeletonData` 에셋을 만들어 Target Layer `Player`, Ground Layer `Ground`로 둔다.
 9. `Skeleton`을 `Prefabs` 폴더로 끌어다 프리팹으로 만든다.
 10. 레벨 곳곳에 해골 프리팹을 두세 마리 놓는다.
@@ -378,13 +398,13 @@ namespace Bastion.Enemy
 | Enemy | | | **통과** | **통과** |
 | Projectile | | | | **통과** |
 
-`Projectile` 레이어(9번)는 Chapter 23에서 만듭니다. 미리 표를 맞춰 둬도 됩니다. 공격 판정(`OverlapBox`)은 이 표와 상관없이 지정한 레이어를 찾으므로 몸이 통과해도 공격은 잘 맞습니다.
+지금은 Player와 Enemy, Enemy와 Enemy가 만나는 두 칸의 체크만 끕니다. `Projectile` 줄은 Chapter 23에서 User Layer 9에 `Projectile` 레이어를 만든 뒤에 맞춥니다. 공격 판정(`OverlapBox`)은 이 표와 상관없이 지정한 레이어를 찾으므로 몸이 통과해도 공격은 잘 맞습니다.
 
 ### 21-9 따라하기 — 순찰하는 해골 병사
 
 1. `Player`를 프리팹으로 만들고 Tag를 `Player`로 둔다.
 2. 해골 그림을 자른다.
-3. `EnemyData`, `EnemyState`, `EnemyController`, `EnemyCommonStates`, `MeleeEnemy`를 만든다.
+3. `EnemyData`, 빈 클래스 `Projectile`, `EnemyState`, `EnemyController`, `EnemyCommonStates`, `MeleeEnemy`를 만든다.
 4. `Skeleton` 오브젝트에 애니메이션 클립과 전이 없는 컨트롤러를 만들고, 프리팹으로 만들어 레벨에 놓은 뒤 발판 끝과 벽에서 뒤돌아서는지 확인한다.
 5. 레이어 충돌 표를 고쳐 몸끼리 통과하게 하고, 기사의 콤보로 해골을 쓰러뜨린다. 2초 뒤 사라지는지 확인한다.
 6. 프리팹 편집 모드에서 Health의 Max Health를 30으로 바꾸고, 레벨의 해골 모두가 바뀌는지 확인한 뒤 50으로 되돌린다.

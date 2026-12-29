@@ -66,7 +66,7 @@
 창은 왼쪽 목록과 오른쪽 상세 정보로 나뉩니다.
 
 - **Scene Templates in Project**: 이 프로젝트에서 쓸 수 있는 템플릿 목록입니다. 오른쪽 위 검색 칸에 이름을 쳐서 찾을 수 있고, 오른쪽 아래 슬라이더로 썸네일 크기를 바꿉니다.
-- **핀 아이콘**: Lit 2D (URP) 썸네일 오른쪽 아래의 압정 모양은 "고정(Pin)"입니다. 고정한 템플릿은 목록 맨 앞에 오고, 창을 열면 처음부터 선택되어 있습니다. 템플릿에 마우스를 올리면 나오는 압정을 눌러 켜고 끌 수 있습니다.
+- **핀 아이콘**: Lit 2D (URP) 썸네일 오른쪽 아래의 압정 모양은 "고정(Pin)"입니다. 고정한 템플릿은 목록 맨 앞에 옵니다. 창을 열면 지난번에 고른 템플릿이 선택되어 있으므로, Create를 누르기 전에 Lit 2D (URP)가 선택되었는지 확인합니다. 템플릿에 마우스를 올리면 나오는 압정을 눌러 켜고 끌 수 있습니다.
 - **오른쪽 상세 정보**: 고른 템플릿의 이름, 템플릿 파일 위치, 설명(Description)이 나옵니다. 템플릿을 고를 때는 썸네일보다 이 **Description**을 읽는 것이 정확합니다.
 - **Locate / Edit**: 템플릿이 프로젝트 안의 파일일 때만 나옵니다. Locate는 Project 창에서 그 파일을 찾아 보여 주고, Edit는 템플릿 설정을 고치는 화면을 엽니다. Lit 2D (URP)는 Chapter 01에서 프로젝트를 만들 때 `Assets/Settings` 폴더에 함께 생긴 파일이라 이 두 버튼이 보입니다. 지금은 누를 일이 없습니다.
 - **Load additively**: 켜면 지금 열린 씬을 닫지 않고, 새 씬을 그 옆에 **함께** 엽니다. 씬 여러 개를 동시에 열어 두는 고급 작업 방식입니다. 이 과정에서는 끈 채로 둡니다. 실수로 켰다면 Hierarchy에 씬 이름이 두 개 보이므로 알아챌 수 있습니다.
@@ -88,23 +88,23 @@
 
 #### Basic (URP)
 
-- **들어 있는 것**: `Main Camera`(Perspective), 3D 조명인 `Directional Light`, 화면 효과를 담는 `Global Volume`
+- **들어 있는 것**: `Main Camera`(Perspective), 3D 조명인 `Directional Light`
 - **언제 쓰나**: URP로 만드는 3D 게임을 시작할 때의 기본 씬
 - **썸네일**: 하늘과 지평선이 보이는 3D 공간
 
-`Directional Light`는 태양처럼 한 방향에서 씬 전체를 비추는 3D 조명입니다. `Global Volume`은 화면 전체에 색 보정, 번짐(Bloom) 같은 후처리 효과를 거는 오브젝트입니다.
+`Directional Light`는 태양처럼 한 방향에서 씬 전체를 비추는 3D 조명입니다.
 
 이 프로젝트는 2D Renderer를 쓰므로 **3D 조명이 스프라이트를 비추지 않습니다.** 2D Renderer에서 스프라이트를 비추는 것은 `Light 2D` 계열 조명뿐입니다. 그래서 이 템플릿으로 씬을 만들면 이름은 "Basic"이지만 2D 게임에는 맞지 않는 씬이 됩니다.
 
 #### Indoors (URP)
 
-- **들어 있는 것**: Basic (URP)의 구성에 더해 실내 장면을 꾸민 예시 오브젝트와 여러 조명
+- **들어 있는 것**: `Main Camera`(Perspective), 실내 장면을 꾸민 예시 오브젝트와 여러 조명, 화면 효과 설정. `Directional Light`는 없습니다.
 - **언제 쓰나**: 3D 실내 공간(방, 복도)의 조명을 어떻게 잡는지 보여 주는 **샘플**. 실제 게임 씬의 출발점보다는 "이렇게 설정하면 이렇게 보인다"를 구경하는 용도에 가깝습니다.
 - **썸네일**: 어두운 공간에 스포트라이트를 받은 물체와 조명 스탠드
 
 #### Outdoors (URP)
 
-- **들어 있는 것**: Basic (URP)의 구성에 더해 야외 장면을 꾸민 예시 오브젝트와 하늘·햇빛 설정
+- **들어 있는 것**: Basic (URP)의 구성에 더해 야외 장면을 꾸민 예시 오브젝트와 `Global Volume`. `Global Volume`은 화면 전체에 색 보정, 번짐 같은 후처리 효과를 거는 오브젝트입니다.
 - **언제 쓰나**: 3D 야외 공간의 햇빛과 하늘 표현을 보여 주는 샘플. Indoors와 짝을 이룹니다.
 - **썸네일**: 밝은 하늘 아래 놓인 물체
 
@@ -155,7 +155,7 @@ Indoors와 Outdoors는 둘 다 3D용이고, 예시 오브젝트가 들어 있어
 | 증상 | 원인이 된 템플릿 |
 |---|---|
 | Hierarchy가 비어 있고 Game 탭에 `No cameras rendering` | Empty |
-| `Directional Light`가 있고 Scene 뷰에 하늘과 지평선이 보인다 | Basic (URP), Basic 3D |
+| `Directional Light`가 있고 `Global Light 2D`가 없다. 예시 물체는 없다 | Basic (URP), Basic 3D |
 | 처음 보는 물체와 조명이 여러 개 있다 | Indoors, Outdoors |
 | `Main Camera`만 있고 `Global Light 2D`가 없다 | Basic 2D (Built-in) |
 
@@ -164,13 +164,13 @@ Indoors와 Outdoors는 둘 다 3D용이고, 예시 오브젝트가 들어 있어
 이미 오브젝트를 많이 올려서 다시 만들기 아깝다면 직접 고칠 수도 있습니다.
 
 1. `Directional Light`, `Global Volume`처럼 3D용 오브젝트가 있다면 Hierarchy에서 골라 `Delete`로 지운다.
-2. `Main Camera`를 고르고 Inspector의 Camera 컴포넌트에서 **Projection**을 **Orthographic**으로 바꾼다.
+2. `Main Camera`를 고르고 Transform의 **Position**을 `(0, 0, -10)`, **Rotation**을 `(0, 0, 0)`으로 맞춘 뒤, Inspector의 Camera 컴포넌트에서 **Projection**을 **Orthographic**으로 바꾼다.
 3. Hierarchy 빈 곳을 우클릭하고 **Light > Global Light 2D**를 눌러 2D 조명을 추가한다.
 4. 카메라가 없다면(Empty) Hierarchy 우클릭 **Camera**로 먼저 카메라를 만든다. 새 카메라의 Inspector 맨 위 **Tag**를 `MainCamera`로 바꾸고, Transform의 **Position** Z를 `-10`으로 바꾼 뒤 2, 3을 한다. Z가 0이면 같은 Z 0에 놓인 스프라이트가 카메라에 너무 가까워 보이지 않는다.
 
 ### A-7 더 알아보기: 내 템플릿 만들기
 
-자주 쓰는 구성이 생기면 템플릿으로 저장해 둘 수 있습니다. 예를 들어 이 과정 후반에는 스테이지 씬마다 카메라 설정, 배경, UI를 똑같이 넣게 됩니다. 이런 씬을 한 번 만든 뒤 **File > Save As Scene Template**을 누르면 그 씬이 New Scene 창에 새 템플릿으로 나타납니다. 지금 할 필요는 없고, "템플릿은 직접 만들 수도 있다"는 것만 알아 두면 됩니다.
+자주 쓰는 구성이 생기면 템플릿으로 저장해 둘 수 있습니다. 예를 들어 스테이지가 여러 개인 게임이라면 스테이지 씬마다 카메라 설정, 배경, UI를 똑같이 넣게 됩니다. 이런 씬을 한 번 만든 뒤 **File > Save As Scene Template**을 누르면 그 씬이 New Scene 창에 새 템플릿으로 나타납니다. 지금 할 필요는 없고, "템플릿은 직접 만들 수도 있다"는 것만 알아 두면 됩니다.
 
 ## 연습문제
 
@@ -202,8 +202,8 @@ Orthographic은 멀리 있는 물체도 크기가 같게 보이고, Perspective�
 
 <details><summary>정답</summary>
 
-- 알아보는 법: Hierarchy에 `Directional Light`와 `Global Volume`이 있고 `Global Light 2D`가 없습니다.
-- 고치는 법: 저장하지 않고 **File > New Scene**에서 Lit 2D (URP)로 다시 만듭니다. 이미 오브젝트를 많이 올렸다면 `Directional Light`와 `Global Volume`을 지우고, `Main Camera`의 Projection을 Orthographic으로 바꾼 뒤, Hierarchy 우클릭 **Light > Global Light 2D**로 2D 조명을 추가합니다.
+- 알아보는 법: Hierarchy에 `Directional Light`가 있고 `Global Light 2D`가 없습니다.
+- 고치는 법: 저장하지 않고 **File > New Scene**에서 Lit 2D (URP)로 다시 만듭니다. 이미 오브젝트를 많이 올렸다면 `Directional Light`를 지우고, `Main Camera`의 Position을 (0, 0, -10), Rotation을 (0, 0, 0)으로 맞추고 Projection을 Orthographic으로 바꾼 뒤, Hierarchy 우클릭 **Light > Global Light 2D**로 2D 조명을 추가합니다.
 
 </details>
 

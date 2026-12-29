@@ -289,10 +289,12 @@ namespace Bastion.Player
 1. `HitStop`, `DamageFlash`, `PlayerFeedback`을 만든다.
 2. `Player`와 허수아비에 `DamageFlash`를 붙인다.
 3. 카메라에 Impulse Listener, `Player`에 Impulse Source와 `PlayerFeedback`을 붙이고 Source 칸을 연결한다.
-4. 허수아비를 때려 보며 3타에서 멈춤과 흔들림이 가장 큰지 확인한다.
-5. `PlayerCombatData`의 HitStop을 모두 0으로 바꿔 차이를 느껴 보고 되돌린다.
+4. 허수아비의 `Health`에서 Max Health를 1000으로 올린다. Chapter 19의 30 그대로면 콤보 한 번에 쓰러져 그 뒤로는 때려도 연출이 나오지 않는다.
+5. 허수아비를 때려 보며 3타에서 멈춤과 흔들림이 가장 큰지 확인한다.
+6. Chapter 19의 H 키 시험 코드를 `PlayerController.Update`에 다시 넣고 H를 눌러, 기사가 붉게 깜빡이고 화면이 3타보다 세게 흔들리는지 확인한다. 확인 뒤 시험 코드를 지운다.
+7. `PlayerCombatData`의 HitStop을 모두 0으로 바꿔 차이를 느껴 보고 되돌린다.
 
-5번을 해 보면 숫자 몇 개가 손맛을 얼마나 바꾸는지 알 수 있습니다.
+7번을 해 보면 숫자 몇 개가 손맛을 얼마나 바꾸는지 알 수 있습니다.
 
 ## 연습문제
 

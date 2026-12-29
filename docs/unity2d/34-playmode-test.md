@@ -38,27 +38,41 @@ Unity는 평소에 `Assets` 안의 모든 스크립트를 `Assembly-CSharp`라�
 | 파일 | 묶음 이름 | 참조하는 것 |
 |---|---|---|
 | `Scripts/Bastion.Runtime.asmdef` | Bastion.Runtime | Unity.InputSystem, Unity.Cinemachine, Unity.TextMeshPro, UnityEngine.UI, Unity.RenderPipelines.Universal.2D.Runtime |
-| `Scripts/Editor/Bastion.Editor.asmdef` | Bastion.Editor | Bastion.Runtime (에디터 전용) |
+| `Scripts/Editor/Bastion.Editor.asmdef` | Bastion.Editor | Bastion.Runtime, Unity.2D.Sprite.Editor (에디터 전용) |
 | `Tests/PlayMode/Bastion.Tests.PlayMode.asmdef` | Bastion.Tests.PlayMode | Bastion.Runtime, Unity.InputSystem, Unity.InputSystem.TestFramework, 테스트 프레임워크 |
 
 만드는 순서입니다.
 
 1. `Scripts` 폴더에서 **Create > Scripting > Assembly Definition**으로 `Bastion.Runtime`을 만든다.
 2. Inspector의 **Assembly Definition References**에 위 표의 패키지 묶음을 추가하고 Apply를 누른다. 게임 코드가 쓰는 패키지를 하나라도 빠뜨리면 Console에 "형식을 찾을 수 없다"는 오류가 나므로, 오류에 나온 이름을 보고 추가한다.
-3. `Scripts/Editor`처럼 에디터 전용 스크립트가 있는 폴더에는 따로 asmdef를 만들고 **Platforms**에서 Editor만 체크한다.
-4. `Tests` 폴더를 만들어 선택하고 **Create > Testing > Tests Assembly Folder**를 쓰면, 그 안에 새 폴더와 테스트용 asmdef가 자동으로 만들어진다. 새 폴더 이름을 `PlayMode`로 바꾼다. asmdef는 파일 이름과 Inspector의 **Name** 칸을 모두 `Bastion.Tests.PlayMode`로 바꾸고(파일 이름만 바꾸면 Name은 그대로 남는다), References에 `Bastion.Runtime`, `Unity.InputSystem`, `Unity.InputSystem.TestFramework`를 추가한다. Platforms가 **Any Platform**이어야 PlayMode 테스트가 된다.
+3. Chapter 13의 `LevelCollisionBuilder.cs`처럼 에디터 전용 스크립트를 `Scripts/Editor`에 넣어 두었으면 그 폴더에 `Bastion.Editor`를 만든다. 표의 묶음을 참조에 추가하고 **Platforms**에서 Editor만 체크한 뒤 Apply를 누른다. `Scripts/Editor` 폴더가 없으면 이 단계는 건너뛴다.
+4. 프로젝트 폴더의 `Packages/manifest.json`을 코드 편집기로 열어 아래처럼 `"testables"`를 추가하고 저장한다. `"dependencies"`를 닫는 `}` 뒤에 쉼표를 붙인다. Input System 패키지의 테스트 도구를 프로젝트 테스트에서 쓸 수 있게 해 주는 설정이다.
+
+   ```json
+   {
+     "dependencies": {
+       ...
+     },
+     "testables": [
+       "com.unity.inputsystem"
+     ]
+   }
+   ```
+
+5. `Tests` 폴더를 만들어 선택하고 **Create > Testing > Tests Assembly Folder**를 쓰면, 그 안에 새 폴더와 테스트용 asmdef가 자동으로 만들어진다. 새 폴더 이름을 `PlayMode`로 바꾼다. asmdef는 파일 이름과 Inspector의 **Name** 칸을 모두 `Bastion.Tests.PlayMode`로 바꾸고(파일 이름만 바꾸면 Name은 그대로 남는다), References에 `Bastion.Runtime`, `Unity.InputSystem`, `Unity.InputSystem.TestFramework`를 추가하고 Apply를 누른다. Platforms가 **Any Platform**이어야 PlayMode 테스트가 된다.
 
 asmdef를 나누면 덤으로 **컴파일이 빨라집니다.** 테스트 코드 한 줄을 고쳐도 게임 코드 묶음은 다시 컴파일하지 않습니다.
-
-`Unity.InputSystem.TestFramework`가 보이지 않으면 `Packages/manifest.json`의 맨 바깥 중괄호 안, `"dependencies"`와 같은 단계에 `"testables": ["com.unity.inputsystem"]`가 있어야 합니다. Input System 패키지의 테스트 도구를 프로젝트 테스트에서 쓸 수 있게 해 주는 설정입니다.
 
 ### 34-4 Test Runner
 
 **Window > General > Test Runner**를 열고 위쪽의 **PlayMode** 탭을 고릅니다. 테스트 묶음 아래에 클래스, 그 아래에 테스트 함수가 나무 모양으로 보입니다.
 
-![Test Runner의 PlayMode 탭: 1 PlayMode 탭, 2 통과 개수와 실패 0개 표시(낙사 테스트를 넣기 전이라 43개), 3 FeatureTests의 테스트 6개가 모두 초록 체크, 4 Run All 버튼](./img/34-test-runner.png)
+![Test Runner의 PlayMode 탭: 1 PlayMode 탭, 2 통과 개수와 실패 0개 표시, 3 FeatureTests의 테스트가 모두 초록 체크, 4 Run All 버튼](./img/34-test-runner.png)
+
+그림에 보이는 테스트 이름과 개수는 완성본의 지금 테스트와 조금 다릅니다. 예를 들어 그림의 `HealthPickup_StaysWhenHealthIsFull`은 완성본에서 `Potion_StaysAtFullHealth`이고, 완성본의 테스트는 모두 44개입니다.
 
 - **Run All**: 모든 테스트를 실행합니다. 실행하는 동안 에디터가 플레이 모드로 들어갔다 나오므로 건드리지 않고 기다립니다.
+- **Run Selected**: 목록에서 고른 것만 실행합니다. `Unity.InputSystem.IntegrationTests.dll`은 `testables`에 넣은 Input System 패키지의 테스트라 우리 게임과 상관없습니다. `Bastion.Tests.PlayMode.dll`을 고르고 이 버튼을 누르면 우리 테스트만 돕니다.
 - 테스트를 더블클릭하면 그 테스트만 실행합니다. 오른쪽 클릭하면 코드를 열 수 있습니다.
 - 초록 체크는 통과, 빨간 표시는 실패입니다. 실패한 테스트를 고르면 아래 칸에 실패 이유와 줄 번호가 나옵니다.
 
@@ -80,7 +94,7 @@ public void Health_HealIsCappedAtMax()
 }
 ```
 
-- 테스트 파일 맨 위에는 아래 using을 적고, 테스트 함수는 `public class FeatureTests` 같은 클래스 안에 둡니다. `NUnit.Framework`는 `[Test]`와 `Assert`, `UnityEngine.TestTools`는 `[UnityTest]`, `System.Collections`는 34-6의 `IEnumerator`, `UnityEngine`은 `GameObject`, `Vector2`, `Object`, `Bastion.Combat`은 Chapter 19의 `Health`와 `DamageInfo`, `UnityEngine.InputSystem`과 `Bastion.UI`는 34-8의 `Keyboard`와 `PauseMenu`를 쓰려고 적습니다. 하나라도 빠지면 Console에 CS0246 "형식 또는 네임스페이스 이름을 찾을 수 없습니다" 오류가 납니다.
+- 테스트 파일 맨 위에는 아래 using을 적고, 테스트 함수는 `namespace Bastion.Tests` 안의 `FeatureTests` 클래스에 둡니다. 클래스의 전체 모양은 34-8에 있습니다. `NUnit.Framework`는 `[Test]`와 `Assert`, `UnityEngine.TestTools`는 `[UnityTest]`, `System.Collections`는 34-6의 `IEnumerator`, `UnityEngine`은 `GameObject`, `Vector2`, `Object`, `Bastion.Combat`은 Chapter 19의 `Health`와 `DamageInfo`, `UnityEngine.InputSystem`과 `Bastion.UI`는 34-8의 `Keyboard`와 `PauseMenu`를 쓰려고 적습니다. 하나라도 빠지면 Console에 CS0246 "형식 또는 네임스페이스 이름을 찾을 수 없습니다" 오류가 납니다.
 
 ```csharp
 using System.Collections;
@@ -164,51 +178,55 @@ public IEnumerator FireTrap_NoDamageWhileIdleOrWarning()
 - `Setup`: 클래스 안의 **테스트 하나가 시작될 때마다** 그 직전에 불립니다. 부모 클래스(34-8의 `InputTestFixture`)의 `Setup`에 NUnit의 `[SetUp]` 표시가 붙어 있어서, `override`로 덮어써도 그대로 불립니다. 바닥과 기사를 새로 깔아 두므로 테스트마다 같은 상태에서 시작합니다. 짝이 되는 `TearDown`은 테스트 하나가 끝날 때마다 불려 만든 것을 지웁니다.
 - `new GameObject("TestFloor") { layer = ... }`: 오브젝트를 만들면서 중괄호 안에서 속성 값까지 한 번에 넣는 C# 문법(개체 이니셜라이저)입니다. 만든 뒤 `floor.layer = ...;`를 따로 쓰는 것과 같습니다.
 - `LoadPrefab`은 `AssetDatabase.LoadAssetAtPath`로 프리팹 파일을 읽습니다. 에디터에서만 쓸 수 있는 기능이라 `#if UNITY_EDITOR`로 감쌌습니다(Chapter 31의 조건부 컴파일).
-- 기사 바로 위에 불기둥을 놓고 예고 단계가 될 때까지 기다린 뒤, **아직 체력이 그대로인지** 확인합니다. Chapter 26에서 "예고 중에는 피해가 없다"고 한 규칙입니다. 프리팹의 Active Frames를 실수로 바꾸면 이 테스트가 실패합니다.
+- 기사가 선 자리에 불기둥을 겹쳐 놓고 예고 단계가 될 때까지 기다린 뒤, **아직 체력이 그대로인지** 확인합니다. Chapter 26에서 "예고 중에는 피해가 없다"고 한 규칙입니다. 프리팹의 Active Frames X를 실수로 Warning Frame과 같은 2로 바꾸면 예고 단계가 사라져 이 테스트가 실패합니다.
 
-씬 전체가 필요하면 `EditorSceneManager.LoadSceneAsyncInPlayMode`로 `Stage1`을 불러옵니다. `FeatureTests`의 물약, 대화, 일시정지 테스트가 그렇게 합니다. 확인과 상관없는 적과 함정은 불러온 뒤 지워서 테스트가 흔들리지 않게 합니다.
+씬 전체가 필요하면 `EditorSceneManager.LoadSceneAsyncInPlayMode`로 `Stage1`을 불러옵니다. `FeatureTests`의 물약, 대화, 일시정지 테스트가 그렇게 합니다. 레벨 끝까지 달려 보는 `Stage1TraversalTests`는 불러온 뒤 적과 함정, 보스방을 지워서 테스트가 흔들리지 않게 합니다.
 
 ### 34-8 키 입력 흉내 내기
 
 조작까지 테스트하려면 키를 누른 것처럼 만들어야 합니다. Input System의 **InputTestFixture**는 가짜 키보드를 만들어 키를 누를 수 있게 해 줍니다. 완성본은 이것을 물려받은 `BastionInputTestFixture`를 테스트 클래스의 부모로 씁니다.
 
 ```csharp
-public sealed class FeatureTests : BastionInputTestFixture
+namespace Bastion.Tests
 {
-    Keyboard keyboard;
-
-    public override void Setup()
+    public sealed class FeatureTests : BastionInputTestFixture
     {
-        base.Setup();
-        keyboard = InputSystem.AddDevice<Keyboard>();
-    }
+        Keyboard keyboard;
 
-    [UnityTest]
-    public IEnumerator Pause_EscapeTogglesTimeScale()
-    {
-        yield return LoadStage();
-        var pause = Object.FindAnyObjectByType<PauseMenu>();
-        yield return Frames(2);
+        public override void Setup()
+        {
+            base.Setup();
+            keyboard = InputSystem.AddDevice<Keyboard>();
+        }
 
-        PressAndRelease(keyboard.escapeKey);
-        yield return Frames(2);
-        Assert.IsTrue(pause.IsPaused);
-        Assert.AreEqual(0f, Time.timeScale);
+        [UnityTest]
+        public IEnumerator Pause_EscapeTogglesTimeScale()
+        {
+            yield return LoadStage();
+            var pause = Object.FindAnyObjectByType<PauseMenu>();
+            yield return Frames(2);
 
-        PressAndRelease(keyboard.escapeKey);
-        yield return Frames(2);
-        Assert.IsFalse(pause.IsPaused);
-        Assert.AreEqual(1f, Time.timeScale);
+            PressAndRelease(keyboard.escapeKey);
+            yield return Frames(2);
+            Assert.IsTrue(pause.IsPaused);
+            Assert.AreEqual(0f, Time.timeScale);
+
+            PressAndRelease(keyboard.escapeKey);
+            yield return Frames(2);
+            Assert.IsFalse(pause.IsPaused);
+            Assert.AreEqual(1f, Time.timeScale);
+        }
     }
 }
 ```
 
+- `namespace Bastion.Tests`: `BastionInputTestFixture`가 이 네임스페이스에 있습니다. 빠뜨리면 부모 클래스를 찾지 못해 CS0246 오류가 납니다.
 - `InputSystem.AddDevice<Keyboard>()`: 테스트 전용 가짜 키보드를 붙입니다. 실제 키보드와 섞이지 않고, 테스트가 끝나면 원래 입력 설정으로 돌아갑니다.
-- `LoadStage()`와 `Frames(2)`: `FeatureTests` 안에 만들어 둔 도우미 함수입니다. `LoadStage()`는 34-7의 `EditorSceneManager.LoadSceneAsyncInPlayMode`로 `Stage1`을 불러와 다 열릴 때까지 기다리고, `Frames(n)`은 `yield return null`을 n번 되풀이해 n프레임을 기다립니다. 둘 다 `IEnumerator`를 돌려주므로 `yield return`으로 끝날 때까지 기다립니다.
+- `LoadStage()`와 `Frames(2)`: 부모인 `BastionInputTestFixture`에 만들어 둔 도우미 함수라 물려받은 클래스에서 바로 부릅니다. `LoadStage()`는 34-7의 `EditorSceneManager.LoadSceneAsyncInPlayMode`로 `Stage1`을 불러와 다 열릴 때까지 기다리고, `Frames(n)`은 `yield return null`을 n번 되풀이해 n프레임을 기다립니다. 둘 다 `IEnumerator`를 돌려주므로 `yield return`으로 끝날 때까지 기다립니다.
 - `PressAndRelease(keyboard.escapeKey)`: Esc를 눌렀다 뗍니다. `Press`, `Release`로 누르고 있기도 할 수 있습니다.
 - Chapter 33의 "Esc를 누르면 멈추고, 다시 누르면 풀린다"가 그대로 테스트가 되었습니다.
 
-`BastionInputTestFixture`는 에디터 창이 포커스를 잃어도 가짜 입력이 사라지지 않게 하고, 테스트가 불러온 씬을 다음 테스트 전에 내려 주는 공통 준비를 담고 있습니다. 완성본에서 가져와 씁니다.
+`BastionInputTestFixture`는 에디터 창이 포커스를 잃어도 가짜 입력이 사라지지 않게 하고, 테스트가 불러온 씬을 다음 테스트 전에 내려 주는 공통 준비와 `LoadStage`, `Frames`, `LoadPrefab` 같은 도우미 함수를 담고 있습니다. 완성본에서 가져와 씁니다.
 
 ### 34-9 완성본의 테스트
 
@@ -225,13 +243,13 @@ Chapter 09에서 말로 정한 "누르고 있으면 3칸, 짧게 누르면 낮�
 
 ### 34-10 따라하기 — 테스트
 
-1. 34-3대로 `Bastion.Runtime`, `Bastion.Editor`, `Bastion.Tests.PlayMode` 세 asmdef를 만들고 Console에 오류가 없는지 확인한다.
+1. 34-3대로 `Bastion.Runtime`을 만들고, `Scripts/Editor` 폴더가 있으면 `Bastion.Editor`도 만든다. `manifest.json`에 `testables`를 추가한 뒤 `Bastion.Tests.PlayMode`를 만들고 Console에 오류가 없는지 확인한다.
 2. 완성본의 `BastionInputTestFixture.cs`를 `Tests/PlayMode`에 넣는다.
-3. `FeatureTests.cs`를 만들고 맨 위에 34-5의 using 일곱 줄을 적은 뒤 34-5, 34-6, 34-8의 테스트를 적는다.
-4. Test Runner의 PlayMode 탭에서 Run All을 눌러 모두 통과하는지 확인한다.
+3. `FeatureTests.cs`를 만들고 맨 위에 34-5의 using 일곱 줄을 적는다. 34-8의 코드처럼 `namespace Bastion.Tests` 안에 `BastionInputTestFixture`를 물려받는 `FeatureTests` 클래스를 만들고, 그 안에 34-5, 34-6, 34-8의 테스트를 적는다.
+4. Test Runner의 PlayMode 탭에서 `Bastion.Tests.PlayMode.dll`을 고르고 Run Selected를 눌러 모두 통과하는지 확인한다.
 5. `Health.Heal`의 `Mathf.Min`을 잠시 지우고 다시 실행해 `Health_HealIsCappedAtMax`가 실패하는지, 실패 메시지가 무엇인지 읽는다. 되돌린다.
 6. `PauseMenu`에서 `Time.timeScale = 0f`를 주석으로 막고 일시정지 테스트가 실패하는지 확인한 뒤 되돌린다.
-7. 완성본의 나머지 테스트 파일을 가져와 전체를 돌려 본다.
+7. 완성본의 나머지 테스트 파일을 가져와, `Bastion.Tests.PlayMode.dll`을 고르고 Run Selected로 모두 돌려 본다. `BossAndFlowTests`와 `Stage1TraversalTests`에는 완성본 `Stage1`의 보스방, 경사, 레벨 끝 좌표가 적혀 있다. 내 레벨의 모양이 다르면 `MoveTo`에 넣은 좌표와 레벨 끝 위치 `90f`를 내 레벨에 맞게 바꾼다.
 
 ## 연습문제
 
@@ -276,7 +294,7 @@ Chapter 27의 "체력이 가득하면 물약이 남는다" 규칙을 확인하�
 - 실행: 기사를 물약 위로 옮기고 몇 프레임 기다립니다.
 - 확인: 물약이 아직 남아 있고 체력이 그대로인지 `Assert`로 확인합니다.
 
-완성본에서는 `HealthPickup_StaysWhenHealthIsFull` 테스트입니다.
+완성본에서는 `Potion_StaysAtFullHealth` 테스트입니다.
 
 </details>
 
