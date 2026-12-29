@@ -70,6 +70,8 @@ Terrain은 처음에 높이 0으로 납작합니다. 높이는 0 아래로 내�
 | Smooth Height | 울퉁불퉁한 곳을 매끄럽게 한다 | |
 | Stamp Terrain | 붓 모양 그대로 한 번에 찍는다. 산 하나를 찍을 때 | |
 
+Set Height에는 Height를 어디서부터 잴지 정하는 **Space** 칸이 있습니다. 처음 값은 **World**이고, 이때 Height는 월드 높이입니다. **Local**로 바꾸면 Terrain의 맨 아래에서 잰 높이가 됩니다. Terrain의 Position y가 -5인 지금, 땅 표면은 World로 0이고 Local로 5입니다. 월드 높이 -3까지 파려면 World에서는 -3, Local에서는 2를 넣습니다.
+
 붓 아래쪽 **Brushes** 목록에서 붓 모양을 고르고, **Brush Size**로 크기를, **Opacity**로 세기를 정합니다. 처음에는 Opacity를 낮게 두고 여러 번 문지르는 편이 다루기 쉽습니다.
 
 ![높이 칠하기: 1 Raise or Lower Terrain 붓, 2 Brush Size 30과 Opacity 20, 3 문질러 솟아오른 언덕](./img/13-raise-terrain.png)
