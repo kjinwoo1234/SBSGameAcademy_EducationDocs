@@ -35,13 +35,13 @@ Chapter 07에서 바닥 사각형에 Box Collider 2D를 붙였듯이, 타일맵�
 
 그래서 충돌용 타일맵에는 **각 기둥의 맨 윗칸을 빼고** 네모 타일을 깝니다. 그러면 충돌의 윗면이 그림의 윗면보다 한 칸(16픽셀) 아래, 즉 윗면 그림 안쪽에 옵니다.
 
-![완성본의 Collision 타일맵: 1 Hierarchy의 Collision, 2 바닥 윗면 그림 안쪽에 있는 충돌 테두리(흰 선), 3 Rigidbody 2D Static, 4 Tilemap Collider 2D의 Composite Operation Merge, 5 Composite Collider 2D](./img/13-collision-tilemap.png)
+![완성본의 Collision 타일맵: 1 Hierarchy의 Collision, 2 바닥 윗면 그림 안쪽에 있는 충돌 테두리(연두색 선), 3 Rigidbody 2D Static, 4 Tilemap Collider 2D의 Composite Operation Merge, 5 Composite Collider 2D](./img/13-collision-tilemap.png)
 
 1. `Grid` 아래에 `Collision` 타일맵을 만든다. Layer는 `Ground`로 둔다.
 2. `Collision`에 Tilemap Collider 2D(Composite Operation `Merge`), Composite Collider 2D, Rigidbody 2D(`Static`)를 붙인다.
 3. [Bastion 완성본 저장소](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyBastion)의 `ch13` 태그에서 `Assets/_Bastion/Art/Tiles`에 있는 `collision.png`와 `Collision` 폴더를 `.meta` 파일까지 함께 내 프로젝트의 같은 위치로 복사한다. 한 칸을 꽉 채우는 16×16 네모 그림과, 그 그림으로 만든 타일 `collision_0_0`이다.
 4. 타일 `collision_0_0`을 팔레트의 빈칸에 끌어다 놓고, Active Tilemap을 `Collision`으로 바꿔 바닥 기둥의 맨 윗칸 아래부터 칠한다.
-5. 다 칠했으면 `Collision`의 **Tilemap Renderer**는 체크를 꺼서 화면에 그리지 않는다. 완성본은 아예 컴포넌트를 지워서 위 그림에는 Tilemap Renderer가 보이지 않는다.
+5. 다 칠했으면 `Collision`의 **Tilemap Renderer**는 체크를 꺼서 화면에 그리지 않는다.
 6. 13-1과 13-2에서 `Level`에 붙였던 Tilemap Collider 2D, Composite Collider 2D, Rigidbody 2D는 떼어 낸다.
 
 > 완성본에는 `Level`이나 `LevelFront`를 칠할 때마다 위 규칙대로 `Collision`을 자동으로 다시 만드는 에디터 스크립트(`Scripts/Editor/LevelCollisionBuilder.cs`)가 있습니다. 손으로 칠해 원리를 익힌 뒤, 이 파일을 내 프로젝트의 같은 위치로 복사하면 충돌 칠하기를 생략할 수 있습니다. 이 스크립트는 `Assets/_Bastion/Art/Tiles/Collision/collision_0_0.asset` 타일로 충돌을 깔기 때문에 타일의 폴더와 이름이 같아야 합니다. 복사한 뒤 `Level`이나 `LevelFront`를 칠하면 그때마다 `Collision`을 모두 지우고 새로 채우므로, `Collision`에 손으로 칠한 내용은 남지 않습니다. 에디터 스크립트는 게임이 아니라 **에디터 작업을 자동화하는 코드**로, `Editor` 폴더에 두면 완성된 게임에는 들어가지 않습니다.
@@ -55,7 +55,7 @@ Chapter 07에서 바닥 사각형에 Box Collider 2D를 붙였듯이, 타일맵�
 3. `Polygon Collider 2D`를 붙이고 **Edit Collider** 버튼을 누른다.
 4. Scene 뷰에서 점을 끌어 삼각형을 만든다. 첫 덩어리의 왼쪽 끝, 셋째 덩어리의 왼쪽 끝, 그 바로 아래 모서리를 잇는다. 앞의 두 점은 그림의 윗면이 아니라 `Collision`의 윗면 높이에 맞춘다. 그러면 가로 6칸에 높이 2칸인 완만한 경사가 된다. 선 위를 누르면 점이 추가되고, `Ctrl`을 누른 채 점을 누르면 지워진다.
 
-![계단 위에 그린 Ramp의 경사 삼각형 충돌(흰 선)](./img/13-ramp-polygon.png)
+![계단 위에 그린 Ramp의 경사 삼각형 충돌(연두색 선)](./img/13-ramp-polygon.png)
 
 ### 13-5 경사에서 붙어 다니기
 
@@ -138,8 +138,6 @@ void StickToGround()
 - `alongGround`: 법선을 시계 방향으로 90도 돌린 벡터로, 바닥을 따라 오른쪽을 가리킵니다. 여기에 가로 속도를 곱하면 경사를 따라 나아갑니다. 평지에서는 법선이 (0, 1)이라 `alongGround`가 (1, 0)이 되어 지금까지와 같습니다.
 - `- groundNormal * data.GroundStickSpeed`: 바닥 쪽으로 4만큼 누릅니다. 바닥이 막고 있어 실제로 파고들지 않고, 내리막에서 바닥을 떠나지 않습니다.
 - 점프하는 순간에는 `Jump()`가 세로 속도를 위로 바꿉니다. 다음 물리 단계에서 `UpdateGrounded()`는 바닥에서 빠르게 멀어지는 중이면 `IsGrounded`를 `false`로 두므로 공중 처리로 넘어가고, 바닥에 붙이는 힘이 점프를 막지 않습니다.
-
-완성본의 `PlayerController`는 법선을 쓰지 않는 이전 코드라, 비교하면 `UpdateGrounded`와 `StickToGround`가 이 본문과 다릅니다. 본문의 코드를 씁니다.
 
 ### 13-6 따라하기 — 걸을 수 있는 레벨
 

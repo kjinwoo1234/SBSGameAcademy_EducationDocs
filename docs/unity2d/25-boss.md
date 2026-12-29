@@ -207,7 +207,7 @@ namespace Bastion.Boss
 - `boss.Activate()`: 휴면 상태의 보스를 깨웁니다. 휴면 중에는 무적이라 입구 밖에서 미리 때려 둘 수 없습니다.
 - 보스 체력바(`bossHud`)는 Chapter 28에서 만듭니다. 지금은 비워 둬도 됩니다.
 
-![완성본의 BossArena: 1 보스방 오브젝트들, 2 방 안쪽을 덮는 트리거(흰 테두리), 3 휴면 중인 보스, 4 BossArena 컴포넌트의 보스, 입구, 체력바, 보스 배경음 칸](./img/25-boss-arena.png)
+![완성본의 BossArena: 1 보스방 오브젝트들, 2 방 안쪽을 덮는 트리거(연두색 테두리), 3 휴면 중인 보스, 4 ArenaTrigger에 붙은 BossArena 컴포넌트의 보스, 입구, 체력바, 보스 배경음 칸](./img/25-boss-arena.png)
 
 그림의 `Boss Music` 칸은 Chapter 32에서 코드를 더하면 생깁니다. 지금 Inspector에는 Boss, Gate, Boss Hud 세 칸만 보입니다.
 

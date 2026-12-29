@@ -238,7 +238,7 @@ namespace Bastion.Hazards
 
 ![FireTrap의 Trap 컴포넌트: 1 그림과 프레임 14장, 프레임 속도, 2 주기를 정하는 프레임 번호와 시간, 3 피해 판정과 넉백 방향, 4 예고 입자와 소리 칸](./img/26-fire-trap.png)
 
-그림의 Active Frames는 Y가 12로 되어 있지만 10을 넣습니다. 완성본 프리팹도 12라서 불이 꺼진 뒤 0.2초 더 피해를 줍니다. Sound 칸은 Chapter 32에서 생깁니다.
+Sound 칸은 Chapter 32에서 생깁니다.
 
 함정을 선택하면 Scene 뷰에 주황색 판정 상자가 보입니다(`OnDrawGizmosSelected`). 불기둥 그림과 상자가 겹치도록 Hit의 Offset과 Size를 맞춥니다.
 

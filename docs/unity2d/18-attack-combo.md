@@ -379,7 +379,7 @@ void OnDrawGizmosSelected()
 - `combatData`: `Player`의 PlayerController에 **Combat Data** 칸을 만듭니다. `LastAttackPressedTime`과 `ConsumeAttack`이 아직 없어 지금은 컴파일 오류가 나고 칸도 보이지 않습니다. 아래 **입력**의 코드까지 넣고 저장하면 오류가 사라지고 칸이 나타납니다. 그때 18-5에서 만든 에셋을 끌어다 넣습니다. 비워 두면 실행할 때 NullReferenceException이 납니다.
 - Chapter 17의 `TryStartDash()`를 `TryStartDashOrAttack()`으로 바꾸고, `PlayerGroundedState`와 `PlayerAirborneState`의 `Tick`에서도 이 이름으로 부릅니다. 구르기가 공격보다 먼저입니다. 위험할 때 회피가 공격보다 우선해야 하기 때문입니다.
 - `internal`: 같은 어셈블리 안의 코드만 부를 수 있게 합니다. 지금은 우리 스크립트가 모두 한 어셈블리에 들어 있어서 실제로 막히는 곳은 없습니다. 이 함수는 공격 상태에서만 부른다는 뜻을 코드에 남기는 표시로 씁니다. 어셈블리를 나누는 방법은 Chapter 34에서 다룹니다.
-- `OnDrawGizmosSelected()`: 오브젝트를 선택했을 때만 Unity가 부르는 함수입니다. 세 동작의 판정 상자를 빨간 선으로 보여 줍니다.
+- `OnDrawGizmosSelected()`: 오브젝트를 선택했을 때만 Unity가 부르는 함수입니다. 세 동작의 판정 상자를 빨간 선으로 보여 줍니다. 1타와 2타는 위치와 크기가 같아서 겹쳐 보이고, 조금 더 큰 상자가 3타입니다.
 
 ![Player를 선택했을 때 Scene 뷰에 그려진 공격 판정 상자(빨간 선)](./img/18-hitbox-gizmo.png)
 

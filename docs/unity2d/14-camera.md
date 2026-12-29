@@ -50,8 +50,6 @@ Cinemachine은 실제 카메라(`Main Camera`)를 직접 움직이지 않습니�
 
 ![CM PlayerCamera의 Inspector: 1 Lens(Orthographic Size)와 Tracking Target이 Player, 2 Position Control이 Position Composer, 3 Dead Zone, 4 Target Offset·Damping·Lookahead, 5 Confiner 2D](./img/14-cinemachine-camera.png)
 
-그림의 Smoothing은 5이지만 완성본 값은 아래 표의 10입니다.
-
 | 설정 | 값 | 뜻 |
 |---|---|---|
 | Lens | 6.75 | 화면 세로 길이의 절반. 이 값으로 정한 이유는 14-6에서 설명한다 |
@@ -72,9 +70,7 @@ Cinemachine은 실제 카메라(`Main Camera`)를 직접 움직이지 않습니�
 3. **Edit Collider**로 점을 옮겨 레벨 그림의 가장자리보다 한 칸쯤 안쪽에 사각형을 만든다. 남는 점은 `Ctrl`을 누른 채 눌러 지운다. 사각형은 가로 30유닛, 세로 20유닛보다 크게 잡고, 레벨 그림이 그보다 작으면 `BackgroundWall`의 벽돌과 바닥 아래 어둠 타일을 더 칠해 넓힌다. 완성본은 왼쪽 아래가 (-1, -5), 오른쪽 위가 (94, 18)이다.
 4. `CM PlayerCamera`의 **Add Extension**에서 `CinemachineConfiner2D`를 추가하고, **Bounding Shape 2D**에 `CameraBounds`를 넣는다.
 
-![완성본 레벨 전체 모습: 가로로 길게 이어진 흰 선 두 개가 CameraBounds의 위쪽과 아래쪽 변, 왼쪽의 흰 사각형은 카메라가 지금 비추는 화면](./img/14-camera-bounds.png)
-
-`CameraBounds`의 왼쪽과 오른쪽 변은 그림 밖에 있습니다. 위쪽과 아래쪽 변의 높이는 그림과 완성본이 다르니 3번의 좌표를 기준으로 봅니다.
+![완성본 레벨 전체 모습: 레벨 가장자리 안쪽의 큰 연두색 사각형이 CameraBounds, 그 왼쪽의 작은 흰 사각형은 카메라가 지금 비추는 화면](./img/14-camera-bounds.png)
 
 이제 레벨 끝에서는 카메라가 멈추고 기사만 화면 가장자리로 이동합니다. 카메라 화면 전체가 도형 안에 들어오도록 막기 때문에, 도형이 레벨 그림보다 크면 바깥이 보입니다. 반대로 도형이 화면보다 작으면 카메라가 도형 한가운데에 멈춰 기사를 따라가지 않습니다.
 
@@ -91,7 +87,7 @@ Cinemachine은 실제 카메라(`Main Camera`)를 직접 움직이지 않습니�
 
 기준 해상도 384×216은 1920×1080의 정확히 5분의 1입니다. 그래서 1920×1080 모니터에서는 그림의 1픽셀이 화면의 5×5픽셀로 고르게 커집니다. 세로 216픽셀 ÷ 16 = 13.5유닛이 한 화면에 들어오고, 이것이 Orthographic Size 6.75(절반)가 되는 이유입니다. **Upscale Render Texture**는 작은 해상도로 먼저 그린 뒤 통째로 키우는 방식이라, 회전하거나 움직이는 그림도 픽셀 격자에서 벗어나지 않습니다.
 
-Game 창이 1920×1080이 아니면 배율이 달라져 Size도 6.75가 아닌 값이 됩니다. 위 그림은 작은 창에서 2배로 키운 상태라 8.9375입니다. Game 창 위쪽의 비율 목록에서 **Full HD (1920x1080)**를 고르면 6.75가 됩니다.
+Game 창이 1920×1080이 아니면 배율이 달라져 Size도 6.75가 아닌 값이 됩니다. 위 그림은 Game 창 위쪽의 비율 목록에서 **Full HD (1920x1080)**를 고른 상태라 Size가 6.75, Current Pixel Ratio가 5:1입니다.
 
 ### 14-7 따라하기 — 따라오는 카메라
 

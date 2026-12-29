@@ -34,9 +34,9 @@
 | Filter Mode | Point (no filter) | 기본값 Bilinear면 테두리가 뿌옇게 번진다 |
 | Compression | None | 압축하면 색이 뭉개진다 |
 
-![HealthPotion.png의 가져오기 설정: 1 Pixels Per Unit 16, 2 Filter Mode Point, 3 Compression None](./img/27-potion-import.png)
+![HealthPotion.png의 가져오기 설정: 1 Sprite Mode Single, 2 Pixels Per Unit 16, 3 Filter Mode Point, 4 Compression None](./img/27-potion-import.png)
 
-위 그림에는 Sprite Mode가 `Multiple`로 보이지만 `Single`로 바꿉니다. 물약은 한 장에 그림이 하나뿐이라 자를 필요가 없습니다. 네 칸을 모두 맞춘 뒤 **Apply**를 누릅니다.
+Sprite Mode는 `Single`로 둡니다. 물약은 한 장에 그림이 하나뿐이라 자를 필요가 없습니다. 네 칸을 모두 맞춘 뒤 **Apply**를 누릅니다.
 
 이 게임의 모든 그림은 **16픽셀이 1칸**입니다. 기사, 타일, 함정 모두 같은 기준이라 크기가 서로 맞습니다. 새 그림을 넣을 때마다 이 기준을 맞추는 것을 잊지 마세요. Pixels Per Unit을 100으로 둔 채 레벨에 놓으면 게임 화면에서 물약이 거의 보이지 않습니다.
 

@@ -69,7 +69,7 @@ asmdef를 나누면 덤으로 **컴파일이 빨라집니다.** 테스트 코드
 
 ![Test Runner의 PlayMode 탭: 1 PlayMode 탭, 2 통과 개수와 실패 0개 표시, 3 FeatureTests의 테스트가 모두 초록 체크, 4 Run All 버튼](./img/34-test-runner.png)
 
-그림에 보이는 테스트 이름과 개수는 완성본의 지금 테스트와 조금 다릅니다. 예를 들어 그림의 `HealthPickup_StaysWhenHealthIsFull`은 완성본에서 `Potion_StaysAtFullHealth`이고, 완성본의 테스트는 모두 44개입니다.
+그림은 완성본의 테스트 44개 가운데 `FeatureTests`의 7개만 실행한 모습입니다. 아직 실행하지 않은 테스트는 빈 동그라미로 보입니다. 오른쪽 위의 숫자는 왼쪽부터 통과, 실패, 실행하지 않은 개수입니다. 41에는 Input System 패키지의 테스트 4개도 들어 있습니다.
 
 - **Run All**: 모든 테스트를 실행합니다. 실행하는 동안 에디터가 플레이 모드로 들어갔다 나오므로 건드리지 않고 기다립니다.
 - **Run Selected**: 목록에서 고른 것만 실행합니다. `Unity.InputSystem.IntegrationTests.dll`은 `testables`에 넣은 Input System 패키지의 테스트라 우리 게임과 상관없습니다. `Bastion.Tests.PlayMode.dll`을 고르고 이 버튼을 누르면 우리 테스트만 돕니다.

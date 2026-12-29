@@ -99,8 +99,6 @@ Button 컴포넌트의 중요한 칸입니다.
 | Pressed Color | `#FFF0C0` |
 | Selected Color | `#F2D98C` |
 
-위 그림의 색은 이 표와 조금 다릅니다. 표의 값을 넣습니다.
-
 On Click () 목록의 **+** 를 눌러 Inspector에서 함수를 연결할 수도 있습니다. 완성본은 코드에서 연결합니다. Inspector 연결은 버튼만 보고는 무엇이 실행되는지 코드에서 찾기 어렵고, 함수 이름을 바꾸면 연결이 조용히 끊어지기 때문입니다.
 
 ### 31-5 EventSystem과 Navigation
