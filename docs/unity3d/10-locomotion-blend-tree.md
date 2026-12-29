@@ -13,7 +13,7 @@
 
 Chapter 09의 모험가는 숨 쉬는 자세 그대로 바닥을 미끄러져 다닙니다. 걸을 때는 걷기 동작을 틀면 될 것 같지만, 3D에서는 한 가지가 더 맞아야 합니다. **동작 속 발이 바닥을 밀어내는 빠르기**와 **캐릭터가 실제로 움직이는 빠르기**입니다. 둘이 다르면 발은 천천히 걷는데 몸은 빨리 가서, 얼음 위를 걷는 것처럼 보입니다.
 
-`LanternAssets`의 걷기 동작은 1초에 약 2미터, 달리기 동작은 약 5.5미터를 가도록 기록되어 있습니다. 그래서 캐릭터의 걷기 속도를 2, 달리기 속도를 5.5로 맞추고, 그 사이 속도에서는 두 동작을 섞습니다. 2D 과정 Chapter 16의 **블렌드 트리**가 이 섞기를 해 줍니다.
+`LanternAssets`의 걷기와 달리기는 제자리 동작이라 파일에 이동 거리가 없습니다. 발이 바닥을 미는 빠르기는 모험가 크기에서 걷기가 1초에 약 0.6미터, 달리기가 약 2미터입니다. 다리가 짧은 캐릭터라 몸을 이 빠르기에 맞추면 너무 느려서 게임이 답답합니다. 그래서 이동 속도는 조작하기 좋게 걷기 2, 달리기 5.5로 정하고, 느릴 때는 걷기 동작을, 빠를 때는 달리기 동작을 틀고, 그 사이 속도에서는 두 동작을 섞습니다. 발이 미끄러지는 것이 다 없어지지는 않지만, 선 자세로 미끄러지거나 빨리 달리면서 걷는 동작을 하는 어색함은 사라집니다. 2D 과정 Chapter 16의 **블렌드 트리**가 이 섞기를 해 줍니다.
 
 ### 10-2 걷기와 달리기
 
@@ -87,14 +87,15 @@ Vector3 horizontal = transform.forward * currentSpeed;
 4. Inspector에서 **Blend Type**을 `1D`, **Parameter**를 `Speed`로 둔다.
 5. **Motion** 목록의 **+ > Add Motion Field**를 세 번 눌러 칸 세 개를 만들고, 차례로 `Idle_A`, `Walking_A`, `Running_A` 클립을 넣는다.
 6. **Automate Thresholds**의 체크를 끄고 Threshold를 0, 2, 5.5로 적는다.
+7. Animator 창 왼쪽 위의 **Base Layer**를 눌러 블렌드 트리 밖으로 나온다. `Locomotion` 상태가 다시 보인다.
 
-![Locomotion 블렌드 트리의 Inspector: 1 Blend Type 1D와 Parameter Speed, 2 Idle_A, Walking_A, Running_A 세 모션, 3 Threshold 0, 2, 5.5, 4 꺼진 Automate Thresholds, 5 아래 미리보기 창의 걷기와 달리기 사이 자세](./img/10-blend-tree.png)
+![Locomotion 블렌드 트리의 Inspector: 1 Blend Type 1D와 Parameter Speed, 2 Idle_A, Walking_A, Running_A 세 모션, 3 Threshold 0, 2, 5.5와 그 오른쪽의 재생 속도 1, 4 꺼진 Automate Thresholds, 5 아래 미리보기 창의 서 있는 자세](./img/10-blend-tree.png)
 
-Threshold를 **실제 속도(초당 미터)** 로 적은 것이 핵심입니다. `Speed`에 실제 속도를 넣으면 2일 때 정확히 걷기, 5.5일 때 정확히 달리기, 3.75일 때 둘의 중간이 나와 발과 몸의 빠르기가 맞습니다. Automate Thresholds를 켜 두면 0, 0.5, 1처럼 자동으로 나눠 버려 이 약속이 깨집니다.
+Threshold를 **실제 속도(초당 미터)** 로 적은 것이 핵심입니다. `Speed`에 실제 속도를 넣으면 2일 때 걷기, 5.5일 때 달리기, 3.75일 때 둘의 중간이 나와, 이동 속도만 보고 어떤 동작이 나올지 알 수 있습니다. Threshold 오른쪽 칸은 클립의 재생 속도입니다. 1보다 키우면 발이 빨라져 미끄러짐이 줄지만, 너무 키우면 종종걸음처럼 보입니다. Automate Thresholds를 켜 두면 0, 0.5, 1처럼 자동으로 나눠 버려 이 약속이 깨집니다.
 
 ### 10-5 애니메이션 값 넘기기
 
-`Scripts/Player`에 `PlayerAnimation`을 만들어 `Player`에 붙입니다. 2D 과정에서는 그림이 붙은 오브젝트와 스크립트가 같은 곳에 있었지만, 이번에는 Animator가 자식 `Visual`에 있으므로 칸을 두고 직접 넣습니다.
+`Scripts/Player`에 `PlayerAnimation`을 만듭니다. 2D 과정에서는 그림이 붙은 오브젝트와 스크립트가 같은 곳에 있었지만, 이번에는 Animator가 자식 `Visual`에 있으므로 칸을 두고 직접 넣습니다.
 
 ```csharp
 using UnityEngine;
@@ -166,7 +167,7 @@ if (input.JumpPressed && CanJump())
 }
 ```
 
-`Player`의 **Animator** 칸에 `Visual`을 끌어다 놓습니다. 실행해서 걸어 보고, `Shift`를 눌러 달려 봅니다. 서기에서 걷기, 걷기에서 달리기로 동작이 자연스럽게 바뀌고 발이 바닥에서 덜 미끄러집니다.
+`Jumped`가 생겨 오류가 사라지면 `PlayerAnimation`을 `Player`에 붙이고, **Animator** 칸에 `Visual`을 끌어다 놓습니다. 실행해서 걸어 보고, `Shift`를 눌러 달려 봅니다. 서기에서 걷기, 걷기에서 달리기로 동작이 자연스럽게 바뀝니다.
 
 ### 10-6 점프 동작 잇기
 
@@ -187,9 +188,11 @@ if (input.JumpPressed && CanJump())
 
 ![Animator 창의 상태와 전이: 1 기본 상태 Locomotion, 2 JumpStart, 3 JumpAir, 4 JumpLand, 5 각 상태를 잇는 화살표](./img/10-jump-states.png)
 
-`Locomotion → JumpAir`는 점프 없이 단에서 걸어 떨어질 때를 위한 전이입니다. `JumpAir → JumpStart`는 발판 끝을 지나 떨어지기 시작한 뒤 Chapter 08의 코요테 타임 안에 점프했을 때를 위한 전이입니다. 이때 Animator는 이미 `JumpAir`에 있으므로 이 전이가 없으면 `Jump` 트리거를 받아 줄 전이가 없습니다. 트리거는 어떤 전이가 받아 쓸 때까지 켜진 채 남으므로, 착지해 `Locomotion`으로 돌아오는 순간 땅에서 `JumpStart`가 재생됩니다. `JumpStart → JumpLand`는 낮은 턱으로 뛰어올라 `JumpStart`가 끝나기도 전에 착지했을 때를 위한 전이입니다. `VerticalSpeed` 조건은 내려오는 중일 때만 착지로 보도록 한 번 더 확인하는 안전장치입니다. Chapter 08에서 오르는 중(`rising`)에는 `IsGrounded`를 `false`로 두었으므로 보통은 `Grounded`만으로도 맞게 동작하지만, 바닥 판정 코드를 나중에 고쳐도 점프 직후 착지 동작이 나오지 않게 막아 줍니다.
+`Locomotion → JumpAir`는 점프 없이 단에서 걸어 떨어질 때를 위한 전이입니다. `JumpAir → JumpStart`는 발판 끝을 지나 떨어지기 시작한 뒤 Chapter 08의 코요테 타임 안에 점프했을 때를 위한 전이입니다. 이때 Animator는 이미 `JumpAir`로 넘어가는 중이므로 이 전이가 없으면 `Jump` 트리거를 받아 줄 전이가 없습니다. 트리거는 어떤 전이가 받아 쓸 때까지 켜진 채 남으므로, 착지해 `Locomotion`으로 돌아오는 순간 땅에서 `JumpStart`가 재생됩니다. `JumpStart → JumpLand`는 낮은 턱으로 뛰어올라 `JumpStart`가 끝나기도 전에 착지했을 때를 위한 전이입니다. `VerticalSpeed` 조건은 내려오는 중일 때만 착지로 보도록 한 번 더 확인하는 안전장치입니다. Chapter 08에서 오르는 중(`rising`)에는 `IsGrounded`를 `false`로 두었으므로 보통은 `Grounded`만으로도 맞게 동작하지만, 바닥 판정 코드를 나중에 고쳐도 점프 직후 착지 동작이 나오지 않게 막아 줍니다.
 
 `JumpLand → Locomotion`은 착지 동작이 다 끝날 때까지 기다리지 않도록 Exit Time을 0.6으로 둡니다. 착지하자마자 바로 달려 나가고 싶은 플레이어를 붙잡아 두면 답답하기 때문입니다.
+
+그림의 전이 일곱 개를 만들었으면 `JumpLand → JumpStart` 전이를 하나 더 만듭니다. 조건은 `Jump`, Has Exit Time은 끔, Transition Duration은 0.05입니다. 착지하자마자 다시 점프했을 때를 위한 전이입니다. 이 전이가 없으면 `Jump` 트리거는 `Locomotion`으로 돌아간 뒤에야 쓰이므로, 몸은 떠오르는데 착지 동작이 이어지고 `JumpStart`는 뒤늦게 재생됩니다.
 
 ### 10-7 따라하기 — 걷고, 달리고, 뛰는 모험가
 
@@ -197,11 +200,11 @@ if (input.JumpPressed && CanJump())
 2. `PlayerMovementData`를 `WalkSpeed`, `RunSpeed`, `Acceleration`으로 나누고, `PlayerController`에 `currentSpeed`와 `Jumped` 이벤트를 더한다.
 3. `PlayerAnimator`에 파라미터 넷을 만들고 `Locomotion` 블렌드 트리를 Threshold 0, 2, 5.5로 만든다.
 4. `PlayerAnimation`을 `Player`에 붙이고 Animator 칸에 `Visual`을 넣는다.
-5. 점프 상태 셋과 10-6의 전이 일곱 개를 만든다.
-6. 실행해 걷기, 달리기, 멈추기, 점프, 단에서 걸어 떨어지기를 해 본다.
+5. 점프 상태 셋과 10-6의 전이 여덟 개를 만든다.
+6. 실행해 걷기, 달리기, 멈추기, 점프, 착지하자마자 다시 점프, 단에서 걸어 떨어지기를 해 본다.
 7. 실행 중 Animator 창을 열어 두고 파란 막대가 어느 상태에 있는지, Speed 값이 어떻게 바뀌는지 본다.
 
-이제 모험가는 걷고, 달리고, 뛰는 동작이 이동 속도와 맞습니다.
+이제 모험가는 이동 속도에 어울리는 동작으로 걷고, 달리고, 점프합니다.
 
 ## 연습문제
 
@@ -211,7 +214,7 @@ if (input.JumpPressed && CanJump())
 
 <details><summary>정답</summary>
 
-속도가 1만 넘어도 블렌드 트리의 마지막 Threshold를 넘은 것으로 보여, 걷기 속도 2에서 이미 달리기 동작(`Running_A`)이 나옵니다. 발은 빨리 뛰는데 몸은 천천히 가서 제자리 뛰기처럼 보입니다.
+속도가 1만 넘어도 블렌드 트리의 마지막 Threshold를 넘은 것으로 보여, 걷기 속도 2에서 이미 달리기 동작(`Running_A`)이 나옵니다. `Shift`를 누르지 않아도 달리는 동작이 나와, 걷기와 달리기가 눈으로 구분되지 않습니다.
 
 </details>
 

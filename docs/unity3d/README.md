@@ -85,8 +85,8 @@
 본편을 마친 뒤 하거나, 장 첫머리에 적힌 장까지 마친 뒤 언제든 끼워 넣어도 되는 장입니다.
 
 - [Chapter 25 URP 구조와 렌더링 순서](./25-urp-rendering-overview.md) — Chapter 12 뒤
-- [Chapter 26 Shader Graph와 피격 플래시](./26-shader-graph-hit-flash.md) — Chapter 15 뒤
-- [Chapter 27 3D 파티클로 타격·폭발 이펙트](./27-3d-particle-effects.md) — Chapter 18 뒤
+- [Chapter 26 Shader Graph와 피격 플래시](./26-shader-graph-hit-flash.md) — Chapter 15, 25 뒤
+- [Chapter 27 3D 파티클로 타격·폭발 이펙트](./27-3d-particle-effects.md) — Chapter 18, 25 뒤
 - [Chapter 28 스태미나와 쿨다운 HUD](./28-stamina-cooldown-hud.md) — Chapter 23 뒤
 - [Chapter 29 인벤토리와 드래그 앤 드롭](./29-inventory-drag-drop.md) — Chapter 23 뒤
 - [Chapter 30 타이틀, 일시정지, 클리어 화면](./30-title-pause-clear.md) — Chapter 23 뒤

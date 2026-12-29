@@ -26,12 +26,15 @@
 
 ### 16-2 굴러가는 통
 
-1. Chapter 03의 `barrel_large` 모델을 비탈 위쪽에 놓는다.
-2. **Add Component**로 `Capsule Collider`를 붙이고 **Direction**을 `X-Axis`로 바꿔 통이 누운 방향에 맞춘다. Radius와 Height를 통에 맞춘다.
-3. `Rigidbody`를 붙인다. **Mass**를 20으로 둔다.
-4. 실행하면 통이 비탈을 굴러 내려온다.
+1. 빈 오브젝트 `Barrel`을 만들고, 자식으로 Chapter 03의 `barrel_large` 모델을 넣는다. 모델은 서 있고 기준점이 통 바닥에 있으므로, 자식의 Rotation을 (0, 0, 90)으로 눕히고 Position을 (0.5, 0, 0)으로 두어 통의 가운데를 `Barrel`의 위치에 맞춘다. 이제 통은 `Barrel`의 X축을 따라 누워 있다.
+2. `Barrel`에 **Add Component**로 `Capsule Collider`를 붙인다. **Direction**을 `X-Axis`로 바꿔 통이 누운 방향에 맞추고, Radius를 0.45, Height를 1로 둔다.
+3. `Barrel`에 `Rigidbody`를 붙인다. **Mass**를 20으로 둔다.
+4. `Barrel`을 비탈 위쪽에 놓고, 빨간 화살표인 X축이 비탈을 가로지르도록 Rotation y를 맞춘다. X축이 비탈 아래를 향하면 구르지 않고 미끄러진다.
+5. 실행하면 통이 비탈을 굴러 내려온다.
 
 ![굴러가는 통: 1 통에 맞춘 누운 캡슐 콜라이더, 2 Rigidbody의 Mass 20, 3 Interpolate, 4 Collision Detection](./img/16-rolling-barrel.png)
+
+새로 붙인 Rigidbody의 Interpolate는 `None`, Collision Detection은 `Discrete`입니다. 그림은 두 칸을 바꿔 둔 모습이고, 통은 기본값으로도 굴러갑니다.
 
 Rigidbody의 칸은 2D 과정과 거의 같고, 3D에서 자주 만지는 것은 아래입니다.
 
@@ -110,7 +113,7 @@ namespace Lantern.Player
 
 - `ControllerColliderHit hit`: 부딪힌 정보입니다. `hit.rigidbody`는 부딪힌 물체의 Rigidbody(없으면 `null`), `hit.moveDirection`은 캐릭터가 움직이던 방향, `hit.point`는 닿은 점입니다.
 - `body.isKinematic`: **Is Kinematic**이 켜진 Rigidbody는 물리 힘을 받지 않고 코드로만 움직이는 물체입니다. 문이나 움직이는 발판이 그렇습니다. 밀지 않습니다.
-- `hit.moveDirection.y < -0.3f`: 아래로 움직이다 부딪힌 것, 즉 **밟고 선 것**은 밀지 않습니다. 이 줄이 없으면 딛고 선 상자까지 걷는 방향으로 밀려 발밑에서 빠져나갑니다.
+- `hit.moveDirection.y < -0.3f`: 아래로 움직이다 부딪힌 것, 즉 **밟고 선 것**은 밀지 않습니다. Character Controller는 한 번의 `Move`를 옆 이동과 아래 이동으로 나눠 검사하므로, 걷는 중에도 발밑의 평평한 상자에 닿을 때는 `moveDirection`이 (0, -1, 0)입니다. 옆에서 부딪힌 것만 민다는 뜻을 분명히 하고, 발밑에 닿을 때마다 하는 계산을 줄이는 검사입니다.
 - `AddForceAtPosition(힘, 위치, ForceMode.Impulse)`: 그 점에 순간적인 힘을 줍니다. 가운데가 아니라 닿은 점을 밀어서, 통의 끝을 밀면 통이 돌아갑니다. `ForceMode.Impulse`는 무게를 생각해 한 번에 주는 힘입니다. 무거운 통일수록 덜 밀립니다.
 
 ### 16-6 트리거
@@ -224,7 +227,7 @@ namespace Lantern.Level
 - `Keyboard.current.bKey.wasPressedThisFrame`: Input System으로 키보드의 B 키를 바로 묻습니다. 시험용이라 액션을 만들지 않았습니다.
 - `OnDrawGizmosSelected`: 2D 과정 Chapter 18처럼 Scene 뷰에 범위를 그려 보여 줍니다.
 
-빈 오브젝트에 붙여 통 여러 개 사이에 두고, 실행해 B를 눌러 봅니다. 확인했으면 지웁니다.
+`Scripts/Level`에 `ExplosionTester`를 만들어 빈 오브젝트에 붙입니다. `Barrel`을 `Ctrl` + `D`로 몇 개 복제해 둘레에 놓고, 실행해 B를 눌러 봅니다. 확인했으면 복제한 통과 빈 오브젝트, `ExplosionTester` 스크립트를 지웁니다.
 
 ### 16-9 레이어 충돌 표
 
@@ -245,10 +248,10 @@ namespace Lantern.Level
 ### 16-10 따라하기 — 밀고, 굴리고, 밟기
 
 1. 비탈 위에 Rigidbody 통을 놓아 굴러 내려오게 하고, `PM_Wood`를 입힌다.
-2. **Layer > Add Layer...** 에서 `Prop` 레이어를 만들고, 사원 앞마당에 Box Collider와 Rigidbody를 붙인 상자 세 개를 `Prop` 레이어로 둔다.
+2. **Layer > Add Layer...** 에서 `Prop` 레이어를 만들어 `Barrel`에 지정한다. 자식에게도 바꿀지 물으면 **Yes, change children**을 누른다. 사원 앞마당에 Box Collider와 Rigidbody를 붙인 상자 세 개를 놓고 같은 레이어로 둔다.
 3. `PlayerPusher`를 `Player`에 붙여 상자를 밀어 본다. 상자 위에 올라서서 걸어도 딛고 선 상자가 밀려 나가지 않는지 확인한다.
 4. `Player`의 Tag를 `Player`로 두고, 발판과 `PressurePlate`로 사원 문이 열리게 한다.
-5. `ExplosionTester`로 상자를 날려 본 뒤 지운다.
+5. `ExplosionTester`로 상자를 날려 본 뒤, 빈 오브젝트와 스크립트를 지운다.
 6. `Enemy`, `PlayerAttack`, `EnemyAttack` 레이어를 만들고 Layer Collision Matrix를 표대로 맞춘다.
 
 ## 연습문제
@@ -265,11 +268,11 @@ Rigidbody가 있는 움직이는 물체에는 Convex를 끈 Mesh Collider를 쓸
 
 ### 2. 밀기 방향 검사 제거
 
-`PlayerPusher`에서 `hit.moveDirection.y < -0.3f` 검사를 지우면 어떤 일이 생기는지 쓰세요.
+`PlayerPusher`에서 `hit.moveDirection.y < -0.3f` 검사를 지우고 평평한 상자 위를 걸어도, 딛고 선 상자는 밀리지 않습니다. `hit.moveDirection`과 `push`의 값으로 이유를 쓰세요.
 
 <details><summary>정답</summary>
 
-상자 위에 올라서 있을 때도 미는 힘이 들어가, 딛고 선 상자가 걷는 방향으로 밀려 발밑에서 빠져나갑니다.
+발밑의 상자에 닿을 때 `hit.moveDirection`은 (0, -1, 0)입니다. `push`는 여기서 x와 z만 가져오고 y를 0으로 두므로 (0, 0, 0)이 됩니다. 힘을 주는 줄까지 가더라도 크기가 0인 힘이라 상자가 움직이지 않습니다.
 
 </details>
 

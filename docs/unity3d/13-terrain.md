@@ -72,13 +72,13 @@ Terrain은 처음에 높이 0으로 납작합니다. 높이는 0 아래로 내�
 
 붓 아래쪽 **Brushes** 목록에서 붓 모양을 고르고, **Brush Size**로 크기를, **Opacity**로 세기를 정합니다. 처음에는 Opacity를 낮게 두고 여러 번 문지르는 편이 다루기 쉽습니다.
 
-![높이 칠하기: 1 Raise or Lower Terrain 붓, 2 Brush Size 30과 Opacity 20, 3 Scene 뷰의 파란 붓 테두리, 4 문질러 솟아오른 언덕](./img/13-raise-terrain.png)
+![높이 칠하기: 1 Raise or Lower Terrain 붓, 2 Brush Size 30과 Opacity 20, 3 문질러 솟아오른 언덕](./img/13-raise-terrain.png)
 
 이 게임의 지형은 아래처럼 만듭니다.
 
 1. 맵 가장자리를 따라 높은 언덕을 둘러 세워 플레이어가 맵 밖으로 나가지 못하게 한다. 언덕은 경사가 45도보다 가팔라야 Chapter 08의 미끄러짐이 동작해 오르지 못한다.
-2. 가운데에 시작 지점부터 사원까지 이어지는 완만한 골짜기 길을 낸다. `Shift`를 누른 채 Raise or Lower로 파고, Smooth Height로 다듬는다.
-3. 사원 자리는 Set Height로 평평하게 만든다. 아직 건드리지 않은 평지를 `Shift` + 왼쪽 버튼으로 찍어 그 높이를 Height 칸에 담은 뒤 칠하면, 사원 자리가 처음 표면과 같은 월드 높이 0에 맞춰진다.
+2. 가운데에 시작 지점부터 사원까지 이어지는 완만한 골짜기 길을 낸다. 시작 지점은 X 0, Z -62 근처, 사원은 Z 8부터다. `Shift`를 누른 채 Raise or Lower로 파고, Smooth Height로 다듬는다.
+3. 사원 자리는 Set Height로 평평하게 만든다. 13-11에서 X -11\~11, Z 8\~30에 벽을 두르므로, 앞마당까지 넉넉히 X -14\~14, Z -1\~33을 평평하게 한다. 아직 건드리지 않은 평지를 `Shift` + 왼쪽 버튼으로 찍어 그 높이를 Height 칸에 담은 뒤 칠하면, 사원 자리가 처음 표면과 같은 월드 높이 0에 맞춰진다.
 
 ### 13-6 땅 칠하기
 
@@ -88,12 +88,12 @@ Terrain은 처음에 높이 0으로 납작합니다. 높이는 0 아래로 내�
 2. **Edit Terrain Layers... > Create Layer...** 를 누르고 `LanternAssets/ambientCG/Grass005_1K`의 `Grass005_1K-JPG_Color`를 고른다. 첫 번째 레이어는 땅 전체에 깔린다.
 3. 같은 방법으로 `Ground111_1K`(흙), `Rock064_1K`(바위), `Moss002_1K`(이끼) 폴더의 `..._Color` 그림으로 레이어를 더 만든다.
 4. 만들어진 Terrain Layer 파일 네 개를 `_Lantern/Terrain` 폴더로 옮기고, 이름을 차례로 `T_Grass`, `T_Dirt`, `T_Rock`, `T_Moss`로 바꾼다.
-5. 각 레이어를 Project 창에서 선택해 **Tile Size**를 5~10쯤으로 둔다. 그림 한 장이 몇 미터마다 반복될지다. Chapter 02의 Tiling과 같은 일을 한다.
+5. 각 레이어를 Project 창에서 선택해 **Tiling Settings**의 **Size**를 X, Y 모두 5~10쯤으로 둔다. 그림 한 장이 몇 미터마다 반복될지다. Chapter 02의 Tiling과 같은 일을 한다.
 6. 레이어 목록에서 `T_Dirt`를 고르고 골짜기 길을 따라 칠한다. `T_Rock`은 가파른 언덕 면에, `T_Moss`는 사원 둘레에 칠한다.
 
 ![땅 칠하기: 1 Paint Texture 붓, 2 Layers 목록의 Grass, Dirt, Rock, Moss, 3 고른 Dirt 레이어, 4 Scene 뷰에서 흙으로 칠한 길](./img/13-paint-texture.png)
 
-Terrain Layer에도 Normal Map 칸이 있습니다. `T_Rock`의 Normal Map 칸에 같은 폴더의 `Rock064_1K-JPG_NormalGL`을 넣어 바위 면을 울퉁불퉁하게 보이게 합니다. Chapter 02처럼 이름 끝이 `NormalGL`인 것을 고릅니다.
+Terrain Layer에도 Normal Map 칸이 있습니다. Chapter 02처럼 이름 끝이 `NormalGL`인 것을 고릅니다. `Rock064_1K` 폴더의 `Rock064_1K-JPG_NormalGL`을 선택해 **Texture Type**을 `Normal map`으로 바꾸고 **Apply**를 누른 뒤, `T_Rock`의 Normal Map 칸에 넣으면 바위 면이 울퉁불퉁하게 보입니다.
 
 ### 13-7 나무 심기
 
@@ -117,7 +117,7 @@ Terrain Layer에도 Normal Map 칸이 있습니다. `T_Rock`의 Normal Map 칸�
 Terrain 오브젝트에는 **Terrain Collider**가 처음부터 붙어 있어서, 칠한 높이대로 부딪힙니다.
 
 1. Terrain 오브젝트의 Layer를 `Ground`로 바꾼다. Chapter 08의 바닥 검사가 Terrain도 바닥으로 본다.
-2. `Player`를 골짜기 길의 시작점에 둔다.
+2. `Player`를 골짜기 길의 시작점인 X 0, Z -62 근처로 옮기고, 발이 땅 표면보다 조금 위에 오게 y를 맞춘다.
 3. 실행해 길을 따라 사원까지 걸어 보고, 가장자리 언덕을 오르려 할 때 미끄러지는지 확인한다.
 
 ### 13-10 멀리 있는 것 덜 그리기
@@ -138,11 +138,11 @@ Terrain 오브젝트에는 **Terrain Collider**가 처음부터 붙어 있어서
 
 1. `Stage01`에 200 × 200미터, 높이 60미터 Terrain을 만들고 Terrain Data를 `_Lantern/Terrain`으로 옮긴다.
 2. Set Height 5로 땅을 올리고 Terrain의 Position을 (-100, -5, -100)으로 둔다.
-3. 가장자리 언덕, 가운데 골짜기 길, 평평한 사원 자리를 만든다.
+3. 가장자리 언덕, 가운데 골짜기 길, 평평한 사원 자리를 13-5의 위치에 만든다.
 4. 풀, 흙, 바위, 이끼 Terrain Layer를 만들어 칠한다.
 5. 소나무와 활엽수를 언덕에 심고, 길가에 풀을 심는다.
-6. 남겨 둔 계단, 단, 비탈과 Chapter 03의 기둥, 바위, 등불을 사원 자리로 옮긴다.
-7. `KayKit_Dungeon`의 `wall`로 사원을 두른다. 벽 한 장은 너비가 2미터다. 아래 표의 자리에 놓고, 같은 벽을 높이 2에 한 줄 더 올린다.
+6. 남겨 둔 계단, 단, 비탈을 사원 앞마당으로 옮긴다. Project 창에서 Chapter 03에 쓴 `pillar` 두 개를 끌어와 (-3.2, 0, 5)와 (3.2, 0, 5)에 놓고, `Rock_Medium_1`과 `Rock_Medium_2`를 앞마당 가장자리에 몇 개 흩어 놓는다.
+7. `KayKit_Dungeon`의 `wall`, `wall_half`, `wall_doorway`를 Project 창에서 함께 고르고, **Scale Factor**가 Chapter 03에서 맞춘 0.5인지 확인한다. 1로 남아 있으면 0.5로 바꾸고 **Apply**를 누른다. 0.5일 때 벽 한 장은 너비와 높이가 2미터다. `wall`로 사원을 두른다. 아래 표의 자리에 놓고, 같은 벽을 높이 2에 한 줄 더 올린다.
 
    | 벽 | Position X | Position Z | Rotation Y |
    |---|---|---|---|
@@ -154,7 +154,7 @@ Terrain 오브젝트에는 **Terrain Collider**가 처음부터 붙어 있어서
 8. 비워 둔 앞쪽 가운데에 `wall_doorway`를 X 0, Z 8, Scale 2로 놓는다. 원래 크기로는 문이 모험가보다 낮아 지나갈 수 없다. 커진 문은 너비가 4미터라 양옆에 1미터씩 틈이 남는다. `wall_half`는 기준점이 한쪽 끝에 있으므로 X -2와 3에 놓고, 두 줄로 쌓아 메운다. 자식으로 든 문짝은 꺼 둔다. 벽에는 Mesh Collider를 붙인다.
 9. Terrain을 `Ground` 레이어로 두고, 길 시작점에서 사원까지 걸어 본다.
 
-![완성한 숲길: 1 둘러싼 바위 언덕, 2 흙으로 칠한 골짜기 길, 3 언덕의 소나무 숲, 4 길가의 풀, 5 길 끝의 사원 자리](./img/13-forest-path.png)
+![완성한 숲길: 1 둘러싼 바위 언덕, 2 흙으로 칠한 골짜기 길, 3 언덕의 소나무 숲, 4 바위를 칠한 길가 비탈, 5 길 끝의 사원 자리](./img/13-forest-path.png)
 
 ## 연습문제
 
@@ -170,7 +170,7 @@ Terrain Height가 60일 때 Set Height에 5를 넣고 Flatten Tile을 누른 이
 
 ### 2. 텍스처 반복 횟수
 
-400 × 400미터 땅에 Terrain Layer의 Tile Size가 10이면 그림이 가로로 몇 번 반복되는지 쓰세요.
+400 × 400미터 땅에 Terrain Layer의 Tiling Settings Size가 10이면 그림이 가로로 몇 번 반복되는지 쓰세요.
 
 - 출력: 반복 횟수와 계산
 

@@ -149,7 +149,7 @@ namespace Lantern.Items
 - `SetSlot`: 아이템이 없거나 개수가 0이면 빈 칸으로 정리합니다. 유니티 데이터베이스 과정에서 저장한 칸을 되살릴 때 씁니다.
 - `Clear`와 `SetSlot` 모두 끝에서 `Changed`를 알립니다. 칸을 바꾸는 함수는 **반드시** 알려야 화면이 따라옵니다.
 
-`Player`에 `Inventory`를 붙입니다. Inspector의 **Slots**를 펼쳐 Element 0의 Item에 `PotionSmall`, Count에 2를 넣어 두면 처음부터 물약을 가진 채 시작합니다. 화면을 만든 뒤 시험할 때 편합니다.
+`Player`에 `Inventory`를 붙입니다. Inspector의 **Slots**를 펼쳐 Element 0의 Item에 `PotionSmall`, Count에 2를 넣습니다. 처음부터 물약을 가진 채 시작하므로, 주운 물약이 이미 있는 칸에 겹치는지 바로 볼 수 있습니다.
 
 ### 29-4 같은 아이템부터 채우는 Add
 
@@ -208,7 +208,7 @@ int SpaceFor(ItemData item)
 
 #### 코드 해석
 
-- `int count = 1`: 매개변수 뒤에 `= 값`을 붙이면, 부르는 쪽이 그 자리를 비웠을 때 그 값으로 칩니다. 이런 매개변수를 **기본값 매개변수**라고 합니다. `Add(PotionSmall)`은 한 개, `Add(Coin, 10)`은 열 개를 넣습니다.
+- `int count = 1`: C# 과정 Chapter 08의 **선택적 매개변수**입니다. 부르는 쪽이 그 자리를 비우면 1로 칩니다. `Add(PotionSmall)`은 한 개, `Add(Coin, 10)`은 열 개를 넣습니다.
 - `SpaceFor(item) < count`: 넣기 전에 먼저 자리를 셉니다. 모자라면 칸을 하나도 바꾸지 않고 끝냅니다.
 - 첫 번째 `for`: 같은 아이템이 든 칸에 남은 자리(`MaxStack - Count`)만큼 넣습니다. 조건에 `left > 0`을 함께 두어 다 넣으면 바로 멈춥니다.
 - 두 번째 `for`: 그래도 남으면 앞에서부터 빈 칸에 한 칸 최대치씩 넣습니다.
@@ -307,7 +307,7 @@ namespace Lantern.Items
 줍는 물건 프리팹을 만듭니다.
 
 1. 빈 오브젝트 `Pickup_PotionSmall`을 만들고 **Sphere Collider**를 붙여 Center (0, 0.5, 0), Radius 0.6으로 둔다.
-2. `KayKit_Dungeon_Pack_1.1_FREE/Assets/fbx(unity)/bottle_A_green.fbx`를 자식으로 넣어 바닥 위에 보이게 둔다.
+2. `KayKit_Dungeon_Pack_1.1_FREE/Assets/fbx(unity)/bottle_A_green.fbx`를 자식으로 넣어 바닥 위에 보이게 둔다. 묶음에 붉은 병이 없어 모양이 같은 초록 병으로 대신한다.
 3. 루트에 `ItemPickup`을 붙이고 Item에 `PotionSmall`, Count에 1을 넣는다.
 4. `Assets/_Lantern/Prefabs/Items`에 프리팹으로 저장한다. 금화는 `coin.fbx`와 `Coin`, Count 10으로, 열쇠는 `key.fbx`와 `TempleKey`로 같게 만든다.
 
@@ -317,20 +317,22 @@ namespace Lantern.Items
 
 칸 12개를 하나씩 손으로 배치하면 칸 크기를 바꿀 때마다 12개를 모두 다시 옮겨야 합니다. **Grid Layout Group**은 자식 UI를 바둑판처럼 같은 크기, 같은 간격으로 저절로 늘어놓는 컴포넌트입니다. 자식이 늘거나 줄어도 알아서 다시 줄을 세웁니다.
 
-먼저 칸 하나의 프리팹을 만듭니다. `HUD` 아래에 **UI > Image**로 만든 뒤 프리팹으로 저장하고 씬에서 지웁니다.
+먼저 칸 하나의 프리팹을 만듭니다. `HUD` 아래에 **UI (Canvas) > Image**로 만든 뒤 프리팹으로 저장하고 씬에서 지웁니다.
 
 | 오브젝트 | Rect Transform | 내용 |
 |---|---|---|
-| `InventorySlotView` | 120×120 | Image Simple, 어두운 회색 `#3A3340`. InventorySlotView (29-8) |
-| └ `Icon` | stretch, 12 12 12 12 | Image, Preserve Aspect 켬 |
+| `InventorySlotView` | 120×120 | Image, Source Image `WhiteSquare`, Image Type Simple, 어두운 회색 `#3A3340`. InventorySlotView (29-8) |
+| └ `Icon` | stretch, 12 12 12 12 | Image, Source Image `WhiteSquare`, Preserve Aspect 켬 |
 | └ `Count` | 앵커·피벗 오른쪽 아래, (-8, 8), 80×36 | Text - TextMeshPro, 크기 28, 오른쪽 정렬, 한글 폰트 에셋 |
+
+`WhiteSquare`와 한글 폰트 에셋은 Chapter 21에서 가져온 것입니다. Image Type과 Preserve Aspect는 Source Image에 그림이 있어야 Inspector에 나타납니다. `Icon`의 그림은 실행하면 칸에 든 아이템의 아이콘으로 바뀝니다.
 
 저장할 곳은 `Assets/_Lantern/Prefabs/UI`입니다. 이제 인벤토리 화면을 `HUD` 아래에 만듭니다.
 
 | 오브젝트 | Rect Transform | 내용 |
 |---|---|---|
 | `InventoryPanel` | 가운데, 600×520 | Image, 어두운 반투명 `#14101ACC`. InventoryView (29-8) |
-| └ `Title` | 앵커 위 가운데, (0, -36), 400×48 | Text - TextMeshPro, "가방", 크기 36 |
+| └ `Title` | 앵커 위 가운데, (0, -36), 400×48 | Text - TextMeshPro, "가방", 크기 36, 가운데 정렬, 한글 폰트 에셋 |
 | └ `Grid` | 가운데, (0, -24), 516×384 | Grid Layout Group |
 
 `Grid`의 Grid Layout Group은 이렇게 둡니다.
@@ -350,7 +352,7 @@ namespace Lantern.Items
 
 ### 29-8 모델을 그리는 화면
 
-칸 그림 하나는 받은 `InventorySlot`을 보여 주기만 합니다. `Scripts/UI`에 만들어 슬롯 프리팹 루트에 붙이고, Icon과 Count Text 칸에 자식을 넣습니다.
+칸 그림 하나는 받은 `InventorySlot`을 보여 주기만 합니다. `Scripts/UI`에 `InventorySlotView`를 만듭니다. 바로 뒤에 만드는 `InventoryView`를 쓰는 코드라서, 두 스크립트를 모두 만들어야 컴파일됩니다.
 
 ```csharp
 using Lantern.Items;
@@ -387,7 +389,7 @@ namespace Lantern.UI
 }
 ```
 
-화면 전체는 칸 그림 12개를 만들고, 모델이 바뀔 때마다 모두 다시 그립니다. `InventoryPanel`에 붙입니다.
+화면 전체는 칸 그림 12개를 만들고, 모델이 바뀔 때마다 모두 다시 그립니다. 같은 폴더에 `InventoryView`를 만듭니다.
 
 ```csharp
 using Lantern.Items;
@@ -439,7 +441,7 @@ namespace Lantern.UI
 - `Instantiate(slotPrefab, grid)`: 두 번째 값으로 부모를 정해 `Grid`의 자식으로 만듭니다. 자식이 되는 순간 Grid Layout Group이 자리를 잡아 줍니다.
 - `OnEnable`에서 구독하고 바로 `Refresh`: 화면이 꺼져 있는 동안 물약을 주웠어도, 켜지는 순간 지금 모델대로 다시 그립니다. 꺼져 있을 때는 구독하지 않으므로 보이지 않는 화면을 그리느라 시간을 쓰지 않습니다.
 
-`InventoryView`의 Inventory에 `Player`, Slot Prefab에 슬롯 프리팹, Grid에 `Grid`를 넣습니다.
+컴파일이 끝나면 `InventorySlotView`를 슬롯 프리팹 루트에 붙이고 Icon과 Count Text 칸에 자식을 넣습니다. `InventoryView`는 `InventoryPanel`에 붙이고, Inventory에 `Player`, Slot Prefab에 슬롯 프리팹, Grid에 `Grid`를 넣습니다.
 
 ### 29-9 Tab으로 열고 닫기
 
@@ -450,7 +452,7 @@ namespace Lantern.UI
 대신 **액션 맵**을 통째로 바꿉니다. 2D 과정 Chapter 06에서 액션 맵은 "게임 플레이 중", "메뉴 화면"처럼 상황별 액션 묶음이라고 배웠습니다. 인벤토리를 열면 `Gameplay` 묶음 전체를 끄고 `Menu` 묶음을 켭니다. 꺼진 액션은 값을 읽어도 0이고 눌림도 `false`라서 이동, 공격, 카메라가 한꺼번에 멈춥니다.
 
 1. `LanternControls`를 열고 `Gameplay`에 `Inventory` 액션(Button, `Tab [Keyboard]`)을 만든다.
-2. Action Maps의 **+**로 `Menu` 묶음을 만들고 `Close` 액션(Button, `Tab [Keyboard]`, `Escape [Keyboard]`)을 만든다.
+2. Action Maps의 **+**로 `Menu` 묶음을 만들고 `Close` 액션(Button, `Tab [Keyboard]`, `Escape [Keyboard]`)을 만든다. Chapter 30을 먼저 해서 `Menu`가 이미 있다면 그 안에 `Close`만 더한다.
 3. **Save Asset**을 누른다.
 
 `Scripts/UI`에 만들어 `HUD`에 붙입니다. `InventoryPanel`은 처음에 꺼져 있으므로 거기가 아니라 늘 켜져 있는 `HUD`에 둡니다.
@@ -510,6 +512,8 @@ namespace Lantern.UI
 
 칸을 채웁니다. Open Action에 `LanternControls/Gameplay/Inventory`, Close Action에 `LanternControls/Menu/Close`, Panel에 `InventoryPanel`, Cursor Lock에 `CM PlayerCamera`를 넣습니다. 실행해 Tab을 누르면 가방이 열리고 커서가 나타나는지, 그 상태에서 W나 왼쪽 버튼을 눌러도 모험가가 가만히 있는지, 마우스를 움직여도 카메라가 돌지 않는지, Tab이나 Esc로 닫히는지 확인합니다.
 
+Chapter 30을 먼저 했다면 `HUD`의 `StageClear`에서 Turn Off에 이 `InventoryScreen`을 넣습니다. 가방을 연 채 클리어 화면이 떴을 때 가방을 닫으면 커서가 다시 갇혀 버튼을 누를 수 없기 때문입니다.
+
 인벤토리를 열어도 시간은 그대로 흐릅니다. 해골이 다가오는 중에 가방을 열면 맞을 수 있습니다. 이 게임은 그 긴장을 남겨 두고, 멈추는 방법은 연습문제 3에서 생각해 봅니다.
 
 ### 29-10 끌기 이벤트 받기
@@ -522,7 +526,7 @@ UI 위에서 마우스를 누른 채 움직이는 것을 **드래그**(Drag)라�
 | `IDragHandler` | `OnDrag` | 끌고 있는 동안 마우스가 움직일 때마다, 처음 누른 오브젝트에서 |
 | `IEndDragHandler` | `OnEndDrag` | 버튼을 놓은 순간, 처음 누른 오브젝트에서 |
 
-끌고 있는 동안에는 마우스를 따라다니는 아이콘이 있어야 무엇을 옮기는지 보입니다. `InventoryPanel`의 **맨 아래 자식**으로 **UI > Image** `DragIcon`을 96×96으로 만듭니다. 맨 아래 자식이라 칸들보다 위에 그려집니다.
+끌고 있는 동안에는 마우스를 따라다니는 아이콘이 있어야 무엇을 옮기는지 보입니다. `InventoryPanel`의 **맨 아래 자식**으로 **UI (Canvas) > Image** `DragIcon`을 96×96으로 만듭니다. 맨 아래 자식이라 칸들보다 위에 그려집니다.
 
 `InventorySlotView`의 클래스 선언 줄과 맨 위 `using`을 바꾸고, 함수 셋을 더합니다.
 
@@ -575,6 +579,8 @@ public void EndDrag()
 ```
 
 `Awake`의 맨 앞에 `dragIcon.enabled = false;`를, `OnDisable`에 `EndDrag();`를 더합니다. `OnDisable`은 한 줄짜리 `=>`였으므로 중괄호로 풀어 두 줄을 넣습니다.
+
+`InventoryPanel`을 선택해 `InventoryView`의 Drag Icon에 `DragIcon`을 넣습니다. 비워 두면 `Awake`의 첫 줄에서 오류가 나 칸이 하나도 만들어지지 않습니다.
 
 #### 코드 해석
 
@@ -634,8 +640,8 @@ public void DropOn(int index)
 | 오브젝트 | Rect Transform | 내용 |
 |---|---|---|
 | `Tooltip` | 피벗 (0, 1), 360×150 | Image 검정, Alpha 90%, Canvas Group(Blocks Raycasts 끔), ItemTooltip |
-| └ `Name` | 앵커 위로 늘림, 높이 44, 위 12 | Text - TextMeshPro, 금색, 크기 30 |
-| └ `Description` | stretch, 위 60 왼쪽·오른쪽·아래 16 | Text - TextMeshPro, 흰색, 크기 24, 자동 줄바꿈 |
+| └ `Name` | 앵커 위로 늘림, Left 16, Right 16, Pos Y -34, Height 44 | Text - TextMeshPro, 금색, 크기 30, 한글 폰트 에셋 |
+| └ `Description` | stretch, 위 60 왼쪽·오른쪽·아래 16 | Text - TextMeshPro, 흰색, 크기 24, 자동 줄바꿈, 한글 폰트 에셋 |
 
 피벗을 왼쪽 위 (0, 1)로 두면 툴팁의 왼쪽 위 모서리가 마우스 자리에 와서, 창이 마우스 오른쪽 아래로 펼쳐집니다. 툴팁도 Blocks Raycasts를 끄는 이유는 29-11과 같습니다. 툴팁이 마우스 아래에 깔리면 칸에서 마우스가 "나갔다"고 판단해 툴팁이 꺼졌다 켜지기를 되풀이합니다.
 
@@ -707,14 +713,14 @@ public void HideTooltip() => tooltip.Hide();
 - `ShowTooltip`: 끌고 있거나 빈 칸이면 띄우지 않습니다.
 - `group.alpha`: 툴팁은 오브젝트를 껐다 켜지 않고 Canvas Group의 투명도로 보였다 숨습니다. Chapter 22의 머리 위 체력바와 같은 방법입니다. 이미 Blocks Raycasts를 끄려고 붙인 Canvas Group을 함께 씁니다.
 
-`InventoryView`의 Drag Icon에 `DragIcon`, Tooltip에 `Tooltip`을 넣고, `ItemTooltip`의 두 칸에 `Name`, `Description`을 넣습니다.
+`InventoryView`의 Tooltip에 `Tooltip`을 넣고, `ItemTooltip`의 두 칸에 `Name`, `Description`을 넣습니다.
 
 ![툴팁: 1 마우스를 올린 물약 칸, 2 마우스 오른쪽 아래로 펼쳐진 툴팁의 금색 이름 '작은 물약', 3 그 아래 설명 글](./img/29-tooltip.png)
 
 ### 29-13 따라하기 — 숲에서 줍는 가방
 
 1. `ItemData`를 만들고 `PotionSmall`, `Coin`, `TempleKey` 에셋과 아이콘 그림을 준비한다.
-2. `InventorySlot`, `Inventory`를 만들고 `Add`, `Swap`까지 더한 뒤 `Player`에 `Inventory`를 붙인다.
+2. `InventorySlot`, `Inventory`를 만들고 `Add`, `Swap`까지 더한 뒤 `Player`에 `Inventory`를 붙인다. Slots의 Element 0에 `PotionSmall` 2개를 넣는다.
 3. `ItemPickup`과 줍는 물건 프리팹 셋을 만들어 숲길에 놓는다. 실행해 Inspector의 Slots가 바뀌는지 본다.
 4. 슬롯 프리팹, `InventoryPanel`, `Grid`(Grid Layout Group)를 만들고 `InventoryPanel`을 꺼 둔다.
 5. `InventorySlotView`, `InventoryView`를 만들어 칸을 채운다.
@@ -784,7 +790,7 @@ void Close()
 }
 ```
 
-아이콘은 따라옵니다. EventSystem의 마우스 알림과 `OnDrag`는 게임 시간과 상관없이 매 프레임 들어오고, 아이콘 위치를 `Time.deltaTime` 같은 시간 값으로 계산하지 않기 때문입니다.
+아이콘은 따라옵니다. EventSystem은 게임 시간과 상관없이 매 프레임 마우스를 살펴 움직일 때마다 `OnDrag`를 부르고, 아이콘 위치를 `Time.deltaTime` 같은 시간 값으로 계산하지 않기 때문입니다.
 
 </details>
 

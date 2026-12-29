@@ -539,12 +539,22 @@ namespace Lantern.Enemies
             Enemy.RememberTarget();
         }
 
-        public override void Enter() => Enemy.Agent.isStopped = true;
+        public override void Enter()
+        {
+            Enemy.Agent.isStopped = true;
+            Enemy.Agent.updateRotation = false;
+        }
 
-        public override void Exit() => Enemy.Agent.isStopped = false;
+        public override void Exit()
+        {
+            Enemy.Agent.isStopped = false;
+            Enemy.Agent.updateRotation = true;
+        }
 
         public override void Tick()
         {
+            Enemy.FaceTarget(360f);
+
             if (knockback.sqrMagnitude > 0.01f)
             {
                 Enemy.Agent.Move(knockback * Time.deltaTime);
@@ -560,6 +570,7 @@ namespace Lantern.Enemies
 
 #### 코드 해석
 
+- `FaceTarget(360f)`: 멈춘 에이전트는 등 뒤의 플레이어 쪽으로 돌지 않으므로, 공격 상태처럼 `updateRotation`을 끄고 직접 돌려야 피격이 끝난 뒤 플레이어를 보고 쫓아갑니다.
 - `agent.Move(이동량)`: 찾은 길과 상관없이 그만큼 옮기되, NavMesh 밖으로는 나가지 않게 막아 줍니다. 넉백으로 낭떠러지 밖이나 벽 속으로 밀려나지 않습니다.
 - `Vector3.MoveTowards(knockback, Vector3.zero, …)`: 밀리는 속도를 1초에 20씩 줄여 0으로 만듭니다. Chapter 10의 `Mathf.MoveTowards`의 `Vector3`판입니다.
 
@@ -586,30 +597,46 @@ namespace Lantern.Enemies
 }
 ```
 
-`EnemyAnimator`에 `Attack`, `Hit`, `Die` 트리거와 `Attack`, `Hit`, `Die` 상태를 만듭니다. `Locomotion → Attack`은 `Attack` 트리거, **Any State → Hit**은 `Hit` 트리거, **Any State → Die**는 `Die` 트리거로 잇고, `Attack`과 `Hit`은 Has Exit Time으로 `Locomotion`에 돌아가게 합니다. **Any State**는 "지금 어느 상태든"이라는 뜻의 특별한 상자입니다. Any State → Die 전이에서는 **Can Transition To Self**를 꺼서, 쓰러진 뒤 같은 전이가 또 일어나지 않게 합니다.
+`EnemyAnimator`에 `Attack`, `Hit`, `Die` 트리거와 상태 셋을 만들고, 상태마다 클립을 넣습니다.
+
+| 상태 | 클립 |
+|---|---|
+| `Attack` | `Rig_Medium_CombatMelee.fbx`의 `Melee_1H_Attack_Chop` |
+| `Hit` | `Rig_Medium_General.fbx`의 `Hit_A` |
+| `Die` | `Rig_Medium_General.fbx`의 `Death_A` |
+
+`Hit_A`와 `Death_A`는 Animation 탭에서 Loop Time을 끄고 Root Transform 세 개의 Bake Into Pose를 모두 켜고, Based Upon을 `Original`로 바꾼 뒤 Apply를 누릅니다. 맞고 쓰러지는 움직임은 자세에만 남기고, 몸의 위치는 에이전트와 넉백이 맡습니다.
+
+`Locomotion → Attack`은 `Attack` 트리거, **Any State → Hit**은 `Hit` 트리거, **Any State → Die**는 `Die` 트리거로 잇고, 세 전이 모두 Has Exit Time을 끕니다. `Locomotion → Attack`에 켜 두면 걷기나 서기 동작이 정해진 지점에 올 때까지 공격 동작이 늦어지고, 공격 상태가 끝난 뒤에 온 `HitStart`는 무시되어 칼이 지나가도 피해가 없습니다. `Attack`과 `Hit`에서 `Locomotion`으로 돌아가는 전이는 Has Exit Time을 켜고, `Die`에서 나가는 전이는 만들지 않습니다.
+
+**Any State**는 "지금 어느 상태든"이라는 뜻의 특별한 상자입니다. Any State → Die 전이에서는 **Can Transition To Self**를 꺼서, 쓰러진 뒤 같은 전이가 또 일어나지 않게 합니다.
 
 ![EnemyAnimator: 1 Locomotion과 Attack, 2 Any State에서 Hit과 Die로 가는 전이, 3 Can Transition To Self를 끌 Any State → Die 전이](./img/20-enemy-animator.png)
 
 ### 20-7 해골 전사 완성
 
-1. `SkeletonWarrior`의 Chapter 19 `ChaseTester`를 떼고 `Health`(Max 40)와 `EnemyController`를 붙인다.
+1. `SkeletonWarrior`에 `Health`(Max 40)와 `EnemyController`를 붙인다. Chapter 19의 `ChaseTester`가 남아 있으면 뗀다.
 2. `Visual`에 `EnemyAnimationEvents`를 붙인다.
 3. 오른손 뼈(`handslot.r`)에 Chapter 17처럼 `WeaponSocket`과 해골용 칼 `KayKit_Skeletons/KayKit_Skeletons_1.1_FREE/assets/fbx(unity)/Skeleton_Blade.fbx`, `Base`, `Tip`, `WeaponHitbox`를 단다. WeaponHitbox의 Target Layers는 `Player`.
 4. `EnemyController`의 칸을 채운다. Data에 `SkeletonWarriorData`, Animator와 Animation Events에 `Visual`, Weapon에 칼의 `WeaponHitbox`. Muzzle은 비운다.
-5. 빈 오브젝트 셋을 순찰 지점으로 땅 위에 놓고 Waypoints에 넣는다.
-6. NavMesh Agent의 Stopping Distance를 1.5로 둔다. AttackRange(1.8)보다 작아야 공격 거리 안까지 다가온다.
-7. `_Lantern/Prefabs`에 `SkeletonWarrior` 프리팹으로 저장한다.
+5. NavMesh Agent의 Stopping Distance를 1.5로 둔다. AttackRange(1.8)보다 작아야 공격 거리 안까지 다가온다.
+6. Waypoints를 비운 채 `_Lantern/Prefabs`에 `SkeletonWarrior` 프리팹으로 저장한다. 프리팹 에셋은 씬에 있는 오브젝트를 기억하지 못하므로, 순찰 지점은 씬에 놓은 해골마다 넣는다.
+7. 빈 오브젝트 셋을 순찰 지점으로 땅 위에 놓고, 씬에 있는 해골의 Waypoints에 넣는다. 해골의 자식으로 두면 해골과 함께 움직여 도착할 수 없으므로 해골 밖에 둔다.
+
+Waypoints가 비어 있는 해골은 제자리에 서서 지키다가 플레이어를 보면 쫓아갑니다.
 
 ### 20-8 해골 궁수
 
 같은 코드로 화살을 쏘는 궁수를 만듭니다.
 
-1. `KayKit_Skeletons`의 `Skeleton_Rogue.fbx`로 20-7의 1, 2번까지 똑같이 만들고 이름을 `SkeletonArcher`로 짓는다. 칼 대신 같은 폴더 `assets/fbx(unity)`의 `Skeleton_Crossbow.fbx`를 `handslot.r`에 단다.
-2. `SkeletonArcherData` 에셋을 만든다. **AttackRange** 10, **AttackDuration** 1.4, **AttackCooldown** 2로 두고, **Projectile Prefab**에 화살 프리팹을 넣는다.
-3. 화살 프리팹은 Chapter 18의 `Fireball`을 복제해 화살 모델(`Skeleton_Arrow.fbx`)로 바꾸고, Point Light를 지우고, Layer를 `EnemyAttack`으로 둔다.
-4. 활을 쥔 손 앞에 `Muzzle`을 두고 `EnemyController`의 Muzzle 칸에 넣는다. Weapon은 비운다.
-5. `Rig_Medium_CombatRanged.fbx`의 `Ranged_1H_Shoot` 클립을 공격 동작으로 쓰고, 시위를 놓는 프레임에 Function `AnimEvent`, String `Shoot` 이벤트를 단다. `EnemyAnimator`를 복제한 `ArcherAnimator`의 `Attack` 상태에 이 클립을 넣는다.
-6. NavMesh Agent의 Stopping Distance를 8로 둔다. 10미터 안에 들어오면 쏘고, 8미터보다 가까이 다가오지 않는다. 순찰의 도착 판정(`Arrived`)과 추격도 같은 값을 쓰므로, 궁수는 순찰 지점과 마지막으로 본 자리의 8미터 앞에서 멈춘다. 궁수의 순찰 지점은 서로 10미터 넘게 띄워 놓는다. 가까우면 제자리에서 지점 번호만 바뀐다.
+1. `KayKit_Skeletons/KayKit_Skeletons_1.1_FREE/characters/fbx/Skeleton_Rogue.fbx`로 `SkeletonArcher`를 만든다. Chapter 19-2의 2~4번처럼 모델을 Humanoid로 바꿔 자식 `Visual`로 넣고, 루트의 Layer와 Capsule Collider를 맞춘다. Chapter 19-5와 같은 값으로 NavMesh Agent를 붙인다.
+2. 루트에 `Health`(Max 40)와 `EnemyController`를, `Visual`에 `EnemyAnimationEvents`를 붙인다. `handslot.r`에는 칼 대신 `assets/fbx(unity)`의 `Skeleton_Crossbow.fbx`를 단다.
+3. `EnemyAnimator`를 복제해 `ArcherAnimator`를 만들고, 궁수 `Visual`의 Animator Controller에 넣는다. Apply Root Motion은 끈다. `Attack` 상태의 클립을 `Rig_Medium_CombatRanged.fbx`의 `Ranged_1H_Shoot`로 바꾸고, 이 클립의 시위를 놓는 프레임에 Function `AnimEvent`, String `Shoot` 이벤트를 단다.
+4. 화살 프리팹을 만든다. Chapter 18의 `Fireball`을 복제해 이름을 `Arrow`로 바꾸고, 루트의 Scale을 1로 되돌린다. Mesh Filter, Mesh Renderer, 자식 Point Light를 지우고 Sphere Collider의 Radius를 0.12로 둔다. `Skeleton_Arrow.fbx`를 자식으로 넣어 Rotation X를 90, Scale을 0.7로 둔다. 화살 모델은 y축으로 길고 `Projectile`은 루트의 앞(+z)을 날아가는 쪽으로 돌리므로, 모델을 눕혀야 화살이 앞을 보고 날아간다. 루트와 자식의 Layer는 `EnemyAttack`으로 둔다.
+5. `SkeletonArcherData` 에셋을 만든다. **Obstacle Layers**는 전사처럼 `Default`, `Ground`를 고른다. 비워 두면 바위 너머의 플레이어도 보고 쏜다. **AttackRange** 10, **AttackDuration** 1.4, **AttackCooldown** 2로 두고, **Projectile Prefab**에 `Arrow` 프리팹을 넣는다.
+6. 석궁을 쥔 손 앞에 `Muzzle`을 두고 `EnemyController`의 칸을 채운다. Data에 `SkeletonArcherData`, Animator와 Animation Events에 `Visual`, Muzzle에 `Muzzle`을 넣고 Weapon은 비운다.
+7. NavMesh Agent의 Stopping Distance를 8로 둔다. 10미터 안에 들어오면 쏘고, 8미터보다 가까이 다가오지 않는다. 순찰의 도착 판정(`Arrived`)과 추격도 같은 값을 쓰므로, 궁수는 순찰 지점과 마지막으로 본 자리의 8미터 앞에서 멈춘다. 궁수의 순찰 지점은 서로 10미터 넘게 띄워 놓는다. 가까우면 제자리에서 지점 번호만 바뀐다.
+8. Waypoints를 비운 채 `_Lantern/Prefabs`에 `SkeletonArcher` 프리팹으로 저장한다.
 
 `Projectile`은 `IDamageable`을 찾아 피해를 주므로 화살도 그대로 모험가의 `Health`에 피해를 줍니다. Chapter 16의 레이어 충돌 표에서 `EnemyAttack`과 `Enemy`를 꺼 두었으므로 궁수가 쏜 화살이 앞에 선 해골 전사를 맞히지 않습니다.
 
@@ -724,7 +751,26 @@ namespace Lantern.Player
 - `Enter`에서 `UseRootMotion = false`: 공격이나 구르기 도중 맞으면 루트 모션을 끕니다. 그 상태의 `Exit`에서도 끄지만, 순서를 따지지 않아도 되게 한 번 더 확실히 합니다.
 - `SceneManager.LoadScene(Player.gameObject.scene.name)`: 3초 뒤 모험가가 있는 씬, 곧 지금 씬을 처음부터 다시 엽니다. 2D 과정 Chapter 29의 `GameFlow`와 같은 방법입니다. 그 장처럼 화면에 메시지를 띄운 뒤 다시 여는 흐름으로 바꿔도 됩니다. 빌드한 게임에서도 열리려면 2D 과정 Chapter 31처럼 **Build Profiles**의 씬 목록에 `Stage01`이 들어 있어야 합니다.
 
-`PlayerAnimation`에서는 체력 이벤트를 바로 구독해 동작을 보냅니다. Chapter 17의 `StepStarted`처럼 `Start`에서 `player.Health.Damaged`와 `player.Health.Died`를 구독해 각각 `Hit` 트리거, `Die` 트리거를 보내고 `OnDestroy`에서 해제합니다. 그리고 `PlayerAnimator`에 20-6의 적과 같은 모양으로 Any State → Hit, Any State → Die 전이를 만듭니다.
+`PlayerAnimation`에서는 체력 이벤트를 바로 구독해 동작을 보냅니다. 맨 위에 `using Lantern.Combat;`을 더하고, Chapter 17의 `StepStarted`처럼 `Start`에서 `player.Health.Damaged`와 `player.Health.Died`에 아래 두 함수를 구독하고 `OnDestroy`에서 해제합니다.
+
+```csharp
+static readonly int HitId = Animator.StringToHash("Hit");
+static readonly int DieId = Animator.StringToHash("Die");
+```
+
+```csharp
+void OnDamaged(DamageInfo info)
+{
+    if (!player.Health.IsDead)
+        animator.SetTrigger(HitId);
+}
+
+void OnDied() => animator.SetTrigger(DieId);
+```
+
+체력이 0이 되는 한 방에는 `Damaged`와 `Died`가 차례로 옵니다. 그때 `Hit`까지 보내면 쓰러진 뒤 남은 `Hit` 트리거가 Any State → Hit을 일으켜 다시 일어설 수 있으므로, 살아 있을 때만 보냅니다.
+
+`PlayerAnimator`에는 `Hit`, `Die` 트리거와 `Hit_A`, `Death_A`를 넣은 `Hit`, `Die` 상태를 만들고, 20-6의 적과 같은 설정으로 Any State → Hit, Any State → Die, Hit → Locomotion 전이를 잇습니다.
 
 ### 20-10 따라하기 — 숲의 해골들
 
@@ -733,11 +779,11 @@ namespace Lantern.Player
 3. 해골 전사를 20-7대로 완성해 프리팹으로 저장한다.
 4. 해골 궁수를 20-8대로 만들어 프리팹으로 저장한다.
 5. 모험가에게 피격, 사망 상태와 동작을 더한다. `Stage01`을 Build Profiles 씬 목록에 넣는다.
-6. 숲길에 해골 전사 둘, 언덕 위에 궁수 하나를 놓고 각자 순찰 지점을 둔다.
+6. 숲길에 해골 전사 둘, 언덕 위에 궁수 하나를 놓고, 순찰 지점을 각자 따로 두어 Waypoints에 넣는다.
 7. 실행해 몰래 등 뒤로 다가갈 수 있는지, 바위 뒤에 숨으면 3초 뒤 순찰로 돌아가는지, 맞으면 밀리고 다시 쫓아오는지, 쓰러뜨리면 사라지는지 확인한다.
 8. 일부러 맞아 모험가가 쓰러지면 3초 뒤 처음부터 다시 시작하는지 확인한다.
 
-![숲길의 해골들: 1 Scene 뷰에 그려진 해골 전사의 노란 시야선과 빨간 공격 범위, 2 언덕 위의 해골 궁수, 3 화살을 피해 구르는 모험가](./img/20-skeletons.png)
+![숲길의 해골들: 1 Scene 뷰에 그려진 해골 전사의 노란 시야선과 빨간 공격 범위, 2 언덕 위의 해골 궁수, 3 전사 앞에 선 모험가](./img/20-skeletons.png)
 
 ## 연습문제
 

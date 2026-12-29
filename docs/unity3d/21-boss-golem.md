@@ -32,9 +32,9 @@
 2. 루트에 Capsule Collider를 붙이고 Center (0, 1.75, 0), Radius 1.2, Height 3.5로 둔다.
 3. **Window > AI > Navigation**의 **Agents** 탭에서 **+** 를 눌러 에이전트 종류 `Large`를 만들고 Radius 1.2, Height 3.5, Step Height 0.5, Max Slope 30으로 둔다.
 4. `NavMesh` 오브젝트에 NavMesh Surface를 **하나 더** 붙이고 Agent Type을 `Large`로 둔다. 나머지 설정은 첫 번째와 같게 하고 **Bake**를 누른다.
-5. 골렘에 NavMesh Agent를 붙이고 **Agent Type**을 `Large`로 둔다. Speed 2.5, Angular Speed 120, Stopping Distance 3.
+5. 골렘에 NavMesh Agent를 붙이고 **Agent Type**을 `Large`로 둔다. Speed 2.5, Angular Speed 120, Stopping Distance 3, Radius 1.2, Height 3.5로 둔다. Radius와 Height는 `Large`와 같은 값이다.
 
-에이전트 종류마다 NavMesh가 따로 구워집니다. Scene 뷰에서 `Large` NavMesh는 벽과 바위에서 1.2미터씩 떨어져 있어서 해골용보다 좁고, 좁은 틈은 아예 비어 있습니다. 골렘은 보스방 안에서만 움직일 것이므로 보스방이 넓게 덮였는지 확인합니다.
+에이전트 종류마다 NavMesh가 따로 구워집니다. Scene 뷰에서 `Large` NavMesh는 벽과 바위에서 1.2미터씩 떨어져 있어서 해골용보다 좁고, 좁은 틈은 아예 비어 있습니다. 골렘은 Chapter 13에서 벽을 두른 사원 안에서만 움직일 것이므로 사원 안이 넓게 덮였는지 확인합니다.
 
 ### 21-3 바닥 예고
 
@@ -51,10 +51,10 @@
 1. `_Lantern/Materials`에 머티리얼 `M_Telegraph`를 만들고 **Shader**를 `Shader Graphs/Decal`로 바꾼다.
 2. **Base Map**에 가운데가 비고 가장자리가 빨간 원 그림을 넣는다. `LanternAssets`에는 이 그림이 없으므로, 그림판 같은 도구로 투명 배경 PNG를 만들어 `_Lantern/Textures/T_TelegraphCircle.png`로 넣고 Texture Import 설정의 **Alpha Is Transparency**를 켠다.
 3. 골렘의 자식으로 **+ > Rendering > URP Decal Projector**를 만들고 이름을 `Telegraph`로 짓는다. **Material**에 `M_Telegraph`를 넣는다.
-4. `Telegraph`의 Rotation을 (90, 0, 0)으로 두어 아래를 비추게 한다. **Projection Depth**를 4로 둔다.
+4. `Telegraph`의 Rotation을 (90, 0, 0)으로 두어 아래를 비추게 한다. **Projection Depth**를 4로 둔다. **Pivot**의 Z가 2로 함께 바뀌어, 상자가 `Telegraph`의 자리에서 아래로 4미터까지 뻗는다.
 5. `Telegraph` 오브젝트를 끈다. 공격할 때만 켠다.
 
-![바닥 예고: 1 Renderer 에셋의 Decal Renderer Feature, 2 Decal Projector의 Material과 Width, Height, Projection Depth, 3 골렘 앞 울퉁불퉁한 바닥을 따라 그려진 빨간 원](./img/21-decal-telegraph.png)
+![바닥 예고: 1 Renderer 에셋의 Decal Renderer Feature, 2 Decal Projector의 Material과 Width, Height, Projection Depth, 3 골렘 앞 바닥에 그려진 빨간 원](./img/21-decal-telegraph.png)
 
 Decal Projector의 **Width**와 **Height**가 바닥에 그려질 크기입니다. 코드에서 예고 원의 크기를 공격 범위에 맞춰 바꿉니다.
 
@@ -88,8 +88,8 @@ namespace Lantern.Enemies
     {
         public GolemPattern[] Patterns =
         {
-            new GolemPattern { Name = "Slam", Trigger = "Slam", Duration = 2f, MinRange = 0f, MaxRange = 4f, Phase = 1 },
-            new GolemPattern { Name = "Throw", Trigger = "Throw", Duration = 2.2f, MinRange = 6f, MaxRange = 25f, Phase = 1 },
+            new GolemPattern { Name = "Slam", Trigger = "Slam", Duration = 3f, MinRange = 0f, MaxRange = 4f, Phase = 1 },
+            new GolemPattern { Name = "Throw", Trigger = "Throw", Duration = 2.5f, MinRange = 6f, MaxRange = 25f, Phase = 1 },
             new GolemPattern { Name = "Shockwave", Trigger = "Shockwave", Duration = 2.5f, MinRange = 0f, MaxRange = 12f, Phase = 2 },
         };
         [Tooltip("패턴 사이에 쉬는 시간")]
@@ -119,7 +119,7 @@ namespace Lantern.Enemies
 }
 ```
 
-`Shockwave`는 21-6에서 만듭니다. `GolemData` 에셋을 만들고 Player Layer에 `Player`를 고릅니다.
+`Shockwave`는 21-6에서, 골렘의 상태는 21-7에서 만듭니다. 그때까지는 Console에 컴파일 오류가 남아 있고, 오류가 있는 동안에는 새 스크립트를 오브젝트에 붙일 수 없으며 **Create > Lantern > Golem Data** 메뉴도 나타나지 않습니다. 스크립트를 먼저 모두 만들고, 21-7에서 오류가 사라진 것을 확인한 뒤 에셋과 프리팹을 만듭니다.
 
 ### 21-5 골렘의 몸
 
@@ -376,6 +376,7 @@ namespace Lantern.Enemies
         Transform target;
         IDamageable targetDamageable;
         float startTime;
+        float previousRadius;
         bool hasHit;
 
         public void Launch(int damage, GameObject owner, Transform target)
@@ -391,6 +392,8 @@ namespace Lantern.Enemies
         void Update()
         {
             float radius = Mathf.Lerp(0f, maxRadius, (Time.time - startTime) / duration);
+            float lastRadius = previousRadius;
+            previousRadius = radius;
             ringVisual.localScale = new Vector3(radius * 2f, 1f, radius * 2f);
 
             if (hasHit || targetDamageable == null)
@@ -400,7 +403,8 @@ namespace Lantern.Enemies
             float feetHeight = toTarget.y;
             toTarget.y = 0f;
 
-            bool onRing = Mathf.Abs(toTarget.magnitude - radius) <= bandWidth * 0.5f;
+            float distance = toTarget.magnitude;
+            bool onRing = distance >= lastRadius - bandWidth * 0.5f && distance <= radius + bandWidth * 0.5f;
             bool onGround = feetHeight < jumpClearHeight;
             if (onRing && onGround)
             {
@@ -415,12 +419,12 @@ namespace Lantern.Enemies
 #### 코드 해석
 
 - `radius`: 시간이 흐를수록 0에서 12미터까지 커집니다. Chapter 18의 `Mathf.Lerp`입니다. 그림(`ringVisual`)도 같은 반지름으로 키웁니다. 고리 모델은 지름 1미터로 만들어져 있어서 지름만큼 곱합니다.
-- `onRing`: 플레이어까지의 바닥 거리와 지금 반지름의 차이가 고리 두께의 절반 안이면 고리 위에 있는 것입니다.
+- `onRing`: 플레이어까지의 바닥 거리가 지난 프레임의 고리 안쪽 끝과 지금 고리의 바깥쪽 끝 사이면 고리가 플레이어를 지나고 있는 것입니다. 지금 반지름만 보면 게임이 잠깐 끊겨 한 프레임이 0.1초를 넘을 때 고리가 플레이어를 건너뛰어 맞지 않습니다.
 - `onGround`: 플레이어 발(`Player`의 위치)이 충격파가 시작된 높이보다 0.4미터 넘게 떠 있지 않으면 땅에 있는 것으로 봅니다. 점프해서 그보다 높이 떠 있으면 고리가 발밑으로 지나갑니다.
 - `hasHit`: 고리는 두께가 있어서 여러 프레임 동안 플레이어 발밑에 걸쳐 있습니다. 한 번 맞히면 `true`로 바꿔 같은 충격파에 두 번 맞지 않게 합니다.
 - `GetComponent<IDamageable>()`: 인터페이스로도 컴포넌트를 찾을 수 있습니다. 플레이어의 `Health`가 찾아집니다.
 
-빈 오브젝트 `Shockwave`를 만들어 이 스크립트를 붙이고, 자식에 고리 모양 모델을 넣어 **Ring Visual**에 연결합니다. `LanternAssets`에는 고리 모델이 없으므로 Blender 같은 도구로 지름 1미터(반지름 0.5미터)의 납작한 도넛(Torus)을 만들어 FBX로 가져오거나, [Lantern 완성본 저장소](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyLantern)의 `Assets/_Lantern/Models/Ring.asset`을 씁니다. 고리 머티리얼은 Emission을 켠 주황색으로 둡니다. 프리팹으로 저장해 `GolemData`의 Shockwave Prefab에 넣습니다. Rock Prefab에는 Chapter 20의 화살처럼 `Fireball`을 복제해 바위 모델(`Quaternius_StylizedNatureMegaKit`의 `Rock_Medium_3`)로 바꾸고 `EnemyAttack` 레이어로 둔 것을 넣습니다.
+프리팹은 21-7의 스크립트까지 만든 뒤에 만듭니다. 빈 오브젝트 `Shockwave`를 만들어 이 스크립트를 붙이고, 자식에 고리 모양 모델을 넣어 **Ring Visual**에 연결합니다. `LanternAssets`에는 고리 모델이 없으므로 Blender 같은 도구로 지름 1미터(반지름 0.5미터)의 납작한 도넛(Torus)을 만들어 FBX로 가져오거나, [Lantern 완성본 저장소](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyLantern)의 `Assets/_Lantern/Models/Ring.asset`을 씁니다. 고리 머티리얼은 Emission을 켠 주황색으로 둡니다. 프리팹으로 저장해 `GolemData`의 Shockwave Prefab에 넣습니다. Rock Prefab에 넣을 `GolemRock`도 Chapter 20의 화살처럼 `Fireball`을 복제해 만듭니다. 루트의 Scale을 1로 되돌리고 Mesh Filter, Mesh Renderer, 자식 Point Light를 지운 뒤, `Quaternius_StylizedNatureMegaKit`의 `Rock_Medium_3`을 자식으로 넣습니다. 바위는 화살보다 크므로 Sphere Collider의 Radius는 0.45로 둡니다. 모델은 돌리지 않고 Scale을 0.32, Position을 (-0.04, -0.27, -0.27)로 두어 콜라이더 가운데에 맞춥니다. 루트와 자식의 Layer는 `EnemyAttack`으로 둡니다.
 
 ### 21-7 골렘의 상태
 
@@ -484,6 +488,8 @@ namespace Lantern.Enemies
         public override void Tick()
         {
             Golem.Agent.SetDestination(Golem.Target.position);
+            if (Golem.DistanceToTarget() <= Golem.Agent.stoppingDistance)
+                Golem.FaceTarget(Golem.Agent.angularSpeed);
 
             if (Time.time < readyTime)
                 return;
@@ -550,8 +556,9 @@ namespace Lantern.Enemies
 #### 코드 해석
 
 - `Begin`: `Enter`는 매개변수를 받지 않으므로 어떤 패턴을 쓸지 미리 알려 줄 방법이 따로 필요합니다. 고르기 상태가 `Begin(index)`로 패턴을 넘긴 다음 `ChangeTo`로 상태를 바꾸면, `Enter`에서 그 패턴의 트리거를 틉니다.
+- `GolemChooseState.Tick`의 `FaceTarget`: NavMesh Agent는 걸어갈 때만 가는 쪽으로 몸을 돌립니다. 플레이어가 Stopping Distance 안에 있으면 멈춰 서서 돌지도 않습니다. 이 줄이 없으면 골렘 등 뒤에 붙어 선 플레이어를 두고 빈 앞쪽만 내려찍습니다.
 - 내려찍기는 예고 원이 뜬 뒤로 골렘이 **돌지 않습니다.** 예고가 보인 자리에 그대로 떨어져야 플레이어가 믿고 피할 수 있습니다. 예고와 다른 곳을 때리면 억울한 보스가 됩니다.
-- 바위 던지기는 던지기 전까지 천천히 플레이어 쪽으로 돕니다. 1초에 90도라서 옆으로 계속 달리면 조준이 늦게 따라옵니다.
+- 바위 던지기는 천천히 플레이어 쪽으로 몸을 돌립니다. 바위는 손을 떠나는 순간 플레이어가 있던 자리로 곧게 날아갑니다. 날아오는 동안 옆으로 달리거나 구르면 빗나갑니다.
 - 충격파는 골렘 발밑에 작은 원을 보여 "땅을 친다"는 신호만 줍니다. 피하는 방법은 고리를 보고 점프하는 것입니다.
 
 **페이즈 전환**은 포효하며 잠깐 무적이 되고, 빨라지고, 해골을 불러냅니다. **사망**은 Chapter 20의 적과 같습니다.
@@ -600,9 +607,11 @@ namespace Lantern.Enemies
 }
 ```
 
+여기까지 만들면 컴파일 오류가 사라집니다. `GolemData` 에셋을 만들어 Player Layer에 `Player`를 고르고, 21-6의 충격파와 바위 프리팹을 만들어 넣습니다.
+
 골렘은 맞아도 피격 상태로 가지 않습니다. 2D 과정 Chapter 25의 **슈퍼아머**처럼, 플레이어가 때려도 하던 공격을 멈추지 않습니다. 그래서 패턴 사이 쉬는 시간이 플레이어가 때릴 차례입니다.
 
-골렘도 Humanoid라서 Chapter 09의 리타기팅으로 모험가용 `Rig_Medium` 동작을 그대로 씁니다. `_Lantern/Animations`에 `GolemAnimator`를 만들어 `Visual`의 Animator Controller에 넣습니다.
+골렘도 Humanoid라서 Chapter 09의 리타기팅으로 모험가용 `Rig_Medium` 동작을 그대로 씁니다. `_Lantern/Animations`에 `GolemAnimator`를 만들어 `Visual`의 Animator Controller에 넣고 Apply Root Motion은 끕니다. 골렘을 옮기는 것은 NavMesh Agent입니다. `Death_A`는 Chapter 20에서 맞춘 설정을 그대로 쓰고, 새로 쓰는 공격과 포효 클립 네 개도 똑같이 Loop Time을 끄고 Root Transform 세 개의 Bake Into Pose를 켠 뒤 Based Upon을 `Original`로 바꿉니다.
 
 | 상태 | 클립 | 들어가는 조건 |
 |---|---|---|
@@ -613,16 +622,30 @@ namespace Lantern.Enemies
 | `Roar` | `Rig_Medium_CombatRanged.fbx`의 `Ranged_Magic_Raise` | Any State, `Roar` 트리거 |
 | `Die` | `Rig_Medium_General.fbx`의 `Death_A` | Any State, `Die` 트리거. 나가는 전이 없음 |
 
-파라미터는 `Speed`(Float)와 트리거 다섯 개(`Slam`, `Throw`, `Shockwave`, `Roar`, `Die`)입니다. `Speed`는 `GolemController`의 `Update`가 매 프레임 보내므로 빠뜨리면 Console에 경고가 계속 찍힙니다. 공격 트리거 이름은 `GolemData` 패턴의 Trigger와 같아야 합니다. Any State에서 나가는 전이는 Has Exit Time을 끄고, `Slam`, `Throw`, `Shockwave`, `Roar`에서 `Locomotion`으로 돌아가는 전이는 Has Exit Time을 켭니다. 이 클립들은 모험가 몸집에 맞춘 빠른 동작이므로, 각 상태의 **Speed**를 0.5쯤으로 낮춰 덩치에 어울리게 느리게 합니다.
+파라미터는 `Speed`(Float)와 트리거 다섯 개(`Slam`, `Throw`, `Shockwave`, `Roar`, `Die`)입니다. `Speed`는 `GolemController`의 `Update`가 매 프레임 보내므로 빠뜨리면 Console에 경고가 계속 찍힙니다. 공격 트리거 이름은 `GolemData` 패턴의 Trigger와 같아야 합니다. Any State에서 나가는 전이는 Has Exit Time을 끄고, `Slam`, `Throw`, `Shockwave`, `Roar`에서 `Locomotion`으로 돌아가는 전이는 Has Exit Time을 켭니다. 이 클립들은 모험가 몸집에 맞춘 빠른 동작이므로, 각 상태의 **Speed**를 0.5로 낮춰 덩치에 어울리게 느리게 합니다. `Roar`는 원래 길어서 0.8로 둡니다.
+
+Speed를 낮추면 동작이 그만큼 길어집니다. 1.6초쯤인 내려찍기 클립은 0.5에서 3.3초쯤이 됩니다. `GolemData`의 Duration이 동작보다 많이 짧으면 동작이 끝나기 전에 골렘이 미끄러지듯 걷기 시작하고, 이벤트가 오는 때보다 짧으면 공격 상태가 먼저 끝나 피해가 들어가지 않습니다. 내려찍기 3초, 던지기 2.5초, 충격파 2.5초, 포효의 Phase Change Duration 2.5초는 이 Speed에 맞춘 값입니다.
 
 각 동작의 주먹이 땅에 닿는 프레임에 `Slam`, `Shockwave` 이벤트를, 바위가 손을 떠나는 프레임에 `Throw` 이벤트를 답니다. 예비 동작이 충분히 길어야 예고를 보고 피할 수 있습니다. 내려찍기는 이벤트까지 1초 이상이 좋습니다.
 
 ### 21-8 보스방
 
-1. 사원 안쪽에 넓은 방을 만들고 골렘을 가운데에 둔다. `slamPoint`는 골렘 앞 2.5미터 땅 위, `throwPoint`는 오른손 위에 둔다.
-2. 방 입구 바로 안쪽, 문에서 3미터쯤 들어온 자리에 Box Collider 트리거 `BossArena`를 두고, 입구를 막을 벽 `ArenaGate`를 만들어 꺼 둔다.
-3. 방 구석에 해골 전사 둘을 놓고 꺼 둔다. 골렘의 Phase 2 Summons에 넣는다.
-4. `BossArena`에 아래 스크립트를 붙인다.
+1. Chapter 13에서 벽을 두른 사원 안을 보스방으로 쓴다. 골렘을 (0, 0, 21)쯤에 두고, 싸울 자리를 막는 물체가 있으면 벽 쪽으로 옮긴다. 물체를 옮겼으면 `NavMesh`의 NavMesh Surface 두 개를 모두 다시 **Bake** 한다.
+2. 골렘 루트의 자식으로 빈 오브젝트 `SlamPoint`를 만들어 Position을 (0, 0, 2.5)로 둔다. 오른손 뼈 `handslot.r`의 자식으로 빈 오브젝트 `ThrowPoint`를 만든다. 골렘의 자식이어야 골렘이 걷고 도는 대로 따라간다.
+3. 방 입구 바로 안쪽, 문에서 3미터쯤 들어온 자리에 Box Collider 트리거 `BossArena`를 두고, 입구를 막을 벽 `ArenaGate`를 만들어 꺼 둔다.
+4. 방 구석에 `SkeletonWarrior` 프리팹 둘을 놓고 꺼 둔다. Waypoints는 Chapter 20에서 프리팹으로 저장할 때처럼 비워 둔다. 나타난 자리에 서 있다가 플레이어를 보면 쫓아온다.
+5. 골렘 루트에 `Health`와 `GolemController`를, `Visual`에 `EnemyAnimationEvents`를 붙이고 칸을 채운다.
+
+   | 칸 | 넣을 것 |
+   |---|---|
+   | `Health`의 Max Health | 300 |
+   | Data | `GolemData` |
+   | Animator, Animation Events | `Visual` |
+   | Slam Point, Throw Point | `SlamPoint`, `ThrowPoint` |
+   | Telegraph | `Telegraph` |
+   | Phase 2 Summons | 꺼 둔 해골 전사 둘 |
+
+6. `BossArena`에 아래 스크립트를 붙이고 Golem에 골렘, Gate에 `ArenaGate`를 넣는다.
 
 ```csharp
 using Lantern.Combat;
@@ -665,7 +688,19 @@ namespace Lantern.Enemies
 
 `golem.Health`는 골렘의 `Awake`에서 채워집니다. 구독을 `OnEnable`에 두면 `BossArena`의 `OnEnable`이 골렘의 `Awake`보다 먼저 불릴 때 `golem.Health`가 비어 있어 오류가 납니다. Hierarchy에서 `StoneGolem`을 `BossArena`보다 위에 두는 것만으로는 순서가 보장되지 않습니다. 그래서 모든 `Awake`가 끝난 뒤에 불리는 `Start`에서 구독합니다. Chapter 12-6에서 본 것과 같은 문제입니다.
 
-**보스 체력바**는 2D 과정 Chapter 28의 Image Filled 체력바를 `HUD` 아래 화면 위쪽 가운데에 넓게 만들고, Chapter 29의 TextMeshPro로 "사원의 수호자"라는 이름을 붙입니다. 이 묶음을 `BossHud`로 두고 꺼 둔 뒤 `BossArena`의 Boss Hud 칸에 넣습니다. 체력바는 골렘 `Health`의 `Changed` 이벤트를 구독해 채움 비율을 바꿉니다.
+**보스 체력바**는 2D 과정 Chapter 28의 Image Filled 체력바와 Chapter 29의 한글 글자로 만듭니다. 먼저 2D 프로젝트에서 세 가지를 가져옵니다.
+
+1. `Scripts/UI/HealthBar.cs`를 이 프로젝트의 `Scripts/UI`로 복사하고, 코드 안의 `Bastion`을 모두 `Lantern`으로 바꾼다. `Health`의 이름과 이벤트가 같아서 나머지는 그대로 쓴다.
+2. `Art/WhiteSquare.png`를 `_Lantern/Textures`로 복사하고, Inspector에서 **Texture Type**을 `Sprite (2D and UI)`, **Sprite Mode**를 `Single`로 바꾼 뒤 **Apply**를 누른다.
+3. 한글 폰트 에셋 `Galmuri11 Pixel`은 2D 프로젝트의 Project 창에서 오른쪽 클릭하고 **Export Package**를 골라, **Include dependencies**를 켠 채 내보낸 뒤 이 프로젝트로 가져온다. 탐색기로 `.asset` 파일만 복사하면 글꼴 파일과 연결이 끊겨 한글이 네모(□)로 보인다.
+
+가져온 것으로 체력바를 만듭니다.
+
+1. `HUD` 아래 화면 위쪽 가운데에 빈 오브젝트 `BossHud`를 만든다.
+2. `BossHud` 아래에 **UI (Canvas) > Text - TextMeshPro**로 "사원의 수호자"를 쓰고 Font Asset에 `Galmuri11 Pixel`을 넣는다. **Import TMP Essentials** 창이 뜨면 누른다.
+3. 그 아래에 넓은 빈 오브젝트 `Bar`를 만들고, 자식으로 Image `Back`, `Trail`, `Fill`을 이 순서로 겹쳐 둔다. Source Image는 모두 `WhiteSquare`이고, `Trail`과 `Fill`의 Image Type은 `Filled`, Fill Method는 `Horizontal`, Fill Origin은 `Left`로 둔다. Source Image가 비어 있으면 Image Type 칸이 나오지 않는다.
+4. `Bar`에 `HealthBar`를 붙이고 Target에 골렘의 `Health`, Fill과 Trail에 같은 이름의 Image를 넣는다. `HealthBar`가 `Health`의 `Changed` 이벤트를 구독해 채움 비율을 바꾼다.
+5. `BossHud`를 꺼 두고 `BossArena`의 Boss Hud 칸에 넣는다.
 
 ![보스전: 1 바닥에 그려진 내려찍기 예고 원, 2 퍼져 나가는 충격파 고리를 점프로 넘는 모험가, 3 화면 위쪽의 보스 이름과 체력바, 4 닫힌 보스방 문](./img/21-boss-fight.png)
 
@@ -673,11 +708,11 @@ namespace Lantern.Enemies
 
 1. `Large` 에이전트 종류를 만들고 NavMesh Surface를 하나 더 붙여 굽는다.
 2. Decal Renderer Feature를 켜고 `M_Telegraph`와 `Telegraph` 데칼을 만든다.
-3. `GolemData`, `GolemController`, `Shockwave`, `GolemState` 부모와 골렘 상태 다섯 개를 만든다.
-4. 바위와 충격파 프리팹을 만들어 데이터에 넣는다.
-5. `GolemAnimator`를 만들고 동작마다 이벤트를 단다. `Visual`에 `EnemyAnimationEvents`를 붙인다.
-6. 골렘에 `Health`(Max 300)를 붙이고 칸을 모두 채운다.
-7. 보스방, `BossArena`, 문, 보스 체력바, 페이즈 2 해골을 둔다.
+3. `GolemData`, `GolemController`, `Shockwave`, `GolemState` 부모와 골렘 상태 다섯 개의 스크립트를 만들고, 컴파일 오류가 없는지 확인한다.
+4. `GolemData` 에셋을 만들고, 바위와 충격파 프리팹을 만들어 넣는다.
+5. `GolemAnimator`를 만들고 동작마다 이벤트를 단다.
+6. 사원 안에 골렘, `SlamPoint`, `ThrowPoint`, 문, 페이즈 2 해골을 두고 21-8의 표대로 골렘의 칸을 채운다.
+7. 2D 프로젝트에서 `HealthBar.cs`, `WhiteSquare`, 한글 폰트를 가져와 보스 체력바를 만들고, `BossArena`의 칸을 채운다.
 8. 실행해 보스방에 들어가 문이 닫히는지, 가까이서는 내려찍기, 멀리서는 바위 던지기가 나오는지, 체력이 절반 아래가 되면 포효하고 해골이 나타나며 충격파가 섞이는지 확인한다.
 9. 내려찍기 예고 원 밖으로 구르면 피해가 없는지, 충격파를 점프로 넘으면 피해가 없는지 확인한다.
 
@@ -709,7 +744,7 @@ Jump Clear Height를 낮추면 조금만 떠도 피합니다. Band Width를 줄�
 
 <details><summary>정답</summary>
 
-데이터에는 `Phase3HealthRatio` 같은 수치와 `Phase = 3`인 패턴을 더합니다. `GolemController.OnHealthChanged`에 `Phase == 2`이고 체력이 그 비율 아래면 3으로 올리는 갈래를 더합니다.
+데이터에는 `Phase3HealthRatio` 같은 수치와 `Phase = 3`인 패턴을 더합니다. `GolemController.OnHealthChanged`에 `Phase == 2`이고 체력이 그 비율 아래면 3으로 올리는 갈래를 더합니다. 이때도 `PhaseChangeState`로 바꿔 포효하게 하려면, 그 상태에서 속도를 올리고 해골을 부르는 두 줄은 `Golem.Phase == 2`일 때만 실행하게 합니다. 쓰러져 삭제된 해골을 다시 켜려 하면 오류가 나고, 속도도 한 번 더 곱해지기 때문입니다.
 
 </details>
 

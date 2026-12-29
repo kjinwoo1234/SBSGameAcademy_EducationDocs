@@ -110,7 +110,7 @@ namespace Lantern.Player
 
 캐릭터는 걸어가는 쪽을 바라봐야 합니다. Chapter 04-5의 `LookRotation`과 `RotateTowards`를 그대로 씁니다. 이번에는 목표 위치가 아니라 **이동 방향**을 바라봅니다.
 
-`PlayerController`에 아래를 더합니다.
+`PlayerController`에 `turnSpeed` 필드와 `Face` 함수를 더하고, `Update`는 아래 코드로 바꿉니다.
 
 ```csharp
 [SerializeField] float turnSpeed = 720f;

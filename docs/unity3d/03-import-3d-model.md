@@ -11,7 +11,7 @@
 
 ### 03-1 에셋 묶음 받기
 
-캐릭터나 나무 같은 복잡한 모양은 기본 도형으로 만들 수 없습니다. 이런 모양은 Blender 같은 3D 모델링 프로그램에서 만들어 파일로 내보내고, Unity가 그 파일을 가져옵니다. 이 과정에서는 [Lantern 에셋 묶음](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyLantern/archive/refs/tags/assets.zip)에 든 `LanternAssets` 폴더를 씁니다. 링크를 누르면 압축 파일(약 130MB)이 내려옵니다. 여러 제작자가 무료로 공개한 에셋 팩을 모은 것으로, 모두 **CC0**라서 출처 표기 없이 고치고 나눠 줄 수 있습니다. 2D 과정 Chapter 05에서 본 라이선스 표의 첫 줄입니다.
+캐릭터나 나무 같은 복잡한 모양은 기본 도형으로 만들 수 없습니다. 이런 모양은 Blender 같은 3D 모델링 프로그램에서 만들어 파일로 내보내고, Unity가 그 파일을 가져옵니다. 이 과정에서는 [Lantern 에셋 묶음](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyLantern/archive/refs/tags/assets.zip)에 든 `LanternAssets` 폴더를 씁니다. 링크를 누르면 압축 파일(약 150MB)이 내려옵니다. 여러 제작자가 무료로 공개한 에셋 팩에 이 과정을 위해 만든 소리를 더한 것입니다. KayKit, Quaternius, ambientCG, Kenney의 팩은 모두 **CC0**라서 출처 표기 없이 고치고 나눠 줄 수 있습니다. 2D 과정 Chapter 05에서 본 라이선스 표의 첫 줄입니다.
 
 | 폴더 | 만든 곳 | 들어 있는 것 |
 |---|---|---|
@@ -22,6 +22,8 @@
 | `Quaternius_StylizedNatureMegaKit` | Quaternius | 나무, 풀, 꽃, 바위 |
 | `ambientCG` | ambientCG | 바닥과 지형용 그림(풀, 흙, 바위, 이끼) |
 | `Kenney_ImpactSounds`, `Kenney_RPGAudio` | Kenney | 발소리, 타격음, 무기 소리 |
+| `Ambience` | 이 과정 | 숲과 불꽃 환경음 |
+| `Music` | 이 과정 | 타이틀, 스테이지, 보스전 배경 음악 |
 
 1. [Lantern 에셋 묶음](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyLantern/archive/refs/tags/assets.zip)을 내려받아 압축을 풀고, 그 안의 `LanternAssets` 폴더를 Project 창의 `Assets/ThirdParty` 위로 끌어다 놓는다.
 2. 임포트가 끝나면 `ThirdParty/LanternAssets/Quaternius_StylizedNatureMegaKit/FBX (Unity)` 폴더를 열어 본다.
@@ -52,11 +54,19 @@
 
 | 팩 | Scale Factor | 맞춘 크기 |
 |---|---|---|
-| `KayKit_Dungeon` | 0.5 | 술통 약 1미터, 기둥 약 2미터 |
-| `KayKit_Adventurers`, `KayKit_Skeletons` | 0.7 | 사람 키 약 1.8미터 |
+| `KayKit_Dungeon` | 0.5 | 술통 약 1미터, 기둥 약 2미터, 벽 한 장 너비 2미터 |
+| `KayKit_Adventurers`, `KayKit_Skeletons`의 캐릭터 | 0.7 | 사람 키 약 1.8미터 |
+| `KayKit_Adventurers`, `KayKit_Skeletons`의 칼, 활 같은 무기 | 1 | 그대로 |
 | `Quaternius_StylizedNatureMegaKit` | 1 | 그대로 |
 
-![barrel_large.fbx의 Model 탭: 1 Scale Factor 칸, 2 Convert Units 체크와 옆의 단위 설명, 오른쪽 Scene 뷰에 HeightRef 캡슐과 나란히 선 술통](./img/03-scale-factor.png)
+Scale Factor는 모델 파일마다 따로 저장됩니다. 술통을 0.5로 바꿔도 같은 팩의 기둥과 벽은 1 그대로입니다. 여러 모델을 함께 고르면 한 번에 바꿀 수 있으므로, 뒤에서 쓸 모델까지 지금 맞춰 둡니다.
+
+1. `KayKit_Dungeon`의 `fbx(unity)` 폴더를 열고 파일 하나를 누른 뒤 `Ctrl` + `A`로 모두 고른다. 그림 파일 `dungeon_texture`는 `Ctrl`을 누른 채 눌러 뺀다. 모델이 아닌 파일이 섞이면 Model 탭이 나오지 않는다.
+2. **Model** 탭의 **Scale Factor**에 0.5를 넣고 **Apply**를 누른다. 모델이 200개가 넘어 다시 읽는 데 시간이 걸린다.
+3. `KayKit_Adventurers`의 `Characters/fbx` 폴더에서 `Ctrl`을 누른 채 캐릭터 모델 여섯 개를 골라 Scale Factor를 0.7로 바꾸고 **Apply**를 누른다.
+4. `KayKit_Skeletons`의 `characters/fbx` 폴더에 있는 해골 모델 네 개도 0.7로 바꾼다.
+
+![barrel_large.fbx의 Model 탭: 1 Scale Factor 칸, 2 Convert Units 체크와 옆의 단위 설명, 왼쪽 Scene 뷰에 HeightRef 캡슐과 나란히 선 술통](./img/03-scale-factor.png)
 
 ### 03-3 피벗과 앞 방향
 
@@ -70,8 +80,8 @@
 
 이럴 때 모델을 직접 고치지 않고 **부모 오브젝트를 하나 더 두는** 방법을 씁니다. 2D 과정에서 `Player` 아래 `Visual` 자식을 두고 그림 위치만 맞췄던 것과 같습니다.
 
-1. 빈 오브젝트(**+ > Create Empty**)를 만들어 이름을 `Adventurer`로 짓고 Position을 (0, 0, 0)에 둔다.
-2. 씬에 놓은 모델을 그 자식으로 넣고 이름을 `Visual`로 바꾼다.
+1. 빈 오브젝트(**+ > Create Empty**)를 만들어 이름을 `Adventurer`로 짓고 Position을 (1.5, 0, -3.5)에 둔다. (0, 0, 0)에는 Chapter 01에서 만든 Cube가 있어 몸이 겹친다.
+2. 씬에 놓은 모델을 그 자식으로 넣고 이름을 `Visual`로 바꾼 뒤, Position과 Rotation을 모두 (0, 0, 0)으로 둔다. 자식의 Position은 부모에서 떨어진 거리라서, 0이 아니면 모델이 부모와 다른 곳에 선다.
 3. 피벗이 배꼽이면 `Visual`의 Position y를 올려 발이 부모의 위치에 오게 한다. 얼굴이 뒤를 보면 `Visual`의 Rotation y를 180으로 둔다.
 
 이제 부모 `Adventurer`의 위치는 늘 발밑이고 파랑 화살표는 늘 얼굴 쪽입니다. 스크립트와 콜라이더는 부모에 붙이고, `Visual`은 그림 맞추기만 맡습니다.
@@ -102,9 +112,9 @@
 
 1. 분홍색 물체의 머티리얼을 선택해 **Shader** 칸을 본다. `Standard`처럼 URP가 아닌 이름이면 이 경우다.
 2. 머티리얼이 몇 개 안 되면 Shader를 `Universal Render Pipeline/Lit`으로 바꾸고 Base Map에 원래 그림을 다시 넣는다.
-3. 많으면 **Window > Rendering > Render Pipeline Converter**를 연다. **Source Pipeline**을 `Built-in`, **Target Pipeline**을 `Universal Render Pipeline`으로 고르고, 아래 목록의 **Material Shader Converter**에 체크한 뒤 **Scan**을 눌러 바꿀 머티리얼을 찾고 **Convert Assets**를 누른다.
+3. 많으면 **Window > Rendering > Render Pipeline Converter**를 연다. **Source Pipeline**을 `Built-in`, **Target Pipeline**을 `Universal Render Pipeline (Universal Renderer)`로 고르고, 아래 목록의 **Material Shader Converter**에 체크한 뒤 **Scan**을 눌러 바꿀 머티리얼을 찾고 **Convert Assets**를 누른다.
 
-`LanternAssets`는 처음부터 URP로 만들었으므로 분홍색이 나오지 않습니다. 앞으로 직접 에셋을 고를 때를 위해 알아 두세요.
+`LanternAssets`의 모델에서는 분홍색이 나오지 않습니다. 묶음에 `.mat` 파일이 없고, FBX 안의 머티리얼은 Unity가 파일을 가져올 때 지금 그리기 방식인 URP에 맞춰 만들기 때문입니다. 분홍색은 예전 방식으로 만든 `.mat` 파일이 함께 든 에셋에서 주로 나옵니다. 앞으로 직접 에셋을 고를 때를 위해 알아 두세요.
 
 ![분홍색으로 보이는 상자와 그 머티리얼의 Inspector: 1 Shader 칸의 Standard, 2 Render Pipeline Converter 창의 Material Shader Converter 체크](./img/03-pink-material.png)
 
@@ -112,14 +122,14 @@
 
 1. `LanternAssets`를 `ThirdParty`에 넣는다.
 2. `Sandbox` 씬에 `KayKit_Dungeon`의 기둥(`pillar`), 술통(`barrel_large`)과 `Quaternius_StylizedNatureMegaKit`의 바위(`Rock_Medium_1`, `Rock_Medium_2`)를 끌어다 놓는다.
-3. `HeightRef` 옆에 하나씩 두고 03-2의 표대로 모델의 Scale Factor를 맞춘다.
+3. 03-2의 표대로 팩마다 모델의 Scale Factor를 맞추고, 놓은 모델을 `HeightRef` 옆에 하나씩 두어 높이를 확인한다.
 4. 등불 기둥을 만든다. 빈 오브젝트 `Lantern_Post`를 만들고, 자식으로 가는 기둥 `column`을 넣어 Scale을 (2, 2, 2)쯤으로 키워 높이를 약 1.4미터로 맞춘다. 그 위에 손 횃불 `torch_lit`을 올려 전체 높이가 약 2미터가 되게 한다. `Lantern_Post`를 `_Lantern/Prefabs`로 끌어다 프리팹으로 만든다. Chapter 14에서 이 프리팹을 길가에 여러 개 놓는다.
-5. `Knight.fbx`로 03-3의 `Adventurer` 부모와 `Visual` 자식 구조를 만들고, Local 모드에서 파랑 화살표가 얼굴 쪽인지 확인한다.
-6. `Knight.fbx`의 머티리얼을 `_Lantern/Materials/Characters`로 꺼내고, 옷 머티리얼의 Base Map 색을 조금 바꿔 본다.
+5. `Knight.fbx`로 03-3의 `Adventurer` 부모와 `Visual` 자식 구조를 만들고, `Visual`의 Position이 (0, 0, 0)인지 본다. Local 모드에서 파랑 화살표가 얼굴 쪽인지 확인한다.
+6. `Knight.fbx`의 머티리얼을 `_Lantern/Materials/Characters`로 꺼내고, 꺼낸 `knight` 머티리얼의 Base Map 색을 조금 바꿔 본다. 기사는 온몸이 머티리얼 하나를 함께 쓰므로 전체 색이 바뀐다. 확인했으면 흰색으로 되돌린다.
 7. 바위 여러 개를 `Ctrl` + `D`로 복제하고 Rotation y와 Scale을 조금씩 바꿔 같은 바위처럼 보이지 않게 흩어 놓는다.
 8. 씬을 저장한다.
 
-![꾸민 사원 앞마당: 1 기둥 두 개, 2 흩어 놓은 바위, 3 술통과 등불, 4 가운데 서 있는 모험가](./img/03-courtyard.png)
+![꾸민 사원 앞마당: 1 기둥 두 개, 2 흩어 놓은 바위, 3 술통, 4 가운데 서 있는 모험가. 오른쪽 기둥 옆에 선 것이 등불 기둥](./img/03-courtyard.png)
 
 ## 연습문제
 

@@ -19,7 +19,7 @@
 | Rotation y | 위로 꽂은 축 | 고개를 좌우로 돌린다 | 캐릭터가 걸어갈 방향을 본다 |
 | Rotation z | 앞으로 꽂은 축 | 고개를 옆으로 갸웃한다 | 비행기가 기운다 |
 
-땅 위를 걷는 캐릭터는 거의 **Rotation y만** 바꿉니다. x나 z가 바뀌면 캐릭터가 앞으로 고꾸라지거나 옆으로 눕습니다. Rotate 도구(`E`)를 켜면 축마다 색이 같은 원이 나타나고, 초록 원을 끌면 Rotation y만 바뀝니다.
+땅 위를 걷는 캐릭터는 거의 **Rotation y만** 바꿉니다. x나 z가 바뀌면 캐릭터가 앞으로 고꾸라지거나 옆으로 눕습니다. Hierarchy에서 `Adventurer`를 고르고 Rotate 도구(`E`)를 켜면 축마다 색이 같은 원이 나타나고, 초록 원을 끌면 Rotation y만 바뀝니다.
 
 ![Rotate 도구가 켜진 모험가: 1 빨강 원(x축), 2 초록 원(y축), 3 파랑 원(z축), 4 초록 원을 끌어 Rotation y만 바뀐 Inspector](./img/04-rotate-gizmo.png)
 
@@ -71,7 +71,7 @@ transform.Rotate(0f, degreesPerSecond * Time.deltaTime, 0f, Space.World);
 | 형태 | 꼬챙이 축 | 기운 상자는 |
 |---|---|---|
 | `Rotate(…)` 또는 `Rotate(…, Space.Self)` | 오브젝트 자신의 축 | 자기 몸통을 축으로 돈다 |
-| `Rotate(…, Space.World)` | 월드의 x, y, z축 | 기운 채로 바닥과 수직인 축을 따라 돈다 |
+| `Rotate(…, Space.World)` | 월드의 x, y, z축 | 기운 채로 바닥과 수직인 축을 중심으로 돈다 |
 
 Chapter 03의 툴바 **Global / Local** 버튼이 바로 이 차이를 보여 줍니다. Local로 두면 기즈모가 오브젝트를 따라 기울고, Global로 두면 늘 월드 축을 가리킵니다.
 
@@ -119,7 +119,7 @@ public class Wanderer : MonoBehaviour
 
 2D 과정에서 마법사가 화염구를 기사 쪽으로 겨눌 때 쓴 것과 같은 뺄셈입니다. 이번에는 결과가 `Vector3`입니다.
 
-Cylinder 하나를 만들어 이름을 `Turret`으로 짓습니다. Cylinder는 위아래 축을 중심으로 둥근 모양이라 혼자서는 돌아도 눈에 보이지 않습니다. 그래서 Cube 하나를 `Turret`의 자식으로 넣어 앞(+z)으로 튀어나온 포신을 만듭니다. 포신은 Position (0, 0.5, 0.6), Scale (0.2, 0.2, 1)입니다. 그다음 `Turret`에 아래 `LookAtTarget`을 붙입니다. **Target** 칸에는 Chapter 03의 `Adventurer`를 끌어다 놓습니다.
+앞에서 쓴 Cube는 `Wanderer`의 체크를 꺼서 멈춰 둡니다. 켜 두면 돌아다니다가 포탑과 겹칩니다. Cylinder 하나를 만들어 이름을 `Turret`으로 짓고, `Adventurer`와 겹치지 않게 Position을 (3.6, 1, -2)에 둡니다. 높이가 2미터라 Position y가 1이어야 바닥 위에 섭니다. Cylinder는 위아래 축을 중심으로 둥근 모양이라 혼자서는 돌아도 눈에 보이지 않습니다. 그래서 Cube 하나를 `Turret`의 자식으로 넣어 앞(+z)으로 튀어나온 포신을 만듭니다. 포신은 Position (0, 0.5, 0.6), Scale (0.2, 0.2, 1)입니다. 그다음 `Turret`에 아래 `LookAtTarget`을 붙입니다. **Target** 칸에는 Chapter 03의 `Adventurer`를 끌어다 놓습니다.
 
 ```csharp
 using UnityEngine;
@@ -150,7 +150,7 @@ public class LookAtTarget : MonoBehaviour
 - `Quaternion.LookRotation(방향)`: 그 방향을 앞(+z)으로 삼는 회전을 만듭니다.
 - `Quaternion.RotateTowards(지금, 목표, 최대각)`: 지금 회전에서 목표 회전 쪽으로 최대 `최대각`도까지만 돌린 회전을 돌려줍니다. 매 프레임 부르면 1초에 180도씩 천천히 돌아갑니다. 한 번에 휙 돌리고 싶으면 `transform.rotation = look;`만 쓰면 됩니다.
 
-실행한 뒤 Scene 뷰에서 `Adventurer`를 이리저리 끌어 보면 포탑이 늦게 따라 돌아봅니다.
+실행한 뒤 Hierarchy에서 `Adventurer`를 고르고 Scene 뷰에서 Move 도구(`W`)로 이리저리 끌어 보면 포탑이 늦게 따라 돌아봅니다. 자식인 `Visual`을 골라 끌면 `Adventurer`의 위치는 그대로라 포탑이 돌지 않습니다.
 
 | 함수 | 돌아가는 방식 | 이럴 때 |
 |---|---|---|
@@ -167,9 +167,9 @@ transform.rotation = Quaternion.Slerp(transform.rotation, look, 5f * Time.deltaT
 
 1. `Sandbox` 씬에 Cube를 두고 `Spinner`를 붙여 돌린다. Rotation z를 30으로 기울여 `Space.Self`와 `Space.World`를 번갈아 실행해 본다.
 2. Cube의 Rotation z를 0으로 되돌리고 `Spinner`를 떼고 `Wanderer`를 붙여 원을 그리며 걷게 한다. `transform.forward`와 `Vector3.forward`를 바꿔 차이를 본다.
-3. Cylinder로 `Turret`을 만들고 Cube 하나를 자식으로 넣어 앞(+z)으로 튀어나온 포신을 만든다. 포신 Position (0, 0.5, 0.6), Scale (0.2, 0.2, 1).
+3. Cube의 `Wanderer`를 끄고, Cylinder로 `Turret`을 만들어 Position (3.6, 1, -2)에 두고 Cube 하나를 자식으로 넣어 앞(+z)으로 튀어나온 포신을 만든다. 포신 Position (0, 0.5, 0.6), Scale (0.2, 0.2, 1).
 4. `Turret`에 `LookAtTarget`을 붙이고 Target에 `Adventurer`를 넣는다.
-5. 실행 중 `Adventurer`를 Scene 뷰에서 끌어 포탑이 포신을 돌려 따라오는지 확인한다.
+5. 실행 중 Hierarchy에서 `Adventurer`를 고르고 Scene 뷰에서 끌어 포탑이 포신을 돌려 따라오는지 확인한다.
 6. `toTarget.y = 0f;` 줄을 잠시 지우고 `Adventurer`를 높이 들어 올려 포탑이 젖혀지는지 본 뒤 되돌린다.
 
 "방향 = 목표 - 나", "바닥 평면으로 누르기", "`RotateTowards`로 천천히 돌기"는 플레이어 회전(Chapter 07), 적 AI(Chapter 20), 보스(Chapter 21)에서 다시 씁니다.

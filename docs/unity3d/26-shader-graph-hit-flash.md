@@ -1,6 +1,6 @@
 # Chapter 26 Shader Graph와 피격 플래시
 
-> 이 장은 Chapter 15를 마친 뒤 언제 해도 됩니다. Chapter 15의 Bloom과 Emission, Chapter 25의 Frame Debugger를 씁니다. 마지막 소절 26-11은 Chapter 17까지 마친 뒤에 합니다.
+> 이 장은 Chapter 15와 Chapter 25를 마친 뒤 언제 해도 됩니다. Chapter 15의 Bloom과 Emission, Chapter 25의 Frame Debugger를 씁니다. 마지막 소절 26-11은 Chapter 17까지 마친 뒤에 합니다.
 
 ## 학습 목표
 
@@ -41,7 +41,7 @@ Shader Graph는 URP를 설치할 때 함께 들어오는 패키지라서 따로 
 
 ![Shader Graph 창: 1 왼쪽 위 Blackboard, 2 가운데 Master Stack의 Vertex와 Fragment 묶음, 3 Fragment의 Base Color와 Emission 칸, 4 오른쪽 위 Graph Inspector, 5 오른쪽 아래 Main Preview, 6 왼쪽 위 Save Asset 버튼](./img/26-shader-graph-window.png)
 
-창 맨 위 툴바의 **Blackboard**, **Graph Inspector**, **Main Preview** 버튼으로 각 창을 켜고 끕니다. 고친 내용은 왼쪽 위 **Save Asset**을 눌러야 파일에 저장됩니다.
+창 맨 위 툴바 오른쪽의 아이콘 세 개가 차례로 **Blackboard**, **Graph Inspector**, **Main Preview** 창을 켜고 끄는 버튼입니다. 고친 내용은 왼쪽 위 디스크 모양의 **Save Asset** 버튼을 눌러야 파일에 저장됩니다.
 
 ### 26-3 프로퍼티: Base Map과 Base Color
 
@@ -141,7 +141,7 @@ Flash Amount가 0이면 Emission도 0이라 평소에는 빛나지 않고, 1이�
 
 이제 맞는 순간 Flash Amount를 1로 올렸다가 0.15초에 걸쳐 0으로 내리면 번쩍임이 됩니다. 코드에서 머티리얼 칸에 값을 넣을 때는 26-3에서 정한 **Reference** 이름을 씁니다.
 
-`Scripts/Combat`에 `HitFlash`를 만듭니다.
+`Scripts`에 `Combat` 폴더를 만들고 그 안에 `HitFlash`를 만듭니다. `Combat` 폴더가 이미 있으면 그대로 씁니다.
 
 ```csharp
 using UnityEngine;
@@ -241,6 +241,12 @@ namespace Lantern.Combat
 
 `Player`에 `HitFlash`와 `HitFlashTester`를 붙입니다. HitFlash의 **Renderers** 칸에는 `Player/Visual` 아래에서 `knight` 머티리얼을 쓰는 Skinned Mesh Renderer를 모두 넣습니다. KayKit 모험가는 머리, 몸통, 팔다리가 따로 된 Renderer 여러 개로 되어 있으므로, Hierarchy 검색 칸에 `t:SkinnedMeshRenderer`를 적으면 한꺼번에 찾을 수 있습니다. Chapter 15에서 단 등불은 다른 머티리얼이므로 넣지 않습니다.
 
+찾은 Renderer를 선택하면 Inspector가 그쪽으로 바뀌어 Renderers 칸이 사라지므로, Inspector를 `Player`에 고정해 두고 넣습니다.
+
+1. `Player`를 선택하고 Inspector 오른쪽 위의 자물쇠 아이콘을 누른다. 다른 오브젝트를 선택해도 Inspector가 바뀌지 않는다.
+2. Hierarchy에서 찾은 모험가의 Renderer 9개를 모두 선택해 **Renderers** 글자 위로 끌어다 놓는다. 목록에 9개가 한 번에 들어간다.
+3. 자물쇠를 다시 눌러 풀고, Hierarchy 검색 칸을 비운다.
+
 실행해 `H`를 눌러 봅니다. 모험가가 하얗게 번쩍였다가 0.15초 만에 원래대로 돌아오면 성공입니다.
 
 ![HitFlash 시험: 1 Player의 Hit Flash 컴포넌트와 Renderers 목록, 2 Duration 0.15, 3 H 키를 누른 순간 하얗게 번쩍이며 둘레가 번진 모험가](./img/26-hitflash-test.png)
@@ -253,9 +259,9 @@ namespace Lantern.Combat
 |---|---|---|---|
 | `renderer.sharedMaterial` | 그 머티리얼 파일을 쓰는 **모든** 물체. 에디터에서는 파일 자체가 바뀐다 | 없음 | 모든 해골을 한꺼번에 바꿀 때 |
 | `renderer.material` | 이 Renderer 하나. 복사본을 만든다 | 복사본 메모리. 직접 지워야 한다 | 몇 개 안 되는 캐릭터의 피격 플래시 |
-| `MaterialPropertyBlock` | 이 Renderer 하나. 복사하지 않고 값만 덧붙인다 | 이 Renderer가 SRP Batcher 묶음에서 빠진다 | 같은 머티리얼을 쓰는 물체가 아주 많을 때 |
+| `MaterialPropertyBlock` | 이 Renderer 하나. 복사하지 않고 값만 덧붙인다 | 이 Renderer가 SRP Batcher 묶음에서 빠진다 | 묶음에서 빠지더라도 복사본 메모리를 아껴야 할 때 |
 
-**SRP Batcher**는 같은 셰이더를 쓰는 물체끼리 머티리얼 값을 그래픽 카드에 미리 올려 두고 이어서 그려, 그리기 준비 시간을 줄이는 URP의 기능입니다. Chapter 24에서 켜져 있는지 확인하고 Frame Debugger의 `SRP Batch` 묶음으로 본 바로 그 기능입니다. `material` 복사본은 셰이더가 같으므로 이 묶음에 그대로 들어갑니다. Shader Graph로 만든 셰이더도 처음부터 SRP Batcher에 맞게 만들어집니다.
+**SRP Batcher**는 같은 셰이더를 쓰는 물체끼리 머티리얼 값을 그래픽 카드에 미리 올려 두고 이어서 그려, 그리기 준비 시간을 줄이는 URP의 기능이고, 기본으로 켜져 있습니다. Chapter 25의 Frame Debugger에서 `SRP Batch`라고 적힌 묶음이 이 기능으로 이어 그린 물체들입니다. 설정 위치와 효과는 Chapter 24에서 다룹니다. `material` 복사본은 셰이더가 같으므로 이 묶음에 그대로 들어갑니다. Shader Graph로 만든 셰이더도 처음부터 SRP Batcher에 맞게 만들어집니다.
 
 `MaterialPropertyBlock`은 머티리얼은 그대로 두고 "이 Renderer에서만 이 값으로 그려라"는 쪽지를 붙이는 방법입니다. 아래는 비교를 위해 읽기만 하는 코드입니다.
 
@@ -319,10 +325,16 @@ void OnDamaged(DamageInfo _) => Flash();
 `HitFlash`와 `Health`는 같은 `Lantern.Combat` 이름 공간에 있으므로 `using`을 더할 필요가 없습니다.
 
 1. `Player`의 `HitFlash` **Health** 칸에 `Player`의 `Health`를 넣고, `HitFlashTester`를 떼어 지운다.
-2. Chapter 17의 `TrainingDummy`용 머티리얼 `M_Dummy`를 만들어 Shader를 `Shader Graphs/SG_HitFlash`로 두고 입힌다. `HitFlash`를 붙여 Renderers에 Capsule의 Mesh Renderer를, Health에 허수아비의 `Health`를 넣는다.
-3. 허수아비를 칼로 베어 맞을 때마다 하얗게 번쩍이는지 확인한다.
+2. `_Lantern/Materials`에 머티리얼 `M_Dummy`를 만들어 Shader를 `Shader Graphs/SG_HitFlash`로 바꾼다. 하얀 번쩍임이 눈에 띄도록 Base Color는 어두운 회색으로, Flash Color의 Intensity는 1로 둔다.
+3. Chapter 17의 `TrainingDummy`에 `M_Dummy`를 입힌다. `HitFlash`를 붙여 Renderers에 Capsule의 Mesh Renderer를, Health에 허수아비의 `Health`를 넣는다.
+4. 허수아비를 칼로 베어 맞을 때마다 하얗게 번쩍이는지 확인한다.
 
-Chapter 20에서 해골을 만들 때도 해골 머티리얼의 Shader를 `SG_HitFlash`로 바꾸고 프리팹 루트에 `HitFlash`를 붙이면 같은 연출이 됩니다.
+Chapter 20에서 해골 프리팹을 만든 뒤에는 해골도 같은 방법으로 번쩍이게 할 수 있습니다. 해골 머티리얼은 FBX 안에 들어 있어 Shader를 바꿀 수 없으므로 Chapter 03처럼 먼저 밖으로 꺼냅니다.
+
+1. `Skeleton_Warrior.fbx`의 **Materials** 탭에서 **Extract Materials...** 를 눌러 `_Lantern/Materials/Characters`에 꺼낸다. 몸의 `skeleton`과 눈의 `Glow` 두 개가 나온다.
+2. `Skeleton_Rogue.fbx`에도 이름이 같은 머티리얼 두 개가 들어 있다. 새로 꺼내지 않고 **Remapped Materials**의 `skeleton`과 `Glow` 칸에 1번에서 꺼낸 것을 끼운 뒤 **Apply**를 누른다.
+3. 꺼낸 두 머티리얼의 Shader를 `Shader Graphs/SG_HitFlash`로 바꾸고 Flash Color의 Intensity를 1로 둔다.
+4. `SkeletonWarrior`와 `SkeletonArcher` 프리팹 루트에 `HitFlash`를 붙인다. Renderers에는 `Visual` 아래에서 무기를 뺀 몸의 Renderer 10개를 모두, Health에는 루트의 `Health`를 넣는다. 전사의 `Skeleton_Warrior_Helmet`과 궁수의 `Skeleton_Rogue_Cape`, `Skeleton_Rogue_Hood`는 Skinned Mesh Renderer가 아니라 Mesh Renderer이므로 빠뜨리지 않는다. 빠진 부위는 맞아도 번쩍이지 않는다.
 
 ## 연습문제
 
@@ -364,7 +376,7 @@ Chapter 20에서 해골을 만들 때도 해골 머티리얼의 Shader를 `SG_Hi
 
 <details><summary>정답</summary>
 
-맞은 한 마리만이 아니라 20마리가 모두 함께 번쩍입니다. `sharedMaterial`은 그 머티리얼 파일 하나를 모두가 함께 쓰는 것이므로, 값을 바꾸면 같은 파일을 쓰는 모든 물체가 바뀝니다. 에디터에서는 실행을 멈춘 뒤에도 파일에 바뀐 값이 남습니다. 또 `OnDestroy`의 `Destroy`가 복사본이 아닌 머티리얼 파일을 지우려 해서 Console에 오류가 납니다.
+맞은 한 마리만이 아니라 20마리가 모두 함께 번쩍입니다. `sharedMaterial`은 그 머티리얼 파일 하나를 모두가 함께 쓰는 것이므로, 값을 바꾸면 같은 파일을 쓰는 모든 물체가 바뀝니다. 에디터에서는 파일 자체의 값이 바뀌므로, 번쩍이는 도중에 실행을 멈추면 그때의 Flash Amount가 파일에 남습니다. 또 `OnDestroy`의 `Destroy`가 복사본이 아닌 머티리얼 파일을 지우려 해서 Console에 오류가 납니다.
 
 </details>
 

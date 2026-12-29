@@ -51,10 +51,10 @@ Capsule의 높이가 2미터라는 점을 기억해 두세요. 이 과정에서 
 
 1. `Assets/_Lantern/Materials`에서 우클릭하고 **Create > Material**을 눌러 이름을 `M_Stone`으로 짓는다.
 2. `M_Stone`을 선택하고 Inspector 맨 위의 **Shader**가 `Universal Render Pipeline/Lit`인지 확인한다.
-3. **Surface Inputs**의 **Base Map** 오른쪽 색 칸을 눌러 어두운 회색을 고른다.
+3. **Surface Inputs**의 **Base Map** 오른쪽 색 칸을 눌러 회색을 고른다.
 4. Project 창의 `M_Stone`을 Scene 뷰의 Cube 위로 끌어다 놓는다.
 
-![M_Stone 머티리얼의 Inspector: 1 Shader 칸의 Universal Render Pipeline/Lit, 2 Surface Type Opaque, 3 Base Map 색 칸, 4 Metallic Map과 Smoothness 슬라이더, 5 아래쪽 공 모양 미리보기](./img/02-material-lit.png)
+![M_Stone 머티리얼의 Inspector: 1 Shader 칸의 Universal Render Pipeline/Lit, 2 Surface Type Opaque, 3 Base Map 줄의 텍스처 칸과 오른쪽 색 칸, 4 Metallic Map과 Smoothness 슬라이더, 5 아래쪽 공 모양 미리보기](./img/02-material-lit.png)
 
 **셰이더**(Shader)는 머티리얼이 빛을 받았을 때 어떤 색으로 보일지 계산하는 프로그램입니다. 머티리얼은 그 셰이더에 넣을 값(색, 그림, 숫자)을 저장한 파일입니다. **Lit**은 빛과 그림자를 받는 기본 셰이더이고, **Unlit**은 빛을 무시하고 늘 같은 색으로 보이는 셰이더입니다. 이 과정의 물체는 거의 모두 Lit을 씁니다.
 
@@ -84,7 +84,7 @@ Capsule의 높이가 2미터라는 점을 기억해 두세요. 이 과정에서 
 
 Chapter 03에서 넣을 에셋 묶음 가운데 `ThirdParty/LanternAssets/ambientCG/Rock064_1K` 폴더에는 색 그림 `Rock064_1K-JPG_Color.jpg`와 노멀 맵 `Rock064_1K-JPG_NormalGL.jpg`가 들어 있습니다. 두 파일을 `Assets/_Lantern/Materials/Textures` 폴더를 만들어 복사하고, 이름을 `T_StoneFloor_Color`와 `T_StoneFloor_Normal`로 바꿉니다. 노멀 맵은 이름 끝이 `NormalGL`인 것을 고릅니다. `NormalDX`는 다른 엔진용이라 Unity에서는 굴곡이 반대로 보입니다. 묶음을 아직 넣지 않았다면 Chapter 03-1의 1번([Lantern 에셋 묶음](https://github.com/kjinwoo1234/SBSGameAcademy_Sample_MyLantern/archive/refs/tags/assets.zip)을 받아 `Assets/ThirdParty`에 넣기)을 먼저 하고 돌아옵니다.
 
-1. `M_StoneFloor` 머티리얼을 새로 만든다.
+1. `M_StoneFloor` 머티리얼을 새로 만들고 Smoothness를 0.3으로 낮춘다. 마른 돌바닥이라 덜 반짝이게 한다.
 2. `T_StoneFloor_Color`를 **Base Map** 왼쪽의 작은 사각형 칸에 끌어다 놓는다. 색 칸은 흰색으로 둔다. 색 칸의 색은 그림에 곱해지므로 흰색이면 그림 그대로 보인다.
 3. Plane에 `M_StoneFloor`를 입힌다.
 
@@ -101,7 +101,7 @@ Plane은 10미터나 되는데 돌 그림 한 장이 그 위에 크게 늘어나
 
 1. Project 창에서 `T_StoneFloor_Normal`을 선택하고 Inspector의 **Texture Type**을 `Normal map`으로 바꾼 뒤 **Apply**를 누른다.
 2. `M_StoneFloor`의 **Normal Map** 칸에 `T_StoneFloor_Normal`을 끌어다 놓는다.
-3. Directional Light를 선택하고 Rotate 도구로 빛 방향을 바꿔 본다. 돌 틈의 그림자가 빛을 따라 움직인다.
+3. Directional Light를 선택하고 Rotate 도구로 빛 방향을 바꿔 본다. 돌의 밝은 쪽과 어두운 쪽이 빛을 따라 바뀐다. 메시는 여전히 평평하므로 돌 틈에 그림자가 진 것이 아니라 밝기 계산만 달라진 것이다.
 
 > 노멀 맵을 넣었는데 Texture Type을 바꾸지 않았다면 머티리얼 칸 아래에 **Fix Now** 버튼이 나타납니다. 눌러도 같은 설정이 됩니다.
 
@@ -111,16 +111,16 @@ Plane은 10미터나 되는데 돌 그림 한 장이 그 위에 크게 늘어나
 
 3D 레벨을 처음부터 예쁜 모델로 꾸미면 시간이 오래 걸리고, 고쳐야 할 때 버리는 것이 많습니다. 그래서 먼저 기본 도형과 단색 머티리얼로 **크기와 동선만** 잡아 보고, 걸어 다녀 본 뒤에 꾸밉니다. 이렇게 회색 상자로 만든 밑그림 레벨을 **그레이박스**(Greybox)라고 합니다.
 
-그레이박스에서는 크기를 미터로 생각하며 만듭니다. 문은 폭 1.5미터, 높이 2.5미터쯤, 계단 한 칸은 높이 0.2~0.3미터쯤이면 사람이 지나가기 알맞습니다. 사람 크기를 가늠하려고 Capsule 하나(높이 2미터)를 세워 두고 비교하면 편합니다.
+그레이박스에서는 크기를 미터로 생각하며 만듭니다. 문은 실제로 높이 2미터쯤이지만, 게임에서는 캐릭터와 카메라가 걸리지 않도록 조금 크게 폭 1.5미터, 높이 2.5미터쯤으로 잡습니다. 계단 한 칸은 높이 0.2~0.3미터쯤이면 오르내리기 알맞습니다. 사람 크기를 가늠하려고 Capsule 하나(높이 2미터)를 세워 두고 비교하면 편합니다.
 
 ### 02-8 따라하기 — 그레이박스 연습장
 
 1. `Sandbox` 씬의 Plane에 `M_StoneFloor`를 입히고 Tiling을 5로 둔다.
-2. Cube로 벽 네 개를 만들어 바닥 가장자리를 둘러싼다. 벽 하나의 Scale은 (10, 3, 0.5), Position y는 높이의 절반인 1.5로 시작해 위치를 맞춘다.
-3. Cube 다섯 개로 높이 0.25미터씩 올라가는 계단을 만든다. 첫 칸은 Scale (2, 0.25, 0.5), 둘째 칸은 Scale (2, 0.5, 0.5)처럼 높이를 늘리고, Position y는 각 높이의 절반으로 둔다. Position z는 칸마다 0.5씩 늘려 칸을 붙여 놓는다.
-4. 계단 꼭대기 높이(1.25미터)에 맞춰 Cube로 2 × 2미터 단을 만든다. Scale (2, 1.25, 2), Position y 0.625로 두고 마지막 칸 뒤에 붙인다.
-5. Capsule 하나를 바닥에 세우고(Position y 1) 이름을 `HeightRef`로 짓는다. 계단 한 칸과 단의 높이가 사람에게 알맞은지 비교한다.
-6. 벽은 `M_Stone`, 계단과 단은 `M_Plastic`을 입혀 구분한다.
+2. Cube를 만들어 이름을 `Wall`로 짓고 Scale (10, 3, 0.5), Position (0, 1.5, 5)로 둔다. Position y는 높이의 절반이다. `Ctrl` + `D`로 세 번 복제하면 이름이 `Wall (1)`, `Wall (2)`, `Wall (3)`이 된다. `Wall (2)`는 Position (0, 1.5, -5)로 옮긴다. `Wall (1)`과 `Wall (3)`은 Rotation y를 90으로 돌려 옆으로 세우고 Position을 (5, 1.5, 0), (-5, 1.5, 0)으로 둔다.
+3. Cube 다섯 개로 높이 0.25미터씩 올라가는 계단을 만든다. 첫 칸은 이름을 `Step`으로 짓고 Scale (2, 0.25, 0.5), Position (-3, 0.125, -2.5)로 둔다. 복제한 `Step (1)`은 Scale (2, 0.5, 0.5), Position (-3, 0.25, -2)이다. `Step (4)`까지 Scale y는 0.25씩, Position z는 0.5씩 늘리고, Position y는 각 높이의 절반으로 둔다.
+4. 계단 꼭대기 높이(1.25미터)에 맞춰 Cube로 2 × 2미터 단을 만들고 이름을 `Platform`으로 짓는다. Scale (2, 1.25, 2), Position (-3, 0.625, 0.75)로 두면 마지막 칸 뒤에 붙는다.
+5. Capsule 하나를 만들어 이름을 `HeightRef`로 짓고 Position (-1.2, 1, -3)에 세운다. 계단 한 칸과 단의 높이가 사람에게 알맞은지 비교한다.
+6. 벽은 `M_Stone`, 계단과 단은 `M_Plastic`을 입힌다. 두 머티리얼은 색이 같고 반짝임만 다르다.
 7. 씬을 저장한다.
 
 ![완성한 그레이박스 연습장: 1 돌 바닥, 2 둘러싼 벽, 3 다섯 칸 계단과 단, 4 크기 비교용 HeightRef 캡슐](./img/02-greybox.png)
@@ -145,7 +145,7 @@ Mesh Filter는 어떤 모양(메시)을 쓸지 정합니다. Mesh Renderer는 �
 
 <details><summary>정답</summary>
 
-젖은 바위는 금속이 아니고 물기로 매끈하므로 Metallic 0, Smoothness 0.6 정도입니다. 녹슨 쇠문은 금속이지만 녹이 덮여 거칠므로 Metallic 0.7, Smoothness 0.2 정도입니다. 0.6~0.8 사이면 모두 맞습니다.
+젖은 바위는 금속이 아니고 물기로 매끈하므로 Metallic 0, Smoothness 0.6 정도입니다. 녹슨 쇠문은 금속이지만 녹이 덮여 거칠므로 Metallic 0.7, Smoothness 0.2 정도입니다. 바위의 Smoothness는 0.5\~0.8, 쇠문의 Metallic은 0.6\~0.8, Smoothness는 0.1\~0.3 사이면 맞습니다.
 
 </details>
 

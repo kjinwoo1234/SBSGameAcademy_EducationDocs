@@ -94,8 +94,8 @@ Input System은 이것을 **가짜 게임패드**로 풉니다. 화면의 조이
 
 | 오브젝트 | Rect Transform | 내용 |
 |---|---|---|
-| `StickBase` | 앵커 왼쪽 아래, (220, 220), 260×260 | Image `Knob`, 흰색 투명도 25%. 조이스틱이 움직이는 바탕 |
-| └ `Stick` | 가운데, (0, 0), 120×120 | Image `Knob`, 흰색 투명도 60%, **On-Screen Stick** |
+| `StickBase` | 앵커 왼쪽 아래, (220, 220), 260×260 | Image `Knob`, 흰색 불투명도 25%. 조이스틱이 움직이는 바탕 |
+| └ `Stick` | 가운데, (0, 0), 120×120 | Image `Knob`, 흰색 불투명도 60%, **On-Screen Stick** |
 
 `Stick`을 선택하고 **Add Component > Input > On-Screen Stick**을 붙입니다.
 
@@ -125,7 +125,7 @@ Chapter 06의 조작표에서 각 액션에 연결한 게임패드 버튼을 그
 | `InteractButton` | 앵커 오른쪽 아래, (-420, 360), 120×120 | 대화 | `Button North [Gamepad]` | Interact |
 | `PauseButton` | 앵커 오른쪽 위, (-90, -90), 100×100 | II | `Start [Gamepad]` | Pause |
 
-1. `SafeArea` 아래에 **UI (Canvas) > Image**로 `JumpButton`을 만들고 Source Image에 `Knob`, 흰색 투명도 40%를 둔다.
+1. `SafeArea` 아래에 **UI (Canvas) > Image**로 `JumpButton`을 만들고 Source Image에 `Knob`, 흰색 불투명도 40%를 둔다.
 2. 자식으로 **UI (Canvas) > Text - TextMeshPro**를 stretch로 만들고, Chapter 29의 `Galmuri11 Pixel` 폰트로 "점프"를 가운데에 쓴다.
 3. `JumpButton`에 **Add Component > Input > On-Screen Button**을 붙이고 Control Path에서 **Gamepad > Button South**를 고른다.
 4. 나머지 네 버튼도 위 표대로 만든다.

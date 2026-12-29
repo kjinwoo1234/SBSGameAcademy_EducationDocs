@@ -11,7 +11,7 @@
 
 ### 12-1 다시 엉키기 시작한 코드
 
-Chapter 11의 시험용 구르기는 `RootMotionTester`가 따로 돌며 `UseRootMotion`을 켜고 껐습니다. 그런데 구르는 동안 점프 키를 누르면 점프가 되어 버리고, 공중에서도 구를 수 있습니다. 막으려면 `PlayerController`의 점프 코드 앞에 "구르는 중이 아니면"을 붙이고, 구르기 코드 앞에 "바닥이면"을 붙여야 합니다. Chapter 17에서 공격이 들어오면 또 늘어납니다.
+Chapter 11의 시험용 구르기는 `RootMotionTester`가 따로 돌며 `UseRootMotion`을 켜고 껐습니다. 그런데 구르는 동안 점프 키를 누르면 점프가 되어 버립니다. 막으려면 `PlayerController`의 점프 코드 앞에 "구르는 중이 아니면"을 붙여야 합니다. 구르기 코드 앞에도 이미 "바닥이면"과 "구르는 중이 아니면"이 붙어 있습니다. Chapter 17에서 공격이 들어오면 또 늘어납니다.
 
 2D 과정 Chapter 17에서 같은 문제를 **상태 패턴**으로 풀었습니다. 3D에서도 그대로 씁니다. 이번에는 역할을 한 번 더 분명히 나눕니다.
 
@@ -101,13 +101,13 @@ namespace Lantern.Core
 [Min(0f)] public float RollCooldown = 0.3f;
 ```
 
-`RollDuration`은 `Roll` 상태에 넣은 `Dodge_Forward` 클립 길이에 맞춥니다. Project 창에서 `Rig_Medium_MovementAdvanced.fbx` 안의 `Dodge_Forward` 클립을 선택하면 Inspector 아래 미리보기 창에 길이가 초로 나옵니다. 이 클립은 0.4초라서 게임에서는 눈에 띄지 않을 만큼 빨리 지나갑니다. Animator 창에서 `Roll` 상태를 골라 **Speed**를 0.7로 낮추면 0.4 ÷ 0.7 ≈ 0.57초가 되고, 여기에 맞춰 0.55로 둡니다.
+`RollDuration`은 `Roll` 상태에 넣은 `Dodge_Forward` 클립 길이에 맞춥니다. Project 창에서 `Rig_Medium_MovementAdvanced.fbx`를 선택하고 **Animation** 탭의 Clips 목록에서 `Dodge_Forward`를 고르면, 시간 눈금 위의 **Length**에 길이가 초로 나옵니다. 이 클립은 0.4초라서 게임에서는 눈에 띄지 않을 만큼 빨리 지나갑니다. Animator 창에서 `Roll` 상태를 골라 **Speed**를 0.7로 낮추면 0.4 ÷ 0.7 ≈ 0.57초가 되고, 여기에 맞춰 0.55로 둡니다.
 
 `RollDistanceScale`은 구르는 거리를 정합니다. 휴머노이드 동작의 이동 거리는 캐릭터의 몸 크기에 맞춰 바뀌는데, 다리가 짧은 이 모험가는 `Dodge_Forward` 한 번에 0.3미터쯤만 나아갑니다. 이 거리를 그대로 쓰면 적의 칼을 피하지 못합니다. 루트 모션은 언제 빨라지고 언제 느려지는지를 동작에 맞춰 주고, 얼마나 멀리 갈지는 이 값이 맡습니다.
 
 ### 12-4 PlayerController를 몸으로 정리하기
 
-`PlayerController`에서 "무엇을 할지" 고르던 부분을 빼고, 상태가 부를 함수를 공개합니다. 전체 코드입니다.
+`PlayerController`에서 "무엇을 할지" 고르던 부분을 빼고, 상태가 부를 함수를 공개합니다. 상태 클래스는 12-5에서 만들므로, 그때까지는 Console에 `PlayerGroundedState` 같은 이름을 찾을 수 없다는 오류가 납니다. 12-5의 클래스를 다 만들면 사라집니다. 전체 코드입니다.
 
 ```csharp
 using System;
@@ -249,7 +249,7 @@ namespace Lantern.Player
             if (IsGrounded && !IsSliding)
                 horizontal = OnSlope(horizontal, GroundNormal);
             if (IsSliding)
-                horizontal += Vector3.ProjectOnPlane(Vector3.down, GroundNormal).normalized * data.SlideSpeed;
+                horizontal = Vector3.ProjectOnPlane(Vector3.down, GroundNormal).normalized * data.SlideSpeed;
 
             verticalSpeed -= data.Gravity * Time.deltaTime;
             Vector3 velocity = horizontal + Vector3.up * verticalSpeed;
@@ -305,6 +305,7 @@ namespace Lantern.Player
 - `Locomote`: Chapter 10의 "입력대로 속도 맞추고 몸 돌리기"를 함수로 묶었습니다. 지상과 공중 상태가 함께 씁니다.
 - `SnapFacing`: 천천히 돌지 않고 한 번에 그 방향을 봅니다. 구르기를 시작할 때 씁니다.
 - `ApplyMovement`의 `if (Time.deltaTime <= 0f) return;`: 일시정지나 히트스톱으로 시간이 멈추면 아무것도 하지 않습니다. 루트 이동을 시간으로 나누는 곳에서 0으로 나누지 않으려는 것이기도 합니다. 그 위에서 `ConsumeRootDelta()`는 먼저 불러 비워 둡니다.
+- `if (IsSliding)`: 입력이나 루트 이동에 더하지 않고 미끄러지는 속도로 **바꿉니다**. 더하면 비탈 위쪽으로 걷는 속도가 미끄러지는 속도를 지워, `W`를 누르고 있는 동안 비탈에 멈춰 서게 됩니다.
 - `static Vector3 OnSlope`: 멤버 변수를 쓰지 않는 함수라 `static`으로 두었습니다. 동작은 Chapter 08과 같습니다.
 
 ### 12-5 상태 클래스
@@ -447,7 +448,7 @@ namespace Lantern.Player
 
 ### 12-6 상태에 맞춰 애니메이션 보내기
 
-Chapter 11의 `RootMotionTester`가 하던 `SetTrigger("Roll")`을 이제 `PlayerAnimation`이 맡습니다. 2D 과정 Chapter 17처럼 `StateChanged` 이벤트를 구독해 구르기 상태로 들어가는 순간 트리거를 보냅니다. `PlayerAnimation`에 더합니다.
+Chapter 11의 `RootMotionTester`가 하던 `SetTrigger("Roll")`을 이제 `PlayerAnimation`이 맡습니다. 2D 과정 Chapter 19에서 피격 애니메이션을 틀 때처럼 `StateChanged` 이벤트를 구독해 구르기 상태로 들어가는 순간 트리거를 보냅니다. `PlayerAnimation`에 더합니다.
 
 ```csharp
 using Lantern.Core;
@@ -485,7 +486,7 @@ Animator에도 전이 하나를 더합니다. 착지 동작 `JumpLand`가 재생
 5. `PlayerAnimation`에 `StateChanged` 구독과 `Roll` 트리거를 더하고, `PlayerAnimator`에 `JumpLand → Roll` 전이를 만든다.
 6. 실행해 걷기, 달리기, 점프, 구르기를 해 본다. 구르는 동안 점프 키가 무시되는지, 공중에서 구르기가 안 되는지, 구르기를 연타해도 0.3초 간격이 생기는지 확인한다. 점프하고 착지하자마자 구르면 멈칫하지 않고 바로 굴러 나가는지도 확인한다.
 7. `A`를 누른 채 구르면 화면 왼쪽으로 즉시 돌아서 구르는지 확인한다.
-8. 2D 과정 Chapter 17처럼 `StateChanged`를 구독해 상태 이름을 Console에 찍는 줄을 잠시 넣어, 상태가 표대로 바뀌는지 확인한 뒤 지운다.
+8. `PlayerAnimation`의 `OnStateChanged` 첫 줄에 `Debug.Log($"{previous} → {next}");`를 잠시 넣는다. 바닥에서 구르면 Console에 `Lantern.Player.PlayerGroundedState → Lantern.Player.PlayerRollState`가 찍힌다. 상태가 12-1의 그림대로 바뀌는지 확인한 뒤 지운다.
 
 ## 연습문제
 
@@ -542,7 +543,7 @@ public override void Enter() => Player.AirborneState.ResetAirRoll();
 
 구르기는 0.55초이고 점프 체공은 Chapter 08의 `TimeToJumpApex` 0.35초의 두 배인 약 0.7초라, 뛰어오르고 0.15초쯤 지난 뒤에 구르면 구르는 중에 착지합니다. 그러면 구르기가 끝날 때 `ReturnToMovement`가 바로 `GroundedState`로 보내고, 공중 상태 `Tick`의 착지 갈래는 거치지 않습니다. 착지 갈래에서 되돌리면 `airRollUsed`가 `true`로 남아 다음 체공에서 구를 수 없습니다. 지상 상태로 들어오는 길은 어느 쪽이든 `Enter`를 지나므로 여기서 되돌려야 빠지지 않습니다.
 
-Animator에는 `JumpStart → Roll`과 `JumpAir → Roll`(조건 `Roll`, Has Exit Time 끔, Duration 0.05)을 더합니다. `Roll` 전이가 `Locomotion`과 `JumpLand`에서만 나가면 공중에서는 트리거가 쓰이지 않아 구르는 동작이 나오지 않습니다. 그동안 `UseRootMotion`이 켜져 있어 수평 이동이 점프 클립의 루트 이동, 곧 0이 되어 캐릭터가 허공에서 멈춥니다. 구르기가 공중에서 끝나면 `Roll → Locomotion` 다음 `Locomotion → JumpAir`가 이어 받습니다.
+Animator에는 `JumpStart → Roll`과 `JumpAir → Roll`(조건 `Roll`, Has Exit Time 끔, Duration 0.05)을 더합니다. `Roll` 전이가 `Locomotion`과 `JumpLand`에서만 나가면 공중에서는 트리거가 쓰이지 않아 구르는 동작이 나오지 않습니다. 그동안 `UseRootMotion`이 켜져 있어 수평 이동이 점프 클립의 루트 이동, 곧 0이 됩니다. 중력은 그대로 받으므로 캐릭터는 앞으로 나아가던 것을 뚝 멈추고 그 자리에서 위아래로만 움직입니다. 구르기가 공중에서 끝나면 `Roll → Locomotion` 다음 `Locomotion → JumpAir`가 이어 받습니다.
 
 </details>
 

@@ -123,10 +123,11 @@ Chapter 15에서 등불을 엉덩이 뼈의 자식으로 달았던 것처럼, �
 
 1. `Player/Visual`을 펼쳐 오른손 뼈를 찾는다. 이름은 모델마다 다르지만 `RightHand`, `hand_r`처럼 손을 뜻하는 이름이다. KayKit 모험가에는 무기를 쥐는 자리로 만들어 둔 `handslot.r` 뼈가 `wrist.r > hand.r` 아래에 있다. 찾기 어려우면 Hierarchy 검색창에 `hand`를 적는다.
 2. `handslot.r` 아래에 빈 오브젝트 `WeaponSocket`을 만든다.
-3. `KayKit_Adventurers/KayKit_Adventurers_2.0_FREE/Assets/fbx(unity)/sword_1handed.fbx`를 `WeaponSocket`의 자식으로 넣고 이름을 `Sword`로 바꾼다.
-4. 실행해 모험가가 가만히 서 있는 동안, Scene 뷰에서 `WeaponSocket`의 Position과 Rotation을 조금씩 바꿔 손잡이가 손바닥 안에 오게 맞춘다. 실행 중에 바꾼 값은 멈추면 사라지므로, 멈추기 전에 `WeaponSocket`의 Transform 오른쪽 위 점 세 개 메뉴에서 **Copy > Component**를 누르고, 멈춘 뒤 같은 메뉴의 **Paste > Component Values**로 되살린다.
+3. `KayKit_Adventurers/KayKit_Adventurers_2.0_FREE/Assets/fbx(unity)/sword_1handed.fbx`를 `WeaponSocket`의 자식으로 넣고 이름을 `Sword`로 바꾼다. 자식으로 넣어도 레이어는 따라 바뀌지 않으므로 `Sword`의 Layer를 `Player`로 바꾸고, 자식에게도 바꿀지 물으면 **Yes, change children**을 누른다. 그래야 레이어로 플레이어를 고르거나 뺄 때 칼도 몸과 함께 다뤄진다.
+4. `WeaponSocket`과 `Sword`의 Position과 Rotation을 모두 (0, 0, 0)으로 둔다. `handslot.r`은 무기를 쥐는 자리로 만든 뼈라서 KayKit 모험가는 이대로 손잡이가 손에 맞는다.
+5. 다른 모델을 써서 손잡이가 어긋나면, 실행해 캐릭터가 가만히 서 있는 동안 Scene 뷰에서 `WeaponSocket`의 Position과 Rotation을 조금씩 바꿔 손잡이가 손바닥 안에 오게 맞춘다. 실행 중에 바꾼 값은 멈추면 사라지므로, 멈추기 전에 `WeaponSocket`의 Transform 오른쪽 위 점 세 개 메뉴에서 **Copy > Component**를 누르고, 멈춘 뒤 같은 메뉴의 **Paste > Component Values**로 되살린다.
 
-![손에 쥔 칼: 1 Hierarchy의 오른손 뼈 아래 WeaponSocket과 Sword, 2 Scene 뷰에서 손바닥에 맞춘 손잡이, 3 칼날을 따라 놓인 Base와 Tip 점](./img/17-weapon-socket.png)
+![손에 쥔 칼: 1 Hierarchy의 오른손 뼈 아래 WeaponSocket과 Sword, 2 Scene 뷰에서 본 손에 쥔 칼, 3 칼날의 Base와 Tip을 감싼 노란 공](./img/17-weapon-socket.png)
 
 소켓을 따로 둔 이유는 나중에 다른 무기로 바꿀 때 무기만 갈아 끼우면 되게 하려는 것입니다. 위치와 각도 맞추기는 소켓이 맡고, 무기 모델은 소켓 아래 (0, 0, 0)에 둡니다.
 
@@ -251,11 +252,11 @@ namespace Lantern.Player
 
 `_Lantern/Data`에 `PlayerCombatData` 에셋을 만듭니다.
 
-`Duration`은 17-6에서 다는 `ComboOpen` 이벤트보다 늦게 끝나야 합니다. 먼저 끝나면 이벤트가 오기 전에 이동 상태로 돌아가 다음 단계로 넘어가지 못하고 1타만 되풀이됩니다. 반대로 Animator의 공격 상태보다는 먼저 끝나야 합니다. Animator가 먼저 `Locomotion`으로 돌아가면, 코드는 2타로 넘어가도 `Attack1 → Attack2` 전이를 탈 수 없어 칼을 휘두르지 않습니다. `Attack1`과 `Attack2` 클립은 약 1초이고 Speed가 1.5라서 0.7초쯤에 끝나므로, 17-8에서 Exit Time을 1로 둡니다.
+`Duration`은 17-6에서 다는 `ComboOpen` 이벤트보다 늦게 끝나야 합니다. 먼저 끝나면 이벤트가 오기 전에 이동 상태로 돌아가 다음 단계로 넘어가지 못하고 1타만 되풀이됩니다. 반대로 다음 단계가 있는 1타와 2타는 Animator의 공격 상태보다 먼저 끝나야 합니다. Animator가 먼저 `Locomotion`으로 돌아가면, 코드는 2타로 넘어가도 `Attack1 → Attack2` 전이를 탈 수 없어 칼을 휘두르지 않습니다. `Attack1`과 `Attack2` 클립은 약 1초이고 Speed가 1.5라서 0.7초쯤에 끝나므로, 17-8에서 Exit Time을 1로 둡니다. 3타는 이어질 단계가 없어 이 제한을 받지 않습니다.
 
 ### 17-6 판정 이벤트 달기
 
-`Rig_Medium_CombatMelee.fbx` 안의 한 손 공격 클립 셋 `Melee_1H_Attack_Chop`(1타), `Melee_1H_Attack_Slice_Diagonal`(2타), `Melee_1H_Attack_Stab`(3타)을 Chapter 11의 구르기처럼 설정합니다. 아래에서는 셋을 차례로 `Attack1`, `Attack2`, `Attack3`이라고 부릅니다. Loop Time은 끄고, Root Transform Rotation과 Position (Y)는 Bake하고, Position (XZ)는 Bake하지 않아 동작에 든 이동만 몸에 전합니다.
+`Rig_Medium_CombatMelee.fbx` 안의 한 손 공격 클립 셋 `Melee_1H_Attack_Chop`(1타), `Melee_1H_Attack_Slice_Diagonal`(2타), `Melee_1H_Attack_Stab`(3타)을 Chapter 11의 구르기처럼 설정합니다. 아래에서는 셋을 차례로 `Attack1`, `Attack2`, `Attack3`이라고 부릅니다. Loop Time은 끄고, Root Transform Rotation과 Position (Y)는 Bake하고, Position (XZ)는 Bake하지 않아 동작에 든 이동만 몸에 전합니다. Based Upon은 세 칸 모두 `Original`로 바꿉니다.
 
 그다음 각 클립에 Chapter 11-6의 방법으로 이벤트 셋을 답니다. Function은 모두 `AnimEvent`이고 String만 다릅니다.
 
@@ -265,7 +266,7 @@ namespace Lantern.Player
 | `HitEnd` | 칼이 다 지나간 프레임 | 0:70 | 0:55 | 0:50 |
 | `ComboOpen` | `HitEnd` 바로 뒤. 이때부터 다음 공격으로 넘어갈 수 있다 | 0:72 | 0:58 | 없음 |
 
-숫자는 Events 눈금에서 읽는 위치입니다. 칼을 들어 올리는 동안에 `HitStart`를 달면 판정이 켜져 있어도 칼날이 적의 머리 위에 있어서 맞지 않습니다. 미리보기 창에서 칼이 내려오는 순간을 직접 확인하고 답니다.
+숫자는 Events 눈금에서 읽는 위치이고, 클립 전체 길이를 1:00으로 본 비율입니다. 0:50은 0.5초나 50프레임이 아니라 클립의 50% 지점입니다. 미리보기 창 아래에는 시간, 퍼센트, 프레임이 함께 나오므로 시간 막대를 맞출 때는 퍼센트를 봅니다. 칼을 들어 올리는 동안에 `HitStart`를 달면 판정이 켜져 있어도 칼날이 적의 머리 위에 있어서 맞지 않습니다. 미리보기 창에서 칼이 내려오는 순간을 직접 확인하고 답니다.
 
 ![Attack1(Melee_1H_Attack_Chop)의 Events: 1 칼이 내려오기 시작하는 HitStart, 2 칼이 다 지나간 HitEnd, 3 바로 뒤의 ComboOpen, 4 공격 동작을 재생해 볼 수 있는 미리보기 창](./img/17-attack-events.png)
 
@@ -273,7 +274,7 @@ namespace Lantern.Player
 
 ### 17-7 공격 상태
 
-입력에 `Attack` 액션(Button, `Left Button [Mouse]`와 `Button West [Gamepad]`)을 만들고 `PlayerInputReader`에 `AttackPressed`를 `JumpPressed`와 같은 방법으로 더합니다.
+입력에 `Attack` 액션(Button, `Left Button [Mouse]`와 `Button West [Gamepad]`)을 만들고 `PlayerInputReader`에 `AttackPressed`를 `JumpPressed`와 같은 방법으로 더합니다. `OnEnable`에 `attackAction.action.Enable();`도 더하고, Inspector의 **Attack Action** 칸에 `Gameplay/Attack`을 넣습니다.
 
 `PlayerController`에는 공격에 필요한 칸과 상태를 더합니다.
 
@@ -397,6 +398,8 @@ if (Player.Input.AttackPressed)
 }
 ```
 
+컴파일이 끝나면 `Player`의 `PlayerController`에서 **Combat Data** 칸에 `PlayerCombatData` 에셋을, **Weapon** 칸에 `Sword`를 넣습니다. 비워 두면 공격하는 순간 빈 참조 오류가 납니다.
+
 ### 17-8 애니메이션 잇기
 
 `PlayerAnimator`에 `Attack` 트리거와 `Combo` 정수(Int) 파라미터를 만들고, `Attack1`, `Attack2`, `Attack3` 상태를 만듭니다. 세 상태의 **Speed**는 1.5로 둡니다. 원래 빠르기로는 버튼을 누르고 0.5초가 지나야 칼이 내려와 답답합니다. 이벤트는 클립 안의 위치에 달려 있으므로 재생 속도를 바꿔도 칼과 함께 빨라집니다.
@@ -457,7 +460,7 @@ Player.Health.InvincibleUntil = Mathf.Max(Player.Health.InvincibleUntil, until);
 
 1. Capsule로 허수아비를 만들어 이름을 `TrainingDummy`로 짓고, Layer를 `Enemy`로 둔다.
 2. `Health`를 붙이고 Max Health를 50으로 둔다.
-3. 아래 `DamageLogger`를 붙인다.
+3. `Scripts/Combat`에 아래 `DamageLogger`를 만들어 붙인다.
 
 ```csharp
 using Lantern.Combat;
@@ -482,18 +485,18 @@ public sealed class DamageLogger : MonoBehaviour
 
 - `info => Debug.Log(...)`: C# 과정에서 배운 **람다**입니다. 이 자리에서 바로 만든 짧은 함수를 이벤트에 등록합니다. 시험용이라 해제는 생략했습니다. 허수아비가 사라지면 이벤트도 함께 사라집니다.
 
-실행해 허수아비 앞에서 왼쪽 버튼을 눌러 봅니다. 칼날 기즈모가 빨갛게 변하는 동안 허수아비에 닿으면 Console에 피해가 찍힙니다. 버튼을 박자에 맞춰 세 번 누르면 3타 콤보가 이어지고, 콤보 한 번(10 + 12 + 20)으로 42가 깎이고, 다음 콤보의 첫 공격에서 허수아비가 쓰러집니다.
+실행해 허수아비 앞에서 왼쪽 버튼을 눌러 봅니다. 칼날 기즈모가 빨갛게 변하는 동안 허수아비에 닿으면 Console에 피해가 찍힙니다. 버튼을 박자에 맞춰 세 번 누르면 3타 콤보가 이어지고, 콤보 한 번(10 + 12 + 20)으로 42가 깎이고, 다음 콤보의 첫 공격에서 체력이 0이 되어 Console에 `쓰러짐`이 찍힙니다. 허수아비는 쓰러지는 동작이 없어 그대로 서 있고, 그 뒤로는 때려도 기록이 찍히지 않습니다. 다시 시험하려면 실행을 멈췄다가 다시 시작합니다.
 
 ![허수아비 시험: 1 빨갛게 변한 칼날 판정 캡슐이 허수아비를 지나는 모습, 2 Console의 피해와 남은 체력 기록](./img/17-dummy-test.png)
 
 ### 17-11 따라하기 — 3타 콤보
 
 1. `IDamageable`, `DamageInfo`, `Health`를 `Scripts/Combat`에 만든다.
-2. 오른손 뼈에 `WeaponSocket`과 `Sword`를 달고, 칼날에 `Base`, `Tip`을 둔 뒤 `WeaponHitbox`를 붙인다. Target Layers는 `Enemy`.
+2. 오른손 뼈에 `WeaponSocket`과 `Sword`를 달고 `Sword`의 Layer를 `Player`로 바꾼다. 칼날에 `Base`, `Tip`을 둔 뒤 `WeaponHitbox`를 붙인다. Target Layers는 `Enemy`.
 3. `PlayerCombatData` 스크립트와 에셋을 만든다.
 4. `Attack1~3` 클립을 루트 모션용으로 설정하고 `HitStart`, `HitEnd`, `ComboOpen` 이벤트를 단다.
-5. `Attack` 액션, `PlayerAttackState`, 지상 상태의 공격 갈래, Animator 상태와 전이, `PlayerAnimation`의 단계 처리를 더한다.
-6. `Player`에 `Health`를 붙이고 구르기 무적을 넣는다. `PlayerController`의 Combat Data와 Weapon 칸을 채운다.
+5. `Attack` 액션, `PlayerAttackState`, 지상 상태의 공격 갈래를 더하고, `PlayerInputReader`의 Attack Action과 `PlayerController`의 Combat Data, Weapon 칸을 채운다. Animator 상태와 전이, `PlayerAnimation`의 단계 처리도 더한다.
+6. `Player`에 `Health`를 붙이고 구르기 무적을 넣는다.
 7. 허수아비로 콤보와 피해를 확인한다. 박자를 놓치면 콤보가 끊기는지도 확인한다.
 
 2D 과정 Chapter 20의 히트스톱과 화면 흔들림은 3D에서도 그대로 씁니다. 연습문제 3에서 직접 붙여 봅니다.

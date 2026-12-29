@@ -30,10 +30,11 @@
 Chapter 03에서 만든 `Adventurer`를 플레이어로 바꿉니다. 지금부터는 플레이어를 실제 게임 씬에서 만듭니다.
 
 1. Chapter 01의 `Sandbox`처럼 **File > New Scene**에서 **Outdoors (URP)** 를 골라 만들고, `Geometry`를 지운 뒤 `Assets/_Lantern/Scenes`에 `Stage01`로 저장한다. `Main Camera`에 붙은 `FreeCamera` 스크립트는 이름 왼쪽의 체크를 꺼 둔다. 켜 두면 실행 중에 WASD와 마우스가 카메라까지 함께 움직인다.
-2. `Sandbox` 씬의 그레이박스 바닥, 벽, 계단, 단을 모두 골라 복사(`Ctrl` + `C`)하고 `Stage01`에 붙여 넣는다(`Ctrl` + `V`). 걸어 볼 연습 공간으로 쓴다.
-3. `Knight.fbx`로 Chapter 03-3처럼 `Player` 부모와 `Visual` 자식을 만든다. 부모 이름은 이번에는 `Player`로 짓고 Position을 (0, 0, 0)에 둔다.
-4. `Player`에 **Add Component**로 `Character Controller`를 붙인다.
-5. **Center**를 (0, 0.9, 0), **Radius**를 0.3, **Height**를 1.8로 둔다.
+2. `Main Camera`를 Position (0, 8, -8), Rotation (40, 0, 0)에 두어 위에서 비스듬히 내려다보게 한다. 템플릿의 카메라는 반대쪽인 -z를 보고 있어서, 그대로 두면 다음 단계에서 붙여 넣을 벽에 가려 플레이어가 보이지 않는다. 카메라는 다음 장에서 제대로 만든다.
+3. `Sandbox` 씬의 그레이박스 바닥, 벽, 계단, 단을 모두 골라 복사(`Ctrl` + `C`)하고 `Stage01`에 붙여 넣는다(`Ctrl` + `V`). 걸어 볼 연습 공간으로 쓴다.
+4. `Knight.fbx`로 Chapter 03-3처럼 `Player` 부모와 `Visual` 자식을 만든다. 부모 이름은 이번에는 `Player`로 짓고 Position을 (0, 0, 0)에 둔다.
+5. `Player`에 **Add Component**로 `Character Controller`를 붙인다.
+6. **Center**를 (0, 0.9, 0), **Radius**를 0.3, **Height**를 1.8로 둔다.
 
 ![Player의 Inspector와 Scene 뷰: 1 Character Controller 컴포넌트, 2 Center (0, 0.9, 0), 3 Radius 0.3과 Height 1.8, 4 모험가 몸을 감싼 초록 캡슐 선](./img/05-character-controller.png)
 
@@ -47,7 +48,7 @@ Center를 키의 절반인 0.9만큼 올린 이유는 2D 과정의 Capsule Colli
 2. 더블클릭해 열고 Action Maps에 `Gameplay`를 만든다.
 3. 첫 액션 이름을 `Move`로 바꾸고 **Action Type**을 `Value`, **Control Type**을 `Vector 2`로 둔다.
 4. `Move`의 **+**에서 **Add Up\Down\Left\Right Composite**를 고른다. 묶음 이름을 `WASD`로 바꾸고 Up에 `W`, Down에 `S`, Left에 `A`, Right에 `D`를 지정한다.
-5. `Move`의 **+**에서 **Add Binding**으로 `Left Stick [Gamepad]`를 지정한다.
+5. 액션 맵을 만들 때 함께 생긴 빈 바인딩 `<No Binding>`을 골라 **Path**에 `Left Stick [Gamepad]`를 지정한다.
 6. **Save Asset**을 누른다.
 
 ![LanternControls 편집 창: 1 Gameplay 액션 맵, 2 Move 액션과 WASD 묶음의 Up, Down, Left, Right, 3 Left Stick 바인딩, 4 Control Type Vector 2](./img/05-input-move-vector2.png)
@@ -196,7 +197,7 @@ namespace Lantern.Player
 - `verticalSpeed += gravity * Time.deltaTime`: 1초마다 20씩 더 빨리 떨어집니다. 현실의 중력은 9.81이지만 게임에서는 그보다 세게 두어야 둥둥 뜨는 느낌이 줄어듭니다. 2D 과정 Chapter 09에서 중력을 키웠던 것과 같은 이유입니다.
 - `controller.isGrounded`: **바로 앞 `Move` 호출에서** 캡슐 아래쪽이 무언가에 닿았으면 `true`입니다. 직접 레이캐스트를 쏘지 않아도 바닥 판정을 알려 줍니다.
 - `if (IsGrounded && verticalSpeed < 0f) verticalSpeed = groundedPush`: 바닥에 서 있으면 떨어지는 속도를 작은 값으로 되돌립니다. 되돌리지 않으면 서 있는 동안에도 속도가 계속 쌓여, 단에서 걸어 나가는 순간 엄청난 속도로 바닥에 꽂힙니다.
-- `groundedPush`가 0이 아니라 -2인 이유: `isGrounded`는 **아래로 움직이다 바닥에 닿아야** `true`가 됩니다. 0으로 두면 서 있을 때 한 프레임에 내려가는 양이 `gravity * Time.deltaTime * Time.deltaTime`, 60 FPS에서 약 0.006미터뿐입니다. 평평한 바닥에서는 이것으로도 닿지만, 내리막이나 계단을 내려갈 때는 앞으로 가는 사이 바닥이 그보다 더 내려가 발이 잠깐 뜹니다. 그 프레임마다 `isGrounded`가 `false`가 되어 `true`와 `false`가 번갈아 나옵니다. -2로 눌러 두면 한 프레임에 약 0.04미터씩 내려가 바닥을 따라 붙습니다.
+- `groundedPush`가 0이 아니라 -2인 이유: `isGrounded`는 **아래로 움직이다 바닥에 닿아야** `true`가 됩니다. 0으로 두면 서 있을 때 한 프레임에 내려가는 양이 `gravity * Time.deltaTime * Time.deltaTime`, 60 FPS에서 약 0.006미터뿐입니다. 평평한 바닥에서는 이것으로도 닿지만, 내리막이나 계단을 내려갈 때는 앞으로 가는 사이 바닥이 그보다 더 내려가 발이 잠깐 뜹니다. 그 프레임마다 `isGrounded`가 `false`가 되어 `true`와 `false`가 번갈아 나옵니다. -2로 눌러 두면 한 프레임에 약 0.04미터씩 내려가 완만한 내리막에서는 바닥을 따라 붙습니다. 가파른 내리막이나 계단처럼 바닥이 그보다 빨리 낮아지는 곳에서는 여전히 발이 잠깐 뜹니다. 이 문제는 Chapter 08에서 바닥을 따로 검사해 고칩니다.
 
 실행해서 단 위에서 걸어 나가면 이제 떨어집니다. 계단은 높이 0.25미터씩이라 그대로 걸어 올라갑니다. 그 이유는 05-7의 Step Offset입니다.
 
@@ -213,17 +214,16 @@ Inspector의 Character Controller에는 크기 말고도 걷기에 관한 설정
 
 그레이박스 계단 한 칸이 0.25미터라 Step Offset 0.3보다 낮아서 올라섰습니다. Step Offset을 0.1로 바꾸고 다시 걸어 보면 첫 칸에 막힙니다. 확인했으면 0.3으로 되돌립니다.
 
-**Skin Width**는 캡슐 겉에 한 겹 두른 여유 공간입니다. Unity는 Radius의 10%쯤을 권합니다. Radius가 0.3이므로 0.03으로 바꿔 둡니다. 너무 크면 캐릭터가 바닥에서 살짝 떠 보이고, 너무 작으면 벽 모서리에 끼어 멈춥니다.
+**Skin Width**는 캡슐 겉에 한 겹 두른 여유 공간입니다. Unity는 Radius의 10%쯤을 권합니다. Radius가 0.3이므로 0.03으로 바꿔 둡니다. 너무 크면 캐릭터가 바닥에서 살짝 떠 보이고, 너무 작으면 벽 모서리에 끼어 멈춥니다. **Min Move Distance**도 0으로 바꿔 아주 짧은 이동까지 빠짐없이 처리하게 합니다.
 
 ### 05-8 따라하기 — 걷는 모험가
 
-1. Outdoors (URP) 템플릿으로 `Stage01` 씬을 만들고 `Main Camera`의 `FreeCamera`를 끈 뒤 그레이박스를 옮겨 온다.
-2. `Player`와 `Visual`을 구성하고 Character Controller를 Center (0, 0.9, 0), Radius 0.3, Height 1.8, Skin Width 0.03으로 둔다.
+1. Outdoors (URP) 템플릿으로 `Stage01` 씬을 만들고 `Main Camera`의 `FreeCamera`를 끈다. 카메라를 Position (0, 8, -8), Rotation (40, 0, 0)에 두고 그레이박스를 옮겨 온다.
+2. `Player`와 `Visual`을 구성하고 Character Controller를 Center (0, 0.9, 0), Radius 0.3, Height 1.8, Skin Width 0.03, Min Move Distance 0으로 둔다.
 3. `LanternControls`에 Vector 2 형태의 `Move` 액션과 WASD, Left Stick 바인딩을 만든다.
 4. `PlayerInputReader`와 05-6의 `PlayerController`를 `Player`에 붙이고 Move Action을 연결한다.
-5. `Main Camera`를 Position (0, 6, -8), Rotation (30, 0, 0)에 두어 위에서 비스듬히 내려다보게 한다. 카메라는 다음 장에서 제대로 만든다.
-6. 실행해 벽에 막히는지, 계단을 오르는지, 단에서 떨어지는지 확인한다.
-7. Step Offset과 Slope Limit을 바꿔 가며 계단에 막히는 높이를 찾아본다.
+5. 실행해 벽에 막히는지, 계단을 오르는지, 단에서 떨어지는지 확인한다.
+6. Step Offset과 Slope Limit을 바꿔 가며 계단에 막히는 높이를 찾아본다.
 
 지금 모험가는 몸을 돌리지 않고 키 방향대로만 움직입니다. 마우스로 돌리는 3인칭 카메라는 Chapter 06에서, 그 카메라가 보는 쪽을 기준으로 걷기는 Chapter 07에서 만듭니다.
 

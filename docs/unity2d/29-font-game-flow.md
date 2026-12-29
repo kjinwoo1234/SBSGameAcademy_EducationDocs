@@ -277,7 +277,7 @@ namespace Bastion.UI
 | 오브젝트 | Rect Transform | 컴포넌트 |
 |---|---|---|
 | `ScreenMessage` | stretch (화면 전체) | Canvas Group, ScreenMessage |
-| └ `Shade` | stretch | Image, 검정에 투명도 60% (`#00000099`) |
+| └ `Shade` | stretch | Image, 검정에 불투명도 60% (`#00000099`) |
 | └ `Text` | stretch | TextMeshPro - Text (UI), Font Asset `Galmuri11 Pixel`, 크기 110, 가운데 정렬 |
 
 `ScreenMessage` 오브젝트의 ScreenMessage 컴포넌트에서 **Label** 칸에 자식 `Text`를 끌어다 넣습니다. 비워 두면 `Show`의 `label.text`에서 NullReferenceException이 납니다.

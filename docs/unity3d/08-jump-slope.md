@@ -94,7 +94,7 @@ void OnEnable()
 
 경사로를 제대로 다루려면 "발밑 바닥이 어느 쪽으로 기울었는가"를 알아야 합니다. 2D 과정 Chapter 08에서 바닥과 벽을 **법선**으로 구분했던 것을 떠올리세요. 평평한 바닥의 법선은 (0, 1, 0)이고, 기울수록 옆으로 눕습니다. 법선이 위쪽(`Vector3.up`)과 이루는 각도가 곧 **경사 각도**입니다.
 
-법선은 발밑으로 공 하나를 떨어뜨려 보고 얻습니다. 2D 과정에서 콜라이더를 아래로 밀어 본 `Cast`의 3D판입니다.
+법선은 발밑으로 공 하나를 떨어뜨려 보고 얻습니다. 2D 과정에서 콜라이더를 아래로 밀어 본 `Cast`의 3D판입니다. 08-4부터 08-6까지의 코드는 원리를 보려고 떼어 낸 조각입니다. `PlayerController`에는 아직 넣지 않고 08-7에서 한꺼번에 바꿉니다.
 
 ```csharp
 bool TryGetGround(out RaycastHit hit)
@@ -126,7 +126,7 @@ bool TryGetGround(out RaycastHit hit)
 
 ### 08-5 내리막에서 튀는 문제
 
-그레이박스에 경사로를 하나 만들어 봅니다. Cube를 Scale (2, 0.2, 6), Rotation x 40으로 두고 `Ground` 레이어로 둡니다. Slope Limit 45도보다 완만하므로 걸어서 오르내릴 수 있는 경사입니다. Chapter 07의 코드로 이 경사를 **내려가 보면** 모험가가 통통 튀며 내려옵니다.
+그레이박스에 경사로를 하나 만들어 봅니다. Cube를 Position (3, 1.85, -2), Scale (2, 0.2, 6), Rotation x 40으로 두고 `Ground` 레이어로 둡니다. Position y 1.85는 비탈의 아래쪽 끝이 바닥과 만나는 높이입니다. 계단과 겹치면 x와 z만 옮깁니다. Slope Limit 45도보다 완만하므로 걸어서 오르내릴 수 있는 경사입니다. Chapter 07의 코드로 이 경사를 **내려가 보면** 모험가가 통통 튀며 내려옵니다.
 
 완만한 경사에서는 튀지 않습니다. Chapter 07의 코드는 바닥에 서 있을 때 아래로 약 2.33m/s씩 눌러 줍니다. 4m/s로 걸을 때 바닥이 내려가는 속도는 20도 경사에서 4 × tan 20° ≈ 1.46m/s라서 누르는 힘이 이깁니다. 40도 경사에서는 4 × tan 40° ≈ 3.36m/s라서 바닥이 더 빨리 내려가고, 발이 떨어집니다. 대략 30도를 넘으면 누르는 힘만으로는 바닥을 따라가지 못합니다.
 
@@ -164,6 +164,8 @@ Character Controller는 Slope Limit(45도)보다 가파른 경사를 올라가�
 ```csharp
 Vector3 slide = Vector3.ProjectOnPlane(Vector3.down, groundNormal).normalized * data.SlideSpeed;
 ```
+
+미끄러지는 동안에는 입력으로 만든 속도를 더하지 않고 이 속도로 **바꿉니다**. 60도 비탈에서 미끄러지는 속도 6m/s의 수평 성분은 6 × cos 60° = 3m/s뿐이라, 비탈 쪽으로 걷는 4m/s를 더하면 몸이 비탈을 계속 밀어 그 자리에 멈춥니다.
 
 미끄러지는 동안에는 점프도 막습니다. 가파른 곳을 점프로 계속 기어오르지 못하게 하려는 것입니다.
 
@@ -216,7 +218,7 @@ namespace Lantern.Player
             if (IsGrounded && !IsSliding)
                 horizontal = OnSlope(horizontal, GroundNormal);
             if (IsSliding)
-                horizontal += Vector3.ProjectOnPlane(Vector3.down, GroundNormal).normalized * data.SlideSpeed;
+                horizontal = Vector3.ProjectOnPlane(Vector3.down, GroundNormal).normalized * data.SlideSpeed;
 
             Vector3 velocity = horizontal + Vector3.up * verticalSpeed;
             controller.Move(velocity * Time.deltaTime);
@@ -292,7 +294,7 @@ namespace Lantern.Player
 #### 코드 해석
 
 - `UpdateGround`: 프레임 처음에 바닥 상태를 한 번 정리합니다. Character Controller의 `isGrounded`와 SphereCast 중 하나라도 바닥을 찾으면 서 있는 것으로 봅니다. `isGrounded`만 쓰면 내리막에서 한 프레임씩 놓치고, SphereCast만 쓰면 레이어를 깜빡 잊은 바닥에서 놓치기 때문에 둘을 함께 씁니다.
-- `IsSliding`: 바닥 각도가 Character Controller의 Slope Limit보다 크면 미끄러지는 중입니다. 같은 기준을 써야 "못 올라가는 곳"과 "미끄러지는 곳"이 일치합니다.
+- `IsSliding`: 바닥 각도가 Character Controller의 Slope Limit보다 크면 미끄러지는 중입니다. 같은 기준을 써야 "못 올라가는 곳"과 "미끄러지는 곳"이 일치합니다. 이때 `horizontal`에는 `+=`가 아니라 `=`로 넣어, `W`를 누르고 있어도 미끄러져 내려옵니다.
 - `lastGroundedTime`: 미끄러지지 않고 서 있던 마지막 시각입니다. 2D 과정 Chapter 09의 **코요테 타임**처럼, 발판 끝을 지나 0.12초 안에는 점프를 받아 줍니다. 점프하면 이 값을 아주 옛날로 돌려 공중에서 또 뛰지 못하게 합니다.
 - `verticalSpeed -= data.Gravity * Time.deltaTime`: `Gravity`가 양수라서 뺍니다.
 - `rising`: 위로 올라가는 중에는 발밑에 바닥이 잡혀도 서 있는 것으로 치지 않습니다. 점프 직후 몇 프레임은 발이 아직 바닥 가까이 있어 SphereCast에 바닥이 잡히는데, 이때 서 있다고 보면 코요테 타임이 다시 채워져 공중에서 한 번 더 뛸 수 있고, 수평 속도가 경사면에 눕혀져 점프 방향이 비틀립니다.
@@ -303,12 +305,12 @@ namespace Lantern.Player
 
 ### 08-8 따라하기 — 점프하고 비탈을 걷는 모험가
 
-1. `PlayerMovementData` 스크립트와 에셋을 만들고, `Ground` 레이어를 만들어 그레이박스 바닥에 지정한다.
+1. `PlayerMovementData` 스크립트와 에셋을 만든다. `Ground` 레이어를 만들어 그레이박스의 바닥, 계단, 단에 지정하고, 에셋의 Ground Layer와 Deoccluder의 Collide Against에서도 `Ground`를 고른다.
 2. `Jump` 액션을 만들고 `PlayerInputReader`에 연결한다.
 3. `PlayerController`를 08-7의 코드로 바꾸고 Data 칸에 에셋을 넣는다.
-4. 경사 40도와 경사 60도의 비탈을 하나씩 만들어 `Ground` 레이어로 둔다.
+4. 08-5에서 만든 40도 비탈은 그대로 두고 60도 비탈을 하나 더 만든다. Cube를 Position (3, 1.25, 2.5), Scale (2, 0.2, 3), Rotation x 60으로 두고 `Ground` 레이어로 둔다.
 5. 실행해 `Space`로 점프하고, 단 끝에서 막 떨어진 순간에도 점프가 되는지 확인한다.
-6. 계단을 걸어 올라 단 위에 서는지, 40도 비탈을 내려가며 통통 튀지 않는지, 60도 비탈 위로 뛰어올라 미끄러져 내려오는지 확인한다.
+6. 계단을 걸어 올라 단 위에 서는지, 40도 비탈을 내려가며 통통 튀지 않는지, 60도 비탈 위로 뛰어오르면 `W`를 누르고 있어도 미끄러져 내려오는지 확인한다.
 7. 실행 중 에셋의 JumpHeight를 바꿔 보고, 멈춘 뒤에도 값이 남는지 확인한다. 2D 과정 Chapter 10에서 본 것처럼 에셋 값은 남는다.
 
 이제 모험가는 걷고, 돌고, 뛰고, 비탈을 다닙니다. 하지만 미끄러지듯 움직이는 T자 자세 그대로입니다. 다음 장부터 사람 모양 캐릭터에 애니메이션을 입힙니다.

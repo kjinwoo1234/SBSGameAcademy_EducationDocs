@@ -27,19 +27,21 @@ URP에서는 포스트 프로세싱을 **Volume**(볼륨) 컴포넌트로 정합
 | Global / Local | Global은 씬 어디서나 적용된다. Local은 콜라이더 안에 카메라가 들어올 때만 적용된다 |
 
 1. `Global Volume`을 선택한다.
-2. **Profile** 칸에 이미 파일이 있으면 **Clone**을 눌러 복사본을 만든다. 없으면 **New**를 누른다.
+2. **Profile** 칸 오른쪽의 점 세 개(⋮) 버튼을 누른다. 칸에 이미 파일이 있으면 **Clone**을 골라 복사본을 만들고, 없으면 **New**를 고른다.
 3. 만든 Profile 파일을 `_Lantern/Scenes`로 옮기고 이름을 `Stage01_Volume`으로 바꾼다.
 4. `Main Camera`의 Camera 컴포넌트에서 **Rendering > Post Processing**이 켜져 있는지 확인한다. 꺼져 있으면 효과가 하나도 보이지 않는다.
 
 ![Global Volume과 Main Camera의 Inspector: 1 Volume의 Mode Global, 2 Profile 칸의 Stage01_Volume, 3 Add Override 버튼, 4 Main Camera의 Rendering 아래 Post Processing 체크](./img/15-volume.png)
 
-Profile 아래의 **Add Override**를 눌러 효과를 하나씩 넣습니다. 효과마다 값 왼쪽의 작은 체크 상자를 켜야 그 값이 적용됩니다. 오른쪽 위 **All**과 **None**으로 모든 칸을 한꺼번에 켜고 끌 수 있습니다.
+Profile 아래의 **Add Override**를 눌러 효과를 하나씩 넣습니다. 효과마다 값 왼쪽의 작은 체크 상자를 켜야 그 값이 적용됩니다. 효과를 펼치면 값 목록 맨 위에 나오는 **ALL**과 **NONE**으로 모든 칸을 한꺼번에 켜고 끌 수 있습니다.
+
+템플릿의 Profile을 복사했다면 Tonemapping과 Bloom이 이미 들어 있습니다. 한 Profile에는 같은 효과를 하나만 넣을 수 있어서, 이미 든 효과는 Add Override 목록에 나오지 않습니다. 그럴 때는 Inspector에 있는 효과를 펼쳐 값만 고칩니다.
 
 ### 15-3 Tonemapping
 
 빛을 세게 받은 곳은 화면이 표현할 수 있는 밝기를 넘어 새하얗게 날아가 버립니다. **Tonemapping**은 넘친 밝기를 화면에 담을 수 있는 범위로 부드럽게 눌러 줍니다.
 
-1. **Add Override > Post-processing > Tonemapping**을 넣는다.
+1. Profile에 **Tonemapping**이 있으면 펼치고, 없으면 **Add Override > Post-processing > Tonemapping**을 넣는다.
 2. **Mode**를 켜고 `ACES`로 둔다.
 
 | Mode | 느낌 |
@@ -54,7 +56,7 @@ ACES로 바꾸면 화면이 조금 어두워지고 대비가 커집니다. 이 �
 
 등불처럼 밝은 것 주변으로 빛이 번지면 눈부신 느낌이 납니다. **Bloom**이 그 번짐을 만듭니다.
 
-1. **Add Override > Post-processing > Bloom**을 넣는다.
+1. Profile에 **Bloom**이 있으면 펼치고, 없으면 **Add Override > Post-processing > Bloom**을 넣는다.
 2. **Threshold**를 1, **Intensity**를 0.8로 둔다.
 
 | 칸 | 뜻 |
@@ -86,7 +88,7 @@ Emission 색 창의 Intensity는 1 올릴 때마다 밝기가 두 배가 되는 
 |---|---|---|
 | Post Exposure | 화면 전체 밝기 | 1.5 |
 | Contrast | 밝은 곳과 어두운 곳의 차이 | 10 |
-| Color Filter | 화면 전체에 곱할 색 | 살짝 푸른 회색 |
+| Color Filter | 화면 전체에 곱할 색. 어두운 색을 고르면 화면도 어두워진다 | 흰색에 가까운 옅은 푸른색 |
 | Saturation | 색의 진하기. 낮추면 흑백에 가까워진다 | -15 |
 
 ACES는 어두운 곳을 더 눌러 어둡게 만듭니다. Post Exposure를 0으로 두면 등불에서 조금만 떨어져도 길과 적이 검게 묻힙니다. 밤처럼 보이면서도 길과 적의 윤곽이 읽힐 때까지 올립니다.
@@ -119,9 +121,10 @@ ACES는 어두운 곳을 더 눌러 어둡게 만듭니다. Post Exposure를 0�
 이 게임의 이름처럼 모험가는 등불을 들고 다닙니다. 어두운 숲에서 늘 캐릭터 둘레를 밝혀 줍니다.
 
 1. Hierarchy에서 `Player/Visual`을 펼쳐 엉덩이 뼈(`hips`)를 찾는다.
-2. `KayKit_Dungeon`의 `torch_lit` 모델을 `hips`의 자식으로 끌어다 놓고 이름을 `Lantern_Hand`로 바꾼 뒤, 허리 옆에 매달린 위치로 옮긴다. 묶음에 등불 모델이 따로 없어 불붙은 횃불을 등불로 쓴다.
+2. `KayKit_Dungeon`의 `torch_lit` 모델을 `hips`의 자식으로 끌어다 놓고 이름을 `Lantern_Hand`로 바꾼다. 그대로는 허리에 달기에 크므로 Scale을 (0.5, 0.5, 0.5)로 줄이고, 허리 옆에 매달린 위치로 옮긴다. 묶음에 등불 모델이 따로 없어 불붙은 횃불을 등불로 쓴다.
 3. 그 자식으로 Point Light를 만들고 **Mode** `Realtime`, **Range** 5, **Intensity** 2, 따뜻한 색으로 둔다.
 4. **Shadow Type**은 `No Shadows`로 둔다. 실시간 Point Light의 그림자는 여섯 방향을 모두 그려야 해서 특히 무겁다.
+5. `Lantern_Hand`의 **Layer**를 `Player`로 바꾸고, 자식도 바꿀지 묻는 창에서 **Yes, change children**을 고른다. 끌어다 넣은 물체는 부모의 레이어를 물려받지 않으므로, 모험가의 몸과 같은 레이어로 직접 맞춘다.
 
 뼈의 자식으로 넣은 물체는 그 뼈를 따라 움직입니다. 걷고 구를 때 등불도 허리를 따라 흔들립니다. 뼈에 물체를 다는 방법은 Chapter 17에서 칼을 손에 쥘 때 다시 씁니다.
 
@@ -130,8 +133,8 @@ ACES는 어두운 곳을 더 눌러 어둡게 만듭니다. Post Exposure를 0�
 사원 안으로 들어가면 공기가 차갑고 어두워지는 느낌을 주고 싶습니다. **Local Volume**은 정해진 구역에 카메라가 들어올 때만 효과를 더합니다.
 
 1. Hierarchy의 **+ > Volume > Box Volume**을 만들고 이름을 `TempleVolume`으로 짓는다.
-2. Box Collider의 크기를 사원 안을 덮을 만큼 키운다.
-3. Volume 컴포넌트의 **Profile**에서 **New**를 눌러 `Temple_Volume` Profile을 만든다.
+2. `TempleVolume`의 Position을 (0, 3, 19)로 옮기고, Box Collider의 **Size**를 (22, 6, 22)로 둔다. Chapter 13에서 세운 사원 벽 안쪽을 바닥부터 높이 6미터까지 덮는 크기다. 벽을 다른 자리에 세웠다면 그 자리에 맞춘다.
+3. Volume 컴포넌트의 **Profile** 칸 오른쪽 ⋮ 버튼에서 **New**를 골라 `Temple_Volume` Profile을 만들고 `_Lantern/Scenes`에 둔다.
 4. **Color Adjustments**를 넣고 **Post Exposure**를 스테이지의 1.5보다 조금 낮은 1.2, **Color Filter**를 더 푸른색으로 둔다.
 5. Volume의 **Blend Distance**를 3으로 둔다. 구역 3미터 바깥부터 효과가 서서히 섞여 들어온다.
 6. **Priority**를 1로 둔다. Global Volume(0)보다 높아야 겹치는 값이 이 Volume 쪽으로 정해진다.
@@ -144,7 +147,7 @@ Local Volume은 **카메라의 위치**로 들어왔는지 판단합니다. 플�
 2. Tonemapping(ACES), Bloom, Color Adjustments, Vignette을 넣어 15-3~15-5의 값으로 맞춘다.
 3. Emission을 켠 `Lantern_Glow` 머티리얼을 만들어 `torch_lit.fbx`의 Remapped Materials에 끼우고, 등불이 Bloom으로 번지는지 본다.
 4. Lighting 창에서 Exponential Squared 안개를 켠다.
-5. 모험가 허리에 `Lantern_Hand`와 Realtime Point Light를 단다.
+5. 모험가 허리에 `Lantern_Hand`와 Realtime Point Light를 달고 Layer를 `Player`로 맞춘다.
 6. 사원 안에 `TempleVolume`을 만들어 들어가면 어둡고 푸르게 바뀌게 한다.
 7. 실행해 숲길을 걸어 사원 안까지 들어가 보고, Volume을 껐다 켜며 차이를 본다.
 

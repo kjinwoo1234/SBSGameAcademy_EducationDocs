@@ -13,7 +13,7 @@
 
 ### 28-1 마구 굴러도 되는 모험가
 
-지금 모험가는 구르기가 끝나고 0.3초만 지나면 또 구를 수 있어서, 끝없이 이어 구를 수 있습니다. 해골 전사 앞에서 구르기만 연타해도 무적 시간이 이어져 거의 맞지 않습니다. 칼도 쉬지 않고 휘두를 수 있어서, 언제 공격하고 언제 피할지 고민할 일이 없습니다.
+지금 모험가는 구르기가 끝나고 0.3초만 지나면 또 구를 수 있어서, 끝없이 이어 구를 수 있습니다. 해골 전사 앞에서 구르기만 연타해도 0.4초짜리 무적이 거듭 생기고 거리도 벌어져 잘 맞지 않습니다. 칼도 쉬지 않고 휘두를 수 있어서, 언제 공격하고 언제 피할지 고민할 일이 없습니다.
 
 많은 액션 게임은 이 문제를 **행동에 드는 비용**으로 풉니다. 구르거나 칼을 휘두를 때마다 숫자 하나를 깎고, 그 숫자가 모자라면 그 행동을 못 하게 합니다. 쓰지 않고 잠깐 쉬면 숫자가 다시 찹니다. 이 숫자를 **스태미나**(Stamina)라고 부릅니다. 체력이 "얼마나 더 맞을 수 있나"라면 스태미나는 "얼마나 더 움직일 수 있나"입니다.
 
@@ -183,17 +183,11 @@ if (comboOpen && buffered && hasNext && Player.Stamina.TrySpend(Player.CombatDat
 - 구르기 갈래는 `IsReady`를 `TrySpend`보다 앞에 둡니다. 쿨다운 중에 누른 구르기로 스태미나만 날아가면 안 되기 때문입니다.
 - 콤보 도중 스태미나가 모자라면 다음 단계로 넘어가지 않고, 지금 단계가 끝나면 이동으로 돌아갑니다. 버튼을 눌러도 칼이 나가지 않는 것이 "지쳤다"는 신호가 됩니다.
 
-### 28-4 바에 쓸 그림과 체력바
+### 28-4 플레이어 체력바
 
-2D 과정 Chapter 28의 체력바는 하얀 4×4 그림 `WhiteSquare`에 색을 입혀 만들었습니다. Lantern에도 같은 그림을 가져옵니다.
+바와 아이콘은 모두 Chapter 21에서 가져온 하얀 4×4 그림 `WhiteSquare`에 색을 입혀 만듭니다. Image를 만들면 **Source Image**에 `WhiteSquare`부터 넣습니다. 이 칸이 비어 있으면 Inspector에 **Image Type** 칸이 나오지 않아서 `Filled`를 고를 수 없습니다.
 
-1. 2D 과정의 Bastion 프로젝트 폴더에서 `Assets/_Bastion/Art/WhiteSquare.png`를 찾아, Lantern의 Project 창 `Assets/_Lantern/Textures` 위로 끌어다 놓는다.
-   2D 과정 프로젝트가 없으면 그림판에서 4×4 픽셀을 흰색으로 채워 `WhiteSquare.png`로 저장해 같은 폴더에 넣는다.
-2. 가져온 `WhiteSquare`를 선택하고 Inspector의 **Texture Type**을 `Sprite (2D and UI)`로 바꾼 뒤 **Apply**를 누른다.
-
-3D 프로젝트는 그림을 가져오면 3D 물체에 입히는 `Default` 종류로 둡니다. UI의 Image는 **Sprite**만 받으므로 종류를 바꿔야 합니다. Image의 **Source Image**가 비어 있으면 Inspector에 **Image Type** 칸이 아예 나오지 않아서 `Filled`를 고를 수도 없습니다.
-
-`HUD` 왼쪽 위에 플레이어 체력바가 아직 없다면 먼저 만듭니다. 2D 과정 Chapter 28의 `HealthBar.cs`를 `Scripts/UI`에 그대로 옮기고, `using Bastion.Combat;`을 `using Lantern.Combat;`으로, `namespace Bastion.UI`를 `namespace Lantern.UI`로만 바꿉니다. Chapter 17의 `Health`도 `Max`, `Current`, `Changed`를 가지고 있어서 나머지 코드는 고칠 곳이 없습니다. 오브젝트 구성은 2D 과정 28-4의 표와 같이 `PlayerHealth`를 (48, -40), 480×36에 두고, Target에 `Player`를 넣습니다.
+`HUD` 왼쪽 위에 플레이어 체력바가 아직 없다면 먼저 만듭니다. 오브젝트 구성은 2D 과정 28-4의 표와 같습니다. `PlayerHealth`를 (48, -40), 480×36에 두고, Chapter 21에서 옮겨 온 `HealthBar`를 붙입니다. Target에 `Player`, Fill과 Trail에 같은 이름의 자식 Image를 넣습니다.
 
 ### 28-5 스태미나 바
 
@@ -228,7 +222,7 @@ namespace Lantern.UI
 - 구독과 해제, `Start`에서 한 번 더 맞추는 이유는 2D 과정의 `HealthBar`와 같습니다.
 - `current / max`: 둘 다 `float`이라 체력바처럼 `(float)`으로 바꿀 필요가 없습니다. 75 / 100은 그대로 0.75입니다.
 
-`HUD` 아래에 아래 표대로 만듭니다. 세 Image 모두 Source Image에 `WhiteSquare`를 넣습니다.
+`HUD` 아래에 아래 표대로 만듭니다. `Back`과 `Fill` 두 Image의 Source Image에 `WhiteSquare`를 넣습니다.
 
 | 오브젝트 | Rect Transform | 내용 |
 |---|---|---|
@@ -339,7 +333,7 @@ if (Player.Input.AttackPressed && Cooldown.IsReady)
 Cooldown.Begin(Player.CombatData.FireCooldown);
 ```
 
-실행해 구르기와 화염구가 전처럼 0.3초, 0.6초 간격으로만 나가는지 확인합니다. 겉보기 동작은 그대로이고, 이제 남은 시간을 밖에서 물어볼 수 있게 되었습니다.
+실행해 전처럼 구르기는 끝난 뒤 0.3초, 화염구는 쏜 뒤 0.6초가 지나야 다시 나가는지 확인합니다. 겉보기 동작은 그대로이고, 이제 남은 시간을 밖에서 물어볼 수 있게 되었습니다.
 
 ### 28-7 Radial 360으로 줄어드는 그림자
 
@@ -354,13 +348,13 @@ Cooldown.Begin(Player.CombatData.FireCooldown);
 
 그림자의 Fill Amount에 남은 비율을 넣으면, 쿨다운이 막 시작했을 때 1이라 아이콘 전체가 어둡고, 시간이 지나며 0으로 줄어 아이콘이 다시 밝아집니다. **Clockwise**를 끄면 그림자가 12시에서 시계 반대 방향으로 덮여 있으므로, 줄어들 때는 밝은 부분이 12시부터 **시계 방향으로** 넓어집니다. 많은 게임이 쓰는 모양입니다.
 
-`HUD` 아래에 아이콘 둘을 만듭니다. 이미지는 모두 Source Image에 `WhiteSquare`를 넣고 색만 바꿉니다. 글자는 Chapter 22처럼 2D 과정 Chapter 29의 한글 폰트 에셋을 씁니다.
+`HUD` 아래에 아이콘 둘을 만듭니다. 이미지는 모두 Source Image에 `WhiteSquare`를 넣고 색만 바꿉니다. 글자는 Chapter 21에서 가져온 한글 폰트 에셋 `Galmuri11 Pixel`을 씁니다.
 
 | 오브젝트 | Rect Transform | 내용 |
 |---|---|---|
 | `FireballIcon` | 앵커·피벗 오른쪽 아래, (-48, 48), 96×96 | CooldownIcon (28-8) |
 | └ `Icon` | stretch | Image Simple, 주황 `#F2994A` |
-| └ `Shade` | stretch | Image **Filled**, Radial 360, Top, Clockwise 끔, 검정에 투명도 60% `#00000099` |
+| └ `Shade` | stretch | Image **Filled**, Radial 360, Top, Clockwise 끔, 검정에 불투명도 60% `#00000099` |
 | └ `Seconds` | stretch | Text - TextMeshPro, 크기 36, 가운데 정렬, 흰색 |
 | └ `Label` | 앵커 위 가운데, (0, 24), 160×32 | Text - TextMeshPro, "화염구", 크기 24, 가운데 정렬 |
 | `RollIcon` | 앵커·피벗 오른쪽 아래, (-168, 48), 96×96 | 위와 같다. Icon은 하늘색 `#56CCF2`, Label은 "구르기" |
@@ -425,7 +419,7 @@ namespace Lantern.UI
 1. `Stamina`를 만들어 `Player`에 붙인다.
 2. `PlayerMovementData`에 `RollStaminaCost`, `PlayerCombatData`에 `AttackStaminaCost`를 더한다.
 3. `PlayerController`에 `Stamina` 속성을 더하고, 지상 상태의 공격·구르기 갈래와 공격 상태의 다음 단계 조건에 `TrySpend`를 붙인다.
-4. `WhiteSquare`를 Sprite로 가져오고, 체력바가 없으면 `HealthBar`를 옮겨 만든다.
+4. `HUD`에 플레이어 체력바가 없으면 `PlayerHealth`를 만들고 `HealthBar`의 세 칸을 채운다.
 5. `StaminaBar`와 `PlayerStamina` 오브젝트를 만든다.
 6. `CooldownTimer`를 만들고 `PlayerRollState`와 `PlayerAimState`가 쓰게 바꾼다.
 7. `FireballIcon`, `RollIcon`과 `CooldownIcon`을 만들고 칸을 채운다.

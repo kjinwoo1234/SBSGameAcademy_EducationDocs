@@ -18,16 +18,16 @@
 ```text
 1. 카메라에서 화면 가운데(조준점)를 지나는 광선을 쏜다
 2. 광선이 처음 맞은 점이 "겨눈 지점"이다
-3. 투사체는 캐릭터의 손에서 그 지점을 향해 날아간다
+3. 투사체는 캐릭터의 등불에서 그 지점을 향해 날아간다
 ```
 
-카메라는 캐릭터 뒤에 있으므로 카메라에서 곧장 쏘면 캐릭터 몸에서 나가지 않아 어색합니다. 그래서 **겨누는 것은 카메라**, **쏘는 것은 손**으로 나눕니다.
+카메라는 캐릭터 뒤에 있으므로 카메라에서 곧장 쏘면 캐릭터 몸에서 나가지 않아 어색합니다. 그래서 **겨누는 것은 카메라**, **쏘는 것은 등불**로 나눕니다.
 
 ![조준의 두 광선을 위에서 본 그림: 1 카메라에서 화면 가운데를 지나 벽에 맞은 겨눈 지점, 2 모험가의 등불에서 그 지점으로 날아가는 화염구 경로](./img/18-aim-rays.png)
 
 ### 18-2 조준 입력과 조준 상태
 
-이 게임에서 모험가는 오른쪽 버튼을 누르고 있는 동안 등불을 앞으로 들어 조준합니다. 조준하는 동안에는 멈춰 서서 카메라가 보는 쪽으로 몸을 돌리고, 왼쪽 버튼으로 등불에서 화염구를 쏩니다.
+이 게임에서 모험가는 오른쪽 버튼을 누르고 있는 동안 조준합니다. 조준하는 동안에는 멈춰 서서 카메라가 보는 쪽으로 몸을 돌리고, 왼쪽 버튼으로 등불에서 화염구를 쏩니다.
 
 `LanternControls`에 `Aim` 액션(Button, `Right Button [Mouse]`와 `Left Trigger [Gamepad]`)을 만들고 `PlayerInputReader`에 더합니다.
 
@@ -56,7 +56,7 @@ public LayerMask AimLayers;
 
 ### 18-3 겨눈 지점 구하기
 
-`PlayerController`에 화염구가 나갈 손 위치와 겨눈 지점을 구하는 함수를 더합니다.
+`PlayerController`에 화염구가 나갈 위치와 겨눈 지점을 구하는 함수를 더합니다.
 
 ```csharp
 [SerializeField] Transform muzzle;
@@ -82,7 +82,9 @@ public Vector3 GetAimPoint()
 - `Ray`: 시작점(`origin`)과 방향(`direction`)을 묶은 값입니다. `Physics.Raycast`에 시작점과 방향 대신 `Ray` 하나를 넘길 수도 있습니다.
 - `ray.GetPoint(거리)`: 광선을 따라 그 거리만큼 간 점입니다. 하늘을 겨눠 아무것도 안 맞으면 100미터 앞을 겨눈 것으로 칩니다.
 
-**AimLayers**에는 `Default`, `Ground`, `Enemy`, `Prop`을 고릅니다. `Player`를 넣으면 카메라 바로 앞의 모험가 몸에 광선이 맞아 버립니다. **Muzzle** 칸에는 Chapter 15의 `Lantern_Hand` 아래 빈 오브젝트 `Muzzle`을 만들어 등불 앞쪽에 두고 넣습니다.
+**AimLayers**에는 `Default`, `Ground`, `Enemy`, `Prop`을 고릅니다. `Player`를 넣으면 조준을 막 시작해 모험가가 아직 화면 가운데에 있거나, 벽에 밀려 카메라가 바짝 붙었을 때 광선이 모험가 몸에 맞아 버립니다. **Muzzle** 칸에는 Chapter 15의 `Lantern_Hand` 아래 빈 오브젝트 `Muzzle`을 만들어 등불 앞쪽에 두고 넣습니다. 등불이 허리에 달려 있으므로 화염구도 허리 옆에서 나갑니다.
+
+지금은 `Projectile`이 없어 컴파일 오류가 나 있으므로 이 두 칸이 Inspector에 나타나지 않습니다. 18-4에서 `Projectile` 스크립트를 만들어 오류가 사라지면 채웁니다.
 
 ### 18-4 투사체
 
@@ -152,11 +154,13 @@ namespace Lantern.Combat
 2. Sphere Collider의 **Is Trigger**를 켠다.
 3. `Rigidbody`를 붙이고 **Use Gravity**를 끈다. **Collision Detection**은 `Discrete` 그대로 둔다. Chapter 16의 `Continuous`는 트리거 콜라이더에는 적용되지 않는다. 속도 25인 화염구는 물리 계산 한 번(0.02초)에 0.5미터를 가므로, 겨눌 벽은 0.5미터보다 두껍게 만들어야 화염구가 뚫고 지나가지 않는다.
 4. 자식으로 Point Light(Realtime, Range 3, 주황, No Shadows)를 둔다. 날아가며 주변을 비춘다.
-5. `Projectile`을 붙이고, 2D 과정 Chapter 24처럼 Particle System으로 짧게 터지는 효과 프리팹을 만들어 **Hit Effect Prefab**에 넣는다.
-6. Layer를 `PlayerAttack`으로 두고 `_Lantern/Prefabs`에 `Fireball` 프리팹으로 저장한 뒤 씬에서 지운다.
-7. `PlayerCombatData`의 **Fireball Prefab**에 넣는다.
+5. 터지는 효과를 **+ > Effects > Particle System**으로 만들고 이름을 `FX_Hit`으로 짓는다. Main에서 Duration 0.3, **Looping** 끔, Start Lifetime 0.15 \~ 0.35, Start Speed 2 \~ 5, Start Size 0.05 \~ 0.14, Start Color 주황, **Stop Action** `Destroy`로 두고 Play On Awake는 켠 채로 둔다. Emission은 Rate over Time을 0으로 두고 **Bursts**의 **+**를 눌러 Count를 14로 둔다. Burst는 정한 순간에 입자를 한꺼번에 뿜는다. Shape는 `Sphere`, Radius 0.1로 둔다.
+6. `FX_Hit`을 `_Lantern/Prefabs`에 프리팹으로 저장하고 씬에서 지운다. Stop Action이 `Destroy`라서 입자가 모두 사라지면 오브젝트가 스스로 지워진다. 이 설정이 없으면 화염구가 맞을 때마다 빈 효과가 씬에 쌓인다.
+7. 화염구에 `Projectile`을 붙이고 **Hit Effect Prefab**에 `FX_Hit`을 넣는다.
+8. Layer를 `PlayerAttack`으로 두고 `_Lantern/Prefabs`에 `Fireball` 프리팹으로 저장한 뒤 씬에서 지운다.
+9. `PlayerCombatData`의 **Fireball Prefab**에 넣는다.
 
-Chapter 16의 레이어 충돌 표에서 `PlayerAttack`과 `Player`를 꺼 두었으므로, 손에서 나오자마자 모험가 몸에 닿아 터지지 않습니다.
+Chapter 16의 레이어 충돌 표에서 `PlayerAttack`과 `Player`를 꺼 두었으므로, 등불에서 나오자마자 모험가 몸에 닿아 터지지 않습니다.
 
 ### 18-5 조준 상태
 
@@ -214,7 +218,7 @@ namespace Lantern.Player
 
 - `Tick`: 오른쪽 버튼을 떼거나 발밑 바닥이 사라지면 이동으로 돌아갑니다. 조준하는 동안에는 걷지 않고 카메라가 보는 쪽으로 몸만 돌립니다.
 - `Player.GetCameraForward()`: 카메라 앞 방향을 바닥에 눕힌 것입니다. 아래에서 `PlayerController`에 만듭니다.
-- `(Player.GetAimPoint() - origin).normalized`: 18-1의 "손에서 겨눈 지점으로"입니다.
+- `(Player.GetAimPoint() - origin).normalized`: 18-1의 "등불에서 겨눈 지점으로"입니다.
 - `UnityEngine.Object.Instantiate`: 상태 클래스는 MonoBehaviour가 아니라서 `Instantiate`를 바로 쓸 수 없으므로 앞에 `UnityEngine.Object.`를 붙입니다. 이 파일에는 `using System;`도 있어서 `Object`만 쓰면 `System.Object`인지 `UnityEngine.Object`인지 정할 수 없어 컴파일 오류가 납니다. 그래서 이름 공간까지 적었습니다.
 - `Instantiate(프리팹 컴포넌트, …)`: 프리팹의 `Projectile` 컴포넌트를 넘기면 복제본의 `Projectile`을 바로 돌려줘서 `GetComponent` 없이 `Launch`를 부를 수 있습니다.
 
@@ -309,8 +313,8 @@ namespace Lantern.Player
 
 화면 가운데에 조준점을 그립니다. 2D 과정 Chapter 28에서 배운 Canvas를 씁니다.
 
-1. Hierarchy의 **+ > UI > Canvas**를 만들고 이름을 `HUD`로 짓는다. Canvas Scaler를 2D 과정처럼 Scale With Screen Size, 1920 × 1080으로 둔다.
-2. `HUD` 아래에 **UI > Image**로 `Crosshair`를 만든다. 앵커를 가운데로 두고 크기를 12 × 12로 둔다. `LanternAssets`에는 조준점 그림이 없으므로, Source Image 칸 오른쪽의 동그라미를 눌러 Unity에 들어 있는 기본 스프라이트 `Knob`(동그란 점)을 고른다.
+1. Hierarchy의 **+ > UI (Canvas) > Canvas**를 만들고 이름을 `HUD`로 짓는다. Canvas Scaler를 2D 과정처럼 Scale With Screen Size, 1920 × 1080으로 둔다.
+2. `HUD` 아래에 **UI (Canvas) > Image**로 `Crosshair`를 만든다. 앵커를 가운데로 두고 크기를 12 × 12로 둔다. `LanternAssets`에는 조준점 그림이 없으므로, Source Image 칸 오른쪽의 동그라미를 눌러 Unity에 들어 있는 기본 스프라이트 `Knob`(동그란 점)을 고른다.
 3. `Crosshair`에 `CanvasGroup`을 붙인다.
 4. 아래 `CrosshairView`를 `Crosshair`에 붙이고 Player 칸에 `Player`를 넣는다.
 
@@ -338,7 +342,9 @@ namespace Lantern.UI
 }
 ```
 
-`PlayerAnimator`에는 `Aim` Bool과 `Cast` Trigger 파라미터를 만들고, `AimIdle` 상태와 `Cast` 상태를 둡니다. 동작은 `Rig_Medium_CombatRanged.fbx`에 있습니다. `AimIdle`에는 `Ranged_1H_Aiming`(Loop Time 켬), `Cast`에는 `Ranged_1H_Shoot`(Loop Time 끔) 클립을 넣습니다. `Locomotion → AimIdle`은 `Aim` true, `AimIdle → Locomotion`은 `Aim` false, `AimIdle → Cast`는 `Cast`, `Cast → AimIdle`은 Has Exit Time으로 잇습니다.
+`PlayerAnimator`에는 `Aim` Bool과 `Cast` Trigger 파라미터를 만들고, `AimIdle` 상태와 `Cast` 상태를 둡니다. 동작은 `Rig_Medium_CombatRanged.fbx`에 있습니다. `AimIdle`에는 `Ranged_1H_Aiming`(Loop Time 켬), `Cast`에는 `Ranged_1H_Shoot`(Loop Time 끔) 클립을 넣습니다. 제자리에서 하는 동작이므로 두 클립 모두 Root Transform 세 개의 Bake Into Pose를 켜고, Based Upon을 `Original`로 바꾼 뒤 Apply를 누릅니다. `Locomotion → AimIdle`은 `Aim` true, `AimIdle → Locomotion`은 `Aim` false, `AimIdle → Cast`는 `Cast`, `Cast → AimIdle`은 Has Exit Time으로 잇습니다. `Cast → Locomotion`도 `Aim` false로 잇습니다. 조건으로 넘어가는 네 전이는 Has Exit Time을 끕니다.
+
+`Cast → Locomotion`이 없으면 쏘자마자 조준을 풀었을 때 쏘는 동작이 끝날 때까지 그 자세로 미끄러집니다. 그사이 칼을 휘두르면 `Attack1` 동작이 늦게 시작해, `HitStart`가 오기 전에 공격 상태가 끝나 맞지 않습니다.
 
 `PlayerAnimation`에 파라미터를 보내는 코드를 더합니다.
 
@@ -360,15 +366,27 @@ void OnFired() => animator.SetTrigger(CastId);
 
 `Update`에는 `animator.SetBool(AimId, player.StateMachine.CurrentState == player.AimState);`를 더하고, `OnDestroy`에도 `player.AimState.Fired -= OnFired;`를 더합니다.
 
+`Cast` 동작은 1초 남짓이고 화염구는 0.6초마다 쏠 수 있으므로, 이어서 쏘면 동작이 끝나기 전에 트리거가 다시 켜집니다. 그대로 조준을 풀면 켜진 트리거가 남아 다음에 조준만 해도 쏘는 동작이 나옵니다. `OnStateChanged`에서 조준 상태를 떠날 때 트리거를 끕니다.
+
+```csharp
+void OnStateChanged(IState previous, IState next)
+{
+    if (next == player.RollState)
+        animator.SetTrigger(RollId);
+    if (previous == player.AimState)
+        animator.ResetTrigger(CastId);
+}
+```
+
 ### 18-8 따라하기 — 등불 화염구
 
 1. `Aim` 액션과 `AimHeld`를 만든다.
-2. `PlayerCombatData`에 화염구 수치를 더하고 AimLayers를 `Default`, `Ground`, `Enemy`, `Prop`으로 둔다.
-3. 등불 앞에 `Muzzle`을 두고 `PlayerController`에 `GetAimPoint`, `GetCameraForward`, `AimState`를 더한다.
-4. `Projectile` 스크립트와 `Fireball` 프리팹을 만든다. Layer는 `PlayerAttack`.
-5. `PlayerAimState`를 만들고 지상 상태에 조준 갈래를 넣는다.
+2. `Projectile` 스크립트를 만들고 `PlayerCombatData`에 화염구 수치를 더한다. AimLayers를 `Default`, `Ground`, `Enemy`, `Prop`으로 둔다.
+3. `PlayerAimState`를 만들고 `PlayerController`에 `Muzzle`, `GetAimPoint`, `GetCameraForward`, `AimState`를 더한다. 지상 상태에 조준 갈래를 넣는다.
+4. 등불 앞에 빈 오브젝트 `Muzzle`을 두고 `PlayerController`의 Muzzle 칸에 넣는다.
+5. `FX_Hit`과 `Fireball` 프리팹을 만들고 `Fireball`을 `PlayerCombatData`에 넣는다. Layer는 `PlayerAttack`.
 6. `AimCameraZoom`을 `CM PlayerCamera`에 붙인다.
-7. `HUD`와 `Crosshair`, `CrosshairView`를 만들고 Animator에 조준 상태를 잇는다.
+7. `HUD`와 `Crosshair`, `CrosshairView`를 만들고 Animator에 조준 상태를 잇는다. `PlayerAnimation`에서 `Aim`과 `Cast`를 보낸다.
 8. 실행해 오른쪽 버튼을 누른 채 허수아비를 겨누고 왼쪽 버튼으로 쏜다. 조준점과 화염구가 맞는 자리가 같은지, 벽을 겨누면 벽에서 터지는지 확인한다.
 
 모험가는 이제 칼과 화염구로 싸울 수 있습니다.
@@ -381,7 +399,7 @@ void OnFired() => animator.SetTrigger(CastId);
 
 <details><summary>정답</summary>
 
-광선이 카메라와 겨눈 곳 사이에 있는 모험가 몸에 먼저 맞아, 겨눈 지점이 모험가 몸이 됩니다. 그래서 화염구가 엉뚱하게 옆이나 아래로 날아갑니다.
+조준을 막 시작해 모험가가 아직 화면 가운데에 있거나, 벽에 밀려 카메라가 바짝 붙었을 때 광선이 모험가 몸에 먼저 맞습니다. 그러면 겨눈 지점이 모험가 몸이 되어 화염구가 엉뚱한 쪽으로 날아갑니다. 카메라가 비켜 자리를 잡은 뒤에는 광선이 몸 옆을 지나가므로 차이가 없습니다.
 
 </details>
 

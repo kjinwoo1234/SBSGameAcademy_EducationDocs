@@ -45,9 +45,9 @@ Unity는 사람 모양 뼈대를 **약속된 이름표**에 연결해 두는 방
 1. Project 창에서 Chapter 03의 모험가 모델 `KayKit_Adventurers/KayKit_Adventurers_2.0_FREE/Characters/fbx/Knight.fbx`를 선택한다.
 2. Inspector의 **Rig** 탭을 열고 **Animation Type**을 `Humanoid`로 바꾼다.
 3. **Avatar Definition**이 `Create From This Model`인지 확인하고 **Apply**를 누른다.
-4. 성공하면 **Configure...** 버튼 옆에 체크 표시가 생긴다. Project 창에서 `Knight.fbx` 왼쪽 화살표를 눌러 펼치면 그 안에 `KnightAvatar`가 생겨 있다.
+4. 성공하면 Avatar Definition 아래의 **Configure...** 버튼을 누를 수 있게 된다. Project 창에서 `Knight.fbx` 왼쪽 화살표를 눌러 펼치면 그 안에 `KnightAvatar`가 생겨 있다.
 
-![Knight.fbx의 Rig 탭: 1 Animation Type Humanoid, 2 Avatar Definition Create From This Model, 3 Configure 버튼 옆의 체크 표시, 4 Apply 버튼, 5 Project 창에 생긴 KnightAvatar](./img/09-rig-humanoid.png)
+![Knight.fbx의 Rig 탭: 1 Animation Type Humanoid, 2 Avatar Definition Create From This Model, 3 누를 수 있게 된 Configure 버튼, 4 Apply 버튼, 5 Project 창에 생긴 KnightAvatar](./img/09-rig-humanoid.png)
 
 Unity는 뼈 이름과 위치를 보고 약속의 이름표를 스스로 연결합니다. 잘 연결됐는지 **Configure...** 를 눌러 확인합니다.
 
@@ -74,22 +74,24 @@ Unity는 뼈 이름과 위치를 보고 약속의 이름표를 스스로 연결�
 
 동작 파일을 선택하고 **Animation** 탭을 열면 **Clips** 목록에서 클립을 하나씩 골라 설정합니다. 2D 과정 Chapter 15의 **Loop Time**과 같은 설정이 여기에 있고, 3D에만 있는 **Root Transform** 설정이 더 있습니다.
 
-| 칸 | 뜻 | 서기, 걷기, 달리기 | 점프, 공격, 구르기 |
-|---|---|---|---|
-| Loop Time | 끝나면 처음부터 반복 | 켬 | 끔 |
-| Loop Pose | 끝과 처음 자세를 맞춰 이음매를 없앤다 | 켬 | 끔 |
-| Root Transform Rotation > Bake Into Pose | 동작 중 몸이 도는 것을 자세에만 남기고, 캐릭터가 보는 방향은 돌리지 않는다 | 켬 | 켬 |
-| Root Transform Position (Y) > Bake Into Pose | 동작 중 몸이 오르내리는 것을 자세에만 남기고, 캐릭터 높이는 바꾸지 않는다 | 켬 | 켬 |
-| Root Transform Position (XZ) > Bake Into Pose | 동작 중 몸이 앞으로 가는 것을 자세에만 남기고, 캐릭터 위치는 옮기지 않는다 | 켬 | Chapter 11에서 정한다 |
+| 칸 | 뜻 | 서기, 걷기, 달리기, `Jump_Idle` | `Jump_Start`, `Jump_Land` | 공격, 구르기 |
+|---|---|---|---|---|
+| Loop Time | 끝나면 처음부터 반복 | 켬 | 끔 | 끔 |
+| Loop Pose | 끝과 처음 자세를 맞춰 이음매를 없앤다 | 켬 | 끔 | 끔 |
+| Root Transform Rotation > Bake Into Pose | 동작 중 몸이 도는 것을 자세에만 남기고, 캐릭터가 보는 방향은 돌리지 않는다 | 켬 | 켬 | 켬 |
+| Root Transform Position (Y) > Bake Into Pose | 동작 중 몸이 오르내리는 것을 자세에만 남기고, 캐릭터 높이는 바꾸지 않는다 | 켬 | 켬 | 켬 |
+| Root Transform Position (XZ) > Bake Into Pose | 동작 중 몸이 앞으로 가는 것을 자세에만 남기고, 캐릭터 위치는 옮기지 않는다 | 켬 | 켬 | Chapter 11에서 정한다 |
 
 **루트**(Root)는 캐릭터 전체의 위치를 대표하는 점입니다. 동작을 기록한 사람은 실제로 걸으며 앞으로 나아갔기 때문에, 동작 파일에도 "몸이 앞으로 몇 미터 갔다"가 들어 있을 수 있습니다. **Bake Into Pose**를 끄면 이 이동을 루트의 이동으로 뽑아내고, Animator의 **Apply Root Motion**을 켜면 루트의 이동이 캐릭터를 실제로 옮깁니다(Chapter 11). Bake Into Pose를 켜면 이동을 루트로 뽑지 않고 몸의 자세에 그대로 남깁니다. 루트가 움직이지 않으므로 Apply Root Motion을 켜도 그 클립은 캐릭터를 옮기지 않습니다. 이 게임의 걷기와 달리기는 Character Controller가 옮기므로 Bake Into Pose를 켜 둡니다. 그렇지 않고 Apply Root Motion까지 켜면 코드로 한 번, 동작으로 또 한 번 움직여 두 배로 미끄러집니다. 자세에 남은 이동은 화면에 그대로 보이므로, 실제로 앞으로 나아가는 클립에 켜면 몸이 앞으로 가다가 반복할 때 처음 자리로 튀어 돌아옵니다. 이 장의 KayKit 클립은 처음부터 그 자리에서 움직이는 **제자리 동작**이라 이런 일이 없습니다.
 
+Bake Into Pose 아래의 **Based Upon**은 루트의 방향과 위치를 무엇에 맞출지 정합니다. 처음에는 Rotation이 `Body Orientation`, Position (XZ)가 `Center of Mass`라서 몸통이 향한 쪽과 무게 중심에 맞춥니다. `Original`로 바꾸면 동작을 만든 사람이 파일에 정해 둔 앞 방향과 위치를 그대로 씁니다. 이 게임에서 설정하는 클립은 세 칸 모두 `Original`로 두어 기준을 하나로 맞춥니다.
+
 설정 아래의 초록 불은 "이 클립의 끝과 처음이 잘 맞는다"는 뜻입니다. **loop match**가 빨간 불이면 이음매에서 몸이 튑니다. Loop Pose를 켜면 대부분 해결됩니다.
 
-![Rig_Medium_MovementBasic.fbx의 Animation 탭: 1 Clips 목록에서 고른 Walking_A, 2 Loop Time과 Loop Pose 체크, 3 Root Transform Rotation, Position (Y), Position (XZ)의 Bake Into Pose 체크, 4 loop match 초록 불, 5 아래 미리보기 창의 제자리에서 걷는 모습](./img/09-animation-tab.png)
+![Rig_Medium_MovementBasic.fbx의 Animation 탭: 1 Clips 목록에서 고른 Walking_A, 2 Loop Time과 Loop Pose 체크, 3 Root Transform Rotation, Position (Y), Position (XZ)의 Bake Into Pose 체크와 Original로 둔 Based Upon, 4 loop match 초록 불, 5 아래 미리보기 창의 제자리에서 걷는 모습](./img/09-animation-tab.png)
 
-1. `Rig_Medium_General.fbx`의 `Idle_A`, `Rig_Medium_MovementBasic.fbx`의 `Walking_A`, `Running_A`를 하나씩 골라 Loop Time, Loop Pose, Root Transform 세 개의 Bake Into Pose를 모두 켜고 Apply를 누른다.
-2. 같은 파일의 `Jump_Start`, `Jump_Idle`, `Jump_Land`를 고른다. 공중 동작인 `Jump_Idle`만 Loop Time을 켜고, 셋 모두 Root Transform 세 개의 Bake Into Pose를 켜고 Apply를 누른다.
+1. `Rig_Medium_General.fbx`의 `Idle_A`, `Rig_Medium_MovementBasic.fbx`의 `Walking_A`, `Running_A`를 하나씩 골라 Loop Time, Loop Pose, Root Transform 세 개의 Bake Into Pose를 모두 켠다. Based Upon 세 개를 `Original`로 바꾸고 Apply를 누른다.
+2. 같은 파일의 `Jump_Start`, `Jump_Idle`, `Jump_Land`를 고른다. 공중에서 반복할 `Jump_Idle`만 Loop Time과 Loop Pose를 켠다. 셋 모두 Root Transform 세 개의 Bake Into Pose를 켜고 Based Upon을 `Original`로 바꾼 뒤 Apply를 누른다.
 
 ### 09-6 첫 애니메이션 재생
 
@@ -123,7 +125,7 @@ Animator는 `Player`가 아니라 `Visual`에 붙어 있다는 점을 기억하�
 
 1. `Knight.fbx`를 Humanoid로 바꾸고 Configure에서 모든 동그라미가 초록인지 확인한다.
 2. `Rig_Medium` 폴더의 동작 파일을 모두 Humanoid, `Copy From Other Avatar`, Source `KnightAvatar`로 바꾼다.
-3. 09-5의 표대로 서기, 걷기, 달리기, 점프 클립의 Loop Time, Loop Pose, Bake Into Pose를 정한다.
+3. 09-5의 표대로 서기, 걷기, 달리기, 점프 클립의 Loop Time, Loop Pose, Bake Into Pose를 정하고 Based Upon은 모두 `Original`로 바꾼다.
 4. 미리보기 창에서 `Walking_A`가 제자리 걸음인지 확인한다.
 5. `PlayerAnimator`를 만들어 `Idle_A`를 기본 상태로 두고 `Visual`의 Animator에 넣는다. Apply Root Motion은 끈다.
 6. 실행해 숨 쉬는 모험가를 확인한다. 걸어 보면 서 있는 자세로 미끄러진다.
@@ -145,7 +147,7 @@ Animator는 `Player`가 아니라 `Visual`에 붙어 있다는 점을 기억하�
 
 ### 2. 두 번 움직이는 달리기
 
-달리기 동작의 Root Transform Position (XZ)에서 Bake Into Pose를 끄고, Animator의 Apply Root Motion을 켠 채 Character Controller로도 움직이면 어떤 일이 생기는지 쓰세요.
+몸이 앞으로 나아가는 이동이 들어 있는 달리기 동작을 새로 받았습니다. 이 동작의 Root Transform Position (XZ)에서 Bake Into Pose를 끄고, Animator의 Apply Root Motion을 켠 채 Character Controller로도 움직이면 어떤 일이 생기는지 쓰세요.
 
 <details><summary>정답</summary>
 

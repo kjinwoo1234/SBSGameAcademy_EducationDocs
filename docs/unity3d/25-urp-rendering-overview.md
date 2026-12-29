@@ -7,7 +7,7 @@
 - 렌더 파이프라인이 무엇인지 설명하고, URP Asset, Renderer, Quality 단계가 서로 어떻게 이어지는지 말할 수 있다.
 - 한 프레임이 카메라, 컬링, 불투명 물체, 하늘, 반투명 물체, 후처리, UI 순서로 그려지는 이유를 깊이 버퍼로 설명할 수 있다.
 - Frame Debugger로 한 프레임을 그리는 단계를 하나씩 넘기며 확인할 수 있다.
-- Renderer Feature를 더해 벽 뒤에 가려진 모험가의 실루엣을 그릴 수 있다.
+- Renderer Feature를 더해 다른 물체에 가려진 모험가의 실루엣을 그릴 수 있다.
 
 ## 본문
 
@@ -77,7 +77,7 @@ Project 창에서 `PC_Renderer`를 선택합니다. URP Asset이 "얼마나 곱�
 |---|---|
 | Filtering > Opaque Layer Mask | 불투명 물체를 그릴 때 어느 레이어를 그릴지 |
 | Filtering > Transparent Layer Mask | 반투명 물체를 그릴 때 어느 레이어를 그릴지 |
-| Rendering > Rendering Path | 빛을 계산하는 큰 방식. 템플릿 값은 `Forward+`로, 빛이 많아도 물체마다 가까운 빛만 골라 계산한다 |
+| Rendering > Rendering Path | 빛을 계산하는 큰 방식. 템플릿 값은 `Forward+`로, 화면을 작은 구역으로 나누고 구역마다 닿는 빛만 골라 계산해 빛이 많아도 버틴다 |
 | Renderer Features | 기본 순서 사이사이에 끼워 넣을 그리기 단계 목록 |
 | Add Renderer Feature | 목록에 새 단계를 더하는 버튼 |
 
@@ -137,9 +137,9 @@ Project 창에서 `PC_Renderer`를 선택합니다. URP Asset이 "얼마나 곱�
 4. 목록 맨 위 항목부터 한 줄씩 차례로 눌러 내려가며 Game 뷰가 어떻게 바뀌는지 본다. 목록 위쪽 단계 번호 옆의 화살표 단추로 한 단계씩 앞뒤로 움직여도 된다.
 5. 다 보았으면 **Disable**을 누르고 Play를 멈춘다.
 
-![Frame Debugger 창과 Game 뷰: 1 왼쪽 위 Enable 버튼, 2 왼쪽 단계 목록의 DrawOpaqueObjects, DrawSkybox, DrawTransparentObjects 항목, 3 목록 위쪽의 단계 번호 슬라이더, 4 DrawSkybox를 고른 순간 하늘까지만 그려지고 GlassBox는 아직 없는 Game 뷰](./img/25-frame-debugger-order.png)
+![Frame Debugger 창과 Game 뷰: 1 왼쪽 위 Enable 버튼이 있던 자리로 켜고 나면 Disable로 바뀐다, 2 왼쪽 단계 목록의 DrawOpaqueObjects, DrawSkybox, DrawTransparentObjects 항목, 3 목록 위쪽의 단계 번호 슬라이더, 4 DrawSkybox를 고른 순간 하늘까지만 그려지고 GlassBox는 아직 없는 Game 뷰](./img/25-frame-debugger-order.png)
 
-목록의 이름은 Unity 버전에 따라 조금씩 다를 수 있지만, Unity 6000.6의 URP에서는 아래와 비슷한 이름이 차례로 보입니다. 항목 왼쪽의 화살표를 펼치면 그 단계에서 그린 물체가 하나씩 나옵니다.
+목록의 이름은 Unity 버전에 따라 조금씩 다를 수 있지만, Unity 6000.6의 URP에서는 아래와 비슷한 이름이 차례로 보입니다. 항목 왼쪽의 화살표를 펼치면 그 단계에서 그린 물체가 하나씩 나옵니다. 이름 앞의 `(RP 8:0)` 같은 표시는 그리기 단계를 묶은 번호이고, 사이사이의 `Clear`는 그리기 전에 색이나 깊이를 비우는 일입니다. 그림의 `CopyDepth`와 `Draw DBuffer`는 Chapter 21의 Decal을 더한 뒤에 생기는 단계입니다.
 
 | 목록에서 찾을 이름 | 25-5의 몇 번 | 하는 일 |
 |---|---|---|
@@ -147,15 +147,15 @@ Project 창에서 `PC_Renderer`를 선택합니다. URP Asset이 "얼마나 곱�
 | `DrawDepthNormalPrepass`, `SSAO` | 4 준비 | 25-4의 구석 그늘을 칠하려고 깊이와 면 방향을 미리 그린다 |
 | `DrawOpaqueObjects` | 4 불투명 | 바닥, 계단, 모험가가 생긴다 |
 | `DrawSkybox` | 5 하늘 | 빈 곳에 하늘이 생긴다 |
-| `CopyColor`, `CopyDepth` | 5와 6 사이 | 뒤 단계가 쓸 수 있게 지금까지의 화면과 깊이를 복사해 둔다 |
+| `CopyColor` | 5와 6 사이 | 뒤 단계가 쓸 수 있게 지금까지의 화면을 복사해 둔다 |
 | `DrawTransparentObjects` | 6 반투명 | `GlassBox`가 생긴다 |
 | `UberPostProcess` | 7 후처리 | 카메라의 Post Processing이 켜져 있으면 보인다. Chapter 15에서 다룬다 |
 
 `DrawOpaqueObjects`를 펼쳐 보면 물체가 한 줄씩 나오는데, 묶음 이름에 `SRP Batch`가 붙어 있기도 합니다. 여러 물체를 한 번에 그린 묶음입니다. 이것은 Chapter 24에서 그리기 비용을 줄일 때 다시 봅니다.
 
-### 25-8 Renderer Feature 맛보기: 벽 뒤의 실루엣
+### 25-8 Renderer Feature 맛보기: 가려진 모험가의 실루엣
 
-3인칭 게임에서 모험가가 기둥이나 벽 뒤로 들어가면 카메라에서 보이지 않습니다. Chapter 06의 Deoccluder가 카메라를 당겨 주지만, 낮은 담장 뒤처럼 카메라를 당기지 않는 곳에서는 캐릭터가 사라집니다. 이럴 때 많은 게임이 **가려진 부분만 단색으로** 비쳐 보이게 합니다.
+3인칭 게임에서 모험가가 기둥이나 벽 뒤로 들어가면 카메라에서 보이지 않습니다. Chapter 06의 Deoccluder가 카메라를 당겨 주지만, `CameraTarget`보다 낮은 단이나 담장 뒤에서는 카메라가 당겨지지 않고 몸의 일부가 가려집니다. 이럴 때 많은 게임이 **가려진 부분만 단색으로** 비쳐 보이게 합니다.
 
 생각은 25-6의 깊이 테스트를 거꾸로 쓰는 것입니다. 평소에는 "이미 적힌 깊이보다 **가까우면**" 그리지만, 실루엣은 "이미 적힌 깊이보다 **멀면**", 즉 무언가에 가려졌을 때만 그립니다. 이렇게 그리는 규칙을 바꾼 단계를 기본 순서에 끼워 넣는 일을 **Render Objects**라는 Renderer Feature가 해 줍니다.
 
@@ -178,12 +178,14 @@ Project 창에서 `PC_Renderer`를 선택합니다. URP Asset이 "얼마나 곱�
 
 | 단계 | 깊이 테스트 | 하는 일 |
 |---|---|---|
-| `PlayerSilhouette` | `Greater`. 이미 적힌 것보다 멀 때만 | 벽에 가려진 부분만 하늘색으로 칠한다. 깊이는 적지 않는다 |
+| `PlayerSilhouette` | `Greater`. 이미 적힌 것보다 멀 때만 | 다른 물체에 가려진 부분만 하늘색으로 칠한다. 깊이는 적지 않는다 |
 | `PlayerNormal` | 기본값. 더 가까울 때만 | 보이는 부분을 원래 머티리얼로 그린다 |
 
-두 항목은 Event가 같으므로 **목록에 적힌 순서대로** 실행됩니다. 실루엣이 먼저, 원래 모습이 나중입니다. 실행해 모험가를 벽 뒤로 걷게 하면, 벽 너머로 하늘색 몸이 비쳐 보입니다. Frame Debugger를 켜면 `DrawOpaqueObjects` 바로 아래에 `PlayerSilhouette`와 `PlayerNormal`이 이름 그대로 끼어 있는 것도 볼 수 있습니다.
+두 항목은 Event가 같으므로 **목록에 적힌 순서대로** 실행됩니다. 실루엣이 먼저, 원래 모습이 나중입니다. 실행해 모험가를 계단이 끝나는 단의 뒤편 바닥에 세우고, 카메라가 단 너머에서 살짝 내려다보도록 마우스를 돌리면, 단에 가려진 다리가 하늘색으로 비쳐 보입니다. 높은 벽 뒤에서는 Deoccluder가 카메라를 벽 앞으로 당기므로 가려진 몸을 볼 일이 거의 없습니다. Frame Debugger를 켜면 `DrawOpaqueObjects` 바로 아래에 `PlayerSilhouette`와 `PlayerNormal`이 이름 그대로 끼어 있는 것도 볼 수 있습니다.
 
 왜 단계를 두 개나 더하고 `Player`를 기본 불투명 단계에서 뺐을까요. `PlayerSilhouette` 하나만 더하면, 기본 단계에서 이미 그린 모험가 자신의 깊이가 적혀 있어서 몸통 뒤로 넘어간 팔도 "가려졌다"고 판단합니다. 그러면 몸통 위에 하늘색 팔이 칠해집니다. 그래서 실루엣 뒤에 `PlayerNormal`로 모험가를 한 번 더 그려, 보이는 몸통이 그 하늘색을 덮게 합니다. 이렇게 하면 모험가를 기본 단계와 `PlayerNormal`에서 두 번 그리게 되므로, 기본 단계에서는 빼 둔 것입니다.
+
+Chapter 15의 등불이나 Chapter 17의 칼처럼 모험가 몸에 붙이는 물체도 `Player` 레이어여야 합니다. `Default`로 남아 있으면 기본 불투명 단계에서 먼저 그려져 깊이를 적고, 그 뒤에 있는 몸통이 "가려졌다"고 판단되어 칼 위에 하늘색이 칠해집니다.
 
 > 이 설정은 `PC_Renderer`에만 넣었습니다. Quality 단계를 `Mobile`로 바꾸면 `Mobile_Renderer`를 쓰므로 실루엣이 나오지 않습니다. 휴대폰용으로도 쓰려면 `Mobile_Renderer`에 같은 일을 합니다.
 
@@ -194,7 +196,7 @@ Project 창에서 `PC_Renderer`를 선택합니다. URP Asset이 "얼마나 곱�
 3. `M_Glass`로 `GlassBox`를 만들어 모험가 앞에 둔다.
 4. Play 중에 Frame Debugger를 켜고 `DrawOpaqueObjects`, `DrawSkybox`, `DrawTransparentObjects`를 차례로 골라 Game 뷰에 무엇이 생기는지 적는다.
 5. `M_Silhouette`를 만들고, `PC_Renderer`에서 `Player`를 Opaque Layer Mask에서 뺀 뒤 `PlayerSilhouette`와 `PlayerNormal` 두 Render Objects를 더한다.
-6. 실행해 벽 뒤에서 실루엣이 보이는지, 벽 앞에서는 원래 모습인지 확인한다.
+6. 실행해 단 뒤에서 가려진 다리가 하늘색으로 보이는지, 단 앞에서는 원래 모습인지 확인한다.
 7. `GlassBox`는 연습이 끝나면 지운다.
 
 셰이더를 직접 만들어 물체 겉면의 색 계산을 바꾸는 일은 Chapter 26에서 다룹니다.

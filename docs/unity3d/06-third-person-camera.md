@@ -26,7 +26,7 @@
 
 카메라가 `Player`의 위치를 그대로 보면 발밑을 보게 됩니다. 어깨 높이에 빈 오브젝트를 하나 두고 그곳을 보게 합니다.
 
-1. Window > Package Manager의 Unity Registry에서 **Cinemachine**을 설치한다. 2D 과정과 같은 방법이다.
+1. **Window > Package Management > Package Manager**의 Unity Registry에서 **Cinemachine**을 설치한다. 2D 과정과 같은 방법이다.
 2. `Player`를 우클릭하고 **Create Empty**로 자식을 만들어 이름을 `CameraTarget`으로 짓는다.
 3. `CameraTarget`의 Position을 (0, 1.5, 0)으로 둔다.
 
@@ -36,7 +36,7 @@
 2. `CM PlayerCamera`의 **Cinemachine Camera** 컴포넌트에서 **Tracking Target**에 `CameraTarget`을 끌어다 놓는다.
 3. **Lens**의 **Vertical FOV**를 50으로 둔다.
 
-만들어진 `CM PlayerCamera`의 Inspector에는 아래 컴포넌트 네 개가 붙어 있습니다. 꺼진 채로 함께 붙는 **Cinemachine Free Look Modifier**는 이 과정에서 쓰지 않으니 그대로 둡니다.
+만들어진 `CM PlayerCamera`의 Inspector에는 아래 컴포넌트 네 개가 붙어 있습니다. 꺼진 채로 함께 붙는 **Cinemachine FreeLook Modifier**는 이 과정에서 쓰지 않으니 그대로 둡니다.
 
 | 컴포넌트 | 맡은 일 |
 |---|---|
@@ -92,14 +92,14 @@ Scene 뷰에서 `CM PlayerCamera`를 선택하면 `Player` 둘레에 궤도 선�
 1. `LanternControls`를 열고 `Gameplay`에 `Look` 액션을 만든다. **Action Type**은 `Value`, **Control Type**은 `Vector 2`로 둔다.
 2. 바인딩에 `Delta [Mouse]`를 지정한다. **Delta**는 직전 프레임부터 마우스가 움직인 거리다. 저장한다.
 3. `CM PlayerCamera`의 **Cinemachine Input Axis Controller**에서 **Look Orbit X** 항목을 펼친다.
-4. Project 창에서 `LanternControls`를 펼쳐 `Gameplay/Look`을 **Input Action** 칸에 끌어다 놓는다. 처음에 들어 있던 Cinemachine 기본 액션 `Player/Look`은 이것으로 바뀐다. Look Orbit X는 그 값의 x(좌우)를 Horizontal Axis에 넣는다.
+4. Project 창에서 `LanternControls`를 펼쳐 `Gameplay/Look`을 **Input Action** 칸에 끌어다 놓는다. 처음에 들어 있던 Cinemachine 기본 액션 `CM Default/Look`은 이것으로 바뀐다. Look Orbit X는 그 값의 x(좌우)를 Horizontal Axis에 넣는다.
 5. **Look Orbit Y**도 펼쳐 같은 `Gameplay/Look`을 끌어다 놓는다. y(위아래)는 Vertical Axis에 들어간다.
 6. 두 항목 모두 **Cancel Delta Time**을 켠다. 마우스 Delta는 한 프레임 동안 움직인 거리라서 이미 프레임 시간이 들어 있다. 꺼 두면 여기에 프레임 시간이 한 번 더 곱해져, 프레임 수가 높은 컴퓨터일수록 카메라가 느리게 돈다.
 7. 실행하고 마우스를 움직여 본다.
 
 ![Input Axis Controller: 1 Look Orbit X의 Input Action(Gameplay/Look)과 Gain, 2 Look Orbit Y의 Input Action과 Gain](./img/06-input-axis-controller.png)
 
-마우스를 위로 올렸는데 카메라가 아래로 내려가거나, 너무 빠르거나 느리면 **Gain**을 고칩니다. Gain은 입력에 곱하는 수입니다. 이 과정에서는 X를 0.1, Y를 -0.1에서 시작합니다. 음수로 바꾸면 방향이 뒤집히고, 크기를 줄이면 느려집니다. 마우스 감도는 사람마다 취향이 달라서 정답이 없으니 직접 움직여 보며 맞춥니다.
+도는 속도와 방향은 **Gain**으로 맞춥니다. Gain은 입력에 곱하는 수입니다. 이 과정에서는 X를 0.1, Y를 -0.1에서 시작합니다. Y가 음수면 마우스를 위로 올릴 때 Vertical Axis 값이 줄어 카메라가 궤도 아래쪽으로 내려가고, 화면은 위를 올려다보게 됩니다. 반대로 움직이게 하고 싶으면 부호를 바꾸고, 너무 빠르면 크기를 줄입니다. 마우스 감도는 사람마다 취향이 달라서 정답이 없으니 직접 움직여 보며 맞춥니다.
 
 > 게임패드의 오른쪽 스틱은 마우스와 값의 크기가 크게 달라서 같은 Gain으로 맞출 수 없습니다. 이 과정은 카메라를 마우스로만 돌립니다.
 
@@ -142,7 +142,7 @@ namespace Lantern.Core
 
 ### 06-8 벽에 가려지지 않게
 
-그레이박스 벽 가까이에 서서 카메라를 벽 쪽으로 돌려 봅니다. 카메라가 벽 너머로 넘어가 캐릭터 대신 벽만 보입니다. Cinemachine의 **Deoccluder** 확장을 붙이면 카메라와 대상 사이를 무언가 가릴 때 카메라를 대상 쪽으로 당겨 옵니다.
+그레이박스 벽에서 2미터쯤 떨어져 서서 카메라를 벽 쪽으로 돌려 봅니다. 카메라가 벽 너머로 넘어가 캐릭터 대신 벽만 보입니다. Cinemachine의 **Deoccluder** 확장을 붙이면 카메라와 대상 사이를 무언가 가릴 때 카메라를 대상 쪽으로 당겨 옵니다.
 
 먼저 플레이어의 콜라이더가 카메라를 가리는 물체로 잡히지 않도록 레이어를 나눕니다. 2D 과정 Chapter 08에서 레이어를 만든 방법과 같습니다.
 
@@ -150,21 +150,22 @@ namespace Lantern.Core
 2. `Player` 오브젝트의 Layer를 `Player`로 바꾼다. 자식에게도 바꿀지 물으면 **Yes, change children**을 누른다.
 3. `CM PlayerCamera`의 **Cinemachine Camera** 아래 **Add Extension** 목록에서 `CinemachineDeoccluder`를 고른다.
 4. **Collide Against**에 `Default`만 체크되어 있고 `Player`는 빠져 있는지 확인한다. 카메라는 이 목록의 레이어에 있는 콜라이더만 피한다.
-5. **Minimum Distance From Target**을 0.5로 둔다. 대상에게 이보다 가까이 붙지는 않는다. 가린 물체도 대상에서 이만큼 떨어진 곳부터 카메라 쪽으로 찾는다.
-6. **Avoid Obstacles** 아래 **Camera Radius**를 0.2로 둔다. 카메라를 반지름 0.2미터 공으로 보고 벽에 파고들지 않게 한다.
+5. **Minimum Distance From Target**을 0.5로 둔다. 카메라가 대상에게 너무 가까이 붙지 않게 하는 거리다.
+6. **Avoid Obstacles** 아래 **Camera Radius**를 0.2로 둔다. 카메라를 반지름 0.2미터 공으로 보고 벽에 파고들지 않게 한다. 카메라는 두 값을 더한 약 0.7미터보다 대상에 가까이 오지 않고, 가린 물체도 그 거리부터 카메라 쪽으로 찾는다.
+7. **Cinemachine Camera**의 **Lens**에서 **Near Clip Plane**을 0.1로 둔다. 카메라에서 이 거리보다 가까운 것은 그리지 않는다. 값이 크면 카메라가 벽에 바짝 붙었을 때 벽이 잘려 너머가 비칠 수 있다.
 
-![Deoccluder 설정과 결과: 1 Player 레이어가 빠져 있는 Collide Against, 2 Camera Radius 0.2, 3 벽 앞으로 당겨져 캐릭터를 비추는 카메라](./img/06-deoccluder.png)
+![Deoccluder 설정과 결과: 1 Player 레이어가 빠져 있는 Collide Against, 2 Camera Radius 0.2, 3 벽을 등진 카메라가 캐릭터를 비추는 화면](./img/06-deoccluder.png)
 
-다시 벽 쪽으로 돌려 보면 카메라가 벽 앞까지 다가와 캐릭터가 계속 보입니다.
+다시 벽 쪽으로 돌려 보면 카메라가 벽 앞까지 다가와 캐릭터가 계속 보입니다. 다만 캐릭터가 벽에 몸을 바짝 붙이면 가려질 수 있습니다. 카메라가 약 0.7미터보다 가까이 오지 못하는데 벽은 그보다 가까이 있기 때문입니다.
 
 ### 06-9 따라하기 — 마우스로 도는 카메라
 
 1. Cinemachine을 설치하고 `Player` 아래에 `CameraTarget`을 (0, 1.5, 0)에 만든다.
 2. FreeLook Camera로 `CM PlayerCamera`를 만들고 Tracking Target에 `CameraTarget`, Vertical FOV 50을 넣는다.
-3. Orbital Follow를 Sphere, Radius 4, Vertical Range (-10, 60)으로 둔다.
+3. Orbital Follow를 Sphere, Radius 4, Vertical Range (-10, 60), Vertical Value 15, Position Damping (0.5, 0.5, 0.5)로 둔다.
 4. `Look` 액션을 만들어 Input Axis Controller의 Look Orbit X, Y에 연결하고, 둘 다 Cancel Delta Time을 켠 뒤 Gain을 취향대로 맞춘다.
 5. `CursorLock`을 `CM PlayerCamera`에 붙인다.
-6. `Player` 레이어를 만들어 플레이어에 지정하고, Deoccluder를 추가해 Collide Against에 `Player`가 빠져 있는지 확인한다.
+6. `Player` 레이어를 만들어 플레이어에 지정하고, Deoccluder를 추가해 Collide Against에 `Player`가 빠져 있는지 확인한다. Minimum Distance From Target 0.5, Camera Radius 0.2, Near Clip Plane 0.1로 둔다.
 7. 실행해 마우스로 카메라를 한 바퀴 돌리고, 벽 쪽으로 돌려 카메라가 앞으로 당겨지는지 확인한다.
 
 지금은 카메라를 돌려도 `W`를 누르면 늘 월드의 +z로 걸어갑니다. 카메라가 뒤를 보고 있으면 `W`를 눌렀는데 화면 아래쪽으로 걸어오니 이상합니다. 이 문제는 Chapter 07에서 고칩니다.
@@ -190,7 +191,7 @@ Orbital Follow는 대상 둘레의 궤도 위 위치를 정합니다. Rotation C
 
 <details><summary>정답</summary>
 
-더 멀리는 Radius를 6처럼 키웁니다. 더 낮게는 Vertical Range 최솟값을 -20처럼 내립니다. 너무 내리면 카메라가 땅 밑으로 들어가니 조금씩 내리며 확인합니다.
+더 멀리는 Radius를 6처럼 키웁니다. 더 낮게는 Vertical Range 최솟값을 -20처럼 내립니다. 너무 내리면 궤도가 땅 밑으로 들어갑니다. 그때는 Deoccluder가 바닥에 가렸다고 보고 카메라를 당겨 캐릭터에 갑자기 가까워지므로, 조금씩 내리며 확인합니다.
 
 </details>
 
@@ -200,7 +201,7 @@ Deoccluder의 Collide Against에 `Player` 레이어까지 체크하면 어떤 �
 
 <details><summary>정답</summary>
 
-이 장 설정에서는 눈에 띄는 변화가 거의 없습니다. Deoccluder는 `CameraTarget`에서 Minimum Distance From Target 0.5와 Camera Radius 0.2를 더한 약 0.7미터 떨어진 곳부터 카메라 쪽으로 가린 물체를 찾습니다. 플레이어 캡슐은 반지름이 0.3미터라 이 검사에 잡히지 않습니다. 다만 벽에 밀려 카메라가 최소 거리까지 붙으면 반지름 0.2미터 카메라 공이 캡슐과 겹쳐 엉뚱하게 밀려날 수 있습니다. 그래서 `Player` 레이어는 빼 두는 편이 안전합니다.
+지금 설정에서는 눈에 띄는 변화가 거의 없습니다. Deoccluder는 `CameraTarget`에서 Minimum Distance From Target 0.5와 Camera Radius 0.2를 더한 약 0.7미터 떨어진 곳부터 카메라 쪽으로 가린 물체를 찾습니다. 플레이어 캡슐은 반지름이 0.3미터라 이 검사에 잡히지 않습니다. 하지만 Minimum Distance From Target을 크게 줄이거나 플레이어의 콜라이더를 키우면, 검사를 시작하는 자리의 카메라 공이 캡슐과 겹칩니다. 그러면 플레이어 자신을 가린 물체로 보고 카메라를 당겨 버립니다. 그래서 `Player` 레이어는 빼 두는 편이 안전합니다.
 
 </details>
 

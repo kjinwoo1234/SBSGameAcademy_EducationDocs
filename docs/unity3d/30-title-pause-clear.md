@@ -13,7 +13,7 @@
 
 ### 30-1 게임의 처음과 끝
 
-지금 Lantern은 실행하자마자 숲길 한가운데에서 시작하고, 골렘을 쓰러뜨려도 아무 일도 일어나지 않습니다. 빌드한 게임을 처음 받은 사람은 무슨 키를 눌러야 하는지, 언제 끝난 것인지 알 수 없습니다. 이 장에서 세 화면을 더합니다.
+지금 Lantern은 실행하자마자 숲길 한가운데에서 시작하고, 골렘을 쓰러뜨려도 문이 열리고 체력바가 사라질 뿐 끝났다는 표시가 없습니다. 빌드한 게임을 처음 받은 사람은 무슨 키를 눌러야 하는지, 언제 끝난 것인지 알 수 없습니다. 이 장에서 세 화면을 더합니다.
 
 | 화면 | 있는 곳 | 하는 일 |
 |---|---|---|
@@ -87,12 +87,12 @@ namespace Lantern.UI
 
 - `FindActionMap("Gameplay", throwIfNotFound: true)`: 입력 에셋에서 이름으로 맵을 찾습니다. 이름이 틀리면 바로 오류가 나므로, 메뉴를 열 때까지 모르고 지나가지 않습니다.
 - `cursorLock.enabled = false`: Chapter 06의 `CursorLock.OnDisable`이 커서를 풀고 보이게 합니다.
-- `OnDestroy`: `Time.timeScale`과 입력 에셋은 씬에 속하지 않습니다. 씬이 바뀌어도 값이 그대로 남으므로, 이 컴포넌트가 사라질 때 되돌립니다. 이 줄이 없으면 일시정지에서 타이틀로 나간 뒤 다시 시작했을 때 게임이 멈춰 있습니다.
+- `OnDestroy`: `Time.timeScale`과 입력 에셋은 씬에 속하지 않습니다. 씬이 바뀌어도 값이 그대로 남으므로, 이 컴포넌트가 사라질 때 되돌립니다. 이 줄이 없으면 일시정지에서 타이틀로 나간 뒤 다시 시작했을 때 게임이 멈춰 있습니다. `Enter`에서 끈 `Gameplay`는 여기서 켜지 않습니다. `Stage01`이 다시 열리면 `PlayerInputReader`와 `PauseMenu`의 `OnEnable`, 그리고 Cinemachine이 자기가 읽는 액션을 켜기 때문입니다.
 
 `LanternControls`를 열어 액션을 준비합니다.
 
 1. `Gameplay` 맵에 `Pause` 액션(Button)을 만들고 `Escape [Keyboard]`와 `Start [Gamepad]`를 연결한다.
-2. `Menu` 맵에 `Back` 액션(Button)을 만들고 같은 두 키를 연결한다. Chapter 29를 하지 않아 `Menu` 맵이 없다면 Action Maps 옆의 `+`로 만든다.
+2. `Menu` 맵에 `Back` 액션(Button)을 만들고 같은 두 키를 연결한다. `Menu` 맵은 Chapter 29에서도 쓴다. 이미 있으면 거기에 더하고, 없으면 Action Maps 옆의 `+`로 만든다.
 3. **Save Asset**을 누른다.
 
 `HUD`에 `MenuMode`를 붙이고 Controls에 `LanternControls`, Cursor Lock에 `CM PlayerCamera`를 넣습니다.
@@ -160,16 +160,20 @@ namespace Lantern.UI
 - `if (!preview.isPlaying)`: 슬라이더를 끄는 동안 값은 매 프레임 바뀝니다. 앞 소리가 끝난 뒤에만 다시 틀어 소리가 겹쳐 쌓이지 않게 합니다.
 - `Closed`: 창이 닫혔다는 것만 알립니다. 타이틀에서 열었는지 일시정지에서 열었는지는 이 창이 몰라도 됩니다.
 
-`HUD`의 자식으로 **UI > Panel**을 만들어 이름을 `SettingsPanel`로 바꾸고 색을 검정, 알파 200으로 둡니다. 그 안에 아래를 놓습니다. 글자는 모두 Chapter 22의 한글 폰트를 씁니다.
+`HUD`의 자식으로 **UI (Canvas) > Panel**을 만들어 이름을 `SettingsPanel`로 바꾸고 색을 검정, 알파 200으로 둡니다. 그 안에 아래를 놓습니다. 글자는 모두 Chapter 21에서 가져온 한글 폰트를 쓰고, 가로세로 모두 가운데로 정렬합니다. 새로 만든 글자의 상자는 200×50이라 큰 글자를 넣으면 여러 줄로 쪼개지므로, 상자 크기도 함께 바꿉니다.
 
 | 오브젝트 | 종류 | 위치 | 크기 |
 |---|---|---|---|
-| `Title` | Text, "설정", 56 | (0, 220) | 600×80 |
-| `MusicSlider` | Slider, 왼쪽에 글자 "배경음" | (100, 80) | 480×40 |
-| `SfxSlider` | Slider, 왼쪽에 글자 "효과음" | (100, -20) | 480×40 |
+| `Title` | Text - TextMeshPro, "설정", 56 | (0, 220) | 600×80 |
+| `MusicSlider` | Slider, 자식 글자 "배경음" | (100, 80) | 480×40 |
+| `SfxSlider` | Slider, 자식 글자 "효과음" | (100, -20) | 480×40 |
 | `CloseButton` | Button - TextMeshPro, "닫기" | (0, -180) | 360×72 |
 
-두 Slider의 Min Value는 0, Max Value는 1입니다. `SettingsPanel`에 스크립트와 **Audio Source**를 붙이고, Audio Source는 Play On Awake를 끄고 AudioClip에 `drawKnife1`, Output에 Mixer의 `Sfx`를 넣습니다. Spatial Blend는 0으로 둡니다. 마지막으로 스크립트의 네 칸을 채웁니다.
+두 Slider의 Min Value는 0, Max Value는 1입니다. 자식 글자는 크기 32, 상자 150×44, 왼쪽 정렬이고, 앵커와 피벗을 왼쪽 가운데로 두고 위치를 (-170, 0)으로 하면 막대 왼쪽에 놓입니다.
+
+버튼은 일시정지, 클리어, 타이틀 화면에서도 모두 같은 모양으로 만듭니다. 글자는 32에 흰색, Image 색은 흰색으로 두고 Button의 Normal Color를 `#3A3340`, Highlighted Color와 Selected Color를 `#755C50`, Pressed Color를 `#292430`으로 둡니다. 처음 값은 Normal과 Selected가 거의 같은 흰색이라, 방향키나 게임패드로 지금 어느 버튼을 골랐는지 보이지 않습니다.
+
+`SettingsPanel`에 스크립트와 **Audio Source**를 붙이고, Audio Source는 Play On Awake를 끄고 AudioClip에 `drawKnife1`, Output에 Mixer의 `Sfx`를 넣습니다. Spatial Blend는 0으로 둡니다. 마지막으로 스크립트의 네 칸을 채웁니다.
 
 `SettingsPanel` 오브젝트를 `Prefabs/UI`로 끌어 프리팹으로 만듭니다. 타이틀 씬에서도 같은 창을 씁니다.
 
@@ -267,7 +271,7 @@ namespace Lantern.UI
 - `Select(resumeButton)`: 게임패드나 방향키로도 고를 수 있게 첫 버튼을 선택해 둡니다.
 - 가방이 열려 있을 때는 `Gameplay`가 꺼져 있어 일시정지 메뉴가 함께 열리지 않습니다. `Esc`는 가방만 닫습니다.
 
-`HUD`에 **UI > Panel** `PausePanel`을 만들고 색을 검정, 알파 180으로 둡니다. 안에 글자 "일시정지"(64, 위치 (0, 220))와 버튼 셋을 놓습니다. 버튼은 모두 360×72입니다.
+`HUD`에 **UI (Canvas) > Panel** `PausePanel`을 만들고 색을 검정, 알파 180으로 둡니다. 안에 글자 "일시정지"(글자 크기 64, 상자 600×90, 가운데 정렬, 위치 (0, 220))와 버튼 셋을 놓습니다. 버튼은 모두 360×72입니다.
 
 | 버튼 | 글자 | 위치 |
 |---|---|---|
@@ -283,7 +287,7 @@ namespace Lantern.UI
 
 ### 30-5 클리어 화면
 
-골렘이 쓰러지면 Chapter 20부터 쓰던 `Health.Died`가 일어납니다. 바로 화면을 덮으면 쓰러지는 동작을 볼 수 없으므로 3초 기다렸다가 띄웁니다.
+골렘이 쓰러지면 Chapter 17에서 만든 `Health.Died`가 일어납니다. 바로 화면을 덮으면 쓰러지는 동작을 볼 수 없으므로 3초 기다렸다가 띄웁니다.
 
 ```csharp
 using System.Collections;
@@ -354,7 +358,7 @@ namespace Lantern.UI
 - `Time.unscaledDeltaTime`: `Enter()`가 시간을 멈춘 뒤이므로 `Time.deltaTime`은 0입니다. 그것으로 더하면 `t`가 늘지 않아 화면이 영영 나타나지 않습니다.
 - `menuMode.Enter()`를 쓰면 시간도 멈추므로, 2페이즈에 나온 해골이 남아 있어도 클리어 화면 뒤에서 모험가를 때리지 않습니다.
 
-`HUD`의 맨 아래에 **UI > Panel** `ClearPanel`을 만들어 색을 검정, 알파 230으로 두고 **Canvas Group**을 붙입니다. 안에 글자 "사원의 수호자를 쓰러뜨렸다"(72, `#F2D38B`, 위치 (0, 120)), `TimeText`(40, 위치 (0, 10)), 버튼 `TitleButton` "타이틀로"(위치 (0, -140))를 놓고 패널을 꺼 둡니다. `HUD`에 `StageClear`를 붙여 Boss에 `StoneGolem`, Player에 `Player`를 넣고 나머지 칸을 채웁니다. Chapter 29의 가방을 만들었다면 Turn Off에 `HUD`의 `InventoryScreen`을 넣습니다.
+`HUD`의 맨 아래에 **UI (Canvas) > Panel** `ClearPanel`을 만들어 색을 검정, 알파 230으로 두고 **Canvas Group**을 붙입니다. 안에 글자 "사원의 수호자를 쓰러뜨렸다"(글자 크기 72, 상자 1400×100, `#F2D38B`, 위치 (0, 120)), `TimeText`(글자 크기 40, 상자 800×60, 위치 (0, 10)), 버튼 `TitleButton` "타이틀로"(360×72, 위치 (0, -140))를 놓고 패널을 꺼 둡니다. 두 글자는 가운데 정렬입니다. `HUD`에 `StageClear`를 붙여 Boss에 `StoneGolem`, Player에 `Player`를 넣고 나머지 칸을 채웁니다. Chapter 29의 가방을 만들었다면 Turn Off에 `HUD`의 `InventoryScreen`을 넣습니다.
 
 골렘을 끝까지 잡지 않고 확인하려면 실행하기 전에 `StoneGolem`의 `Health`에서 **Max Health**를 10으로 낮춥니다. 한 대만 때리면 쓰러집니다. 확인한 뒤에는 원래 값으로 되돌립니다.
 
@@ -434,18 +438,20 @@ namespace Lantern.UI
 - `SceneManager.LoadSceneAsync`: 화면을 멈추지 않고 씬을 불러옵니다. `Stage01`은 Terrain과 라이트맵이 있어 2D 스테이지보다 여는 데 오래 걸립니다. `LoadScene`을 쓰면 그동안 화면이 얼어붙어 "불러오는 중" 글자가 그려지지 않을 수 있습니다.
 - `startButton.interactable = false`: 불러오는 동안 한 번 더 눌러 두 번 불러오는 일을 막습니다.
 
-**UI > Canvas**를 만들고 Canvas Scaler를 `HUD`와 같은 Scale With Screen Size, 1920×1080으로 둡니다. 안에 아래를 놓습니다.
+**UI (Canvas) > Canvas**를 만들고 Canvas Scaler를 `HUD`와 같은 Scale With Screen Size, 1920×1080으로 둡니다. 안에 아래를 놓습니다.
 
 | 오브젝트 | 내용 | 앵커·피벗과 위치 |
 |---|---|---|
-| `Title` | 글자 "LANTERN", 150, `#F2D38B` | 왼쪽 위 (120, -130) |
-| `Subtitle` | 글자 "안개 숲의 등불", 40 | 왼쪽 위 (128, -300) |
+| `Title` | 글자 "LANTERN", 150, `#F2D38B`, 상자 900×170 | 왼쪽 위 (120, -130) |
+| `Subtitle` | 글자 "안개 숲의 등불", 40, 상자 700×56 | 왼쪽 위 (128, -300) |
 | `StartButton` | 시작하기, 360×72 | 왼쪽 가운데 (120, -40) |
 | `SettingsButton` | 설정, 360×72 | 왼쪽 가운데 (120, -130) |
 | `QuitButton` | 종료, 360×72 | 왼쪽 가운데 (120, -220) |
-| `Controls` | 조작 안내, 26 | 왼쪽 아래 (120, 50) |
-| `LoadingText` | "불러오는 중", 32, 꺼 둠 | 오른쪽 아래 (-80, 60) |
+| `Controls` | 조작 안내, 26, 상자 1200×90 | 왼쪽 아래 (120, 50) |
+| `LoadingText` | "불러오는 중", 32, 상자 400×48, 꺼 둠 | 오른쪽 아래 (-80, 60) |
 | `SettingsPanel` | 30-3의 프리팹, 꺼 둠 | 화면 전체, 맨 아래 자식 |
+
+`LoadingText`는 오른쪽 정렬, 나머지 세 글자는 왼쪽 정렬로 둡니다.
 
 `Controls`에는 처음 하는 사람이 알아야 할 키만 적습니다. 숲길은 이 정도만 알면 지나갈 수 있습니다. Chapter 29의 가방을 만들었다면 끝에 `Tab 가방`을 더합니다.
 
@@ -454,7 +460,7 @@ WASD 이동   Shift 달리기   Space 점프   Ctrl 구르기
 왼쪽 버튼 베기   오른쪽 버튼을 누른 채 왼쪽 버튼 화염구   Esc 일시정지
 ```
 
-Canvas에 `TitleMenu`를 붙여 칸을 채웁니다. 이 씬에도 Chapter 23의 소리가 필요합니다. 빈 오브젝트 `Audio`에 `MixerVolumeApplier`를 붙이고, `Music`에 Audio Source를 붙여 타이틀 음악을 Loop로 틉니다. Output은 Mixer의 `Music`입니다. `MixerVolumeApplier`가 없으면 설정 창의 슬라이더를 움직여도 소리가 바뀌지 않습니다.
+Canvas에 `TitleMenu`를 붙여 칸을 채웁니다. 이 씬에도 Chapter 23의 소리가 필요합니다. 빈 오브젝트 `Audio`에 `MixerVolumeApplier`를 붙이고 Mixer 칸에 `LanternMixer`를 넣습니다. 빈 오브젝트 `Music`에는 Audio Source를 붙여 AudioClip에 `LanternAssets/Music/bgm_title.wav`, Output에 Mixer의 `Music`을 넣고, Loop와 Play On Awake를 켜고 Spatial Blend는 0, Volume은 0.5로 둡니다. `MixerVolumeApplier`가 없으면 설정 창의 슬라이더를 움직여도 소리가 바뀌지 않습니다.
 
 ![타이틀 화면: 왼쪽에 LANTERN 제목과 버튼 세 개, 오른쪽에 등불 곁에 선 모험가](./img/30-title.png)
 
@@ -519,7 +525,7 @@ void Awake()
 }
 ```
 
-시간과 입력은 따로 되돌리지 않아도 됩니다. 씬이 바뀔 때 `MenuMode.OnDestroy`가 되돌립니다.
+시간과 입력은 따로 되돌리지 않아도 됩니다. 씬이 바뀔 때 `MenuMode.OnDestroy`가 시간을 되돌리고 `Menu`를 끄며, 새로 열린 씬의 `PlayerInputReader`, `PauseMenu`, Cinemachine이 `Gameplay`의 액션을 다시 켭니다.
 
 </details>
 

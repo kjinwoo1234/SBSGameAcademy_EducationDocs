@@ -1,6 +1,6 @@
 # Chapter 27 3D 파티클로 타격·폭발 이펙트
 
-> 이 장은 Chapter 18을 마친 뒤 언제 해도 됩니다. Chapter 17의 `WeaponHitbox`와 Chapter 18의 `Projectile`, `Fireball` 프리팹에 이펙트를 붙입니다. 마지막 소절 27-12는 Chapter 21까지 마친 뒤에 합니다.
+> 이 장은 Chapter 18과 Chapter 25를 마친 뒤 언제 해도 됩니다. Chapter 17의 `WeaponHitbox`와 Chapter 18의 `Projectile`, `Fireball` 프리팹에 이펙트를 붙입니다. 마지막 소절 27-12는 Chapter 21까지 마친 뒤에 합니다.
 
 ## 학습 목표
 
@@ -127,19 +127,19 @@ Chapter 17의 `WeaponHitbox`가 적에게 피해를 준 순간 불꽃을 만들�
 `Update`의 반복문에서 `target.TakeDamage(...)` 한 줄을 아래로 바꿉니다.
 
 ```csharp
+Vector3 hitPoint = Buffer[i].bounds.ClosestPoint(tipPoint.position);
 if (target.TakeDamage(new DamageInfo(damage, direction.normalized, knockback, owner)))
-    SpawnHitEffect(Buffer[i], direction);
+    SpawnHitEffect(hitPoint, direction);
 ```
 
 그리고 클래스 안에 함수를 더합니다.
 
 ```csharp
-void SpawnHitEffect(Collider hit, Vector3 direction)
+void SpawnHitEffect(Vector3 point, Vector3 direction)
 {
     if (hitEffectPrefab == null || direction.sqrMagnitude < 0.0001f)
         return;
 
-    Vector3 point = hit.bounds.ClosestPoint(tipPoint.position);
     Instantiate(hitEffectPrefab, point, Quaternion.LookRotation(direction));
 }
 ```
@@ -149,7 +149,8 @@ void SpawnHitEffect(Collider hit, Vector3 direction)
 - `if (target.TakeDamage(...))`: Chapter 17의 `TakeDamage`는 피해가 실제로 들어갔을 때만 `true`를 돌려줍니다. 구르기 무적이나 이미 쓰러진 적에게는 불꽃이 튀지 않습니다.
 - `direction`: 원래 코드에서 넉백용으로 구한 "공격자에서 맞은 쪽으로" 방향입니다. 높이가 0이라 바닥과 나란합니다. 그대로 불꽃 방향으로 씁니다.
 - `direction.sqrMagnitude < 0.0001f`: 맞은 적이 공격자와 같은 자리에 있으면 방향이 없으므로 만들지 않습니다. `LookRotation`에 길이 0인 방향을 넣으면 경고가 나기 때문입니다. Chapter 04의 목표 바라보기와 같은 검사입니다.
-- `hit.bounds`: 콜라이더를 꼭 맞게 감싸는 상자입니다. `ClosestPoint(칼끝)`은 그 상자 위에서 칼끝과 가장 가까운 점이라서, 몸 한가운데가 아니라 칼이 닿은 겉면 근처에서 불꽃이 터집니다.
+- `Buffer[i].bounds`: 콜라이더를 꼭 맞게 감싸는 상자입니다. `ClosestPoint(칼끝)`은 칼끝이 상자 밖이면 상자 겉면에서 가장 가까운 점을, 안이면 칼끝 자리를 그대로 돌려줍니다. 그래서 몸 한가운데가 아니라 칼끝 근처에서 불꽃이 터집니다.
+- `hitPoint`를 `TakeDamage`보다 먼저 구하는 이유: Chapter 20의 해골은 체력이 0이 되는 순간 콜라이더를 끕니다. 꺼진 콜라이더의 `bounds`는 빈 상자라서, 피해를 준 뒤에 자리를 구하면 마지막 한 방의 불꽃이 해골이 아니라 월드 원점에서 터집니다.
 - `Quaternion.LookRotation(direction)`: 27-4대로 이펙트의 +z를 맞은 방향으로 돌립니다. 원뿔이 그쪽으로 열려 불똥이 적 뒤쪽으로 튑니다.
 
 `Sword`의 `WeaponHitbox`에서 **Hit Effect Prefab** 칸에 `FX_SwordSpark`를 넣고 허수아비를 베어 봅니다. 허수아비 둘레를 돌며 여러 방향에서 베어 봅니다. 어느 쪽에서 베든 불똥이 모험가 반대편, 곧 허수아비 뒤쪽으로 튀어야 합니다.
@@ -160,7 +161,7 @@ void SpawnHitEffect(Collider hit, Vector3 direction)
 
 폭발은 한 가지 입자로 만들기 어렵습니다. 번쩍 퍼지는 불, 천천히 피어오르는 연기, 사방으로 튀는 불똥이 **모두 다른 수명과 속도와 머티리얼**을 가져야 합니다. 그래서 Particle System을 여러 개 만들어 **부모와 자식으로 묶습니다.** 부모 Particle System이 재생되면 자식 Particle System도 함께 재생됩니다.
 
-먼저 부모로 쓸 연기를 만듭니다. 묶음에서 **가장 오래 사는 것을 부모로** 두는 이유는 아래에서 설명합니다.
+먼저 부모로 쓸 연기를 만듭니다.
 
 1. **+ > Effects > Particle System**으로 `FX_FireballExplosion`을 만들고 Rotation을 (0, 0, 0)으로 바꾼다. 게임에서는 27-10대로 회전 없이 만들어지므로, 씬에서도 같은 모습으로 보며 설정하려는 것이다.
 2. **Main**: Duration `0.5`, Looping 끄기, Start Lifetime `0.8 ~ 1.4`, Start Speed `0.5 ~ 1.5`, Start Size `0.6 ~ 1.2`, Start Rotation `0 ~ 360`, Start Color는 A를 150쯤으로 낮춘 어두운 회색, Gravity Modifier `-0.05`, Simulation Space `World`, Stop Action `Destroy`.
@@ -185,11 +186,11 @@ Gravity Modifier가 음수면 중력을 거꾸로 받아 천천히 떠오릅니�
 
 | 오브젝트 | 사는 시간 | Order in Layer | 역할 |
 |---|---|---|---|
-| `FX_FireballExplosion` (연기) | 최대 1.4초 | 0 | 가장 늦게 끝나므로 Stop Action Destroy를 맡는다 |
+| `FX_FireballExplosion` (연기) | 최대 1.4초 | 0 | 부모. 묶음이 모두 끝나면 Stop Action Destroy로 지운다 |
 | `Fire` | 최대 0.45초 | 1 | 처음 번쩍이는 불덩이. 연기 앞에 그려진다 |
 | `Sparks` | 최대 0.35초 | 0 | 사방으로 튀는 불똥 |
 
-Stop Action Destroy는 **그 Particle System 하나**가 끝났는지만 봅니다. 부모가 지워지면 자식도 함께 지워지므로, 부모가 자식보다 먼저 끝나면 아직 살아 있는 자식 입자가 뚝 끊깁니다. 그래서 가장 오래 사는 연기를 부모로 두었습니다.
+부모의 Stop Action Destroy는 부모뿐 아니라 **자식 Particle System까지 모두 끝났을 때** 실행됩니다. 그래서 수명이 서로 달라도 아직 살아 있는 입자가 뚝 끊기지 않고, 지우는 일은 부모 하나에만 맡기면 됩니다.
 
 반투명 입자는 Chapter 25에서 본 대로 카메라에서 먼 것부터 그려집니다. 불과 연기는 같은 자리에서 터지므로 거리만으로는 앞뒤가 매번 바뀌어 깜빡입니다. 이럴 때 2D 과정처럼 **Order in Layer**로 순서를 정합니다. 숫자가 큰 `Fire`가 늘 연기 앞에 그려집니다.
 
@@ -209,7 +210,7 @@ Stop Action Destroy는 **그 Particle System 하나**가 끝났는지만 봅니�
 
 판으로 그리는 입자는 늘 카메라를 보므로 화면 안에서 한 축으로만 돌면 충분했습니다. 입체 모델은 어느 쪽에서든 보이므로, x, y, z를 따로 무작위로 돌려야 상자 여덟 개가 제각각 구른 돌처럼 보입니다. 이것이 **3D Start Rotation**입니다.
 
-1번에서 Rotation을 (-90, 0, 0)으로 둔 이유는 반구가 +z 쪽으로 열리기 때문입니다. 이 회전이면 +z가 위를 보아 돌조각이 위로 튀어 오릅니다. `M_Stone`은 Lit 머티리얼이라 돌조각은 등불 빛과 그림자를 받습니다. 판 입자와 달리 Mesh 입자는 반투명이 아니므로 불투명 단계에서 그려집니다.
+1번에서 Rotation을 (-90, 0, 0)으로 둔 이유는 반구가 +z 쪽으로 열리기 때문입니다. 이 회전이면 +z가 위를 보아 돌조각이 위로 튀어 오릅니다. `M_Stone`은 Lit 머티리얼이라 돌조각은 등불 빛과 그림자를 받습니다. Surface Type도 `Opaque`이므로 불투명 단계에서 그려집니다. 그리는 단계를 정하는 것은 Render Mode가 아니라 머티리얼입니다.
 
 `FX_FireballExplosion`을 `_Lantern/Prefabs/FX`로 끌어 프리팹으로 만들고 씬에서 지웁니다.
 
@@ -223,20 +224,20 @@ Chapter 18의 `Projectile`에는 이미 `hitEffectPrefab` 칸이 있고, 무언�
 
 `Projectile`은 이펙트를 `Quaternion.identity`, 즉 회전 없이 만듭니다. 그래서 프리팹 루트 `FX_FireballExplosion`의 회전은 쓰이지 않습니다. 연기와 불은 Sphere라서 방향이 없으니 괜찮고, 방향이 필요한 `Debris`는 자식의 회전으로 정해 두었으므로 늘 위로 튑니다. 루트 회전은 만드는 쪽 코드가 정하고, 그 안의 자식 회전은 프리팹이 정한다고 나눠 두면 헷갈리지 않습니다.
 
-![화염구 폭발: 1 벽에 맞아 터지는 주황 불덩이, 2 불덩이 둘레로 번지는 불빛과 연기, 3 사방으로 튀는 불똥, 4 튀어 오른 돌조각](./img/27-fireball-explosion.png)
+![화염구 폭발: 1 벽에 맞아 터지는 주황 불덩이, 2 불덩이 둘레로 번지는 불빛, 3 사방으로 튀는 불똥, 4 튀어 오른 돌조각](./img/27-fireball-explosion.png)
 
 ### 27-11 따라하기 — 타격과 폭발
 
 1. `M_FX_Spark`(Additive)와 `M_FX_Smoke`(Alpha)를 `Particles/Unlit`으로 만들고 Base Map에 `Default-Particle`을 넣는다.
 2. `FX_SwordSpark`를 Burst 25, Cone, Stretched Billboard, Stop Action Destroy로 만들고 Rotation (0, 0, 0)으로 프리팹을 만든다.
 3. `WeaponHitbox`에 `hitEffectPrefab`과 `SpawnHitEffect`를 더하고 칸에 `FX_SwordSpark`를 넣는다.
-4. 허수아비를 베어 불똥이 맞은 방향으로 튀는지, 구르기 무적 중인 대상에는 튀지 않는지 확인한다.
+4. 허수아비를 여러 방향에서 베어 불똥이 맞은 방향으로 튀는지, 체력이 0이 된 허수아비를 베면 더는 튀지 않는지 확인한다.
 5. 연기 부모와 `Fire`, `Sparks`, `Debris` 자식으로 `FX_FireballExplosion` 프리팹을 만든다. Stop Action Destroy는 부모에만 둔다.
 6. `Fireball` 프리팹의 Hit Effect Prefab에 `FX_FireballExplosion`을 넣는다.
 7. 실행해 화염구를 쏘고, 폭발이 끝난 뒤 Hierarchy에서 `FX_FireballExplosion(Clone)`이 저절로 사라지는지 확인한다.
 8. Chapter 25의 Frame Debugger로 돌조각은 `DrawOpaqueObjects`, 불과 연기는 `DrawTransparentObjects`에 들어 있는지 확인한다.
 
-### 27-12 Chapter 21을 마친 뒤 — 화살과 바위의 먼지
+### 27-12 Chapter 21을 마친 뒤 — 화살, 바위, 해골 칼의 이펙트
 
 Chapter 20의 화살과 Chapter 21의 골렘 바위는 모두 `Fireball` 프리팹을 복제해 만들었습니다. 그래서 27-10을 먼저 했다면 **화살이 맞아도 화염구처럼 불꽃이 터집니다.** 화살과 바위에는 먼지가 어울립니다.
 
@@ -245,6 +246,7 @@ Chapter 20의 화살과 Chapter 21의 골렘 바위는 모두 `Fireball` 프리�
 3. 부모 연기의 Start Color를 밝은 흙색으로, Start Size를 `0.3 ~ 0.6`으로 줄인다. `Debris`의 Burst Count는 `4`로 줄인다.
 4. 화살 프리팹의 Hit Effect Prefab에 `FX_Dust`를 넣는다.
 5. `FX_Dust`를 한 번 더 복제해 `FX_RockImpact`를 만든다. 연기 Start Size를 `1.5 ~ 2.5`, Burst Count를 `20`으로, `Debris`의 Burst Count를 `16`, Start Size를 `0.2 ~ 0.4`로 키운다. 골렘 바위 프리팹의 Hit Effect Prefab에 넣는다.
+6. `SkeletonWarrior` 프리팹을 열어 칼의 `WeaponHitbox`에 있는 **Hit Effect Prefab**에 `FX_SwordSpark`를 넣는다. 해골에게 맞을 때도 불똥이 튀고, 구르기 무적으로 피하면 튀지 않는다.
 
 골렘 바위가 맞은 자리에 큰 흙먼지와 돌조각이 튀면, Chapter 21의 바닥 예고와 함께 "저기 맞으면 아프다"는 것이 더 분명해집니다.
 
@@ -264,17 +266,17 @@ Chapter 20의 화살과 Chapter 21의 골렘 바위는 모두 `Fireball` 프리�
 
 </details>
 
-### 2. 부모만 Destroy한 화염구
+### 2. 부모와 자식을 바꾼 화염구
 
-`FX_FireballExplosion`의 부모를 `Fire`로, 연기를 그 자식으로 바꾸고 Stop Action Destroy를 부모 `Fire`에만 두면 어떤 일이 생기는지 쓰세요.
+`FX_FireballExplosion`의 부모를 `Fire`로, 연기를 그 자식으로 바꾸고 Stop Action Destroy를 부모 `Fire`에만 두면 오브젝트가 언제 지워지는지 쓰세요. `Sparks`와 `Debris`는 그대로 자식입니다.
 
-- 입력: 27-8의 수명 표
-- 출력: 화면에 보이는 문제와 이유
+- 입력: 27-8의 수명 표와 27-9의 `Debris` 수명
+- 출력: 지워지는 때와 이유
 - 조건: 수명은 최대값으로 계산합니다
 
 <details><summary>정답</summary>
 
-`Fire`는 최대 0.45초 만에 끝나 부모가 지워지고, 함께 자식 연기도 지워집니다. 연기는 원래 1.4초까지 살아야 하는데 0.45초에 뚝 끊겨 사라집니다. Stop Action은 자기 Particle System만 보기 때문입니다.
+터지고 1.4초 뒤에 지워집니다. 부모 `Fire`는 0.45초에 끝나지만, 부모의 Stop Action은 자식까지 모두 끝나야 실행됩니다. 자식 가운데 가장 오래 사는 것이 1.4초짜리 연기이므로, 연기는 끊기지 않고 끝까지 보인 뒤 묶음 전체가 지워집니다.
 
 </details>
 

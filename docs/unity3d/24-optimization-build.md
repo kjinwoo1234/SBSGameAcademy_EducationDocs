@@ -61,7 +61,7 @@ Game 뷰 오른쪽 위의 **Stats** 버튼을 누르면 지금 프레임의 숫�
 
 `Gfx.WaitFor...`가 크면 CPU가 아니라 **GPU가 느린 것**입니다. 다만 VSync(24-9)를 켜 두면 모니터 주기를 기다리는 시간도 이 항목에 들어가므로, VSync를 끈 상태에서 판단합니다. 이때는 스크립트를 고쳐도 빨라지지 않고, 그림자, 포스트 프로세싱, 화면 크기 같은 그리는 일을 줄여야 합니다. 반대로 스크립트나 물리 항목이 크면 CPU 쪽을 고칩니다.
 
-**GC Alloc** 칸은 그 항목이 프레임마다 새로 만든 메모리입니다. 매 프레임 0이 아닌 스크립트가 있으면, 쌓인 메모리를 치우는 `GC.Collect`가 가끔 터지며 화면이 툭 끊깁니다. Chapter 17의 `OverlapCapsuleNonAlloc`과 Chapter 21의 `OverlapSphereNonAlloc`이 미리 만든 배열을 쓴 것, Chapter 10에서 `Animator.StringToHash`로 이름을 숫자로 바꿔 둔 것이 모두 이 칸을 0으로 두기 위해서였습니다.
+**GC Alloc** 칸은 그 항목이 프레임마다 새로 만든 메모리입니다. 매 프레임 0이 아닌 스크립트가 있으면, 쌓인 메모리를 치우는 `GC.Collect`가 가끔 터지며 화면이 툭 끊깁니다. Chapter 17의 `OverlapCapsuleNonAlloc`과 Chapter 21의 `OverlapSphereNonAlloc`이 미리 만든 배열을 쓴 것이 이 칸을 0으로 두기 위해서였습니다.
 
 > 위쪽 툴바의 **Deep Profile**을 켜면 모든 함수의 시간이 보이지만, 재는 일 자체가 무거워 게임이 몇 배 느려집니다. 평소에는 끄고, 어느 스크립트인지까지 좁힌 뒤에만 잠깐 켭니다.
 
@@ -83,15 +83,15 @@ URP에는 **SRP Batcher**가 기본으로 켜져 있습니다. 같은 셰이더�
 
 ### 24-5 움직이지 않는 물체 묶기: Static 배칭
 
-Chapter 14에서 움직이지 않는 물체에 **Static**을 켰습니다. 그때 함께 켜진 **Batching Static**이 이 절의 기능입니다. 같은 머티리얼을 쓰는 Static 물체들을 빌드할 때 **큰 메시 하나로 합쳐** 한 번에 그립니다.
+Chapter 14에서 움직이지 않는 물체에 **Static**을 켰습니다. 그 목록에 있는 **Batching Static**이 이 절의 기능입니다. **Contribute GI**만 켰다면 이 항목도 켭니다. 같은 머티리얼을 쓰는 Static 물체들을 빌드할 때 **큰 메시 하나로 합쳐** 두면, 물체마다 메시와 머티리얼을 다시 정하지 않고 이어서 그릴 수 있습니다. 화면에 보이는 물체만 골라 그리므로 Stats의 Draw Calls는 별로 줄지 않을 수 있습니다. 줄어드는 것은 명령과 명령 사이의 준비입니다.
 
 | | SRP Batcher | Static 배칭 |
 |---|---|---|
-| 줄이는 것 | 셰이더 설정 바꾸기 | 그리기 명령 수 |
+| 줄이는 것 | 셰이더 설정 바꾸기 | 물체마다 메시와 머티리얼을 다시 정하기 |
 | 조건 | 같은 셰이더 | 같은 머티리얼, 움직이지 않음 |
 | 대가 | 거의 없음 | 합친 메시만큼 메모리와 빌드 크기가 는다 |
 
-**Edit > Project Settings > Player**의 **Other Settings**에서 **Static Batching**이 켜져 있는지 확인합니다. 바위, 기둥, 사원 벽, 계단처럼 같은 머티리얼을 쓰는 물체가 많은 사원 안에서 효과가 큽니다.
+**Edit > Project Settings > Player**의 **Other Settings**에서 **Static Batching**을 켭니다. Universal 3D 템플릿은 이 칸이 꺼진 채로 시작합니다. 바위, 기둥, 사원 벽, 계단처럼 같은 머티리얼을 쓰는 물체가 많은 사원 안에서 효과가 큽니다.
 
 Static을 켠 물체는 실행 중에 옮겨도 움직이지 않습니다. Chapter 16의 굴러가는 통처럼 움직일 물체는 Static을 끕니다.
 
@@ -104,13 +104,15 @@ LOD를 쓰는 에셋에는 `Rock_LOD0`, `Rock_LOD1`처럼 자세함이 다른 �
 1. 씬에 놓은 큰 바위(`Quaternius_StylizedNatureMegaKit`의 `Rock_Medium_1`)를 선택하고 **Add Component > LOD Group**을 붙인다.
 2. Inspector의 띠에서 **LOD 0** 칸을 누르고 **Add**로 바위의 Mesh Renderer를 넣는다.
 3. **LOD 1**, **LOD 2** 칸은 우클릭해 **Delete**로 지운다.
-4. LOD 0과 **Culled** 사이의 경계를 끌어 10%에 둔다.
+4. LOD 0과 **Culled** 사이의 경계를 끌어 5%에 둔다.
 
-![LOD Group: 1 LOD 0, LOD 1, Culled로 나뉜 색 띠, 2 경계의 퍼센트, 3 각 칸에 들어간 Renderer, 4 Scene 뷰에서 카메라를 당기면 바뀌는 메시](./img/24-lod-group.png)
+![LOD Group: 1 LOD 0, LOD 1, Culled로 나뉜 색 띠, 2 경계의 퍼센트, 3 각 칸에 들어간 메시의 삼각형 수, 4 Scene 뷰에 표시된 지금 단계](./img/24-lod-group.png)
 
-위 그림은 덜 자세한 메시가 있는 에셋에서 LOD 1 칸까지 채운 모습입니다. 그런 에셋이라면 LOD 1 칸에 덜 자세한 메시의 Renderer를 넣고 경계를 40%와 10%에 둡니다.
+위 그림은 칸이 나뉘는 모습을 보이려고 LOD 1 칸에 다른 바위를 넣은 것이라, LOD 1의 삼각형이 오히려 더 많습니다. 덜 자세한 메시가 있는 에셋이라면 LOD 1 칸에 삼각형이 더 적은 메시의 Renderer를 넣습니다.
 
-퍼센트는 거리가 아니라 **물체가 화면 높이에서 차지하는 비율**입니다. 그림처럼 두면 화면의 40%보다 작아질 때 LOD 1로, 10%보다 작아지면 아예 그리지 않습니다(Culled). 그래서 큰 사원 건물은 멀리서도 늦게 바뀌고, 작은 돌멩이는 금방 사라집니다.
+퍼센트는 거리가 아니라 **물체가 화면 높이에서 차지하는 비율**입니다. 그림의 띠는 40%보다 작아질 때 LOD 1로 바뀌고, 8%보다 작아지면 아예 그리지 않는다(Culled)는 뜻입니다. 그래서 큰 사원 건물은 멀리서도 늦게 바뀌고, 작은 돌멩이는 금방 사라집니다.
+
+띠 아래의 `Active LOD bias is 2.0`은 `PC` 품질 단계의 **LOD Bias**가 2라는 안내입니다. 물체의 크기를 두 배로 쳐서 비교하므로, 5%에 둔 경계는 실제로 화면 높이의 2.5%에서 바뀝니다. Vertical FOV가 50일 때 크기 2미터인 기둥은 약 86미터에서 사라져 Chapter 15의 안개에 가려집니다. 경계를 10%에 두면 안개가 절반쯤만 가리는 43미터에서 사라져 눈에 띕니다.
 
 바뀌는 순간 모양이 툭 달라져 보이면 **Fade Mode**를 `Cross Fade`로 둡니다. 두 메시가 잠깐 겹치며 부드럽게 바뀝니다.
 
@@ -123,16 +125,18 @@ Terrain에 심은 나무는 LOD Group 대신 Chapter 13의 **Billboard Start**�
 **Occlusion Culling**은 "어디서 보면 무엇이 가려지는지"를 미리 계산(굽기)해 두었다가 가려진 물체를 건너뜁니다.
 
 1. 사원 벽, 큰 바위, 언덕 같은 **가리는 물체**에 Static 목록의 **Occluder Static**을 켠다.
-2. 나무, 술통, 작은 장식 같은 **가려지는 물체**에 **Occludee Static**을 켠다. 큰 벽은 둘 다 켠다.
+2. 작은 바위, 등불, 움직이지 않는 장식 같은 **가려지는 물체**에 **Occludee Static**을 켠다. 큰 벽은 둘 다 켠다. Chapter 14에서 **Static** 체크 상자를 켠 물체는 이미 둘 다 켜져 있다. 굴러가는 통은 움직이므로 켜지 않고, Terrain에 심은 나무는 하나씩 고를 수 없으므로 그대로 둔다.
 3. **Window > Rendering > Occlusion Culling**을 열고 **Bake** 탭에서 **Bake**를 누른다.
-4. **Visualization** 탭을 열고 Scene 뷰에서 카메라를 골라 움직이면, 가려져 빠진 물체가 사라져 보인다.
+4. Game 뷰와 Scene 뷰를 나란히 두고 실행한 뒤, `Main Camera`를 선택하고 **Visualization** 탭을 연다. 사원 안을 돌아다니면 가려져 빠진 물체가 Scene 뷰에서 사라져 보인다. `Main Camera`의 위치는 Cinemachine이 정하므로 카메라를 직접 끌지 않고 플레이어를 움직인다.
 
 ![Occlusion Culling 창과 굽기 결과: 1 Object, Bake, Visualization 탭, 2 Bake 버튼과 굽기 결과(Occlusion data size), 3 Scene 뷰에 그려진 가림 계산 칸과 카메라 시야, 4 Scene 뷰 오버레이의 Occlusion culling 체크](./img/24-occlusion-culling.png)
 
 | Bake 칸 | 뜻 | 이 게임 |
 |---|---|---|
-| Smallest Occluder | 이보다 작은 물체는 가리는 물체로 치지 않는다 | 5 |
+| Smallest Occluder | 이보다 작은 물체는 가리는 물체로 치지 않는다. 작을수록 정확하지만 굽기가 오래 걸리고 데이터가 커진다 | 2 |
 | Smallest Hole | 이보다 작은 틈은 막힌 것으로 본다 | 0.25 |
+
+Smallest Occluder의 기본값은 5입니다. 사원 벽은 너비 2미터짜리를 두 줄로 쌓은 것이라 5보다 작으므로 2로 낮춥니다.
 
 카메라 Inspector의 **Occlusion Culling** 체크가 켜져 있어야 동작합니다(기본값). 굽기는 Static 물체만 다룹니다. 움직이는 해골은 Occludee Static을 켤 수 없지만, 대신 Skinned Mesh Renderer(Chapter 09)의 **Dynamic Occlusion**이 켜져 있으면 구워 둔 벽 뒤에서 함께 빠집니다.
 
@@ -145,7 +149,7 @@ Chapter 15의 안개(Exponential Squared, Density 0.02)는 40미터쯤에서 절
 | 어디 | 칸 | 처음 값 | 바꾼 값 |
 |---|---|---|---|
 | `CM PlayerCamera`의 Cinemachine Camera | Lens > Far Clip Plane | 1000 | 150 |
-| Terrain Settings | Tree Distance | 2000 | 120 |
+| Terrain Settings | Tree Distance | 5000 | 120 |
 | Terrain Settings | Billboard Start | 50 | 40 |
 | Terrain Settings | Detail Distance | 80 | 60 |
 | Terrain Settings | Pixel Error | 5 | 8 |
@@ -155,7 +159,7 @@ Cinemachine을 쓰므로 Far 값은 `Main Camera`가 아니라 Chapter 06에서 
 
 **Pixel Error**는 Terrain을 얼마나 거칠게 그려도 되는지입니다. 값이 클수록 멀리 있는 땅을 삼각형을 덜 써서 그립니다. 너무 크면 가까운 언덕의 모서리가 출렁거리므로 10을 넘기지 않습니다.
 
-Terrain Settings에서 **Draw Instanced**가 켜져 있는지도 확인합니다. 같은 나무와 풀을 한 번의 명령으로 여러 개 그리게 해서 Draw Calls가 크게 줄어듭니다.
+Terrain Settings에서 **Draw Instanced**도 켭니다. 기본값은 꺼짐입니다. Terrain의 땅은 여러 조각으로 나뉘어 그려지는데, 이 칸을 켜면 땅 조각 여러 개를 한 번의 명령으로 그려 Draw Calls가 줄어듭니다.
 
 ### 24-9 품질 단계
 
@@ -179,7 +183,7 @@ Windows 빌드는 `PC` 단계를 씁니다. URP 설정 에셋에서 성능에 �
 
 ### 24-10 빌드에서 프레임 수 보기
 
-에디터의 Stats는 빌드에 없으므로, 빌드에서 프레임 수를 확인할 작은 표시를 만듭니다. `HUD` 오른쪽 위에 TextMeshPro 글자 `FpsText`를 두고 아래 스크립트를 붙입니다.
+에디터의 Stats는 빌드에 없으므로, 빌드에서 프레임 수를 확인할 작은 표시를 만듭니다. `HUD` 오른쪽 위에 TextMeshPro 글자 `FpsText`를 두고 아래 스크립트를 붙입니다. Inspector의 **Label** 칸에는 `FpsText` 자신을 끌어다 놓습니다.
 
 ```csharp
 using TMPro;
@@ -267,11 +271,11 @@ README에 들어갈 항목은 2D 과정 Chapter 35-7과 같습니다. 3D 게임�
 
 1. 숲 한가운데, 사원 안, 보스방에서 Stats의 FPS, Draw Calls, Set Pass Calls, Triangles를 적는다.
 2. Profiler로 가장 오래 걸린 항목을 찾고, CPU와 GPU 가운데 어느 쪽이 느린지 적는다. GC Alloc이 매 프레임 생기는 스크립트가 있으면 고친다.
-3. URP 설정 에셋에서 SRP Batcher가 켜져 있는지, Player Settings에서 Static Batching이 켜져 있는지 확인한다.
-4. 씬의 큰 바위(`Rock_Medium_1`, `Rock_Medium_2`)와 기둥(`pillar`)에 LOD Group을 붙이고 LOD 0과 Culled로 나눈다.
-5. 사원 벽과 큰 바위에 Occluder Static을 켜고 Occlusion Culling을 굽는다.
-6. 24-8의 표대로 카메라, Terrain 거리를 줄이고, 안개 너머에서 물체가 툭 사라지지 않는지 확인한다.
-7. `FrameRateDisplay`를 붙이고 Windows로 빌드해 24-11의 점검 목록을 확인한다.
+3. URP 설정 에셋에서 SRP Batcher가 켜져 있는지 확인하고, Player Settings에서 Static Batching을 켠다.
+4. 씬의 큰 바위(`Rock_Medium_1`, `Rock_Medium_2`)와 기둥(`pillar`)에 LOD Group을 붙이고 LOD 0과 Culled로 나눈 뒤 경계를 5%에 둔다.
+5. 사원 벽과 큰 바위에 Occluder Static을 켜고, Smallest Occluder를 2로 낮춰 Occlusion Culling을 굽는다.
+6. 24-8의 표대로 카메라, Terrain 거리를 줄이고 Draw Instanced를 켠 뒤, 안개 너머에서 물체가 툭 사라지지 않는지 확인한다.
+7. `FpsText`에 `FrameRateDisplay`를 붙여 **Label** 칸을 연결하고, Windows로 빌드해 24-11의 점검 목록을 확인한다.
 8. 1번과 같은 자리에서 다시 재서 README의 성능 표를 채운다.
 
 ## 연습문제

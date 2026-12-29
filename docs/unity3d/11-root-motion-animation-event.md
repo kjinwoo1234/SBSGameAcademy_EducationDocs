@@ -13,12 +13,12 @@
 
 Chapter 10까지는 **코드가 캐릭터를 옮기고, 동작은 거기에 맞춰 발만 놀렸습니다.** 걷기와 달리기처럼 속도가 일정한 동작은 이 방식이 편합니다. 그런데 구르기는 다릅니다. 처음엔 몸을 던지며 빠르게 나가고, 바닥에 구를 때 느려졌다가, 일어서며 멈춥니다. 이 빠르기 변화를 코드로 흉내 내기는 어렵습니다.
 
-동작 파일에는 Chapter 09에서 본 것처럼 "몸이 앞으로 얼마나 갔는가"가 이미 들어 있습니다. 이 이동을 그대로 캐릭터의 이동으로 쓰는 것을 **루트 모션**(Root Motion)이라고 합니다. 동작을 만든 사람이 정한 빠르기 그대로 움직이므로 발이 바닥에서 미끄러지지 않습니다.
+동작 파일에는 "몸이 앞으로 얼마나 갔는가"가 들어 있을 수 있습니다. Chapter 09의 걷기와 달리기는 제자리 동작이라 없었지만, 구르기 `Dodge_Forward`에는 들어 있습니다. 이 이동을 그대로 캐릭터의 이동으로 쓰는 것을 **루트 모션**(Root Motion)이라고 합니다. 동작을 만든 사람이 정한 빠르기 그대로 움직이므로 발이 바닥에서 미끄러지지 않습니다.
 
 | 방식 | 누가 옮기나 | 장점 | 단점 | 이 게임 |
 |---|---|---|---|---|
 | 코드 이동 | 스크립트 | 조작에 바로 반응한다. 수치를 쉽게 바꾼다 | 동작과 빠르기를 맞춰야 한다 | 걷기, 달리기, 점프 |
-| 루트 모션 | 동작 파일 | 동작과 이동이 딱 맞는다 | 동작을 바꾸지 않으면 거리를 못 바꾼다 | 구르기 |
+| 루트 모션 | 동작 파일 | 동작과 이동이 딱 맞는다 | 거리가 동작에 정해져 있어, 바꾸려면 이동량에 값을 곱해야 한다 | 구르기 |
 
 ### 11-2 구르기 클립 준비
 
@@ -26,7 +26,8 @@ Chapter 10까지는 **코드가 캐릭터를 옮기고, 동작은 거기에 맞�
 2. **Loop Time**을 끈다.
 3. **Root Transform Rotation**과 **Root Transform Position (Y)** 의 Bake Into Pose는 켠다. 구르는 동안 방향이 돌거나 몸이 떠오르면 안 되기 때문이다.
 4. **Root Transform Position (XZ)** 의 Bake Into Pose는 **끈다**. 앞으로 나아가는 이동을 루트에 남겨 루트 모션으로 쓰기 위해서다.
-5. **Apply**를 누른다.
+5. Root Transform 세 개의 **Based Upon**은 Chapter 09처럼 `Original`로 바꾼다.
+6. **Apply**를 누른다.
 
 미리보기 창에서 재생해 보면 `Walking_A`와 달리 캐릭터가 앞으로 굴러 나갔다가 원래 자리로 순간 이동해 돌아옵니다. 루트에 이동이 남아 있다는 표시입니다.
 
@@ -164,7 +165,7 @@ namespace Lantern.Player
             {
                 animator.SetTrigger("Roll");
                 player.UseRootMotion = true;
-                endTime = Time.time + 0.8f;
+                endTime = Time.time + 0.5f;
             }
 
             if (player.UseRootMotion && Time.time >= endTime)
@@ -174,9 +175,13 @@ namespace Lantern.Player
 }
 ```
 
-`player.IsGrounded`도 함께 봅니다. `Roll`로 가는 전이는 `Locomotion`에서만 나가므로, 공중에서 누르면 구르기는 시작되지 않고 루트 이동만 0이 되어 캐릭터가 허공에서 멈추기 때문입니다.
+`Dodge_Forward`는 0.4초짜리 클립이고 `Locomotion`으로 돌아가는 전이까지 0.5초쯤 걸리므로, 0.5초 뒤에 `UseRootMotion`을 끕니다.
 
-Animator 칸에 `Visual`을 넣고 실행해 `Left Ctrl`을 눌러 봅니다. 모험가가 바라보는 쪽으로 굴러 나가고, 벽에 막히고, 끝나면 다시 조작할 수 있습니다. `Dodge_Forward`의 Bake Into Pose (XZ)를 잠시 켜고 다시 해 보면 제자리에서 구릅니다. 확인했으면 되돌립니다.
+`player.IsGrounded`도 함께 봅니다. `Roll`로 가는 전이는 `Locomotion`에서만 나가므로, 공중에서 누르면 구르기는 시작되지 않고 수평 이동만 0이 되어 캐릭터가 나아가던 힘을 잃고 똑바로 떨어지기 때문입니다.
+
+Animator 칸에 `Visual`을 넣고 실행해 `Left Ctrl`을 눌러 봅니다. 모험가가 바라보는 쪽으로 0.3미터쯤 굴러 나가고, 끝나면 다시 조작할 수 있습니다. 휴머노이드 동작의 이동 거리는 캐릭터의 몸 크기에 맞춰 바뀌는데, 이 모험가는 다리가 짧아 조금만 나아갑니다. 거리는 Chapter 12에서 이동량에 값을 곱해 늘립니다. 벽에 바짝 붙어 벽 쪽으로 굴러 보면 뚫고 지나가지 않고 막힙니다.
+
+`Dodge_Forward`의 Bake Into Pose (XZ)를 잠시 켜고 다시 해 보면, 몸만 앞으로 나갔다가 구르기가 끝나면서 처음 자리로 돌아옵니다. 이동이 루트로 나오지 않아 `Player`가 그 자리에 남기 때문입니다. 확인했으면 되돌립니다.
 
 ### 11-6 애니메이션 이벤트
 
@@ -192,11 +197,11 @@ FBX 안의 클립은 고칠 수 없으므로 이벤트도 **임포트 설정**�
 6. 오른발이 닿는 순간에도 같은 이벤트를 하나 더 단다.
 7. **Apply**를 누른다. `Running_A`에도 같은 방법으로 단다.
 
-![Walking_A 클립의 Events: 1 시간 막대를 왼발이 닿는 순간에 맞춘 모습, 2 Add Event 버튼, 3 막대 위의 이벤트 표시 두 개, 4 Function AnimEvent와 String Footstep, 5 Apply 버튼](./img/11-animation-events.png)
+![Walking_A 클립의 Events: 1 클립의 시작 0:00부터 끝 1:00까지를 나타내는 Events 막대, 2 Add Event 버튼, 3 막대 위의 이벤트 표시 두 개 가운데 오른발 표시. 왼쪽의 파란 표시가 지금 선택한 왼발 이벤트, 4 Function AnimEvent와 String Footstep, 5 Apply 버튼](./img/11-animation-events.png)
 
 **Function**에 적은 이름은 Animator와 같은 오브젝트의 스크립트에서 찾습니다. 11-4의 `PlayerAnimatorRelay.AnimEvent`가 받습니다. 함수가 `AnimationEvent`를 받으면 이벤트에 적은 String, Float, Int 값을 모두 꺼낼 수 있습니다.
 
-받은 이벤트가 오는지 보려고 `PlayerAnimation`에 잠시 구독을 더합니다.
+이벤트가 오면 알 수 있도록 `PlayerAnimation`에 구독을 더합니다. 지금은 Console에 글자만 찍고, Chapter 23에서 이 자리에 실제 소리를 넣으므로 지우지 않고 둡니다.
 
 ```csharp
 [SerializeField] PlayerAnimatorRelay animatorRelay;
@@ -211,11 +216,11 @@ void OnAnimationEvent(string eventName)
 }
 ```
 
-`Player`의 `PlayerAnimation`에 생긴 **Animator Relay** 칸에도 `Visual`을 넣습니다. 비워 두면 `OnEnable`에서 오류가 납니다. 실행해서 걸으면 발이 닿을 때마다 Console에 "발소리"가 찍힙니다. 실제 소리는 Chapter 23에서 붙입니다.
+`Player`의 `PlayerAnimation`에 생긴 **Animator Relay** 칸에도 `Visual`을 넣습니다. 비워 두면 `OnEnable`에서 오류가 납니다. 실행해서 걸으면 발이 닿을 때마다 Console에 "발소리"가 찍힙니다.
 
 ### 11-7 블렌드 트리의 이벤트 두 번 문제
 
-걷기와 달리기 사이 속도로 움직여 보면 "발소리"가 너무 자주 찍힙니다. 블렌드 트리가 `Walking_A`와 `Running_A`를 **함께** 재생하며 섞기 때문에, 두 클립의 이벤트가 모두 불립니다. 섞는 비율이 아주 작은 클립의 이벤트도 불립니다.
+`PlayerMovementData` 에셋의 **Run Speed**를 잠시 3.75로 낮추고 `Shift`를 누른 채 움직여 보면, 걷기와 달리기가 절반씩 섞이며 "발소리"가 너무 자주 찍힙니다. 블렌드 트리가 `Walking_A`와 `Running_A`를 **함께** 재생하며 섞기 때문에, 두 클립의 이벤트가 모두 불립니다. 섞는 비율이 아주 작은 클립의 이벤트도 불립니다.
 
 `AnimationEvent`에는 그 이벤트를 낸 클립이 지금 얼마나 섞여 있는지가 들어 있습니다. 비율이 절반보다 작은 클립의 이벤트는 버리도록 `PlayerAnimatorRelay.AnimEvent`를 고칩니다.
 
@@ -233,14 +238,16 @@ public void AnimEvent(AnimationEvent animationEvent)
 
 - `animatorClipInfo.weight`: 이벤트를 낸 클립이 지금 섞이는 비율(0~1)입니다. 걷기 0.3, 달리기 0.7로 섞이는 중이면 달리기 클립의 이벤트만 통과합니다.
 
+**Run Speed**를 4.5로 바꿔 다시 달려 보면 달리기 쪽 비율이 더 커서, 발이 닿을 때마다 "발소리"가 한 번씩만 찍힙니다. 확인했으면 5.5로 되돌립니다.
+
 ### 11-8 따라하기 — 루트 모션 구르기와 발소리 이벤트
 
-1. `Dodge_Forward`를 Loop Time 끔, Rotation과 Y는 Bake, XZ는 Bake 끔으로 설정한다.
+1. `Dodge_Forward`를 Loop Time 끔, Rotation과 Y는 Bake, XZ는 Bake 끔, Based Upon은 모두 `Original`로 설정한다.
 2. `PlayerAnimator`에 `Roll` 트리거와 상태, 전이 두 개를 만든다.
 3. `PlayerAnimatorRelay`를 `Visual`에 붙이고, `PlayerController`에 `UseRootMotion`과 루트 이동 처리를 더한다.
-4. `Roll` 액션과 `RollPressed`를 만들고 `RootMotionTester`로 구르기를 시험한다. 벽을 향해 굴러 막히는지 확인한다.
+4. `Roll` 액션과 `RollPressed`를 만들고 `RootMotionTester`로 구르기를 시험한다. 벽에 바짝 붙어 벽 쪽으로 굴러 막히는지 확인한다.
 5. `Walking_A`와 `Running_A`에 `Footstep` 이벤트를 발마다 단다.
-6. `PlayerAnimation`에서 이벤트를 구독하고 Animator Relay 칸에 `Visual`을 넣어 Console에 찍히는지 보고, 11-7의 가중치 검사를 넣어 두 번 찍히는 것을 막는다.
+6. `PlayerAnimation`에서 이벤트를 구독하고 Animator Relay 칸에 `Visual`을 넣어 Console에 찍히는지 보고, 11-7의 가중치 검사를 넣어 두 번 찍히는 것을 막는다. Run Speed는 5.5로 되돌린다.
 7. 확인이 끝나면 `RootMotionTester`를 떼고 스크립트 파일도 지운다. 구르기는 Chapter 12에서 상태 머신으로 다시 만든다.
 
 ## 연습문제
@@ -263,7 +270,7 @@ public void AnimEvent(AnimationEvent animationEvent)
 
 <details><summary>정답</summary>
 
-부르지 않으면 걷는 동안 쌓인 루트 이동이 남아 있다가 `UseRootMotion`을 켜는 순간 한꺼번에 적용되어 캐릭터가 튀어 나갑니다.
+루트 모션을 쓰지 않는 동안 나온 루트 이동이 비워지지 않고 쌓여 있다가, `UseRootMotion`을 켜는 순간 한꺼번에 적용되어 캐릭터가 튀어 나갑니다. 이 게임의 걷기와 달리기는 루트 이동이 0이라 쌓이는 값이 없습니다. 하지만 구르기 동작이 끝나기 전에 `UseRootMotion`을 끄면 남은 이동이 쌓였다가 다음 구르기의 첫 프레임에 튀어나옵니다.
 
 </details>
 
