@@ -181,7 +181,7 @@ Project 창에서 `PC_Renderer`를 선택합니다. URP Asset이 "얼마나 곱�
 | `PlayerSilhouette` | `Greater`. 이미 적힌 것보다 멀 때만 | 다른 물체에 가려진 부분만 하늘색으로 칠한다. 깊이는 적지 않는다 |
 | `PlayerNormal` | 기본값. 더 가까울 때만 | 보이는 부분을 원래 머티리얼로 그린다 |
 
-두 항목은 Event가 같으므로 **목록에 적힌 순서대로** 실행됩니다. 실루엣이 먼저, 원래 모습이 나중입니다. 실행해 모험가를 계단이 끝나는 단의 뒤편 바닥에 세우고, 카메라가 단 너머에서 살짝 내려다보도록 마우스를 돌리면, 단에 가려진 다리가 하늘색으로 비쳐 보입니다. 높은 벽 뒤에서는 Deoccluder가 카메라를 벽 앞으로 당기므로 가려진 몸을 볼 일이 거의 없습니다. Frame Debugger를 켜면 `DrawOpaqueObjects` 바로 아래에 `PlayerSilhouette`와 `PlayerNormal`이 이름 그대로 끼어 있는 것도 볼 수 있습니다.
+두 항목은 Event가 같으므로 **목록에 적힌 순서대로** 실행됩니다. 실루엣이 먼저, 원래 모습이 나중입니다. 실행해 모험가를 계단이 끝나는 단의 뒤편 바닥에 세우고, 카메라가 단 너머에서 살짝 내려다보도록 마우스를 돌리면, 단에 가려진 몸이 하늘색으로 비쳐 보입니다. 높은 벽 뒤에서는 Deoccluder가 카메라를 벽 앞으로 당기므로 가려진 몸을 볼 일이 거의 없습니다. Frame Debugger를 켜면 `DrawOpaqueObjects` 바로 아래에 `PlayerSilhouette`와 `PlayerNormal`이 이름 그대로 끼어 있는 것도 볼 수 있습니다.
 
 왜 단계를 두 개나 더하고 `Player`를 기본 불투명 단계에서 뺐을까요. `PlayerSilhouette` 하나만 더하면, 기본 단계에서 이미 그린 모험가 자신의 깊이가 적혀 있어서 몸통 뒤로 넘어간 팔도 "가려졌다"고 판단합니다. 그러면 몸통 위에 하늘색 팔이 칠해집니다. 그래서 실루엣 뒤에 `PlayerNormal`로 모험가를 한 번 더 그려, 보이는 몸통이 그 하늘색을 덮게 합니다. 이렇게 하면 모험가를 기본 단계와 `PlayerNormal`에서 두 번 그리게 되므로, 기본 단계에서는 빼 둔 것입니다.
 
@@ -196,7 +196,7 @@ Chapter 15의 등불이나 Chapter 17의 칼처럼 모험가 몸에 붙이는 �
 3. `M_Glass`로 `GlassBox`를 만들어 모험가 앞에 둔다.
 4. Play 중에 Frame Debugger를 켜고 `DrawOpaqueObjects`, `DrawSkybox`, `DrawTransparentObjects`를 차례로 골라 Game 뷰에 무엇이 생기는지 적는다.
 5. `M_Silhouette`를 만들고, `PC_Renderer`에서 `Player`를 Opaque Layer Mask에서 뺀 뒤 `PlayerSilhouette`와 `PlayerNormal` 두 Render Objects를 더한다.
-6. 실행해 단 뒤에서 가려진 다리가 하늘색으로 보이는지, 단 앞에서는 원래 모습인지 확인한다.
+6. 실행해 단 뒤에서 가려진 몸이 하늘색으로 보이는지, 단 앞에서는 원래 모습인지 확인한다.
 7. `GlassBox`는 연습이 끝나면 지운다.
 
 셰이더를 직접 만들어 물체 겉면의 색 계산을 바꾸는 일은 Chapter 26에서 다룹니다.

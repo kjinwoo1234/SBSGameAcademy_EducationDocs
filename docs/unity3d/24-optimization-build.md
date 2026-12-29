@@ -127,7 +127,7 @@ Terrain에 심은 나무는 LOD Group 대신 Chapter 13의 **Billboard Start**�
 1. 사원 벽, 큰 바위, 언덕 같은 **가리는 물체**에 Static 목록의 **Occluder Static**을 켠다.
 2. 작은 바위, 등불, 움직이지 않는 장식 같은 **가려지는 물체**에 **Occludee Static**을 켠다. 큰 벽은 둘 다 켠다. Chapter 14에서 **Static** 체크 상자를 켠 물체는 이미 둘 다 켜져 있다. 굴러가는 통은 움직이므로 켜지 않고, Terrain에 심은 나무는 하나씩 고를 수 없으므로 그대로 둔다.
 3. **Window > Rendering > Occlusion Culling**을 열고 **Bake** 탭에서 **Bake**를 누른다.
-4. Game 뷰와 Scene 뷰를 나란히 두고 실행한 뒤, `Main Camera`를 선택하고 **Visualization** 탭을 연다. 사원 안을 돌아다니면 가려져 빠진 물체가 Scene 뷰에서 사라져 보인다. `Main Camera`의 위치는 Cinemachine이 정하므로 카메라를 직접 끌지 않고 플레이어를 움직인다.
+4. Game 뷰와 Scene 뷰를 나란히 두고 실행한 뒤, `Main Camera`를 선택하고 **Visualization** 탭을 연다. 사원 문 앞에서 사원을 보거나 사원 안에서 문 쪽을 보면 가려져 빠진 물체가 Scene 뷰에서 사라져 보인다. `Main Camera`의 위치는 Cinemachine이 정하므로 카메라를 직접 끌지 않고 플레이어를 움직인다.
 
 ![Occlusion Culling 창과 굽기 결과: 1 Object, Bake, Visualization 탭, 2 Bake 버튼과 굽기 결과(Occlusion data size), 3 Scene 뷰에 그려진 가림 계산 칸과 카메라 시야, 4 Scene 뷰 오버레이의 Occlusion culling 체크](./img/24-occlusion-culling.png)
 
@@ -136,11 +136,11 @@ Terrain에 심은 나무는 LOD Group 대신 Chapter 13의 **Billboard Start**�
 | Smallest Occluder | 이보다 작은 물체는 가리는 물체로 치지 않는다. 작을수록 정확하지만 굽기가 오래 걸리고 데이터가 커진다 | 2 |
 | Smallest Hole | 이보다 작은 틈은 막힌 것으로 본다 | 0.25 |
 
-Smallest Occluder의 기본값은 5입니다. 사원 벽은 너비 2미터짜리를 두 줄로 쌓은 것이라 5보다 작으므로 2로 낮춥니다.
+Smallest Occluder의 기본값은 5입니다. 사원 벽은 너비 2미터짜리를 두 줄로 쌓은 것이라 5보다 작으므로 2로 낮춥니다. 완성본의 사원 문 앞에서 사원을 볼 때 그리는 물체는 85개인데, 5로 구우면 그대로 85개이고 2로 구우면 35개로 줄어듭니다.
 
 카메라 Inspector의 **Occlusion Culling** 체크가 켜져 있어야 동작합니다(기본값). 굽기는 Static 물체만 다룹니다. 움직이는 해골은 Occludee Static을 켤 수 없지만, 대신 Skinned Mesh Renderer(Chapter 09)의 **Dynamic Occlusion**이 켜져 있으면 구워 둔 벽 뒤에서 함께 빠집니다.
 
-사방이 트인 숲에서는 가릴 것이 적어 효과가 작고, 벽으로 막힌 사원 안에서 효과가 큽니다. Stats의 Triangles를 사원 안에서 굽기 전과 비교해 봅니다.
+효과는 큰 벽이 화면을 막고 그 뒤에 물체가 많을 때 큽니다. 사원 문 앞에서 사원을 볼 때와 사원 안에서 문 쪽을 볼 때 Stats의 Triangles를 굽기 전과 비교해 봅니다. 가릴 것이 적은 숲이나, 벽 너머에 아무것도 없는 쪽을 볼 때는 거의 줄지 않습니다.
 
 ### 24-8 거리 줄이기: 카메라, 그림자, Terrain
 
